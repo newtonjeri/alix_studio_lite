@@ -1,0 +1,12 @@
+17:02:52  $ rm_upload.py /home/alai-labs-dell/alix_studio_lite/Resources/Logs/2026-11-29/program_offset/170251_offL3/offL3_x+0_y+40_yaw+0.txt 100 --side right --ip 192.168.1.103 --run --run-speed 20 --restore-speed 50 --timeout 169
+17:02:53  current c api version:  1.1.6
+17:02:53  upload offL3_x+0_y+40_yaw+0.txt: 14511 points, 779.2 KB -> slot 100 on 192.168.1.103
+17:02:53    slot 100 now: 100_offL3_x+0_y+30_yaw+0.txt (778.0 KB) — it will be REPLACED
+17:03:10    sent: ret=0 err_line=-1
+17:03:10    VERIFIED: slot 100 holds '100_offL3_x+0_y+40_yaw+0.txt', 797878 bytes (sent 797878)
+17:03:10  run slot 100 (100_offL3_x+0_y+40_yaw+0.txt) on 192.168.1.103; transit speed 20 %
+17:03:10    the controller first moves the arm to the program's first point: up to 8.3 deg on J6 — keep that path clear
+17:03:13    running (2.9 s)
+17:04:25    global speed restored to 50 % (ret=0)
+17:04:25    RUN COMPLETE: 74.8 s, no error
+17:04:25  DONE
