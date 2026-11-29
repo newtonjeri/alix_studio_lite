@@ -61,6 +61,9 @@ th, td { text-align: left; padding: 6px 6px; border-bottom: 1px solid var(--line
 th { color: var(--muted); font-weight: 600; font-size: 12px; }
 svg text { fill: var(--muted); font-size: 11px; }
 .copy { display: grid; grid-template-columns: 110px 1fr; gap: 4px 10px; margin-top: 8px; font-size: 13.5px; }
+.prow { display: grid; grid-template-columns: 150px minmax(0, 1fr) 80px 28px; gap: 6px; align-items: center; margin-top: 8px; }
+.plabel { font-size: 13px; }
+@media (max-width: 480px) { .prow { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 70px 24px; } .plabel { grid-column: 1 / -1; } }
 .copy span:nth-child(odd) { color: var(--muted); }
 </style>
 </head>
@@ -80,6 +83,26 @@ svg text { fill: var(--muted); font-size: 11px; }
       </div>
     </section>
 
+    <section class="card">
+      <h2>Planning a test: where should each stick land?</h2>
+      <p class="hint">Give the turn and the robot centre's move you want to test. Each stick's point should then be this far from its mark, measured the same way as below. Push the UGV until the points sit there, then measure where they really are: that result is what goes into the Program Offset page.</p>
+      <div class="prow">
+        <span class="plabel">Turned</span>
+        <select id="pdir" aria-label="Planned turn: clockwise or anticlockwise"><option value="-1">Clockwise</option><option value="1" selected>Anticlockwise</option></select>
+        <input id="pdeg" type="number" min="0" step="0.1" value="0" aria-label="Planned turn, degrees"><span class="unit">deg</span>
+      </div>
+      <div class="prow">
+        <span class="plabel">Centre forward / back</span>
+        <select id="pfx" aria-label="Planned centre move: forward or back"><option value="1">Forward</option><option value="-1" selected>Back</option></select>
+        <input id="pmx" type="number" min="0" step="0.5" value="0" aria-label="Planned centre move forward or back, mm"><span class="unit">mm</span>
+      </div>
+      <div class="prow">
+        <span class="plabel">Centre left / right</span>
+        <select id="pfy" aria-label="Planned centre move: left or right"><option value="1">Left</option><option value="-1" selected>Right</option></select>
+        <input id="pmy" type="number" min="0" step="0.5" value="0" aria-label="Planned centre move left or right, mm"><span class="unit">mm</span>
+      </div>
+      <div id="plan"></div>
+    </section>
     <section class="card">
       <h2>How far did each stick move from its mark?</h2>
       <p class="hint">Stand <b>behind</b> the UGV, facing the way it faces. For each stick, measure from its floor mark to where its point is now. Tick the sticks you measured: two or more are needed. Enter 0 for no move.</p>
@@ -175,7 +198,33 @@ function solve() {
   return { L, W, used, deg, th, move, at, worst, n, centre };
 }
 
+// The other way (the user, 29 Nov: "either the angle and it gives him the displacement, or ... the displacements and it
+// will give him the angles"): a planned turn about the robot centre and a move of that centre -> where each stick's
+// point lands, from its mark. The same frame and signs as solve(): x forward, y left, + anticlockwise seen from above.
+function planRows() {
+  const L = Math.max(1, num("len")), W = Math.max(1, num("wid"));
+  const home = { front: [L / 2, 0], back: [-L / 2, 0], left: [0, W / 2], right: [0, -W / 2] };
+  const th = +$("pdir").value * Math.abs(num("pdeg")) * Math.PI / 180, c = Math.cos(th), s = Math.sin(th);
+  const m = [+$("pfx").value * Math.abs(num("pmx")), +$("pfy").value * Math.abs(num("pmy"))];
+  const ctr = [num("cx"), num("cy")];
+  return STICKS.map(st => {
+    const p = home[st.key], r = [p[0] - ctr[0], p[1] - ctr[1]];
+    const q = [ctr[0] + m[0] + c * r[0] - s * r[1], ctr[1] + m[1] + s * r[0] + c * r[1]];
+    return { key: st.key, name: st.name, d: [q[0] - p[0], q[1] - p[1]] };
+  });
+}
+
+function renderPlan() {
+  const rows = planRows();
+  const fb = v => Math.abs(v) < 0.05 ? "0 mm" : `${r1(Math.abs(v))} mm ${v > 0 ? "forward" : "back"}`;
+  const lr = v => Math.abs(v) < 0.05 ? "0 mm" : `${r1(Math.abs(v))} mm ${v > 0 ? "left" : "right"}`;
+  $("plan").innerHTML = `<table><tr><th>Stick</th><th>Forward / back</th><th>Left / right</th><th>From its mark</th></tr>` +
+    rows.map(r => `<tr><td>${esc(r.name)}</td><td>${fb(r.d[0])}</td><td>${lr(r.d[1])}</td><td>${r1(Math.hypot(r.d[0], r.d[1]))} mm</td></tr>`).join("") +
+    `</table>`;
+}
+
 function render() {
+  renderPlan();
   const r = solve();
   if (r.error) {
     $("result").innerHTML = `<div class="verdict warn">${esc(r.error)}</div>`;
