@@ -70,6 +70,17 @@ svg text { fill: var(--muted); font-size: 11px; }
 input[type=password], input.text { width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--field); color: var(--ink); font: inherit; }
 .btnrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
 .btnrow button { margin-top: 0; }
+#sticks summary { cursor: pointer; list-style-position: outside; }
+.sth { font-size: 13px; font-weight: 650; margin: 14px 0 4px; }
+.stick { border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; margin-top: 6px; }
+.stick.off { opacity: .5; }
+.stick .offrow { grid-template-columns: 64px minmax(0, 1fr) 70px 22px; }
+.stick .offrow input { padding: 6px 6px; }
+.stick .head { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; margin: 0; color: var(--ink); }
+.stick .head input { width: auto; margin: 0; }
+.stverdict { margin-top: 8px; padding: 7px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+.stverdict.ok { background: var(--ok-bg); color: var(--ok); } .stverdict.warn { background: var(--warn-bg); color: var(--warn); }
+.stverdict.bad { background: var(--bad-bg); color: var(--bad); }
 button.stop { background: #c62828; font-size: 15px; letter-spacing: .04em; padding: 11px 12px; margin-top: 12px; }
 button.stop:disabled { opacity: 1; }
 .pill { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; background: var(--field); border: 1px solid var(--line); }
@@ -128,6 +139,32 @@ button.stop:disabled { opacity: 1; }
     <div class="sentence" id="sentence"></div>
     <button id="go" disabled>Move the Program</button>
     <div id="status"></div>
+  </section>
+
+  <section class="card" id="sticks">
+    <details id="stOpen">
+      <summary><h2 style="display:inline">Measure where the UGV stopped, with the sticks</h2></summary>
+      <p class="hint">The UGV case is a box with a stick at the centre of each side pointing down to the floor; each stick's point is marked on the floor at the target position. Two sticks or more give the turn and the centre's move. Seen from above, front at the top.</p>
+      <div class="row3" style="grid-template-columns: 1fr 1fr;">
+        <div><label for="stLen">Case length, front to back (mm)</label><input id="stLen" type="number" min="1" step="1" value="450"></div>
+        <div><label for="stWid">Case width, left to right (mm)</label><input id="stWid" type="number" min="1" step="1" value="450"></div>
+      </div>
+      <details style="margin-top:8px">
+        <summary class="hint" style="cursor:pointer">Robot centre is not the box centre?</summary>
+        <p class="hint">The turn is the same everywhere, but how far "the centre" moved depends on which centre. This page turns the arm's path about the robot's centre (base_link, the floor point between the wheels); by default that is taken to be the box centre.</p>
+        <div class="row3" style="grid-template-columns: 1fr 1fr;">
+          <div><label for="stCx">Robot centre, forward of the box centre (mm)</label><input id="stCx" type="number" step="1" value="0"></div>
+          <div><label for="stCy">Robot centre, left of the box centre (mm)</label><input id="stCy" type="number" step="1" value="0"></div>
+        </div>
+      </details>
+      <h3 class="sth">Planning: where each stick lands for the offset above</h3>
+      <div id="stPlan"></div>
+      <h3 class="sth">Measured: how far did each stick move from its mark?</h3>
+      <p class="hint" style="margin-top:0">Stand <b>behind</b> the UGV, facing the way it faces. Tick the sticks you measured: two or more. Enter 0 for no move.</p>
+      <div id="stRows"></div>
+      <div id="stResult"></div>
+      <button id="stUse" class="secondary" style="width:100%;margin-top:10px" disabled>Use these for "Where did the UGV stop?"</button>
+    </details>
   </section>
 
   <section class="card" id="robot">
@@ -206,6 +243,7 @@ function refresh() {
   $("sentence").innerHTML = words(dx, dy, yaw);
   drawOffset(dx, dy, yaw);
   $("go").disabled = !fileText;
+  if (window.stReady) renderSticks();          // the sticks panel is built further down
 }
 ["dirX", "magX", "dirY", "magY", "dirYaw", "magYaw"].forEach(id => { $(id).addEventListener("input", refresh); $(id).addEventListener("change", refresh); });
 $("file").addEventListener("change", async e => {
@@ -452,6 +490,101 @@ $("stop").addEventListener("click", async () => {
 
 updateSend();
 follow().catch(() => {});                              // a run started before a reload is followed again
+
+// ── Where the UGV stopped, from the sticks on its case (the lab's UGV Turn Calculator of 29 Nov, moved into this page
+// on the user's word, 29 Nov: "the ugv turn calculator should be part of the offset program"). A stick at the centre of
+// each side of the case points to the floor; each point was marked at the target position. Frame and signs as above:
+// x forward, y left, mm, from the box centre; + is anticlockwise seen from above.
+const STICKS = [
+  { key: "front", name: "Front stick", on: false }, { key: "left", name: "Left stick", on: true },
+  { key: "right", name: "Right stick", on: true }, { key: "back", name: "Back stick", on: false },
+];
+$("stRows").innerHTML = STICKS.map(s => `
+  <div class="stick" id="st_box_${s.key}">
+    <label class="head"><input type="checkbox" id="st_on_${s.key}" ${s.on ? "checked" : ""}> ${s.name}</label>
+    <div class="offrow"><span class="offlabel">Forward / back</span>
+      <select id="st_fx_${s.key}" aria-label="${s.name}: forward or back"><option value="1">Forward</option><option value="-1" selected>Back</option></select>
+      <input id="st_mx_${s.key}" type="number" min="0" step="0.5" value="0" aria-label="${s.name}: forward or back, mm"><span class="unit">mm</span></div>
+    <div class="offrow"><span class="offlabel">Left / right</span>
+      <select id="st_fy_${s.key}" aria-label="${s.name}: left or right"><option value="1" selected>Left</option><option value="-1">Right</option></select>
+      <input id="st_my_${s.key}" type="number" min="0" step="0.5" value="0" aria-label="${s.name}: left or right, mm"><span class="unit">mm</span></div>
+  </div>`).join("");
+const r1 = v => Math.round(v * 10) / 10, r2 = v => Math.round(v * 100) / 100;
+const clean = v => (Math.abs(v) < 0.05 ? 0 : v);
+function stCase() {
+  const L = Math.max(1, num("stLen")), W = Math.max(1, num("stWid"));
+  return { L, W, home: { front: [L / 2, 0], back: [-L / 2, 0], left: [0, W / 2], right: [0, -W / 2] }, centre: [num("stCx"), num("stCy")] };
+}
+// A turn of yaw deg about the robot centre and a move (dx, dy) of that centre -> each stick's move from its mark
+function sticksPlan(dx, dy, yaw) {
+  const k = stCase(), th = yaw * Math.PI / 180, c = Math.cos(th), s = Math.sin(th), ctr = k.centre;
+  return STICKS.map(st => {
+    const p = k.home[st.key], r = [p[0] - ctr[0], p[1] - ctr[1]];
+    const q = [ctr[0] + dx + c * r[0] - s * r[1], ctr[1] + dy + s * r[0] + c * r[1]];
+    return { key: st.key, name: st.name, d: [q[0] - p[0], q[1] - p[1]] };
+  });
+}
+// The measured moves -> the best rigid turn + move (2-D least squares, Kabsch), each stick's leftover as the check
+function sticksSolve() {
+  const k = stCase(), used = [];
+  for (const st of STICKS) {
+    const on = $(`st_on_${st.key}`).checked;
+    $(`st_box_${st.key}`).classList.toggle("off", !on);
+    if (!on) continue;
+    const d = [+$(`st_fx_${st.key}`).value * Math.abs(num(`st_mx_${st.key}`)), +$(`st_fy_${st.key}`).value * Math.abs(num(`st_my_${st.key}`))];
+    const p = k.home[st.key];
+    used.push({ st, p, d, q: [p[0] + d[0], p[1] + d[1]] });
+  }
+  if (used.length < 2) return { used, error: "Tick at least two sticks: one stick alone cannot show a turn." };
+  const n = used.length;
+  const pc = [0, 1].map(i => used.reduce((a, u) => a + u.p[i], 0) / n), qc = [0, 1].map(i => used.reduce((a, u) => a + u.q[i], 0) / n);
+  let sxx = 0, sxy = 0;
+  for (const u of used) {
+    const a = [u.p[0] - pc[0], u.p[1] - pc[1]], b = [u.q[0] - qc[0], u.q[1] - qc[1]];
+    sxx += a[0] * b[0] + a[1] * b[1]; sxy += a[0] * b[1] - a[1] * b[0];
+  }
+  const th = Math.atan2(sxy, sxx), c = Math.cos(th), s = Math.sin(th);
+  const rot = p => [c * p[0] - s * p[1], s * p[0] + c * p[1]];
+  const rpc = rot(pc), t = [qc[0] - rpc[0], qc[1] - rpc[1]];                 // new point = rot(old) + t
+  const at = p => { const r = rot(p); return [r[0] + t[0], r[1] + t[1]]; };
+  for (const u of used) { u.fit = at(u.p); u.off = Math.hypot(u.q[0] - u.fit[0], u.q[1] - u.fit[1]); }
+  const cNew = at(k.centre);
+  return { used, n, deg: clean(th * 180 / Math.PI), move: [clean(cNew[0] - k.centre[0]), clean(cNew[1] - k.centre[1])],
+           worst: Math.max(...used.map(u => u.off)) };
+}
+function renderSticks() {
+  const fb = v => Math.abs(v) < 0.05 ? "0" : `${r1(Math.abs(v))} ${v > 0 ? "forward" : "back"}`;
+  const lr = v => Math.abs(v) < 0.05 ? "0" : `${r1(Math.abs(v))} ${v > 0 ? "left" : "right"}`;
+  $("stPlan").innerHTML = `<table><tr><th>Stick</th><th>Forward / back, mm</th><th>Left / right, mm</th></tr>` +
+    sticksPlan(num("x"), num("y"), num("yaw")).map(r => `<tr><td>${esc(r.name)}</td><td>${fb(r.d[0])}</td><td>${lr(r.d[1])}</td></tr>`).join("") + `</table>`;
+  const r = sticksSolve();
+  $("stUse").disabled = !!r.error;
+  if (r.error) { $("stResult").innerHTML = `<div class="stverdict warn">${esc(r.error)}</div>`; return; }
+  const parts = [r.move[0] ? `${r1(Math.abs(r.move[0]))} mm ${r.move[0] > 0 ? "forward" : "back"}` : "",
+                 r.move[1] ? `${r1(Math.abs(r.move[1]))} mm ${r.move[1] > 0 ? "left" : "right"}` : ""].filter(Boolean);
+  const level = r.worst <= 3 ? "ok" : r.worst <= 8 ? "warn" : "bad";
+  const verdict = { ok: `The sticks agree (worst off by ${r1(r.worst)} mm).`,
+                    warn: `The sticks agree only roughly (worst off by ${r1(r.worst)} mm): measure again if you can.`,
+                    bad: `The sticks do not agree (worst off by ${r1(r.worst)} mm): a stick was probably read wrong.` }[level];
+  $("stResult").innerHTML = `
+    <div class="sentence">The UGV turned <b>${r2(Math.abs(r.deg))}° ${r.deg > 0 ? "anticlockwise" : r.deg < 0 ? "clockwise" : ""}</b> and its centre moved <b>${parts.join(" and ") || "0 mm"}</b>.</div>
+    <div class="stverdict ${level}">${verdict}</div>
+    ${r.n === 2 ? '<p class="hint">With two sticks the check can only catch some mistakes; a third stick makes it much stronger.</p>' : ""}
+    <table style="margin-top:6px"><tr><th>Stick</th><th>A solid turn + move gives</th><th>Off by</th></tr>` +
+    r.used.map(u => `<tr><td>${esc(u.st.name)}</td><td>${fb(u.fit[0] - u.p[0])}, ${lr(u.fit[1] - u.p[1])}</td>
+      <td style="font-weight:650;color:${u.off <= 3 ? "var(--ok)" : u.off <= 8 ? "var(--warn)" : "var(--bad)"}">${r1(u.off)} mm</td></tr>`).join("") + `</table>`;
+}
+// The measured result into "Where did the UGV stop?"
+$("stUse").addEventListener("click", () => {
+  const r = sticksSolve();
+  if (r.error) return;
+  const put = (dir, mag, v, nd) => { $(dir).value = v < 0 ? "-1" : "1"; $(mag).value = (Math.round(Math.abs(v) * 10 ** nd) / 10 ** nd).toString(); };
+  put("dirX", "magX", r.move[0], 1); put("dirY", "magY", r.move[1], 1); put("dirYaw", "magYaw", r.deg, 2);
+  refresh();
+});
+document.querySelectorAll("#sticks input, #sticks select").forEach(e => { e.addEventListener("input", renderSticks); e.addEventListener("change", renderSticks); });
+window.stReady = true;
+renderSticks();
 
 function plot(el, series, o) {
   const W = 560, H = 380, L = 54, R = 14, T = 12, B = 40;

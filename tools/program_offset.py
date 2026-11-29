@@ -14,6 +14,12 @@ the commode stays, so the hand path moves the other way.
 Each run is kept in Resources/Logs/<day>/program_offset/<HHMMSS>_<name>/: the input, the moved file
 (<name>_x<..>_y<..>_yaw<..>.txt, the same format), and report.json. Moving a Program sends nothing to a robot.
 
+Measure where the UGV stopped, with the sticks (the lab's UGV Turn Calculator of 29 Nov, moved into the page on the
+user's word: "the ugv turn calculator should be part of the offset program"): a stick at the centre of each side of the
+UGV case marks the floor at the target; the measured moves of two or more sticks give the turn and the centre's move
+(least squares, each stick's leftover as the check), and "Use these" puts them into "Where did the UGV stop?". The other
+way, the panel lists where each stick lands for the offset entered. All in the page; nothing is sent.
+
 Upload and Run (the user, 26 Nov 2026: "just show the upload and run button on this same screen, no need Lite login,
 this is for testing only"): the page's buttons run the control program's own upload-and-run tool,
 vendor/control_app/rm_upload.py, on the moved file, straight to the arm's controller (no ALIX Studio Lite):
