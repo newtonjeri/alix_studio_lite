@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UGV Turn Calculator</title>
+<!--
+  How far the UGV turned and moved, from the sticks on its case (the user, 29 Nov 2026).
+  The UGV case is a box (450 x 450 mm by default) with a stick at the centre of each of its four flat sides, pointing
+  down to the floor. Each stick's point is marked on the floor at the target position; after the UGV stops (or is
+  turned), the operator stands behind the UGV and measures how far each stick's point is from its mark: forward or
+  back, left or right. Two sticks or more give the turn and the centre's move: the best fit of one rigid turn and move
+  to the measured points (least squares), with each stick's leftover shown as a check of the measuring.
+  Open this file in a browser; it needs no server and sends nothing anywhere.
+-->
+<style>
+:root {
+  --bg: #f4f5f7; --card: #fff; --ink: #1d2230; --muted: #667085; --line: #e3e6ec; --field: #f8f9fb;
+  --accent: #2563a8; --ok: #1f7a3d; --ok-bg: #e5f4ea; --warn: #9a5b00; --warn-bg: #fdf1dc; --bad: #b42318; --bad-bg: #fde8e7;
+  --target: #98a2b3;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14171d; --card: #1d212a; --ink: #e8eaef; --muted: #98a2b3; --line: #2e3440; --field: #232834;
+    --accent: #6aa5e8; --ok: #6fcf8f; --ok-bg: #18301f; --warn: #f0b45a; --warn-bg: #33270f; --bad: #f28b82; --bad-bg: #3a1c1a;
+    --target: #7b8494; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Ubuntu, sans-serif; }
+header { padding: 16px 20px 12px; border-bottom: 1px solid var(--line); background: var(--card); }
+header h1 { margin: 0; font-size: 18px; }
+header p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+main { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: 16px; padding: 16px 20px; max-width: 1200px; margin: 0 auto; }
+@media (max-width: 960px) { main { grid-template-columns: minmax(0, 1fr); padding: 12px 14px; } }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-width: 0; }
+.card + .card { margin-top: 16px; }
+h2 { margin: 0 0 4px; font-size: 15px; }
+.hint { color: var(--muted); font-size: 12.5px; margin: 0 0 10px; }
+input, select { font: inherit; color: var(--ink); background: var(--field); border: 1px solid var(--line); border-radius: 6px; padding: 7px 8px; width: 100%; min-width: 0; }
+input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.stick { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-top: 10px; }
+.stick.off { opacity: .5; }
+.stick .head { display: flex; align-items: center; gap: 8px; font-weight: 650; }
+.stick .head input { width: auto; }
+.stick .head .where { font-weight: 400; color: var(--muted); font-size: 12px; }
+.mrow { display: grid; grid-template-columns: 1fr 72px 24px 1fr 72px 24px; gap: 6px; align-items: center; margin-top: 8px; }
+.unit { color: var(--muted); font-size: 12px; }
+.size { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.size label, details label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+details { margin-top: 12px; }
+summary { cursor: pointer; color: var(--accent); font-size: 13px; }
+.big { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 6px; }
+.big div { background: var(--field); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.big .v { font-size: 22px; font-weight: 700; }
+.big .l { font-size: 12px; color: var(--muted); }
+.sentence { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: var(--field); border: 1px solid var(--line); }
+.verdict { margin-top: 12px; padding: 9px 12px; border-radius: 8px; font-weight: 600; }
+.verdict.ok { background: var(--ok-bg); color: var(--ok); } .verdict.warn { background: var(--warn-bg); color: var(--warn); }
+.verdict.bad { background: var(--bad-bg); color: var(--bad); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+th, td { text-align: left; padding: 6px 6px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; font-size: 12px; }
+svg text { fill: var(--muted); font-size: 11px; }
+.copy { display: grid; grid-template-columns: 110px 1fr; gap: 4px 10px; margin-top: 8px; font-size: 13.5px; }
+.copy span:nth-child(odd) { color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>UGV Turn Calculator</h1>
+  <p>From the sticks on the UGV case: how much the UGV turned and how far its centre moved from the target position.</p>
+</header>
+<main>
+  <div>
+    <section class="card">
+      <h2>The UGV case</h2>
+      <p class="hint">Seen from above. A stick at the centre of each side points down to the floor; each stick's point was marked on the floor at the target position.</p>
+      <div class="size">
+        <div><label for="len">Length, front to back (mm)</label><input id="len" type="number" min="1" step="1" value="450"></div>
+        <div><label for="wid">Width, left to right (mm)</label><input id="wid" type="number" min="1" step="1" value="450"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>How far did each stick move from its mark?</h2>
+      <p class="hint">Stand <b>behind</b> the UGV, facing the way it faces. For each stick, measure from its floor mark to where its point is now. Tick the sticks you measured: two or more are needed. Enter 0 for no move.</p>
+      <div id="sticks"></div>
+      <details>
+        <summary>Robot centre is not the box centre?</summary>
+        <p class="hint" style="margin-top:8px">The turn is the same everywhere, but how far "the centre" moved depends on which centre. By default it is the box centre. If the robot's own centre (the one the Program Offset page turns about) is somewhere else, say where it is from the box centre.</p>
+        <div class="size">
+          <div><label for="cx">Robot centre, forward of the box centre (mm)</label><input id="cx" type="number" step="1" value="0"></div>
+          <div><label for="cy">Robot centre, left of the box centre (mm)</label><input id="cy" type="number" step="1" value="0"></div>
+        </div>
+      </details>
+    </section>
+  </div>
+
+  <div>
+    <section class="card">
+      <h2>Result</h2>
+      <div id="result"></div>
+    </section>
+    <section class="card">
+      <h2>Seen from above</h2>
+      <p class="hint">Dashed grey: the target position and the floor marks. Blue: where the UGV is now, from the result; blue dots: where you measured each stick's point. Moves and turn are enlarged so they can be seen.</p>
+      <svg id="pic" viewBox="0 0 440 400" style="width:100%;max-width:520px;display:block;margin:0 auto"></svg>
+    </section>
+    <section class="card">
+      <h2>Check: does each stick agree?</h2>
+      <p class="hint">A turn and a move of a solid box puts every stick at an exact place. "Off by" is how far your measurement is from that place: a few mm is normal measuring; much more means a stick was read wrong (or the stick bent).</p>
+      <div id="check"></div>
+    </section>
+  </div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+// The sticks, in the UGV's frame at the target: x forward, y left, from the box centre.
+const STICKS = [
+  { key: "front", name: "Front stick", where: "middle of the front side", on: false, fx: "-1", mx: 0, fy: "1", my: 0 },
+  { key: "left",  name: "Left stick",  where: "middle of the left side",  on: true,  fx: "-1", mx: 0, fy: "1", my: 0 },
+  { key: "right", name: "Right stick", where: "middle of the right side", on: true,  fx: "1",  mx: 0, fy: "1", my: 0 },
+  { key: "back",  name: "Back stick",  where: "middle of the back side",  on: false, fx: "-1", mx: 0, fy: "1", my: 0 },
+];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+$("sticks").innerHTML = STICKS.map(s => `
+  <div class="stick" id="box_${s.key}">
+    <label class="head"><input type="checkbox" id="on_${s.key}" ${s.on ? "checked" : ""}> ${s.name} <span class="where">${s.where}</span></label>
+    <div class="mrow">
+      <select id="fx_${s.key}" aria-label="${s.name}: forward or back"><option value="1">Forward</option><option value="-1">Back</option></select>
+      <input id="mx_${s.key}" type="number" min="0" step="0.5" value="${s.mx}" aria-label="${s.name}: forward or back, mm"><span class="unit">mm</span>
+      <select id="fy_${s.key}" aria-label="${s.name}: left or right"><option value="1">Left</option><option value="-1">Right</option></select>
+      <input id="my_${s.key}" type="number" min="0" step="0.5" value="${s.my}" aria-label="${s.name}: left or right, mm"><span class="unit">mm</span>
+    </div>
+  </div>`).join("");
+STICKS.forEach(s => { $(`fx_${s.key}`).value = s.fx; $(`fy_${s.key}`).value = s.fy; });
+
+const num = id => { const v = parseFloat($(id).value); return isFinite(v) ? v : 0; };
+const r1 = v => Math.round(v * 10) / 10, r2 = v => Math.round(v * 100) / 100;
+const clean = v => (Math.abs(v) < 0.05 ? 0 : v);
+
+function solve() {
+  const L = Math.max(1, num("len")), W = Math.max(1, num("wid"));
+  const home = { front: [L / 2, 0], back: [-L / 2, 0], left: [0, W / 2], right: [0, -W / 2] };
+  const used = [];
+  for (const s of STICKS) {
+    const on = $(`on_${s.key}`).checked;
+    $(`box_${s.key}`).classList.toggle("off", !on);
+    if (!on) continue;
+    const d = [+$(`fx_${s.key}`).value * Math.abs(num(`mx_${s.key}`)), +$(`fy_${s.key}`).value * Math.abs(num(`my_${s.key}`))];
+    const p = home[s.key];
+    used.push({ s, p, d, q: [p[0] + d[0], p[1] + d[1]] });
+  }
+  if (used.length < 2) return { L, W, used, error: "Tick at least two sticks: one stick alone cannot show a turn." };
+  // The best rigid turn + move from the marks to the measured points (2-D least squares, Kabsch)
+  const n = used.length;
+  const pc = [0, 1].map(k => used.reduce((a, u) => a + u.p[k], 0) / n);
+  const qc = [0, 1].map(k => used.reduce((a, u) => a + u.q[k], 0) / n);
+  let sxx = 0, sxy = 0;
+  for (const u of used) {
+    const a = [u.p[0] - pc[0], u.p[1] - pc[1]], b = [u.q[0] - qc[0], u.q[1] - qc[1]];
+    sxx += a[0] * b[0] + a[1] * b[1];
+    sxy += a[0] * b[1] - a[1] * b[0];
+  }
+  const th = Math.atan2(sxy, sxx), c = Math.cos(th), s = Math.sin(th);     // + is anticlockwise, seen from above
+  const rot = p => [c * p[0] - s * p[1], s * p[0] + c * p[1]];
+  const rpc = rot(pc), t = [qc[0] - rpc[0], qc[1] - rpc[1]];             // new point = rot(old) + t
+  const at = p => { const r = rot(p); return [r[0] + t[0], r[1] + t[1]]; };
+  for (const u of used) { const f = at(u.p); u.fit = f; u.off = Math.hypot(u.q[0] - f[0], u.q[1] - f[1]); }
+  const centre = [num("cx"), num("cy")], cNew = at(centre);
+  const move = [clean(cNew[0] - centre[0]), clean(cNew[1] - centre[1])];
+  const deg = clean(th * 180 / Math.PI);
+  const worst = Math.max(...used.map(u => u.off));
+  return { L, W, used, deg, th, move, at, worst, n, centre };
+}
+
+function render() {
+  const r = solve();
+  if (r.error) {
+    $("result").innerHTML = `<div class="verdict warn">${esc(r.error)}</div>`;
+    $("check").innerHTML = "";
+    draw(r);
+    return;
+  }
+  const turnWord = r.deg > 0 ? "anticlockwise" : r.deg < 0 ? "clockwise" : "";
+  const fb = r.move[0] > 0 ? "forward" : r.move[0] < 0 ? "back" : "";
+  const lr = r.move[1] > 0 ? "left" : r.move[1] < 0 ? "right" : "";
+  const parts = [];
+  if (fb) parts.push(`<b>${r1(Math.abs(r.move[0]))} mm ${fb}</b>`);
+  if (lr) parts.push(`<b>${r1(Math.abs(r.move[1]))} mm ${lr}</b>`);
+  const sentence = (!parts.length && !r.deg) ? "The UGV is exactly on the target: no turn, no move." :
+    `The UGV turned ${r.deg ? `<b>${r2(Math.abs(r.deg))}° ${turnWord}</b>` : "<b>0°</b>"} and its centre moved ${parts.length ? parts.join(" and ") : "<b>0 mm</b>"} from the target.`;
+  const level = r.worst <= 3 ? "ok" : r.worst <= 8 ? "warn" : "bad";
+  const verdict = { ok: `The sticks agree (worst off by ${r1(r.worst)} mm): the result can be trusted.`,
+                    warn: `The sticks agree only roughly (worst off by ${r1(r.worst)} mm): measure again if you can.`,
+                    bad: `The sticks do not agree (worst off by ${r1(r.worst)} mm): a stick was probably read wrong. See the check below.` }[level];
+  const two = r.n === 2 ? '<p class="hint" style="margin:8px 0 0">With two sticks the check can only catch some mistakes; a third stick makes it much stronger.</p>' : "";
+  $("result").innerHTML = `
+    <div class="big">
+      <div><div class="l">Turned</div><div class="v">${r2(Math.abs(r.deg))}°</div><div class="l">${turnWord || "no turn"}</div></div>
+      <div><div class="l">Centre forward / back</div><div class="v">${r1(Math.abs(r.move[0]))} mm</div><div class="l">${fb || "none"}</div></div>
+      <div><div class="l">Centre left / right</div><div class="v">${r1(Math.abs(r.move[1]))} mm</div><div class="l">${lr || "none"}</div></div>
+    </div>
+    <div class="sentence">${sentence}</div>
+    <div class="verdict ${level}">${verdict}</div>${two}
+    <p class="hint" style="margin:12px 0 0"><b>For the Program Offset page</b> ("Where did the UGV stop?"):</p>
+    <div class="copy">
+      <span>Forward / back</span><span><b>${fb ? fb[0].toUpperCase() + fb.slice(1) : "Back"} ${r1(Math.abs(r.move[0]))}</b> mm</span>
+      <span>Left / right</span><span><b>${lr ? lr[0].toUpperCase() + lr.slice(1) : "Right"} ${r1(Math.abs(r.move[1]))}</b> mm</span>
+      <span>Turned</span><span><b>${r.deg > 0 ? "Anticlockwise" : "Clockwise"} ${r2(Math.abs(r.deg))}</b> deg</span>
+    </div>
+    ${r.centre[0] || r.centre[1] ? `<p class="hint" style="margin:8px 0 0">The centre here is the robot centre you set: ${r1(r.centre[0])} mm forward, ${r1(r.centre[1])} mm left of the box centre.</p>` : ""}`;
+  $("check").innerHTML = `<table><tr><th>Stick</th><th>You measured</th><th>A solid turn + move gives</th><th>Off by</th></tr>` +
+    r.used.map(u => {
+      const m = d => `${r1(Math.abs(d[0]))} ${d[0] >= 0 ? "fwd" : "back"}, ${r1(Math.abs(d[1]))} ${d[1] >= 0 ? "left" : "right"}`;
+      const fd = [u.fit[0] - u.p[0], u.fit[1] - u.p[1]];
+      const col = u.off <= 3 ? "var(--ok)" : u.off <= 8 ? "var(--warn)" : "var(--bad)";
+      return `<tr><td>${esc(u.s.name)}</td><td>${m(u.d)}</td><td>${m(fd)}</td><td style="color:${col};font-weight:650">${r1(u.off)} mm</td></tr>`;
+    }).join("") + "</table>";
+  draw(r);
+}
+
+// Top view, front at the top, the UGV's left on the screen's left. Moves and the turn are enlarged to be seen.
+function draw(r) {
+  const S = 300 / Math.max(r.L, r.W), cx = 220, cy = 200;          // box drawn about 300 px across
+  const sc = p => [cx - p[1] * S, cy - p[0] * S];                  // x forward -> up, y left -> screen left
+  const box = (pts, cls) => `<polygon points="${pts.map(p => sc(p).join(",")).join(" ")}" class="${cls}"/>`;
+  const corners = [[r.L / 2, r.W / 2], [r.L / 2, -r.W / 2], [-r.L / 2, -r.W / 2], [-r.L / 2, r.W / 2]];
+  let g = `<style>.tg{fill:none;stroke:var(--target);stroke-dasharray:6 5;stroke-width:1.5}
+    .ug{fill:var(--accent);fill-opacity:.08;stroke:var(--accent);stroke-width:2}</style>`;
+  g += box(corners, "tg");
+  g += `<path d="M ${cx - 10} ${cy - r.L / 2 * S + 14} L ${cx} ${cy - r.L / 2 * S + 2} L ${cx + 10} ${cy - r.L / 2 * S + 14}" fill="none" stroke="var(--target)" stroke-width="1.5"/>`;
+  g += `<text x="${cx}" y="${cy - r.L / 2 * S - 8}" text-anchor="middle">FRONT</text>`;
+  g += `<text x="${cx}" y="${cy + r.L / 2 * S + 18}" text-anchor="middle">BACK (you stand here)</text>`;
+  g += `<text x="${cx - r.W / 2 * S - 8}" y="${cy + 4}" text-anchor="end">LEFT</text>`;
+  g += `<text x="${cx + r.W / 2 * S + 8}" y="${cy + 4}">RIGHT</text>`;
+  const homes = { front: [r.L / 2, 0], back: [-r.L / 2, 0], left: [0, r.W / 2], right: [0, -r.W / 2] };
+  for (const s of STICKS) { const p = sc(homes[s.key]); g += `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="none" stroke="var(--target)" stroke-width="1.5"/>`; }
+  if (!r.error) {
+    // enlarge: the biggest stick move shows as ~22 px, the turn as at least 6 degrees when there is one
+    const big = Math.max(...r.used.map(u => Math.hypot(u.d[0], u.d[1])), 0.001);
+    const k = Math.min(4, 22 / (big * S));
+    const thD = r.deg ? Math.sign(r.deg) * Math.max(Math.abs(r.deg) * k, Math.min(6, Math.abs(r.deg) * 6)) * Math.PI / 180 : 0;
+    const c = Math.cos(thD), s = Math.sin(thD);
+    const ctr = r.centre, cMove = [r.move[0] * k, r.move[1] * k];
+    const atD = p => { const d = [p[0] - ctr[0], p[1] - ctr[1]]; return [c * d[0] - s * d[1] + ctr[0] + cMove[0], s * d[0] + c * d[1] + ctr[1] + cMove[1]]; };
+    g += box(corners.map(atD), "ug");
+    for (const u of r.used) {
+      const a = sc(u.p), b = sc([u.p[0] + u.d[0] * k, u.p[1] + u.d[1] * k]);
+      g += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--accent)" stroke-width="1.5"/>`;
+      g += `<circle cx="${b[0]}" cy="${b[1]}" r="4.5" fill="var(--accent)"/>`;
+    }
+    if (r.deg) {
+      const R = 34, a0 = -90, a1 = a0 - Math.sign(r.deg) * 50;     // a curved arrow at the centre, the turn's way
+      const pt = a => [cx + R * Math.cos(a * Math.PI / 180), cy + R * Math.sin(a * Math.PI / 180)];
+      const [x0, y0] = pt(a0), [x1, y1] = pt(a1);
+      g += `<path d="M ${x0} ${y0} A ${R} ${R} 0 0 ${r.deg > 0 ? 0 : 1} ${x1} ${y1}" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#ah)"/>`;
+      g += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" style="fill:var(--accent);font-weight:700;font-size:12px">${r2(Math.abs(r.deg))}° ${r.deg > 0 ? "anticlockwise" : "clockwise"}</text>`;
+    }
+    g += `<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>`;
+  }
+  $("pic").innerHTML = g;
+}
+
+document.querySelectorAll("input, select").forEach(e => { e.addEventListener("input", render); e.addEventListener("change", render); });
+render();
+</script>
+</body>
+</html>
