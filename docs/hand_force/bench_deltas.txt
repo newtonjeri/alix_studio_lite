@@ -1,0 +1,30 @@
+21 grasp cycles. Channels: little ring middle index thumb_bend thumb_rot. Force in grams (FORCE_ACT 1582).
+rule: grasp = at least 2 of little/ring/middle/index more than 100 g over the released reading before it
+
+left  run 1 cycle 1  closed on nothing  released [-4, -7, -22, -15, -26, -26]  delta [31, 31, 20, 1253, 752, 1093]  fingers over 100 g: 1/4 -> no grasp
+left  run 1 cycle 2  closed on nothing  released [-12, -3, -19, -7, -32, -23]  delta [42, 25, 17, 1502, 795, 1127]  fingers over 100 g: 1/4 -> no grasp
+left  run 1 cycle 3  closed on nothing  released [-14, -2, -17, -10, -33, -20]  delta [42, 23, 18, 1485, 658, 1099]  fingers over 100 g: 1/4 -> no grasp
+left  run 1 cycle 4  closed on nothing  released [-11, -2, -17, -10, -33, -23]  delta [43, 28, 14, 1464, 618, 1177]  fingers over 100 g: 1/4 -> no grasp
+left  run 2 cycle 1  stopped on object  released [-12, -1, -17, -2, -33, -26]  delta [547, 681, 495, 1109, 859, 965]  fingers over 100 g: 4/4 -> grasp
+left  run 2 cycle 2  squeezed shut      released [-2, -1, -16, -11, -35, -26]  delta [286, 454, 857, 1121, 689, 880]  fingers over 100 g: 4/4 -> grasp
+left  run 2 cycle 3  squeezed shut      released [-10, -1, -14, -11, -36, -26]  delta [282, 490, 784, 1060, 818, 902]  fingers over 100 g: 4/4 -> grasp
+left  run 2 cycle 4  squeezed shut      released [-11, -2, -16, -11, -35, -25]  delta [401, 423, 698, 1383, 848, 992]  fingers over 100 g: 4/4 -> grasp
+left  run 3 cycle 1  stopped on object  released [15, -3, -16, -8, -36, -29]  delta [190, 203, 654, 1132, 286, -263]  fingers over 100 g: 4/4 -> grasp
+left  run 3 cycle 2  stopped on object  released [-15, -3, -8, -11, -36, -28]  delta [29, 439, 81, 1223, 722, 621]  fingers over 100 g: 2/4 -> grasp
+left  run 3 cycle 3  stopped on object  released [-10, -2, -19, -11, -38, -23]  delta [790, 40, 2, 1549, 786, 1202]  fingers over 100 g: 2/4 -> grasp
+left  run 3 cycle 4  stopped on object  released [94, -6, -13, -12, -38, -29]  delta [1420, 1003, 1402, 1012, 1677, 850]  fingers over 100 g: 4/4 -> grasp
+right run 1 cycle 1  stopped on object  released [-4, 130, 131, 7, 167, -81]  delta [35, 78, 105, 838, 639, 234]  fingers over 100 g: 2/4 -> grasp
+right run 1 cycle 2  stopped on object  released [-4, 128, 131, 5, 168, -85]  delta [572, 231, 160, 215, 632, 307]  fingers over 100 g: 4/4 -> grasp
+right run 1 cycle 3  stopped on object  released [-5, 127, 131, 6, 168, -87]  delta [264, 216, 353, 161, 374, 420]  fingers over 100 g: 4/4 -> grasp
+right run 1 cycle 4  stopped on object  released [-5, 127, 131, 5, 167, -85]  delta [410, 345, 317, 212, 390, 385]  fingers over 100 g: 4/4 -> grasp
+right run 2 cycle 1  stopped on object  released [2, 138, 131, 11, 168, -88]  delta [552, 345, 347, 300, 342, 304]  fingers over 100 g: 4/4 -> grasp
+right run 2 cycle 2  stopped on object  released [-4, 130, 137, 10, 171, -87]  delta [862, 743, 546, 810, 706, 288]  fingers over 100 g: 4/4 -> grasp
+right run 2 cycle 3  stopped on object  released [-5, 128, 131, 6, 168, -85]  delta [489, 356, 259, 235, 267, 314]  fingers over 100 g: 4/4 -> grasp
+right run 2 cycle 4  stopped on object  released [-5, 127, 130, 5, 168, -87]  delta [881, 747, 743, 822, 841, 279]  fingers over 100 g: 4/4 -> grasp
+right run 3 cycle 1  closed on nothing  released [6, 138, 137, 12, 171, -70]  delta [9, 29, 23, 981, 756, 1520]  fingers over 100 g: 1/4 -> no grasp
+
+left released readings, per channel min..max: little -15..94, ring -7..-1, middle -22..-8, index -15..-2, thumb_bend -38..-26, thumb_rot -29..-20  (largest spread 109 g on the four gripping fingers)
+right released readings, per channel min..max: little -5..6, ring 127..138, middle 130..137, index 5..12, thumb_bend 167..171, thumb_rot -88..-70  (largest spread 11 g on the four gripping fingers)
+stopped on object: 13 cycles, gripping-finger deltas 2..1549 g, index 161..1549 g, thumb_rot -263..1202 g, called a grasp by the rule: 13/13
+squeezed shut: 3 cycles, gripping-finger deltas 282..1383 g, index 1060..1383 g, thumb_rot 880..992 g, called a grasp by the rule: 3/3
+closed on nothing: 5 cycles, gripping-finger deltas 9..1502 g, index 981..1502 g, thumb_rot 1093..1520 g, called a grasp by the rule: 0/5
