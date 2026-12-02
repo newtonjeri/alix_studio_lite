@@ -76,7 +76,12 @@ function speedSlider() {
     try {
       const out = await post('/api/robots/speed', { pct: Number(input.value) });
       if (last) last.speed = out;
-      window.toast(`Speed ${out.pct} %: every MoveJ / MoveL of both arms goes at it.`, 'good');
+      // UI 2.10: the slider is the controllers' own speed too (the teach pendant shows it)
+      const ap = out.applied || {};
+      const said = ['left', 'right'].filter((s) => ap[s]).map((s) => `${s.toUpperCase()} ${{ set: 'set on the controller', later: 'set when its run ends', failed: 'NOT taken by the controller' }[ap[s]] || ap[s]}`);
+      const bad = Object.values(ap).includes('failed');
+      window.toast(`Speed ${out.pct} %: every MoveJ / MoveL of both arms goes at it`
+        + (said.length ? `; the controllers' speed (as on the teach pendant): ${said.join(', ')}.` : '.'), bad ? 'warn' : 'good');
       document.dispatchEvent(new CustomEvent('lite:speed', { detail: out }));   // the 3D's moves to a start follow it
     } catch (err) { window.toast(err.message || String(err), 'error'); } finally { speedBusy = false; poll(); }
   });
@@ -89,11 +94,8 @@ function showSpeed(sp) {
   if (!box || !sp) return;
   const input = box.querySelector('input'), val = box.querySelector('.lite-speed-val');
   if (!speedBusy && document.activeElement !== input) { input.value = String(sp.pct); val.textContent = `${sp.pct} %`; }
-  const arms = Object.entries(sp.found || {}).filter(([, f]) => f.connected)
-    .map(([side, f]) => `${side.toUpperCase()} ${f.pct} %${f.read ? ' (read)' : ' (the controller does not report it: taken as ' + sp.assumed + ' %)'}`);
-  box.title = `MoveJ / MoveL speed, both arms: ${sp.pct} %. `
-    + (arms.length ? `Each controller gets back the speed it had: ${arms.join(', ')}, after every move and when Lite disconnects or closes.`
-      : 'Connect an arm: Lite reads its speed and gives it back after every move.');
+  box.title = `Speed, both arms: ${sp.pct} %. Lite's MoveJ / MoveL go at it, and each connected controller is set to it `
+    + '(the teach pendant shows it), on connecting and whenever the slider moves.';
 }
 
 // The arm indicators, top right (the owner, 17 Oct): one circle per arm, green a good connection, yellow a

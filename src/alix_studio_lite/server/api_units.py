@@ -1720,6 +1720,41 @@ def post_clear_errors(app, q, body, m):
     return app.robot.clear_errors(_arm(m))
 
 
+@route("GET", r"/api/robots/(left|right)/power")
+def get_power(app, q, body, m):
+    """The arm's power as its controller reports it (UI 2.1)."""
+    session(app)
+    return app.robot.power(_arm(m))
+
+
+@route("POST", r"/api/robots/(left|right)/power")
+def post_power(app, q, body, m):
+    """The arm's power on or off, as the teach pendant's power button (UI 2.1): always confirmed first, never while the
+    arm teaches or runs a job."""
+    session(app)
+    on = bool(body.get("on"))
+    if not body.get("confirmed"):
+        raise UserError(f"Switching the {_arm(m).upper()} arm's power {'on' if on else 'off'} needs your confirmation.",
+                        code="confirm")
+    return app.robot.set_power(_arm(m), on)
+
+
+@route("GET", r"/api/robots/(left|right)/joints")
+def get_joints(app, q, body, m):
+    """Each joint's enable and error flag, as the teach pendant's Joint Status (UI 2.8)."""
+    session(app)
+    return app.robot.joints(_arm(m))
+
+
+@route("POST", r"/api/robots/(left|right)/enable-joints")
+def post_enable_joints(app, q, body, m):
+    """The joints that are not enabled, enabled as the pendant's Enable buttons do (UI 2.8): always confirmed first."""
+    session(app)
+    if not body.get("confirmed"):
+        raise UserError(f"Enabling the {_arm(m).upper()} arm's joints needs your confirmation.", code="confirm")
+    return app.robot.enable_joints(_arm(m))
+
+
 @route("GET", r"/api/robots/sensitivity")
 def get_sensitivity(app, q, body, m):
     session(app)
@@ -1917,10 +1952,42 @@ def get_robot_data(app, q, body, m):
                                            lines=(p.get("lite") or {}).get("lines"))
                                       for p in out.get("programs") or [] if p.get("name")],
                       points=out.get("points") or [])
+    _with_stages(app, side, out, pid)              # UI 2.1: each program's pole and hand, as a run stages them
     out["not_in_api"] = {
         "script": "RealMan's API has no call that lists the script programs: the arm's own web page (Data Management) shows them.",
         "models": "RealMan's API has no call that lists the model warehouse: the arm's own web page (Data Management) shows it."}
     return out
+
+
+def _with_stages(app, side: str, out: dict, pid: str) -> None:
+    """UI 2.1 (the user, 1 Dec: "show the saved pole and hand value of the trajectory files"): each program of the list
+    with the pole and the hand it runs with (``stage``: {pole_mm, hand, hand_text, how}), where Lite knows them, as a run
+    from the slot stages them (api_library.program_stage: Lite's record of sending it, its file found by its name, or the
+    project's entry). Nothing is asked of the controller; a program whose pole and hand are not known has none."""
+    from . import api_library, program_links, workflow
+
+    try:
+        units = units_of(app, pid) if pid else None
+    except UserError:
+        units = None
+    try:
+        named = workflow.files_by_name(app, units, side)
+        links = program_links.load(units, side) if units is not None else {}
+    except Exception:                                                               # noqa: BLE001 - the list is shown anyway
+        return
+    mine = app.robot.arm(side).programs
+    for p in out.get("programs") or []:
+        try:
+            rec = mine.get(int(p["num"])) or {}
+            info = dict(id=int(p["num"]), name=p.get("name"), bytes=p.get("bytes"),
+                        sha256=p.get("sha256") or (rec.get("sha256") if p.get("lite") else None))
+            got = api_library.program_stage(app, side, info, units, named=named, links=links)
+        except Exception:                                                           # noqa: BLE001 - this row without one
+            continue
+        st = got.get("stage") if got else None
+        if st is not None:
+            p["stage"] = dict(pole_mm=st.pole_mm, hand=list(st.hand), hand_text=staging.hand_words(st.hand),
+                              how=api_library._stage_words(got))
 
 
 def _kept_for(app, side: str, pid, save: bool = True) -> tuple:

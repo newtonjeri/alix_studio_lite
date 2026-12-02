@@ -18,17 +18,21 @@ function mark(colour = (name) => `var(${name})`) {
     + '</g></svg>';
 }
 
+// UI 2.7 (the user, 2 Dec 2026: "can you update this logo?"): the Butterfli butterfly (lite/butterfli_logo.png, its
+// white background made see-through so it sits on the light and the dark themes) in the top bar, on the log-in
+// screen and as the browser tab's icon. The four-facet mark above is kept for reference, no longer shown.
+const LOGO = 'lite/butterfli_logo.png';
+
 export function installBrand() {
   for (const tile of document.querySelectorAll('.topbar .brand .logo, .login-brand-mark')) {
-    tile.innerHTML = mark();
+    tile.replaceChildren(Object.assign(document.createElement('img'),
+      { src: LOGO, alt: '', className: 'lite-brand-mark lite-brand-img', draggable: false }));
+    tile.classList.remove('butterfli-logo-shell');          // the page's white tile behind its old mark
     tile.classList.add('lite-brand');
     tile.setAttribute('role', 'img');
     tile.setAttribute('aria-label', 'Butterfli');
   }
-  // the tab's icon, in the theme's colours at load (an icon cannot use the page's variables)
-  const css = getComputedStyle(document.documentElement);
-  const icon = mark((name) => css.getPropertyValue(name).trim());
   document.querySelectorAll('link[rel~="icon"]').forEach(l => l.remove());
-  document.head.append(Object.assign(document.createElement('link'),
-    { rel: 'icon', type: 'image/svg+xml', href: `data:image/svg+xml,${encodeURIComponent(icon)}` }));
+  document.head.append(Object.assign(document.createElement('link'), { rel: 'icon', type: 'image/png', href: LOGO }));
 }
+void mark;                               // kept for reference (see above)

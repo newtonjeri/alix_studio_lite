@@ -222,6 +222,38 @@ def _controller_state(robot) -> dict | None:
                 temp_c=round(float(st.get("temperature") or 0.0), 1), sys_err=int(st.get("system_error") or 0))
 
 
+JOINT_EN_EVERY_S = 1.0          # how often a reading also asks each joint's enable state (UI 2.8)
+
+
+def _joint_enable(robot) -> dict | None:
+    """Each joint's enable state and error flag, as the teach pendant's Joint Status shows them (UI 2.8, the user, 2 Dec:
+    the LEFT arm beeped, its pendant said "J6 not enabled", and Lite said everything was good: the arm's state carries
+    neither). ``disabled`` and ``faulted`` are joint numbers from 1. None when the controller does not answer these
+    calls (ALIX's emulator)."""
+    fn = getattr(robot, "rm_get_joint_en_state", None)
+    if fn is None:
+        return None
+    try:
+        ret, en = fn()
+    except Exception:                                                    # noqa: BLE001
+        return None
+    if ret != 0 or not en:
+        return None
+    en = [int(v) for v in en]
+    out = dict(enabled=en, disabled=[i + 1 for i, v in enumerate(en) if not v], err=None, brake=None, faulted=[])
+    flag = getattr(robot, "rm_get_joint_err_flag", None)
+    if flag is not None:
+        try:
+            d = flag()
+            if isinstance(d, dict) and d.get("return_code") == 0:
+                out["err"] = [int(v) for v in d.get("err_flag") or []]
+                out["brake"] = [int(v) for v in d.get("brake_state") or []]
+                out["faulted"] = [i + 1 for i, v in enumerate(out["err"]) if v]
+        except Exception:                                                # noqa: BLE001
+            pass
+    return out
+
+
 class ArmLink:
     """One controller: connected once, read by one thread, which also owns the SDK handle (it
     closes it when it stops, so nothing uses a deleted handle). ``on_read`` is called after every
@@ -991,6 +1023,13 @@ class ArmLink:
         fb["currents_a"] = _joint_floats(robot, "rm_get_current_joint_current", 0.001, 2) if ok else None
         fb["voltages_v"] = _joint_floats(robot, "rm_get_current_joint_voltage", 1.0, 1) if ok else None
         fb["controller"] = _controller_state(robot) if ok else None
+        if ok:                                      # each joint enabled or not (UI 2.8), asked about once a second
+            last = getattr(self, "_jen", None)
+            if last is None or time.monotonic() - last[0] >= JOINT_EN_EVERY_S:
+                self._jen = last = (time.monotonic(), _joint_enable(robot))
+            fb["joints_en"] = last[1]
+        else:
+            fb["joints_en"] = None
         r, mode = runmode.read_run_mode(robot)
         fb["run_mode"] = {0: "SIM", 1: "REAL"}.get(mode) if r == 0 else None
         pst = peripherals.Pole(robot, log=lambda *_: None).state()

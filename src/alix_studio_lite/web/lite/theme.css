@@ -1,0 +1,538 @@
+/* ASL NG — the new-generation theme (UI 2.0, 1 Dec 2026).
+   Loaded last by ng.js, only while html.ng is set, so every rule here is scoped to html.ng and wins over the page's
+   own styles, dark.css and lite.css. Colours come from tokens.css (section 4) only. Sizes and layout stay the
+   page's: this changes the look (surfaces, edges, radii, shadows, focus, motion), never where things are. */
+
+/* ---------- base ---------- */
+html.ng body {
+  background:                                      /* UI 2.2 "Aurora": four soft lights over the base colour */
+    radial-gradient(1500px 900px at 0% 0%, var(--ng-glow), transparent 60%),
+    radial-gradient(1400px 900px at 100% 0%, var(--ng-glow-2), transparent 60%),
+    radial-gradient(1400px 900px at 0% 100%, var(--ng-glow-3, transparent), transparent 60%),
+    radial-gradient(1500px 900px at 100% 100%, var(--ng-glow-4, transparent), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-feature-settings: "cv11", "ss01", "tnum" 0;
+  -webkit-font-smoothing: antialiased;
+}
+html.ng ::selection { background: var(--ng-ring); }
+html.ng * { scrollbar-width: thin; scrollbar-color: var(--ng-scroll) transparent; }
+html.ng *::-webkit-scrollbar { width: 10px; height: 10px; }
+html.ng *::-webkit-scrollbar-thumb { background: var(--ng-scroll); border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
+html.ng *::-webkit-scrollbar-thumb:hover { background: var(--ng-scroll-hover); background-clip: padding-box; }
+html.ng[data-theme] button:focus-visible,
+html.ng[data-theme] input:focus-visible,
+html.ng[data-theme] select:focus-visible { outline: 3px solid var(--ng-ring); outline-offset: 2px; }
+
+/* ---------- top bar ---------- */
+html.ng[data-theme] .topbar {
+  background: var(--ng-glass);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--ng-topbar-shadow);
+}
+html.ng[data-theme] .topbar::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--ng-accent) 30%, var(--ng-accent-2) 70%, transparent);
+  opacity: .55;
+}
+html.ng[data-theme] .brand h1 {
+  background: linear-gradient(120deg, var(--ng-accent), var(--ng-accent-2));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  letter-spacing: -.02em; font-weight: 900;
+}
+html.ng[data-theme] .brand small { color: var(--muted); }
+html.ng[data-theme] .current-project-chip,
+html.ng[data-theme] .project-save-btn,
+html.ng[data-theme] .project-manager-btn,
+html.ng[data-theme] .top-lock-btn,
+html.ng[data-theme] .theme-toggle-btn,
+html.ng[data-theme] .journey-toggle,
+html.ng[data-theme] .topbar .lite-speed {
+  background: var(--panel); border: 1px solid var(--line); color: var(--ink); border-radius: 12px;
+  transition: background .15s, border-color .15s, transform .15s;
+}
+html.ng[data-theme] .project-save-btn:hover,
+html.ng[data-theme] .project-manager-btn:hover,
+html.ng[data-theme] .top-lock-btn:hover,
+html.ng[data-theme] .theme-toggle-btn:hover,
+html.ng[data-theme] .journey-toggle:hover { background: var(--ng-btn-soft-hover); border-color: var(--ng-input-edge); }
+html.ng[data-theme] .robot-control-toggle {
+  background: var(--ng-nav-active); color: var(--ng-nav-active-ink); border: 1px solid var(--ng-version-edge); border-radius: 12px;
+}
+html.ng[data-theme] .topbar .mode-pill { border-radius: 999px; letter-spacing: .02em; }
+html.ng[data-theme] .emstop {
+  background: linear-gradient(180deg, var(--ng-stop), var(--ng-stop-2));
+  color: var(--ng-accent-ink); border-radius: 12px; letter-spacing: .03em;
+  box-shadow: 0 0 0 1px var(--ng-stop-2) inset, 0 8px 22px var(--ng-stop-glow);
+  transition: transform .12s, box-shadow .12s;
+}
+html.ng[data-theme] .emstop:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px var(--ng-stop-2) inset, 0 12px 28px var(--ng-stop-glow); }
+html.ng[data-theme] .emstop:active { transform: translateY(0); }
+
+/* the UI version (ng.js) and the stand-in warning */
+.ng-version {
+  display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; padding: 2px 8px; border-radius: 999px;
+  font-size: 11px; font-weight: 800; letter-spacing: .03em; vertical-align: middle; white-space: nowrap;
+  background: var(--ng-version-bg, var(--blue2)); color: var(--ng-version-ink, var(--blue)); border: 1px solid var(--ng-version-edge, var(--line));
+}
+.brand h1 .ng-version { -webkit-text-fill-color: currentColor; }
+.ng-standin {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; white-space: nowrap;
+  font-size: 12px; font-weight: 900; letter-spacing: .04em; cursor: help;
+  background: var(--ng-standin-bg, var(--red2)); color: var(--ng-standin, var(--red)); border: 1px solid var(--ng-standin-edge, var(--red));
+}
+.ng-standin[hidden] { display: none; }
+.ng-standin .ng-blink { width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: ng-blink 1.2s ease-in-out infinite; }
+@keyframes ng-blink { 50% { opacity: .25; } }
+.topbar.lite-fit-4 .ng-standin .ng-standin-long,
+.topbar.lite-fit-5 .ng-standin .ng-standin-long,
+.topbar.lite-fit-6 .ng-standin .ng-standin-long,
+.topbar.lite-fit-7 .ng-standin .ng-standin-long,
+.topbar.lite-fit-8 .ng-standin .ng-standin-long { display: none; }
+
+/* ---------- sidebar ---------- */
+html.ng[data-theme] .sidebar { background: var(--ng-sidebar); border-right: 1px solid var(--line);
+  backdrop-filter: blur(var(--ng-card-blur, 0px)); -webkit-backdrop-filter: blur(var(--ng-card-blur, 0px)); }
+html.ng[data-theme] .side-title { color: var(--muted); letter-spacing: .08em; text-transform: uppercase; font-weight: 800; }
+html.ng[data-theme] .navbtn { color: var(--ink); border-radius: 12px; transition: background .15s, color .15s; }
+html.ng[data-theme] .navbtn:hover { background: var(--ng-nav-hover); }
+html.ng[data-theme] .navbtn.active {
+  background: var(--ng-nav-active); color: var(--ng-nav-active-ink); border-color: transparent;
+  box-shadow: inset 3px 0 0 var(--ng-accent);
+}
+html.ng[data-theme] .navicon { border-radius: 10px; background: var(--ng-btn-soft); color: var(--muted); }
+html.ng[data-theme] .navbtn.active .navicon {
+  background: linear-gradient(135deg, var(--ng-accent), var(--ng-accent-2)); color: var(--ng-accent-ink);
+}
+html.ng[data-theme] .task-mini { background: var(--card); border: 1px solid var(--line); border-radius: 12px; transition: border-color .15s, transform .15s; }
+html.ng[data-theme] .task-mini:hover { border-color: var(--ng-accent); transform: translateX(2px); }
+html.ng[data-theme] .task-mini.current { background: var(--ng-nav-active); border-color: var(--ng-accent); }
+html.ng[data-theme] .task-num { border-radius: 9px; }
+
+/* ---------- headings, cards, badges ---------- */
+html.ng[data-theme] .section-head h2,
+html.ng[data-theme] .hero h2 { letter-spacing: -.02em; font-weight: 850; }
+html.ng[data-theme] .eyebrow { color: var(--ng-accent); letter-spacing: .1em; }
+html.ng[data-theme] .card,
+html.ng[data-theme] .workspace-pane,
+html.ng[data-theme] .reference {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+  backdrop-filter: blur(var(--ng-card-blur, 0px)) saturate(160%); -webkit-backdrop-filter: blur(var(--ng-card-blur, 0px)) saturate(160%);
+}
+html.ng[data-theme] .hero {
+  background:
+    radial-gradient(600px 260px at 90% 0%, var(--ng-glow-2), transparent 70%),
+    linear-gradient(135deg, var(--card), var(--panel));
+  border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow);
+}
+html.ng[data-theme] .badge { border-radius: 999px; letter-spacing: .03em; }
+
+/* ---------- buttons ---------- */
+html.ng[data-theme] .btn {
+  border-radius: 11px; font-weight: 750; letter-spacing: .01em;
+  background: linear-gradient(180deg, var(--ng-accent), var(--ng-btn-end, var(--blue)));
+  color: var(--ng-accent-ink);
+  box-shadow: 0 1px 0 var(--ng-btn-sheen) inset, 0 4px 12px var(--ng-ring);
+  transition: transform .12s, filter .12s, box-shadow .12s;
+}
+html.ng[data-theme] .btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.06); }
+html.ng[data-theme] .btn:active:not(:disabled) { transform: translateY(0); filter: brightness(.97); }
+html.ng[data-theme] .btn:disabled { filter: grayscale(.4); opacity: .55; box-shadow: none; }
+html.ng[data-theme] .btn.green { background: var(--green); box-shadow: none; }
+html.ng[data-theme] .btn.orange { background: var(--orange); box-shadow: none; }
+html.ng[data-theme] .btn.red { background: var(--red); box-shadow: none; }
+html.ng[data-theme] .btn.light {
+  background: var(--ng-btn-soft); color: var(--ng-btn-soft-ink); box-shadow: none; border: 1px solid transparent;
+}
+html.ng[data-theme] .btn.light:hover:not(:disabled) { background: var(--ng-btn-soft-hover); filter: none; }
+html.ng[data-theme] .btn.outline {
+  background: transparent; color: var(--ink); border: 1px solid var(--ng-input-edge); box-shadow: none;
+}
+html.ng[data-theme] .btn.outline:hover:not(:disabled) { background: var(--ng-nav-hover); filter: none; }
+
+/* ---------- inputs ---------- */
+html.ng[data-theme] .field input,
+html.ng[data-theme] .field select,
+html.ng[data-theme] .field textarea {
+  background: var(--ng-input-bg); color: var(--ink); border: 1px solid var(--ng-input-edge); border-radius: 10px;
+  transition: border-color .15s, box-shadow .15s;
+}
+html.ng[data-theme] .field input:focus,
+html.ng[data-theme] .field select:focus,
+html.ng[data-theme] .field textarea:focus { border-color: var(--ng-accent); box-shadow: 0 0 0 3px var(--ng-ring); outline: none; }
+html.ng[data-theme] .field label { color: var(--muted); font-weight: 700; }
+html.ng[data-theme] input[type="range"] { accent-color: var(--ng-accent); }
+html.ng[data-theme] input[type="checkbox"] { accent-color: var(--ng-accent); }
+
+/* ---------- stage pipeline, check rows, status ---------- */
+html.ng[data-theme] .pipe { border-radius: 12px; border: 1px solid var(--line); background: var(--card); }
+html.ng[data-theme] .pipe.active {
+  background: var(--ng-nav-active); color: var(--ng-nav-active-ink); border-color: var(--ng-accent);
+  box-shadow: 0 0 0 3px var(--ng-ring);
+}
+html.ng[data-theme] .pipe.done { border-color: var(--green); }
+html.ng[data-theme] .checkrow { background: var(--ng-row, var(--card)); border: 1px solid var(--line); border-radius: 12px; }
+html.ng[data-theme] .statusbar { border-radius: 10px; }
+
+/* ---------- dialogs ---------- */
+html.ng[data-theme] .modal-card {
+  background: var(--ng-modal-bg, var(--card)); color: var(--ink); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--ng-modal-shadow);
+}
+
+/* ---------- live telemetry (ng.js, Advanced → TELEMETRY) ---------- */
+.ng-tele { display: grid; gap: 10px; }
+.ng-tele-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ng-tele-chip { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.ng-tele-chip.good { color: var(--ng-good, var(--green)); border-color: var(--ng-good, var(--green)); }
+.ng-tele-chip.warn { color: var(--ng-warn, var(--orange)); border-color: var(--ng-warn, var(--orange)); }
+.ng-tele-chip.bad { color: var(--ng-bad, var(--red)); border-color: var(--ng-bad, var(--red)); }
+.ng-tele table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.ng-tele th, .ng-tele td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: right; }
+.ng-tele th:first-child, .ng-tele td:first-child { text-align: left; color: var(--muted); font-weight: 700; }
+.ng-tele-note { font-size: 13px; color: var(--muted); }
+.ng-tele-errors { font-size: 13px; color: var(--ng-bad, var(--red)); font-weight: 700; }
+
+/* ---------- removed from the UI (UI 2.0): kept in the page's file, hidden here ---------- */
+/* Home: the Operator Journey starts at 01 Setup & Safety (ng.js moves Home's view there). */
+html.ng-trim .navbtn[data-view="home"] { display: none; }
+html.ng-trim #view-home .hero-art { display: none; }
+html.ng-trim #view-home .hero { grid-template-columns: 1fr; }
+/* the guided tour */
+html.ng-trim .tour-side-actions,
+html.ng-trim .top-tour-btn,
+html.ng-trim #operatorTourShield,
+html.ng-trim .login-help { display: none !important; }
+/* 01 Setup & Safety: the decorative visual reference pictures */
+html.ng-trim .visual-reference-card { display: none; }
+html.ng-trim #view-setup .grid-2:has(> .visual-reference-card) { grid-template-columns: 1fr; }
+/* Advanced Robot Controls: parts never connected (they only said "not connected") */
+html.ng-trim .rc-arm-tab[data-tab="drag"],
+html.ng-trim .rc-arm-pane[id$="-drag"] { display: none !important; }
+html.ng-trim .rc-system-strip > .field,
+html.ng-trim .rc-system-strip > button[onclick*="rcValidateSystem"] { display: none; }
+html.ng-trim button[onclick*="Multi"],
+html.ng-trim button[onclick*="MULTI RUN"],
+html.ng-trim button[onclick*="LOAD SEQUENCE"],
+html.ng-trim button[onclick*="rcOpenDualTxt"] { display: none; }
+
+/* ---------- UI 2.1: no pure white anywhere in the light theme (the page's own white surfaces on the theme's) ---------- */
+html.ng[data-theme] .choice,
+html.ng[data-theme] .review-file,
+html.ng[data-theme] .timer-card,
+html.ng[data-theme] .workspace-pane,
+html.ng[data-theme] .tune-strip,
+html.ng[data-theme] .current-project-chip,
+html.ng[data-theme] .reference { background: var(--card); }
+html.ng[data-theme] .placeholder { background: var(--panel); border-color: var(--ng-input-edge); }
+html.ng[data-theme] .voice-panel { background: var(--ng-nav-active); border-color: var(--ng-version-edge); }
+html.ng[data-theme] .setup-progress div { background: var(--ng-btn-soft); }
+html.ng[data-theme] .table th { background: var(--panel); color: var(--muted); }
+html.ng[data-theme] .modal-card .card { background: var(--panel); }
+
+/* ---------- UI 2.1: the Trajectory Viewer full screen, every name and line readable ---------- */
+html.ng-trim .lite-viewer { padding: 0; }
+html.ng-trim .lite-viewer-card { width: 100vw; height: 100vh; max-height: 100vh; border-radius: 0; padding: 14px 18px; }
+html.ng-trim .lite-viewer-body { grid-template-columns: minmax(420px, 32%) minmax(0, 1fr); }
+html.ng-trim .lite-file-row { grid-template-columns: auto minmax(0, 1fr); align-items: start; }
+html.ng-trim .lite-file-row .lite-file-actions { grid-column: 1 / -1; justify-content: flex-end; flex-wrap: wrap; }
+html.ng-trim .lite-file-name b,
+html.ng-trim .lite-slot b { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+html.ng-trim .lite-file-name small,
+html.ng-trim .lite-file-stage { white-space: normal; overflow-wrap: anywhere; }
+html.ng-trim .lite-viewer-3d.lite-vp { width: min(46vw, 100%, calc(100vh - 230px)); }
+html.ng-trim .lite-viewer-plot-wrap { height: 260px; flex-basis: 260px; }
+html.ng-trim .lite-viewer-files { padding-bottom: 64px; }           /* the fixed STOP BOTH covers the last row otherwise */
+
+/* ---------- UI 2.1: smaller 3D views where they only confirm (each still maximizes with its corner button) ---------- */
+html.ng-trim #liteRealHost.lite-vp,
+html.ng-trim #liteTeach3dHost.lite-vp,
+html.ng-trim #liteRev3dHost.lite-vp,
+html.ng-trim #liteS1Host.lite-vp,
+html.ng-trim #liteRcSimHost.lite-vp,
+html.ng-trim .lite-transition-3d.lite-vp { width: min(30vw, 100%, 480px); }
+
+/* ---------- UI 2.1: Robot & mode: each arm's power, the RIGHT arm's wrist camera ---------- */
+.lite-arm-power, .lite-arm-camera { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; }
+.lite-arm-power .btn { min-height: 36px !important; padding: 6px 12px; font-size: 13px; }
+.lite-power-state { font-weight: 800; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); }
+.lite-power-state.on { color: var(--ng-good, var(--green)); border-color: var(--ng-good, var(--green)); }
+.lite-power-state.off { color: var(--ng-bad, var(--red)); border-color: var(--ng-bad, var(--red)); }
+.lite-arm-camera { font-weight: 700; }
+.lite-arm-camera small { color: var(--muted); font-weight: 500; }
+
+/* ---------- UI 2.1: Data Management's pole and hand columns ---------- */
+.lite-dm-hand { white-space: nowrap; }
+.lite-dm-hand small { display: block; color: var(--muted); white-space: normal; }
+
+/* ---------- UI 2.5 (the only look since UI 2.6): macOS: push buttons, a filled blue selection in the sidebar, fine separators ---------- */
+html.ng[data-ng-skin="macos"] body,
+html.ng[data-ng-skin="macos"] button,
+html.ng[data-ng-skin="macos"] input,
+html.ng[data-ng-skin="macos"] select,
+html.ng[data-ng-skin="macos"] textarea { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, "Segoe UI", sans-serif; }
+html.ng[data-ng-skin="macos"][data-theme] .topbar { backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); }
+html.ng[data-ng-skin="macos"][data-theme] .topbar::after { opacity: 0; }
+html.ng[data-ng-skin="macos"][data-theme] .sidebar { backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); }
+html.ng[data-ng-skin="macos"][data-theme] .btn {
+  border-radius: 7px; font-weight: 600; letter-spacing: 0;
+  box-shadow: 0 1px 0 var(--ng-btn-sheen) inset, var(--ng-mac-btn-shadow);
+}
+html.ng[data-ng-skin="macos"][data-theme] .btn:hover:not(:disabled) { transform: none; filter: brightness(1.04); }
+html.ng[data-ng-skin="macos"][data-theme] .btn:active:not(:disabled) { transform: none; filter: brightness(.92); }
+html.ng[data-ng-skin="macos"][data-theme] .btn.light,
+html.ng[data-ng-skin="macos"][data-theme] .btn.outline {
+  background: var(--ng-btn-soft); color: var(--ng-btn-soft-ink); border: 0; box-shadow: var(--ng-mac-btn-shadow);
+}
+html.ng[data-ng-skin="macos"][data-theme] .btn.light:hover:not(:disabled),
+html.ng[data-ng-skin="macos"][data-theme] .btn.outline:hover:not(:disabled) { background: var(--ng-btn-soft-hover); }
+html.ng[data-ng-skin="macos"][data-theme] .navbtn { border-radius: 7px; }
+html.ng[data-ng-skin="macos"][data-theme] .navbtn.active { box-shadow: none; }
+html.ng[data-ng-skin="macos"][data-theme] .navbtn.active .navicon { background: var(--ng-nav-active-icon); color: var(--ng-nav-active-ink); }
+html.ng[data-ng-skin="macos"][data-theme] .navicon { border-radius: 6px; }
+html.ng[data-ng-skin="macos"][data-theme] .task-mini { border-radius: 8px; }
+html.ng[data-ng-skin="macos"][data-theme] .task-mini:hover { transform: none; }
+html.ng[data-ng-skin="macos"][data-theme] .task-mini.current { background: var(--blue2); border-color: var(--ng-accent); color: var(--ink); }
+html.ng[data-ng-skin="macos"][data-theme] .field input,
+html.ng[data-ng-skin="macos"][data-theme] .field select,
+html.ng[data-ng-skin="macos"][data-theme] .field textarea { border-radius: 6px; }
+html.ng[data-ng-skin="macos"][data-theme] .modal-card { border-radius: 12px; border: 0; }
+html.ng[data-ng-skin="macos"][data-theme] .current-project-chip,
+html.ng[data-ng-skin="macos"][data-theme] .project-save-btn,
+html.ng[data-ng-skin="macos"][data-theme] .project-manager-btn,
+html.ng[data-ng-skin="macos"][data-theme] .top-lock-btn,
+html.ng[data-ng-skin="macos"][data-theme] .theme-toggle-btn,
+html.ng[data-ng-skin="macos"][data-theme] .journey-toggle,
+html.ng[data-ng-skin="macos"][data-theme] .topbar .lite-speed { border-radius: 7px; background: var(--ng-btn-soft); border: 0; box-shadow: var(--ng-mac-btn-shadow); }
+html.ng[data-ng-skin="macos"][data-theme] .emstop { border-radius: 7px; }
+
+/* ---------- UI 2.6: Robot & mode says first when Lite runs without the real arms ---------- */
+.lite-standin-warn { margin-bottom: 12px; font-size: 14px; line-height: 1.45; }
+.lite-standin-warn code { font-weight: 800; padding: 1px 6px; border-radius: 5px; background: var(--ng-btn-soft, var(--soft)); }
+
+/* ---------- UI 2.7: the Butterfli butterfly logo ---------- */
+.lite-brand .lite-brand-img { object-fit: contain; }
+.topbar .brand .logo.lite-brand { width: 46px; height: 46px; border-radius: 0; }
+.login-brand-mark.lite-brand { width: 84px; height: 84px; border-radius: 0; border: 0; margin: 0 auto 10px; }
+.topbar .brand .logo.lite-brand { border: 0; }
+
+/* ---------- UI 2.8: Robot & mode stays put (its close button always in view), and the joints' enable ---------- */
+.modal.lite-robot-panel.show { align-items: flex-start !important; place-items: start center !important; padding-top: 3vh; }
+.lite-robot-panel .modal-card { max-height: 94vh; display: flex; flex-direction: column; overflow: hidden; }
+.lite-robot-panel .modal-card > .section-head { flex: none; }
+.lite-robot-panel .lite-robot-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-right: 4px; }
+.lite-arm-joints { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; }
+.lite-arm-joints.ok { font-weight: 600; color: var(--muted); }
+.lite-arm-joints.bad { justify-content: space-between; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--red);
+  background: var(--red2); color: var(--red); }
+.lite-arm-joints.bad small { color: var(--ink); }
+.ng-joints { cursor: pointer; font: inherit; font-weight: 800; }
+
+/* ---------- UI 2.11: a chosen toggle button is highlighted (S2's Execution mode, What to run, the arms' tabs): the
+   macOS light buttons had covered the page's own .active colour. Real Machine Mode, chosen, is red as REAL ROBOT. */
+html.ng[data-ng-skin="macos"][data-theme] .btn.light.active,
+html.ng[data-ng-skin="macos"][data-theme] .btn.outline.active,
+html.ng[data-ng-skin="macos"][data-theme] .btn.light[aria-checked="true"] {
+  background: var(--ng-accent); color: var(--ng-accent-ink); border-color: var(--ng-accent); box-shadow: var(--ng-mac-btn-shadow); font-weight: 800; }
+html.ng[data-ng-skin="macos"][data-theme] .btn.light.active:hover:not(:disabled),
+html.ng[data-ng-skin="macos"][data-theme] .btn.outline.active:hover:not(:disabled) { background: var(--ng-accent); filter: brightness(1.06); }
+html.ng[data-ng-skin="macos"][data-theme] #liteS2Mode_real.active,
+html.ng[data-ng-skin="macos"][data-theme] #liteS2Mode_real.active:hover:not(:disabled) { background: var(--red); border-color: var(--red); color: var(--ng-accent-ink); }
+
+/* ---------- UI 2.12: the Trajectory Viewer: the controllers' programs first, as two tables (LEFT | RIGHT) with their
+   pole and hand, filters beside the search; your files folded; the replay (simulation) below ---------- */
+html.ng-trim .lite-viewer-body.lite-viewer-v2 { display: flex; flex-direction: column; gap: 12px; overflow-y: auto; padding-right: 6px; padding-bottom: 72px; }
+.lite-viewer-v2 .lite-viewer-top { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.lite-viewer-v2 .lite-viewer-top .statusbar { flex: 1; min-width: 280px; margin: 0; }
+.lite-viewer-v2 .lite-viewer-files { max-height: 340px; overflow: auto; flex: none; padding-bottom: 0; }
+.lite-viewer-v2 .lite-viewer-main { overflow: visible; flex: none; border-top: 1px solid var(--line); padding-top: 12px; }
+.lite-viewer-sim-head { margin: 0; font-size: 16px; }
+.lite-viewer-v2 .lite-viewer-3d.lite-vp { width: min(70vw, 100%, 62vh); }
+.lite-prog-tables { margin: 0; }
+.lite-prog-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+.lite-prog-head h4 { margin: 0; font-size: 16px; }
+.lite-prog-head h4 small { font-weight: 400; color: var(--muted); }
+.lite-prog-tables .lite-prog-tools { flex-wrap: wrap; }
+.lite-prog-tables .lite-prog-search { flex: 2 1 260px; }
+.lite-prog-filter { min-height: 42px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); font: inherit; font-size: 13px; }
+.lite-prog-split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.lite-prog-arm { min-width: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.lite-prog-arm.left { border-top: 3px solid var(--blue); }
+.lite-prog-arm.right { border-top: 3px solid var(--orange); }
+.lite-prog-arm-head { display: flex; align-items: center; gap: 8px; padding: 8px 10px; }
+.lite-prog-arm-head small { color: var(--muted); }
+.lite-prog-scroll { max-height: 46vh; overflow: auto; }
+.lite-prog-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.lite-prog-table th { position: sticky; top: 0; z-index: 1; background: var(--card); text-align: left; font-size: 11px; text-transform: uppercase;
+  letter-spacing: .04em; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.lite-prog-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.lite-prog-table td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lite-prog-table td.pole { font-weight: 800; }
+.lite-prog-table td.name b { display: block; word-break: break-all; font-weight: 650; }
+.lite-prog-table td small { display: block; color: var(--muted); font-size: 11px; }
+.lite-prog-table td.hand b { font-weight: 650; }
+.lite-prog-table td.acts { white-space: nowrap; text-align: right; }
+.lite-prog-table td.acts .btn { min-height: 32px !important; padding: 4px 10px; font-size: 12px; margin-left: 4px; }
+.lite-prog-table tr.on td { background: var(--blue2); }
+.lite-prog-table tr.unknown td.pole, .lite-prog-table .lite-warn { color: var(--orange); }
+.lite-prog-src { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.lite-prog-src.lite { color: var(--green); border-color: var(--green); }
+.lite-prog-src.other { color: var(--muted); }
+@media (max-width: 1100px) { .lite-prog-split { grid-template-columns: 1fr; } }
+
+/* ---------- UI 2.13: Your files to the controllers: the Program ID dialog and the upload log ---------- */
+.lite-send-card { width: min(980px, 96vw); max-height: 90vh; display: flex; flex-direction: column; }
+.lite-send-scroll { overflow: auto; min-height: 0; max-height: 52vh; border: 1px solid var(--line); border-radius: 10px; margin: 10px 0; }
+.lite-send-table td.name b { word-break: break-all; }
+.lite-send-id { width: 96px; min-height: 40px; padding: 6px 10px; font: inherit; font-weight: 800; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
+.lite-send-msg { color: var(--red); font-weight: 700; min-height: 1.2em; }
+.lite-send-log { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--card); display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.lite-send-log[hidden] { display: none; }
+.lite-send-line.ok { color: var(--green); font-weight: 700; }
+.lite-send-line.bad { color: var(--red); font-weight: 700; }
+.lite-send-line.run { color: var(--muted); }
+.lite-send-card h3 { overflow-wrap: anywhere; }
+
+/* ---------- UI 2.14: Your files as LEFT | RIGHT tables, with the programs uploaded elsewhere; Data Management's ticks ---------- */
+.lite-viewer-v2 .lite-viewer-files { max-height: none; overflow: visible; }
+.lite-mine-split { margin-bottom: 10px; }
+.lite-prog-table tr.lite-mine-sep td { background: var(--bg); padding-top: 10px; }
+.lite-prog-table tr.lite-mine-sep small { color: var(--muted); font-weight: 400; display: inline; }
+.lite-prog-table tr.lite-mine-ext td.name b { font-weight: 500; }
+.lite-dm-table .lite-dm-sel { width: 36px; text-align: center; }
+.lite-dm-table .lite-dm-sel input { width: 18px; height: 18px; cursor: pointer; }
+.lite-dm-table tr[data-chosen="1"] td { background: var(--blue2); }
+
+/* ---------- UI 2.15: Data Management, both arms side by side ---------- */
+html.ng-trim .lite-dm-card { width: 100vw; height: 100vh; max-height: 100vh; border-radius: 0; padding: 14px 18px; }
+.lite-dm-split { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+.lite-dm-armcol { min-width: 0; min-height: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
+.lite-dm-armcol.left { border-top: 3px solid var(--blue); }
+.lite-dm-armcol.right { border-top: 3px solid var(--orange); }
+.lite-dm-armhead { display: flex; align-items: center; gap: 8px; }
+.lite-dm-armhead .btn { min-height: 34px !important; padding: 4px 10px; }
+.lite-dm-armhead .lite-status { margin: 0; font-size: 12px; padding: 6px 10px; }
+.lite-dm-armcol .lite-dm-tablebox { margin-top: 8px; }
+.lite-dm-armcol .lite-dm-table { font-size: 12px; }
+.lite-dm-armcol .lite-dm-table td, .lite-dm-armcol .lite-dm-table th { padding: 6px 8px; }
+.lite-dm-armcol .lite-dm-name b { word-break: break-all; }
+.lite-dm-armcol .lite-dm-pager { gap: 4px; font-size: 12px; }
+.lite-dm-armcol .lite-dm-pager .btn { min-height: 32px !important; padding: 2px 8px; }
+@media (max-width: 1200px) { .lite-dm-split { grid-template-columns: 1fr; } }
+html.ng-trim .lite-dm-card { padding-bottom: 60px; }
+.lite-dm-armhead .lite-status { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+/* ---------- UI 2.17: Region Teaching asks only the pole, the hand and the UGV pose: the other red stars are gone ---------- */
+#view-teach .mandatory-star { display: none; }
+#view-teach .field:has(#poleHeight) .mandatory-star,
+#view-teach .field:has(#handPreset) .mandatory-star,
+#view-teach .ugv-position-card:not(.lite-room-card) h3 .mandatory-star,
+#view-teach .field:has(#liteStandoffMm) .mandatory-star { display: inline; }
+
+/* ---------- UI 2.18: Project Summary rearranged: a progress strip with filters; each task one grid row: Step · Task ·
+   Overall | LEFT ARM (image, region, status, setup) | RIGHT ARM (the same) | Action ---------- */
+.lite-sum-v2 .grid.grid-3 .card { padding: 12px 16px; }
+.lite-sum-v2 .grid.grid-3 .card h3 { margin-top: 6px !important; }
+.lite-sum-bar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 4px 0 12px; }
+.lite-sum-progress { flex: 1 1 240px; max-width: 420px; height: 10px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.lite-sum-fill { height: 100%; background: var(--green); border-radius: 999px; transition: width .3s; }
+.lite-sum-text { font-size: 13px; }
+.lite-sum-chips { display: flex; gap: 6px; margin-left: auto; }
+.lite-sum-chip { font: inherit; font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--card); color: var(--ink); cursor: pointer; }
+.lite-sum-chip .lite-sum-n { color: var(--muted); font-weight: 600; }
+.lite-sum-chip.active { background: var(--ng-accent, var(--blue)); border-color: var(--ng-accent, var(--blue)); color: var(--ng-accent-ink, var(--card)); }
+.lite-sum-chip.active .lite-sum-n { color: inherit; opacity: .85; }
+
+.lite-sum-v2 .visual-summary-table, .lite-sum-v2 .visual-summary-table thead, .lite-sum-v2 .visual-summary-table tbody { display: block; width: 100%; }
+.lite-sum-v2 .visual-summary-table tr { display: grid; align-items: stretch;
+  grid-template-columns: 40px minmax(90px, .8fr) 118px 96px minmax(100px, 1fr) 104px minmax(120px, 1.25fr) 96px minmax(100px, 1fr) 104px minmax(120px, 1.25fr) 128px; }
+.lite-sum-v2 .visual-summary-table tr[hidden] { display: none; }
+.lite-sum-v2 .visual-summary-table th, .lite-sum-v2 .visual-summary-table td { display: flex; flex-direction: column; justify-content: center;
+  min-width: 0; padding: 8px 8px; }
+.lite-sum-v2 .visual-summary-table :is(th, td):nth-child(1) { grid-column: 1; }
+.lite-sum-v2 .visual-summary-table :is(th, td):nth-child(2) { grid-column: 2; }
+.lite-sum-v2 .visual-summary-table :is(th, td):nth-child(11) { grid-column: 3; }
+.lite-sum-v2 .visual-summary-table :is(th, td):nth-child(3) { grid-column: 4; }
+.lite-sum-v2 .visual-summary-table :is(th, td):nth-child(4) { grid-column: 5; }
+.lite-sum-v2 .visual-summary-table :is(th, td):nth-child(5) { grid-column: 6; }
+.lite-sum-v2 .visual-summary-table :is(th, td):nth-child(6) { grid-column: 7; }
+.lite-sum-v2 .visual-summary-table :is(th, td):nth-child(7) { grid-column: 8; }
+.lite-sum-v2 .visual-summary-table :is(th, td):nth-child(8) { grid-column: 9; }
+.lite-sum-v2 .visual-summary-table :is(th, td):nth-child(9) { grid-column: 10; }
+.lite-sum-v2 .visual-summary-table :is(th, td):nth-child(10) { grid-column: 11; }
+.lite-sum-v2 .visual-summary-table :is(th, td):nth-child(12) { grid-column: 12; }
+.lite-sum-v2 .visual-summary-table tr { grid-auto-flow: dense; }
+.lite-sum-v2 .visual-summary-table :is(th, td):is(:nth-child(3), :nth-child(4), :nth-child(5), :nth-child(6)) { background: var(--blue2); }
+.lite-sum-v2 .visual-summary-table :is(th, td):is(:nth-child(7), :nth-child(8), :nth-child(9), :nth-child(10)) { background: var(--orange2); }
+.lite-sum-v2 .visual-summary-table :is(th, td):nth-child(3) { border-left: 3px solid var(--blue); }
+.lite-sum-v2 .visual-summary-table :is(th, td):nth-child(7) { border-left: 3px solid var(--orange); }
+.lite-sum-v2 .visual-summary-table thead th { font-size: 11px; text-transform: uppercase; letter-spacing: .03em; position: sticky; top: 0; z-index: 2; }
+.lite-sum-v2 .visual-summary-table .summary-region-thumb { width: 80px !important; height: 64px !important; min-height: 0 !important; padding: 2px !important; }
+.lite-sum-v2 .visual-summary-table .summary-region-thumb img { max-height: 60px !important; }
+.lite-sum-v2 .visual-summary-table td:nth-child(12) { flex-direction: row; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-start; }
+.lite-sum-v2 .visual-summary-table td:nth-child(12) .btn { min-height: 34px !important; padding: 4px 10px; font-size: 12px; }
+.lite-sum-v2 .visual-summary-table td { font-size: 12px; }
+.lite-sum-v2 .summary-table-wrap { max-height: calc(100vh - 330px); overflow: auto; }
+
+/* ---------- UI 2.19: Preview Region Workflow: every region image whole, scaled to fit its box (it was cut: the
+   image's height:100% did not hold in its grid box); a click still opens it full size, above this window ---------- */
+.workflow-preview-image { position: relative; height: 240px !important; padding: 6px; cursor: zoom-in; }
+.workflow-preview-image img { position: absolute; inset: 6px; width: calc(100% - 12px) !important; height: calc(100% - 12px) !important;
+  max-width: none; object-fit: contain !important; object-position: center; }
+.workflow-preview-image:hover { outline: 2px solid var(--ng-accent, var(--blue)); outline-offset: -2px; }
+.image-zoom-modal { z-index: 20000 !important; }
+
+/* ---------- UI 2.21: Activity Logs shows this session only: no From / To dates, no Today / Last 24 Hours ---------- */
+#view-logs .field:has(#auditFrom), #view-logs .field:has(#auditTo),
+#view-logs button[onclick^="auditSetToday"], #view-logs button[onclick^="auditSetLast24Hours"] { display: none !important; }
+
+/* ---------- UI 2.22: a confirmation's list is a checklist: tick every line, then Start ---------- */
+.lite-confirm-checks { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 4px; padding: 0; }
+.lite-confirm-check { display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--card); cursor: pointer; font-size: 15px; line-height: 1.4; }
+.lite-confirm-check:has(input:checked) { border-color: var(--green); background: var(--green2); }
+.lite-confirm-check input { width: 22px; height: 22px; flex: none; margin-top: 1px; cursor: pointer; accent-color: var(--green); }
+.lite-confirm .modal-actions { align-items: center; }
+.lite-confirm-left { margin-right: auto; color: var(--muted); font-weight: 600; }
+.lite-confirm .modal-actions .btn:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ---------- UI 2.23: the long explanation paragraphs are hidden (ng.js hideHelp marks them) ---------- */
+[data-lite-help] { display: none !important; }
+
+/* ---------- UI 2.24: Merge + Sequence uses the full width (the LEFT and RIGHT windows wider); S2's tables show the pole
+   and hand each row leaves the arm with (view only) ---------- */
+.main:has(#view-sequence.active) { max-width: none !important; }
+.lite-s2-table td.lite-s2-ph { white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
+.lite-s2-table td.lite-s2-ph.set { color: var(--ink); font-weight: 800; }
+.lite-s2-table td.lite-s2-ph.unknown { color: var(--orange); font-weight: 800; }
+
+/* ---------- UI 2.26: S2's LEFT and RIGHT tables show every row, no scrolling inside them; the rows more compact ---------- */
+.lite-s2-table { max-height: none !important; overflow: visible !important; }
+.lite-s2-table td, .lite-s2-table th { padding-top: 5px !important; padding-bottom: 5px !important; }
+.lite-s2-table td { font-size: 13px; }
+.lite-s2-arms { align-items: start; }
+
+/* ---------- UI 2.27: the Sequence tab: file name, Undo / Redo, Minimize / Expand, a new row highlighted 30 s ---------- */
+.lite-s2-armhead { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.lite-s2-filename { font-size: 12px; font-weight: 700; color: var(--muted); padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px;
+  max-width: 420px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lite-s2-filename.dirty { color: var(--orange); border-color: var(--orange); }
+.lite-s2-fold { min-height: 32px !important; padding: 4px 12px; font-size: 12px; }
+.lite-s2-table tr[hidden] { display: none !important; }
+.lite-s2-table tr.lite-s2-fresh td { background: var(--green2) !important; box-shadow: inset 0 1px 0 var(--green), inset 0 -1px 0 var(--green); }
+.lite-s2-table tr.lite-s2-fresh td:first-child { box-shadow: inset 4px 0 0 var(--green), inset 0 1px 0 var(--green), inset 0 -1px 0 var(--green); }
+.lite-s2-table tr.lite-s2-more td { text-align: center; padding: 6px !important; }
+.lite-s2-table tr.lite-s2-more .btn { min-height: 30px !important; padding: 2px 14px; font-size: 12px; }
+.lite-s2-tools .btn:disabled { opacity: .45; }
+
+/* ---------- UI 2.29: RECOVER ALL (Robot & mode and the top bar), while an arm waits for Recover ---------- */
+.lite-recover-all { font-weight: 800; }
+.ng-recover { min-height: 40px !important; padding: 6px 14px; font-weight: 800; white-space: nowrap; }
+.ng-recover[hidden] { display: none !important; }
+
+/* ---------- UI 2.30: S2's Global Points speed for many rows at once ---------- */
+.lite-s2-gspeed-all { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); align-items: flex-end; flex-wrap: wrap; }
+.lite-s2-gspeed-all .btn { min-height: 40px !important; font-size: 12px; }

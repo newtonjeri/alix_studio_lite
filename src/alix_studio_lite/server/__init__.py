@@ -446,7 +446,8 @@ def main(argv=None) -> int:
         threading.Timer(0.6, lambda: _open_browser(url)).start()
         print("Opening Lite in its own Chrome window..." if _chrome() else "Opening a browser tab...", flush=True)
     print(f"ALIX Studio Lite running at {root}  (Ctrl+C to stop)", flush=True)
-    print(f"Legacy Lite:  {root}legacy/", flush=True)
+    from .. import __version__ as _ui_version
+    print(f"UI version:  {_ui_version}", flush=True)
     print(f"Data folder:  {a.data}", flush=True)
     print(f"Projects:  {app.store.root}", flush=True)
     for p in app.adopted:

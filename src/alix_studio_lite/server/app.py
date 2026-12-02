@@ -70,6 +70,7 @@ class LiteApp:
         # default at 20 ms, with a way to turn it off): its period in ms, None when off
         self.feed_ms = feed_ms
         self.boot = uuid.uuid4().hex[:12]                     # this start of Lite: a page of an earlier one closes itself
+        self.started = time.time()                            # UI 2.21: the Activity Logs page shows this session only
         self.log = Logbook(Path(log_dir) if log_dir else self.data_dir / "logs")   # every activity, and the hardware's
         self.jobs = Jobs(on_end=self._job_ended)
         self.robot = StandInRobot(self.data_dir, self.jobs, link=robot_link, log=self.log)
@@ -267,7 +268,7 @@ def get_hello(app, q, body, m):
     """Who serves this port, with no log-in: how a second start finds the Lite already running (to stop it), and
     ``boot``, this start, how a page of an earlier one knows it belongs to the Lite before (web/lite/status.js)."""
     return {"app": "ALIX Studio Lite", "version": __version__, "code": CODE_ID, "pid": os.getpid(),
-            "data_dir": str(app.data_dir), "boot": app.boot}
+            "data_dir": str(app.data_dir), "boot": app.boot, "started": getattr(app, "started", None)}
 
 
 @route("GET", "/api/lite/state")
@@ -959,8 +960,11 @@ class Handler(BaseHTTPRequestHandler):
                 except Exception:                                   # noqa: BLE001
                     traceback.print_exc()
                     out = err = {"error": "Something went wrong on the server.", "hint": "Details are in the terminal."}
-                if method != "GET" and url.path not in ("/api/activity", "/api/audit"):   # every change and refusal (those two log themselves)
-                    autosave = method == "PUT" and url.path.startswith("/api/projects/")   # the whole project, often
+                autosave = method == "PUT" and url.path.startswith("/api/projects/")   # the whole project, often
+                # UI 2.20 (the user, 2 Dec: "show only the necessary things"): the page's autosaves and the 3D's frame reads
+                # are logged only when refused; every other change and refusal as before
+                routine = (autosave or url.path.endswith("/frames")) and err is None
+                if method != "GET" and url.path not in ("/api/activity", "/api/audit") and not routine:   # (those two log themselves)
                     self.app.log.activity(f"{method} {url.path}", who=self._who(), detail=None if autosave else body,
                                           ok=err is None, error=err and err["error"])
                 if err is not None:

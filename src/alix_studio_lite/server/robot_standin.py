@@ -630,7 +630,26 @@ class StandInRobot:
             raise UserError("The speed is 1 to 100 % (the controller takes no 0).")
         self.speed_pct = v
         staging.set_move_pct(v)                          # the 3D's moves follow it
-        return self.speed_view()
+        applied = {s: self._push_speed(s) for s in ARMS}
+        return dict(self.speed_view(), applied=applied)
+
+    def _push_speed(self, side: str) -> str:
+        """UI 2.10 (the user, 2 Dec: "I change the speed here and the teach pendant shows no change"): the slider is the
+        controller's own global speed too, as the pendant's speed slider: set on the controller now, and it is what the
+        controller gets back after each of Lite's moves, on disconnecting and when Lite closes. An arm that runs or
+        teaches gets it when that ends (its job puts back this speed). "set", "later", "failed" or "" (not linked)."""
+        if self._real(side) is None or not self.arm(side).connected:
+            return ""
+        with self.lock:
+            self.speed_found[side] = self.speed_pct
+        a = self.arm(side)
+        if a.teaching or a.recovery or any(not j.cancelled for j in self.jobs.running(arm=side)):
+            return "later"
+        ok = self._real(side).restore_speed(self.speed_pct)
+        if self.log is not None:
+            self.log.activity(f"{side.upper()} global speed set to {self.speed_pct} % (the teach pendant shows it)"
+                              + ("" if ok else ": the controller did not take it"), detail=dict(side=side, pct=self.speed_pct, ok=ok))
+        return "set" if ok else "failed"
 
     def _read_speed(self, side: str) -> None:
         """On connecting: the controller's global speed, when it says, else the 50 % that ALIX and the
@@ -644,6 +663,7 @@ class StandInRobot:
             self.log.activity(f"{side.upper()} global speed " + (f"read: {got} %" if got is not None else
                               f"not reported by the controller: taken as {staging.SPEED_FOUND_PCT} %")
                               + f"; the speed slider is at {self.speed_pct} %", detail=dict(side=side, found=got))
+        self._push_speed(side)                           # UI 2.10: the controller takes the slider's speed
 
     def _give_back_speed(self, side: str) -> None:
         real = self._real(side)
@@ -778,6 +798,51 @@ class StandInRobot:
             self.log.activity(f"{side.upper()} controller: errors cleared" + ("" if out["clean"] else f", still {out['text']}"),
                               detail=dict(side=side, errors=out))
         return out
+
+    def power(self, side: str) -> dict:
+        """{side, readable, on, standin}: the arm's power (UI 2.1). The stand-in's arm is always on."""
+        real = self._real(side)
+        if real is None:
+            return dict(side=side, readable=True, on=bool(self.arm(side).connected), standin=True)
+        return dict(real.power_state(), side=side, standin=False)
+
+    def set_power(self, side: str, on: bool) -> dict:
+        """The arm's power on or off, as its teach pendant's power button (UI 2.1). Never while the arm teaches, is in
+        Arm Drag Mode or runs a job; nothing else moves."""
+        a = self.arm(side)
+        if not a.connected:
+            raise UserError(f"The {side.upper()} arm is not connected.", "Connect it first.", code="connect")
+        self._refuse_if_busy(side, f"switch its power {'on' if on else 'off'}")
+        real = self._real(side)
+        out = real.set_power(on) if real is not None else dict(readable=True, on=bool(on), asked=bool(on))
+        if self.log is not None:
+            self.log.activity(f"{side.upper()} arm: power {'ON' if on else 'OFF'}"
+                              + ("" if out.get("on") == bool(on) else " (not confirmed by the controller)"),
+                              detail=dict(side=side, power=out))
+        return dict(out, side=side, standin=real is None)
+
+    def joints(self, side: str) -> dict:
+        """{side, readable, enabled, disabled, ...}: each joint's enable (UI 2.8). The stand-in's joints are all enabled."""
+        real = self._real(side)
+        if real is None:
+            return dict(side=side, readable=True, enabled=[1] * 7, disabled=[], faulted=[], standin=True)
+        return dict(real.joints_state(), side=side, standin=False)
+
+    def enable_joints(self, side: str) -> dict:
+        """Every joint that is not enabled, enabled as the teach pendant's Enable buttons do (UI 2.8). Not while the arm
+        teaches, is in Arm Drag Mode or runs a job."""
+        a = self.arm(side)
+        if not a.connected:
+            raise UserError(f"The {side.upper()} arm is not connected.", "Connect it first.", code="connect")
+        self._refuse_if_busy(side, "enable its joints")
+        real = self._real(side)
+        out = real.enable_joints() if real is not None else dict(readable=True, enabled=[1] * 7, disabled=[], faulted=[], asked=[])
+        if self.log is not None:
+            self.log.activity(f"{side.upper()} arm: joints enabled"
+                              + (f" (asked: J{', J'.join(map(str, out['asked']))})" if out.get("asked") else " (all were)")
+                              + (f"; still NOT enabled: J{', J'.join(map(str, out['disabled']))}" if out.get("disabled") else ""),
+                              detail=dict(side=side, joints=out))
+        return dict(out, side=side, standin=real is None)
 
     # ── connection and safety
     def _open_link(self, link):
