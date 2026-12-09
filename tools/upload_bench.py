@@ -1112,6 +1112,12 @@ def summarise(records: list) -> dict:
     deletes = [r for r in records if r.get("kind") == "delete"]
     base = runs.get("baseline") or {}
     snaps = [r for r in records if r.get("kind") == "snapshot"]
+    last = {r["side"]: r.get("programs") or {} for r in snaps}           # each side's last read: after the deletes
+
+    def still_listed(r):                     # a delete the SDK answered 0 for, the slot still listed with the bench's file
+        now = last.get(r["side"], {}).get(r["slot"]) or last.get(r["side"], {}).get(str(r["slot"]))
+        return r.get("ret") == 0 and bool(now) and _ours(now[0], r["slot"])
+
     data = {}
     for side in sorted({r["side"] for r in snaps}):
         first = next(r for r in snaps if r["side"] == side and r["when"] == "before")
@@ -1142,9 +1148,10 @@ def summarise(records: list) -> dict:
                           longest_read_s=max((p["read"] for p in probes if "read" in p), default=None),
                           longest_send_s=max((p["send_s"] for p in probes), default=None), each=probes),
         watcher=dict(longest_during_sends_s=max((u.get("watcher_longest_s") or 0 for u in ups), default=None)),
-        deletes=dict(n=len(deletes), deleted=sum(r.get("ret") == 0 for r in deletes),
+        deletes=dict(n=len(deletes), deleted=sum(r.get("ret") == 0 and not still_listed(r) for r in deletes),
                      median_s=_median(r["s"] for r in deletes if r.get("ret") == 0),
-                     why=sorted({r.get("why") or f"ret {r.get('ret')}" for r in deletes if r.get("ret") != 0})),
+                     why=sorted({r.get("why") or f"ret {r.get('ret')}" for r in deletes if r.get("ret") != 0})
+                     + [f"{r['side']} slot {r['slot']} answered 0 but is still listed" for r in deletes if still_listed(r)]),
         skipped=[r for r in records if r.get("kind") == "skipped"])
     return out
 

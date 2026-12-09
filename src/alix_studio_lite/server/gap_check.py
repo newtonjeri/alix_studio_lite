@@ -152,7 +152,18 @@ class Answer:
 
 
 MANIFEST = (vendor_paths.ALIX / "core" / "python" / "alix_perception_core" / "src" / "alix_perception_core" / "config"
-            / "models_synthetic_real_v10.yaml")     # the robot bringup's models (perception.launch.py: models:=synthetic_real_v10)
+            / "models_synthetic_real_v10.yaml")     # the robot bringup's default models (perception.launch.py DEFAULT_MODELS)
+
+
+def manifest_file(params: dict) -> Path:
+    """The model manifest perception.yaml's ``models_manifest`` selects (a name or a path; empty: the default), by the
+    rule the robot's launch uses (alix_perception_core.paths.manifest_path), so Lite and the robot run the same models
+    (9 Dec: one switch for both; ALIX's tools/perception/add_stain_model.py --use sets it). FileNotFoundError names
+    where it looked: a new model's files come with ``tools/vendor_from_alix.py --only 'core/python/alix_perception_core/*'``."""
+    vendor_paths.activate()
+    from alix_perception_core.paths import manifest_path
+
+    return manifest_path(str(params.get("models_manifest") or ""))
 
 
 class _Log:
@@ -186,7 +197,7 @@ class GapCheck:
         self._placed = None                    # a place reading the checks judge at (at_place), None: the scene place
         self._models_kept = None                # (check_id, the colour models' result): asked once a check
         self._locator = None
-        self._manifest = Path(manifest) if manifest else MANIFEST
+        self._manifest = Path(manifest) if manifest else None     # None: the one perception.yaml selects (manifest_file)
         self._named: dict | None = None        # the right arm's named poses (ALIX's MoveIt group states), read once
         self._writes = None                    # the check records waiting for their writer (a thread of their own)
         self._writes_lock = threading.Lock()
@@ -216,8 +227,9 @@ class GapCheck:
             self._core_error = f"perception core unavailable ({exc})"
             return
         try:
+            self._manifest = self._manifest or manifest_file(self.p)
             backend = create(str(self.p.get("inference_backend") or "local"), manifest_path=str(self._manifest))
-        except BackendError as exc:
+        except (BackendError, FileNotFoundError) as exc:
             self._core_error = str(exc)
             self._log(f"inference backend unavailable: {exc}")
             return
@@ -560,6 +572,69 @@ class GapCheck:
             return False, "no joint states (the right arm was not read)", ""
         at = self._match(joints, gate)
         return (True, f"at {at}", at) if at else (False, f"not at any of {sorted(gate)}", "")
+
+    # ── the stains (9 Dec): the node's stain_detection, its stain detections file written as the node writes it
+    def stains(self, frame: "DepthFrame", out_dir: Path, latest: Path | None = None, q_deg=None,
+               stamp_s: float | None = None) -> dict:
+        """What the stain model finds in ``frame``, each box's four corners in base_link: perception_node.py's
+        stain_detection (PerceptionCore.analyse on the colour frame and the depth aligned to it), and the stain
+        detections file (alix.stain_detections, ALIX's stain_detections.py) written to ``out_dir/detections.json``
+        with colour.png and depth.png, the newest copied to ``latest``. Refused, as the node refuses, without the
+        camera's pose (the arm not read: no positions). -> {"ok", "message", "result", "document", "path"}."""
+        with self._lock:
+            return self._stains(frame, Path(out_dir), latest, q_deg, stamp_s)
+
+    def _stains(self, frame, out_dir: Path, latest, q_deg, stamp_s) -> dict:
+        core = self.core()
+        if core is None:
+            return dict(ok=False, message=self._core_error or "perception core unavailable")
+        if frame is None or frame.colour is None:
+            return dict(ok=False, message="no colour frame from the wrist camera — refusing (a stale frame is not this pose)")
+        geo = self._geometry(frame)
+        transform = geo["transform"]
+        if transform is None:
+            return dict(ok=False, message=("no camera pose (the right arm was not read): the stains cannot be placed "
+                                           "— refusing, as ALIX's node refuses without TF camera -> alix_ref_frame"))
+        intrinsics = geo["intrinsics"]
+        if intrinsics is None:
+            from alix_perception_core import Intrinsics as CoreIntrinsics
+
+            h, w = frame.colour.shape[:2]
+            intrinsics = CoreIntrinsics.color_fallback(w, h)
+        depth_ok, why, at_pose = self.pose_gate(q_deg)
+        try:
+            result = core.analyse(geo["image"], intrinsics, transform, depth_image=geo["depth"],
+                                  camera_to_world=frame.colour_to_base, fixture_hint="commode",
+                                  fixture_pose=geo["fixture_pose"], depth_state=depth_ok,
+                                  depth_registration_m=self.registration_for(at_pose))
+        except Exception as exc:                                              # noqa: BLE001 - a runtime not installed
+            return dict(ok=False, message=(f"the stain model could not be asked ({exc}): install the optional "
+                                           "ultralytics (python3 tools/setup_lite.py)"))
+        result.diagnostics["depth_state_gate"] = why
+        self._learn_registration(at_pose, result)
+        from alix_perception_core import stain_detections as sd
+
+        camera_to_frame = np.asarray(frame.colour_to_base, dtype=float)
+        frame_from_target = camera_to_frame @ np.linalg.inv(np.asarray(transform, dtype=float))
+        prov = provenance()
+        alix = prov.get("alix_vendored")
+        if isinstance(alix, dict):                    # vendor/MANIFEST.json: {commit, branch, dirty}
+            alix = (alix.get("commit") or "") + ("+uncommitted" if alix.get("dirty") else "") or None
+        doc = sd.build(result, intrinsics=intrinsics, camera_to_frame=camera_to_frame, frame_id=WORLD_FRAME,
+                       stamp_s=time.time() if stamp_s is None else float(stamp_s),
+                       producer=dict(program="alix_studio_lite", version=prov.get("lite_commit"), alix_core=alix),
+                       model=sd.model_info(core.backend), frame_from_target=frame_from_target,
+                       ref_to_frame=frame_from_target if str(self.p.get("target_frame", "alix_ref_frame")) == "alix_ref_frame"
+                       else None,
+                       camera_frame=str(self.p.get("camera_frame") or "camera_color_optical_frame"))
+        colour = frame.colour[:, :, ::-1] if frame.colour.ndim == 3 else frame.colour         # BGR -> RGB
+        try:
+            path = sd.write(doc, out_dir, colour_rgb=colour, depth=frame.aligned, latest=latest)
+        except OSError as exc:
+            return dict(ok=False, message=f"the stain detections file could not be written in {out_dir}: {exc}",
+                        result=result, document=doc)
+        self._log(f"stain detections: {path} ({len(doc['detections'])} detection(s))")
+        return dict(ok=bool(result.success), message=result.message, result=result, document=doc, path=str(path))
 
     # ── the check: ALIX's GapCheckSession.check, given what the node gives it
     def ask(self, expect: str, frame: DepthFrame | None, q_deg=None, check_id: str | None = None,

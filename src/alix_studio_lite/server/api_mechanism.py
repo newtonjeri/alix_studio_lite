@@ -11,6 +11,9 @@
   the wrist camera's reading at the task's first look compensates it (place_correct).
 - ``POST /api/mechanism/camera/check``: what the wrist camera sees now, as the perception node's status_check
   answers it (the colour model, the depth state); nothing moves.
+- ``POST /api/mechanism/camera/stains``: what the stain model finds in the wrist camera's view now, each box's four
+  corners in base_link, as the perception node's stain_detection finds them; writes the stain detections file another
+  process reads (Resources/Logs/<day>/stains/..., the newest at Resources/Logs/stains_latest.json); nothing moves.
 """
 from __future__ import annotations
 
@@ -45,6 +48,13 @@ def post_mechanism_camera(app, q, body, m):
     """What the wrist camera sees now (the node's status_check: the colour model, the depth state); nothing moves."""
     session(app)
     return mechanism.camera_check(app.robot)
+
+
+@route("POST", r"/api/mechanism/camera/stains")
+def post_mechanism_stains(app, q, body, m):
+    """What the stain model finds now, each box's four corners in base_link; the stain detections file written."""
+    session(app)
+    return mechanism.camera_stains(app.robot)
 
 
 @route("POST", r"/api/mechanism/placement/forget")

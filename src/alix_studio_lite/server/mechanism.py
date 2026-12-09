@@ -2553,6 +2553,61 @@ def camera_check(robot) -> dict:
                 pose=k.gap.named_pose(q_right) if q_right is not None else None, record=a.record_path, picture=picture)
 
 
+def camera_stains(robot) -> dict:
+    """What the stain model finds in the wrist camera's view now, each box's four corners in base_link (9 Dec): ALIX's
+    perception node's stain_detection (gap_check.GapCheck.stains). Its stain detections file (alix.stain_detections,
+    vendor/alix/core/python/alix_perception_core/src/alix_perception_core/schemas/STAIN_DETECTIONS.md), the file
+    another process reads, goes to <logs>/<day>/stains/<HHMMSS_mmm>/detections.json with colour.png and depth.png, the
+    newest copied to <logs>/stains_latest.json. Nothing moves. With a small picture and the boxes, for the page."""
+    from . import robot_fk
+    from .gap_check import DepthFrame, png_bytes
+    import base64
+
+    k = kit(robot)
+    readings = {}
+    for side, link in robot.links.items():
+        fb = link.read_fresh()
+        readings[side] = dict(q_deg=fb.get("joints_deg"), pole_mm=fb.get("pole_mm"), hand=fb.get("hand"))
+    with k.camera.using():
+        shot = k.camera.shot(wait_s=float(k.gap.p.get("frame_wait_s", 2.0)))
+    frames = robot_fk.camera_frames(readings) or {}
+    frame = DepthFrame(depth=shot.depth, intrinsics=shot.intrinsics, cam_to_base=frames.get("depth"), colour=shot.colour,
+                       aligned=shot.aligned, colour_intrinsics=shot.colour_intrinsics, colour_to_base=frames.get("colour"),
+                       ref_to_base=frames.get("ref"),
+                       context=dict(arms=readings, check=dict(stage="camera_stains"), camera=getattr(k.camera, "device", None)))
+    q_right = (readings.get("right") or {}).get("q_deg")
+    day = k.records_dir("stains")
+    if day is None:
+        return dict(ok=False, message="no log folder to write the stain detections file in", detections=[])
+    stamp = time.time()
+    name = time.strftime("%H%M%S", time.localtime(stamp)) + f"_{int(stamp * 1000) % 1000:03d}"
+    out = k.gap.stains(frame, day / name, latest=day.parents[1] / "stains_latest.json", q_deg=q_right, stamp_s=stamp)
+    scale = 0.5
+    picture = None
+    if shot.colour is not None:
+        small = shot.colour[::2, ::2, ::-1]                       # BGR -> RGB, half size
+        picture = "data:image/png;base64," + base64.b64encode(png_bytes(small)).decode("ascii")
+    doc = out.get("document") or {}
+    found = [dict(index=d["index"], decision=d["decision"], label=d["label"], confidence=d["confidence"],
+                  region=d["region"], corner_sources=d["corner_sources"],
+                  corners_mm=[[round(v * 1000.0) for v in c] for c in d["corners"]],
+                  box=[[round(u * scale, 1), round(v * scale, 1)] for u, v in d["corners_px"]])
+             for d in doc.get("detections", [])]
+    root = Path(getattr(getattr(robot, "log", None), "root", "") or ".")
+    path = out.get("path")
+    shown = path
+    if path:
+        try:
+            shown = str(Path(path).relative_to(root.parent.parent))      # Resources/Logs/... from the repo
+        except ValueError:
+            pass
+    return dict(ok=bool(out.get("ok")), message=out.get("message", ""), detections=found, file=shown, path=path,
+                frame_id=doc.get("frame_id"), recommendation=doc.get("recommendation"), posed=bool(frames),
+                pose=k.gap.named_pose(q_right) if q_right is not None else None, picture=picture,
+                picture_size=(None if shot.colour is None else
+                              [int(shot.colour.shape[1] * scale), int(shot.colour.shape[0] * scale)]))
+
+
 # ── the camera and the check, one of each for the server's session (the registration is the session's)
 class Kit:
     def __init__(self, robot):

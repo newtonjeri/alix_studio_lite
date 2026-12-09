@@ -356,6 +356,124 @@ def open_page(url: str) -> None:
     print("No browser could be opened: open the address above yourself.", flush=True)
 
 
+def limits_text(name: str, lim: dict) -> str:
+    """The limits as a short table (Markdown): the taught margins, then each direction's two boundaries and causes."""
+    from alix_studio_lite.motion import offset_limits as ol
+
+    J = [f"J{j}" for j in range(1, 8)]
+    out = [f"# How far {name} can be moved ({lim['side']} arm, pole {lim['pole_mm']:g} mm, {lim['lines']:,} lines)", "",
+           "Taught file, each joint's smallest margin to its limit (deg): " +
+           ", ".join(f"{j} {m:g}" for j, m in zip(J, lim["taught_margins"])) + f"; reach margin {lim['taught_reach_mm']:g} mm.", "",
+           "| UGV offset | path exists up to | runs at its own timing up to | what stops the path | smallest joint margin at the path limit | reach margin there |",
+           "|---|---|---|---|---|---|"]
+    for name_, d in lim["directions"].items():
+        u = d["unit"]
+        p, t = d["path"], d["as_timed"]
+        at = next((c for c in reversed(d["curve"]) if c["at"] <= p["max"] and c["margins"]), None)
+        jm = f"{min(at['margins']):g} deg ({J[int(min(range(7), key=lambda k: at['margins'][k]))]})" if at else "-"
+        rm = f"{at['reach_mm']:g} mm" if at else "-"
+        more = "+" if p["beyond_ladder"] else ""
+        nd = 0 if u == "mm" else 1
+        ff = t["first_fail"] or {}
+        then = "" if t["beyond_ladder"] else (" (then the path stops)" if ff.get("verdict") == "CANNOT" else
+                                              f" (then {(ff.get('reasons') or ['RETIME'])[0]})")
+        out.append(f"| {name_} | {round(p['max'], nd):g}{more} {u} | {round(t['max'], nd):g}{'+' if t['beyond_ladder'] else ''} {u}"
+                   f"{then} | {ol.cause(p['first_fail'])} | {jm} | {rm} |")
+    return "\n".join(out)
+
+
+def limits(path: Path, side: str, pole_mm: float, out_root: str | None, workers: int) -> int:
+    """--limits: work the limits out, print them, keep them beside the tool's runs."""
+    from alix_studio_lite.motion import offset_limits as ol
+
+    try:
+        md, _ = po.read_program(path.read_text())
+    except po.ProgramError as e:
+        print(f"Cannot use {path}: {e}")
+        return 2
+    t0 = time.time()
+    print(f"Working out how far {path.name} can be moved ({len(md):,} lines, {workers} directions at once): minutes...",
+          flush=True)
+    lim = ol.offset_limits(md, side, pole_mm / 1000.0, workers=workers)
+    lim.update(file=path.name, made=time.strftime("%Y-%m-%d %H:%M:%S"), seconds=round(time.time() - t0, 1))
+    root = Path(out_root) if out_root else ROOT / "Resources" / "Logs"
+    folder = root / time.strftime("%Y-%m-%d") / "program_offset" / f"limits_{time.strftime('%H%M%S')}_{_safe(path.name)}"
+    folder.mkdir(parents=True, exist_ok=True)
+    text = limits_text(path.name, lim)
+    (folder / "limits.json").write_text(json.dumps(lim, indent=1))
+    (folder / "limits.md").write_text(text + "\n")
+    print(text)
+    print(f"\nkept: {folder} ({lim['seconds']:.0f} s)")
+    return 0
+
+
+def program_set(folder: Path, default_pole_mm: float) -> list:
+    """The Programs of a folder: [(name, side, pole m, md)], the side from left/ right/ or _L_ / _R_ in the name, the pole
+    from "pole<mm>" in the name (it does not change an X, Y, Rz result: it only lifts the arm's base)."""
+    out = []
+    for f in sorted(folder.rglob("*.txt")):
+        parts = {p.lower() for p in f.relative_to(folder).parts[:-1]}
+        side = "left" if "left" in parts or "_L_" in f.name else "right" if "right" in parts or "_R_" in f.name else None
+        if side is None:
+            print(f"skipped {f.name}: neither left nor right (put it under left/ or right/)")
+            continue
+        m = re.search(r"pole(\d+)", f.name)
+        try:
+            md, _ = po.read_program(f.read_text())
+        except po.ProgramError as e:
+            print(f"skipped {f.name}: {e}")
+            continue
+        out.append((f.name, side, (float(m.group(1)) if m else default_pole_mm) / 1000.0, md))
+    return out
+
+
+def monte_carlo_text(set_name: str, mc: dict) -> str:
+    lv = [f"\u00b1{r:g} mm, \u00b1{t:g} deg" for r, t in mc["levels"]]
+    out = [f"# Monte Carlo: random UGV offsets on {set_name} ({mc['samples']} offsets a box, every Program at once)", "",
+           "Executable: the moved Program follows (every line solved, joints over 0.5 deg inside their limits, no jump, speed,",
+           "acceleration and jerk at most 10 % above the taught file). Comfortable: also joint margin at least 5 deg and reach",
+           "margin at least 10 mm (or no worse than the taught file where it is already less). The SET passes a sample only",
+           "when every Program does.", "",
+           "| Box (X and Y, Rz) | set executable | set comfortable |", "|---|---|---|"]
+    for s_ in mc["summary"]:
+        out.append(f"| \u00b1{s_['level'][0]:g} mm, \u00b1{s_['level'][1]:g} deg | {s_['set_executable']:g} % | {s_['set_comfortable']:g} % |")
+    out += ["", "Each Program, executable % in each box (comfortable %):", "",
+            "| Program | " + " | ".join(lv) + " | why it fails in the smallest box it fails |", "|---|" + "---|" * (len(lv) + 1)]
+    for f in mc["per_file"]:
+        cells, why = [], ""
+        for s_ in mc["summary"]:
+            c = s_["files"][f["file"]]
+            cells.append("-" if c.get("note") else f"{c['executable']:g} ({c['comfortable']:g})")
+            if not why and not c.get("note") and c["executable"] < 100 and c.get("causes"):
+                why = "; ".join(f"{k} x{v}" for k, v in c["causes"].items())
+        out.append(f"| {f['side'][0].upper()} {f['file'][:30]} | " + " | ".join(cells) + f" | {why} |")
+    out.append("")
+    out.append("- : not tried, because the Program passed no offset in a smaller box.")
+    return "\n".join(out)
+
+
+def monte_carlo(folder: Path, default_pole_mm: float, out_root: str | None, workers: int, samples: int) -> int:
+    from alix_studio_lite.motion import offset_limits as ol
+
+    files = program_set(folder, default_pole_mm)
+    if not files:
+        print(f"No Program in {folder}.")
+        return 2
+    t0 = time.time()
+    print(f"Monte Carlo on {len(files)} Programs of {folder}, {samples} offsets a box, {workers} at once: minutes...", flush=True)
+    mc = ol.monte_carlo(files, samples=samples, workers=workers)
+    mc.update(folder=str(folder), made=time.strftime("%Y-%m-%d %H:%M:%S"), seconds=round(time.time() - t0, 1))
+    root = Path(out_root) if out_root else ROOT / "Resources" / "Logs"
+    run_dir = root / time.strftime("%Y-%m-%d") / "program_offset" / f"montecarlo_{time.strftime('%H%M%S')}_{_safe(folder.name)}"
+    run_dir.mkdir(parents=True, exist_ok=True)
+    text = monte_carlo_text(folder.name, mc)
+    (run_dir / "montecarlo.json").write_text(json.dumps(mc, indent=1))
+    (run_dir / "montecarlo.md").write_text(text + "\n")
+    print(text)
+    print(f"\nkept: {run_dir} ({mc['seconds']:.0f} s)")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0], formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("file", nargs="?", help="the Program file (.txt, one {\"point\": [...]} a line)")
@@ -368,6 +486,12 @@ def main(argv=None) -> int:
     ap.add_argument("--y", type=float, default=0.0, help="UGV offset, mm left (right: negative)")
     ap.add_argument("--yaw", type=float, default=0.0, help="UGV offset, deg counter-clockwise seen from above")
     ap.add_argument("--out", default=None, help="the Logs folder (default: Lite's Resources/Logs)")
+    ap.add_argument("--limits", action="store_true", help="how far this Program can be moved: the joints' margins and the "
+                    "largest X, Y and yaw offsets (motion/offset_limits.py); --x/--y/--yaw are not used")
+    ap.add_argument("--workers", type=int, default=6, help="with --limits / --monte-carlo: worked at once (at most 12)")
+    ap.add_argument("--monte-carlo", action="store_true", help="FILE is a folder of Programs (left/ and right/, or files with "
+                    "_L_ / _R_ in the name): random UGV offsets applied to every Program at once (motion/offset_limits.py)")
+    ap.add_argument("--samples", type=int, default=30, help="with --monte-carlo: random offsets a box size")
     a = ap.parse_args(argv)
     if a.ui:
         srv = serve(a.port, a.out)
@@ -388,6 +512,10 @@ def main(argv=None) -> int:
     if not a.file:
         ap.error("give a Program file, or --ui for the page")
     path = Path(a.file)
+    if a.monte_carlo:
+        return monte_carlo(path, a.pole, a.out, max(1, min(12, a.workers)), a.samples)
+    if a.limits:
+        return limits(path, a.side, a.pole, a.out, max(1, min(12, a.workers)))
     try:
         out = run(path.read_text(), path.name, a.side, a.pole, a.x, a.y, a.yaw, a.out)
     except po.ProgramError as e:

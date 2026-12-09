@@ -410,6 +410,32 @@ class LocalBackend(Backend):
             "require_fixture_bbox": self.require_fixture_bbox,
         }
 
+    def stain_model_info(self) -> dict:
+        """The stain model this backend runs, as a detections file names it: the
+        manifest, the model's key, its weights' file name and sha256 (read once),
+        its confidence floor and the size gate."""
+        spec = self._stain
+        digest = None
+        if spec is not None:
+            digest = getattr(self, "_stain_sha256", None)
+            if digest is None and Path(spec.weights).is_file():
+                import hashlib
+                h = hashlib.sha256()
+                with Path(spec.weights).open("rb") as handle:
+                    for block in iter(lambda: handle.read(1 << 20), b""):
+                        h.update(block)
+                digest = self._stain_sha256 = h.hexdigest()
+        return {
+            "backend": self.name,
+            "manifest": Path(self._manifest_path).name,
+            "stain_model": spec.key if spec else None,
+            "runtime": spec.runtime if spec else None,
+            "weights": Path(spec.weights).name if spec else None,
+            "weights_sha256": digest,
+            "confidence_min": float(spec.confidence) if spec else None,
+            "min_stain_mm": float(self.min_stain_mm),
+        }
+
     # -- Backend -------------------------------------------------------
     def check_status(self, image, fixture_hint: str = "") -> FixtureStatus:
         if self._status is None:

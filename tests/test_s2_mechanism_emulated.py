@@ -76,7 +76,7 @@ def test_s2_refuses_a_lid_or_seat_task_with_no_camera_before_anything_moves(serv
     finally:
         away.rename(server["script"])
     assert out["code"] == "camera" and "wrist camera cannot be read" in out["error"] and "Nothing moved" in out["error"], out
-    moved = [r for r in hardware(server)[before:] if r.get("verb") in ("canfd stream", "stage", "move to pose", "pole move",
+    moved = [r for r in hardware(server)[before:] if r.get("verb") in ("canfd stream", "stage", "pole and hand", "move to pose", "pole move",
                                                                       "hand move", "workflow")]
     assert not moved, moved
 

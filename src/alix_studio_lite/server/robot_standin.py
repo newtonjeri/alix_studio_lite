@@ -161,14 +161,19 @@ def ended_early(seconds, lines, scale: float = 1.0, share: float = 0.9) -> str |
 
 def emulated_stage(job, side: str, a, stage: "staging.Stage", faults=(), *, emulated: bool = True,
                    step: int = 1, steps: int = 1) -> None:
-    """The pole to the stage height, then the hand to the stage pose, on ALIX's measured times,
-    on arm state ``a`` (pole_mm, hand, estop). ``emulated``: Hardware sim, which sends nothing
-    (D30, R4 (b)); otherwise the stand-in acting as the real arm. Raises, and nothing else runs,
-    when either does not arrive (``faults``: an engineer's test) or the E-stop is pressed."""
+    """The pole to the stage height and the hand to the stage pose together, the hand moving while the pole travels
+    (RealArm.stage; the user, 2 Dec), on ALIX's measured times, on arm state ``a`` (pole_mm, hand, estop): the step
+    takes the longer of the two. ``emulated``: Hardware sim, which sends nothing (D30, R4 (b)); otherwise the stand-in
+    acting as the real arm. Raises, and nothing else runs, when either does not arrive (``faults``: an engineer's
+    test) or the E-stop is pressed."""
     how = "emulated: Hardware sim moves nothing" if emulated else "read back"
     start, goal = a.pole_mm, float(stage.pole_mm)
     dur = _s(staging.pole_travel_s(start, goal))
     end = start + (0.6 if "pole" in faults else 1.0) * (goal - start)
+    target = [h if t is None else int(t) for h, t in zip(a.hand, stage.hand)]
+    hand_dur = _s(staging.hand_move_s(a.hand, target))
+    if "hand" in faults:
+        target = [h + (t - h) // 2 for h, t in zip(a.hand, target)]
     t0 = time.time()
     while dur and (el := time.time() - t0) < dur:
         if a.estop != "CLEAR":
@@ -182,13 +187,10 @@ def emulated_stage(job, side: str, a, stage: "staging.Stage", faults=(), *, emul
         raise UserError(f"The {side.upper()} pole did not reach {goal:g} mm ({how.split(':')[0]} {a.pole_mm:.0f} mm). "
                         "Nothing else ran.", "Check the pole and try again.")
     job.log(f"Pole at {a.pole_mm:.0f} mm ({how}).")
-    target = [h if t is None else int(t) for h, t in zip(a.hand, stage.hand)]
-    dur = _s(staging.hand_move_s(a.hand, target))
-    if "hand" in faults:
-        target = [h + (t - h) // 2 for h, t in zip(a.hand, target)]
-    if dur:
+    rest = hand_dur - (time.time() - t0)            # the hand's stroke past the pole's travel, if longer
+    if hand_dur and rest > 0:
         job.progress(f"Hand to {staging.hand_words(stage.hand)}" + (" (emulated)" if emulated else ""), step, steps)
-        job.sleep(dur)
+        job.sleep(rest)
         if a.estop != "CLEAR":
             raise UserError("INTERRUPTED — E-STOP while the hand was moving. The arm did not move.",
                             "Release the E-stop and follow Recover.")
@@ -1241,20 +1243,20 @@ class StandInRobot:
         return dict(side=side, faults=sorted(f))
 
     def _stage(self, job, side: str, stage: "staging.Stage", mode: str, step: int = 1, steps: int = 1) -> None:
-        """The pole, then the hand: moved and read back in Real, emulated otherwise (the stand-in
-        only takes the time either way; the real backend sends the commands in Real). Nothing is
-        staged when the mode is no longer ``mode``, the one the job was asked in."""
+        """The pole and the hand together (the hand moving while the pole travels; the user, 2 Dec): moved and read
+        back in Real, emulated otherwise (the stand-in only takes the time either way; the real backend sends the
+        commands in Real). Nothing is staged when the mode is no longer ``mode``, the one the job was asked in."""
         self._same_mode(mode)
         real = self._real(side)
-        if real is not None and mode == "real":          # the real pole and hand, at 50 %, read back
-            job.progress(f"Staging the {side.upper()} pole, then the hand (50 % speed)", step, steps)
+        if real is not None and mode == "real":          # the real pole and hand, at 100 %, read back
+            job.progress(f"Staging the {side.upper()} pole and hand together (the hand moving while the pole travels)", step, steps)
             out = real.stage(stage)
             a = self.arm(side)
             found = (out.get("pole") or {}).get("found_m")
             a.pole_mm = stage.pole_mm if found is None else found * 1000.0
             a.hand = list((out.get("hand") or {}).get("read") or a.hand)
             a.staged_hand = dict(target=list(stage.hand), read=list(a.hand))      # where this pose left it
-            job.log(f"Pole at {a.pole_mm:.0f} mm, then hand in pose: " + ", ".join(map(str, a.hand))
+            job.log(f"Pole at {a.pole_mm:.0f} mm, hand in pose: " + ", ".join(map(str, a.hand))
                     + " (read back on the controller).")
             job.check()
             return

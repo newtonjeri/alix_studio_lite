@@ -10,7 +10,8 @@ question, though: **is something gripped in the hand?** It used a bare hand clos
 nothing. Nobody has measured the hand **touching a surface during cleaning**: the glove on, the hand held in a
 cleaning pose, the pad pressed on porcelain. Until that is measured, we cannot say whether finger force shows contact.
 
-**Lite does not log the hand force.** Lite reads the finger angles only. The force fields in the controller's 5 ms
+**Lite logs the hand force since 8 Dec** (`status.jsonl` `hand_force`, section 3). Before that it read the finger
+angles only. The force fields in the controller's 5 ms
 frames are always zero, because the controller fills them only when the hand is driven through its own hand
 protocol, and Lite drives the hand through Modbus.
 
@@ -78,7 +79,17 @@ What these numbers show:
    hand in its twice-a-second readings, and only when no command has ended in the last 0.5 s. That is fast enough to
    say "the pad was loaded, or was not, during this stroke". It is too slow to control how hard the pad presses.
 
-## 3. What Lite logs today (`Resources/Logs/<day>/`)
+## 3. What Lite logs (`Resources/Logs/<day>/`)
+
+**8 Dec: the finger force is now logged** (the user: "modbus channel can log force data"). In each hand reading, right
+after the angles, Lite reads FORCE_ACT (register 1582) on the same Modbus link and writes it to `status.jsonl` as
+`arms.<side>.hand_force` (six signed grams, little to thumb_rot) with `hand_force_t` (the wall time it was read).
+It keeps the between-commands rule: it is read in its own turn, and not when a command or a STOP came during the
+angles' read, so neither ever waits longer than one register read (about 60 ms), as before. A hand that does not
+answer the register is asked again only every 30 s. Nothing decides on it: it is logged for analysis
+(`tools/imu_runs.py timeline` draws it with the wrist force and the IMU). Code: `robot_link.py` `_read_hand_force`;
+test: `tests/test_robot_link.py` (the fingers' force ...). Not yet run at the lab. The table below is the logs before
+8 Dec.
 
 | Log | Hand data in it | Is it finger force? |
 |---|---|---|
@@ -87,12 +98,12 @@ What these numbers show:
 | `hardware.jsonl`, `lite.log` | "settled short of the target: stopped on force" | No. Lite works this out from the finger angles stopping short; no force is read. |
 | "checking the hands' contact forces" (S2 runs), `Resources/ContactChecks/` | Lite's contact simulation (`contact_sim.py`): a 3.5 N/mm glove spring over the plan's geometry | No. Simulated from geometry, not a sensor. |
 
-In the code, Lite's hand reader (the vendored `alix_dispatch` `HandModbus`) reads register 1546 only. Nothing in
-Lite reads register 1582.
+In the code, Lite's hand reader (the vendored `alix_dispatch` `HandModbus`) reads register 1546 only; until 8 Dec
+nothing in Lite read register 1582.
 
 Lite does record one other signal related to contact: the **wrist's six-axis sensor** (`six_force_sensor`,
 `force` and `zero_force`) in every canfd frame. Lite already uses it to stop a stream above 120 N and to check the
-load after a hand lets go. This report does not look into it.
+load after a hand lets go. It is looked into in `docs/wrist_force/README.md` (8 Dec).
 
 ## 4. What would settle it
 
@@ -103,7 +114,8 @@ load after a hand lets go. This report does not look into it.
   time.
 - **Logging it in Lite** means reading register 1582 next to 1546 in each hand reading. That is one more read of
   about 60 ms on the end port's Modbus. On the lab's first run, a hand read that overlapped a hand command made the
-  command time out (`robot_link.py`), so the extra read must keep to the same between-commands rule. Not built.
+  command time out (`robot_link.py`), so the extra read must keep to the same between-commands rule. **Built 8 Dec**
+  (section 3).
 
 ## Sources
 

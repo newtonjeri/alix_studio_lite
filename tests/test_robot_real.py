@@ -163,7 +163,7 @@ def test_named_poses_are_refused_and_every_command_is_logged(server):
     assert "not stored on the controller" in r["error"]
     hw = [json.loads(x) for x in next((server["data"] / "logs").iterdir()).joinpath("hardware.jsonl").read_text().splitlines()]
     verbs = {r["verb"] for r in hw}
-    assert {"stage", "rm_start_drag_teach", "rm_stop_drag_teach", "rm_save_trajectory", "upload", "rm_upload",
+    assert {"pole and hand", "rm_start_drag_teach", "rm_stop_drag_teach", "rm_save_trajectory", "upload", "rm_upload",
             "run mode REAL", "run mode SIM", "run"} <= verbs
     assert all(r["ret"] == 0 for r in hw if r["verb"] in ("upload", "rm_save_trajectory"))
     assert any("VERIFIED" in (r["text"] or "") for r in hw if r["verb"] == "rm_upload")      # its read-back
@@ -536,7 +536,7 @@ def test_each_apply_moves_its_own_part_only(server):
     fb = call(server, "GET", "/api/robots/status")["arms"]["left"]["link"]["feedback"]
     assert abs(fb["pole_mm"] - other) <= 5 and all(abs(a - b) <= 10 for a, b in zip(fb["hand"], held))   # the hand as it was
     new = hardware(server)[seen:]
-    assert [r["verb"] for r in new if r["verb"] in ("pole move", "hand move", "stage")] == ["pole move"]
+    assert [r["verb"] for r in new if r["verb"] in ("pole move", "hand move", "stage", "pole and hand")] == ["pole move"]
     assert not any("OPEN before the pole moves" in (r.get("text") or "") for r in new)
     assert {"pole", "hand"} <= set(call(server, "GET", f"{U}/L-T01")["applied"])           # both still applied
     j = wait(server, call(server, "POST", f"{U}/L-T01/setup", {"pole_mm": other, "hand": [1000] * 6, "apply": True, "kind": "hand",

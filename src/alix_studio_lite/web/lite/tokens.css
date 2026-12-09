@@ -15,6 +15,9 @@
   --png-j7:#e377c2; --png-bg:#ffffff; --png-ink:#444444; --png-grid:#eeeeee;
   --lite-scrim:rgba(15,23,42,.62);   /* Arm Drag Mode's lock over the page (recovery.js), both themes */
   --lite-weak:#EAB308;               /* an arm indicator's weak connection (yellow; the owner, 17 Oct), both themes */
+  /* FIND STAINS (9 Dec): a box's outline on the camera picture by its decision, both themes */
+  --lite-stain-clean:#F97316; --lite-stain-leave:#94A3B8; --lite-stain-clear:#3B82F6;
+  --lite-stain-escalate:#EF4444; --lite-stain-rejected:#CBD5E1; --lite-stain-halo:#0F172A;
 }
 :root {
   --lite-brand:#2F96EE; --lite-brand-strong:#1B7FD4; --lite-brand-seam:#12558F;

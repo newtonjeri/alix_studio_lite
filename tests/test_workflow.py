@@ -350,18 +350,23 @@ def test_a_pole_with_the_hand_after_it_is_one_step():
     """The owner, 22 Oct: "there is a delay when the sequence moves from the pole movement to the hand movement" (the
     lab: 3.1 to 4.6 s from the pole's start to the hand's, runner v14 ending its Pole step only when the pole's travel
     model had run out). A Pole row with a Hand row straight after it, on one arm, is one step: the hand moves while the
-    pole travels; both rows keep their numbers and are finished by it. A Hand before a Pole, or a Pole on its own,
-    stays as it is."""
+    pole travels; both rows keep their numbers and are finished by it. Since 2 Dec (the user: together everywhere but
+    in the lid and seat plans) a Hand with a Pole straight after it too; a row between them (a Wait) keeps them one
+    after the other, and in Hand, Pole, Hand the Pole goes with the Hand after it."""
     from alix_studio_lite.server import workflow
 
     grip, opened = [0, 0, 0, 0, 150, 1000], [1000] * 6
     left = [{"type": "pole", "mm": 50}, {"type": "hand", "values": grip}, prog(80), {"type": "hand", "values": opened},
-            {"type": "pole", "mm": 200}, prog(81), {"type": "pole", "mm": 20}, {"type": "wait", "seconds": 1}, {"type": "hand", "values": grip}]
+            {"type": "pole", "mm": 200}, prog(81), {"type": "pole", "mm": 20}, {"type": "wait", "seconds": 1}, {"type": "hand", "values": grip},
+            prog(82), {"type": "hand", "values": opened}, {"type": "pole", "mm": 100}, {"type": "hand", "values": grip}]
     right = [{"type": "pole", "mm": 200}, {"type": "hand", "values": opened}, prog(80)]
     run = workflow.plan_for(numbered(left, right), "both")
     lp = run["plan"][0]["left"]["steps"]
-    assert [x["type"] for x in lp] == ["pole_hand", "program", "hand", "pole", "program", "pole", "wait", "hand"]
+    assert [x["type"] for x in lp] == ["pole_hand", "program", "pole_hand", "program", "pole", "wait", "hand",
+                                       "program", "hand", "pole_hand"]
     assert lp[0]["_rows"] == [1, 2] and lp[0]["_row"] == 2 and lp[0]["mm"] == 50.0 and lp[0]["values"] == grip
+    assert lp[2]["_rows"] == [4, 5] and lp[2]["_row"] == 5 and lp[2]["mm"] == 200.0 and lp[2]["values"] == opened
+    assert lp[9]["_rows"] == [12, 13] and lp[9]["mm"] == 100.0 and lp[9]["values"] == grip
     assert [w for w, _ in workflow._segments(lp)][:2] == ["pair", "steps"]
     assert "moving meanwhile" in workflow._step_words(lp[0])
     shape = workflow.plan_shape(run["plan"])[0]["left"]

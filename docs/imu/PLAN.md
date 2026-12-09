@@ -69,6 +69,11 @@ inference, not stated by Wheeltec.
 3. **Align it and write it down.** Square the board's marked X and Y to the robot's front and left, and photograph
    the markings once mounted.
 4. **Measure where it sits:** millimetres from the robot's centre between the four wheels (base_link). Write it down.
+   **Done 8 Dec (the lab):** the board sits at the centre of the UGV's top plate, measured 465 x 445 mm (the lab's
+   drawing: 445 across the top, 465 down the side). The URDF's top face (`body.stl` in `UGV_body`) is 463.5 x 443.6 mm,
+   centred 4.4 mm behind base_link, top at base_link z 495.5 mm: the board is at base_link **(-4, 0, 495) mm**
+   (`tools/imu_runs.py` `IMU_AT_MM`; were the plate a different size, its centre would still be taken). Still to
+   record: the board's axes against the robot's (the `--mount` default 180,0,0 assumes X to the front, flat).
 
 **Check of the new mount:** a tap test. Tap the plate 10 cm from the board, then the board itself. A rigid mount
 shows one short spike that dies within a few tens of milliseconds. A loose one rings on, at a frequency of its own.
@@ -200,6 +205,15 @@ shows one short spike that dies within a few tens of milliseconds. A loose one r
   - Pole moves are not modelled (the model holds the pole still).
   - Tests: `tests/test_imu_runs.py` (4, a stand-in for the model). Check on the 24 Nov logs:
     `checks/2026-11-27_synthetic_24nov/` (everything put in came back: lag exact, gains within 1.2 %).
+- **BUILT 8 Dec, one timeline of position, force and IMU** (the user: "the first principal analysis should be to be
+  able to plot the data vs time of position, force and imu on the same plot"): `tools/imu_runs.py timeline <day>
+  --match <run> [--imu <capture>]`. Per arm, on the laptop's monotonic clock: the hand tip (Lite's FK from the feed's
+  joints) and the pole; the wrist's contact force on the hand (`tools/wrist_force.py`, `docs/wrist_force/`) with the
+  hand's inertia; the fingers' force (Lite's readings log it since 8 Dec, `status.jsonl` `hand_force`); the IMU's
+  rotation rates and acceleration in base axes. Programs shaded and named. PNG and zoomable HTML, timeline.md and
+  timeline.json. The IMU and the arms' feed are on the same clock already; their lag (step D) is not measured yet and
+  is taken off with `--lag-ms` once it is. Tests: `tests/test_imu_runs.py` (5). Lab runs drawn without an IMU (none
+  recorded with one yet): `docs/wrist_force/checks/2026-12-08_eight_s2_runs/`.
 - Nothing inside Lite's run until the data has proved itself.
 - The ROS drivers found (sbgisen `fdilink_ahrs`, NDHANA94 `ros2_wheeltec_n100_imu`) are references only: Lite stays
   ROS-free.

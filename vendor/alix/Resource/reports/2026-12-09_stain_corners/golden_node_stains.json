@@ -1,0 +1,1328 @@
+{
+ "written_by": "Resource/reports/2026-12-09_stain_corners/golden_node_stains.py",
+ "data": "core/python/alix_perception_core/test/data/stains",
+ "rule": "models replayed from each frame's record; regions by the bands; stamp 1765238400 + the frame's order",
+ "rows": [
+  {
+   "stem": "render_000000",
+   "stamp_s": 1765238400.0,
+   "response": {
+    "success": true,
+    "message": "commode: closed; 0 stain(s); 1 waste item(s): hair->clear; de-rotated -100 deg",
+    "fixture_state": "closed",
+    "recommendation": "clear-waste",
+    "roi_regions": [
+     "toplid"
+    ],
+    "roi_centers": [
+     [
+      0.7636341187330256,
+      -0.008353417099239868,
+      -0.17377236734375073
+     ]
+    ],
+    "roi_corners": [
+     [
+      0.7869987231792979,
+      0.009168096114681085,
+      -0.17576880992575106
+     ],
+     [
+      0.7858679448129255,
+      -0.021418549076362245,
+      -0.17570348534218275
+     ],
+     [
+      0.7425553845204358,
+      -0.02461909877212287,
+      -0.17404454595858052
+     ],
+     [
+      0.7446735308110837,
+      0.004756784977643161,
+      -0.17569927446670905
+     ]
+    ],
+    "roi_corner_sources": [
+     "measured",
+     "measured",
+     "measured",
+     "measured"
+    ]
+   },
+   "document": {
+    "format": "alix.stain_detections",
+    "format_version": "1.0",
+    "detection_id": "20251209T000000.000Z_alix_perception_node",
+    "stamp_utc": "2025-12-09T00:00:00.000Z",
+    "stamp_unix_s": 1765238400.0,
+    "producer": {
+     "program": "alix_perception_node",
+     "version": "6e485043c0d34ea22bab8388b32f8ca7fa45ebbf",
+     "alix_core": "6e485043c0d34ea22bab8388b32f8ca7fa45ebbf"
+    },
+    "frame_id": "base_link",
+    "corner_order": [
+     "top_left",
+     "top_right",
+     "bottom_right",
+     "bottom_left"
+    ],
+    "camera": {
+     "frame": "camera_color_optical_frame",
+     "intrinsics": {
+      "fx": 924.2774,
+      "fy": 924.2774,
+      "cx": 640.0,
+      "cy": 360.0,
+      "width": 1280,
+      "height": 720
+     },
+     "image_roll_deg": -99.779,
+     "derotated": true
+    },
+    "transforms": {
+     "camera": [
+      [
+       0.814121575,
+       0.052205385,
+       0.578343061,
+       0.52382
+      ],
+      [
+       0.149019919,
+       -0.981380176,
+       -0.121185877,
+       -0.09627
+      ],
+      [
+       0.561247861,
+       0.184844667,
+       -0.806742416,
+       0.8825
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "alix_ref_frame": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       -0.0
+      ],
+      [
+       0.0,
+       -0.0,
+       1.0,
+       0.62
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    "model": {
+     "backend": "local",
+     "manifest": "models_synthetic_real_v10.yaml",
+     "stain_model": "stain",
+     "runtime": "ultralytics",
+     "weights": "commode_stain_synthetic_real_v10.pt",
+     "weights_sha256": "0ad4109d2dcff2006c440ae656f7ad92d7d940042447d67fe918688ef8832eeb",
+     "confidence_min": 0.35,
+     "min_stain_mm": 15.0
+    },
+    "fixture": {
+     "type": "commode",
+     "state": "closed",
+     "state_confidence": 0.8534,
+     "state_source": "colour"
+    },
+    "recommendation": "clear-waste",
+    "success": true,
+    "message": "commode: closed; 0 stain(s); 1 waste item(s): hair->clear; de-rotated -100 deg",
+    "detections": [
+     {
+      "index": 0,
+      "decision": "clear",
+      "kind": "waste",
+      "label": "hair",
+      "confidence": 0.422,
+      "severity": "light",
+      "region": "toplid",
+      "region_source": "",
+      "corners": [
+       [
+        0.786999,
+        0.009168,
+        0.444231
+       ],
+       [
+        0.785868,
+        -0.021419,
+        0.444297
+       ],
+       [
+        0.742555,
+        -0.024619,
+        0.445955
+       ],
+       [
+        0.744674,
+        0.004757,
+        0.444301
+       ]
+      ],
+      "corner_sources": [
+       "measured",
+       "measured",
+       "measured",
+       "measured"
+      ],
+      "corners_px": [
+       [
+        609.99,
+        39.88
+       ],
+       [
+        600.03,
+        97.67
+       ],
+       [
+        529.37,
+        85.49
+       ],
+       [
+        539.33,
+        27.7
+       ]
+      ],
+      "center": [
+       0.763634,
+       -0.008353,
+       0.446228
+      ],
+      "center_source": "measured",
+      "range_m": 0.48,
+      "bbox_px": [
+       529.37,
+       27.7,
+       609.99,
+       97.67
+      ],
+      "surface": {
+       "normal": [
+        0.019752,
+        -0.003473,
+        0.999799
+       ],
+       "rms_m": 0.001354,
+       "points": 3975
+      },
+      "size_m": {
+       "width": 0.041868,
+       "height": 0.036334
+      },
+      "action": "clear",
+      "hazard": false,
+      "rejected_reason": ""
+     }
+    ],
+    "files": {
+     "colour": "colour.png",
+     "depth": "depth.png"
+    }
+   }
+  },
+  {
+   "stem": "render_000060",
+   "stamp_s": 1765238401.0,
+   "response": {
+    "success": true,
+    "message": "commode: lid_seat_open; 4 stain(s); de-rotated -37 deg",
+    "fixture_state": "lid_seat_open",
+    "recommendation": "target-clean",
+    "roi_regions": [
+     "bowl_inside_back",
+     "bowl_inside_ring",
+     "bowl_inside_back",
+     "bowl_inside_ring"
+    ],
+    "roi_centers": [
+     [
+      0.6341136784802313,
+      -0.15874518005415145,
+      -0.19813763054634848
+     ],
+     [
+      0.8495128183840749,
+      0.07735225500839278,
+      -0.27036266542212245
+     ],
+     [
+      0.5862538495177374,
+      -0.09335231180615679,
+      -0.2761714172363086
+     ],
+     [
+      0.8379980797443296,
+      0.0702831557035756,
+      -0.2894589204856833
+     ]
+    ],
+    "roi_corners": [
+     [
+      0.6550534901714846,
+      -0.1329328624607398,
+      -0.20031157963636226
+     ],
+     [
+      0.6610641630879076,
+      -0.1788553107394617,
+      -0.19859991207487881
+     ],
+     [
+      0.6143784000777271,
+      -0.1839295100714406,
+      -0.19820750486915878
+     ],
+     [
+      0.6073526451071651,
+      -0.1387444731205946,
+      -0.19837763576963013
+     ],
+     [
+      0.8610643003590034,
+      0.11033937030457526,
+      -0.23273163057902846
+     ],
+     [
+      0.8817205874253073,
+      0.04344308854067923,
+      -0.2586284147037808
+     ],
+     [
+      0.8380253792853334,
+      0.042018017128011856,
+      -0.31327283631876646
+     ],
+     [
+      0.8136829170839026,
+      0.11099241037806781,
+      -0.2774890597307115
+     ],
+     [
+      0.5969008398788269,
+      -0.08117710608662494,
+      -0.2965898292965703
+     ],
+     [
+      0.5976876499330482,
+      -0.10245376819186894,
+      -0.27722832521296226
+     ],
+     [
+      0.5769086863622379,
+      -0.10479038856756234,
+      -0.2622383672818246
+     ],
+     [
+      0.5753868697800155,
+      -0.0842336635179148,
+      -0.28020299269665133
+     ],
+     [
+      0.8415764236748242,
+      0.09185423868458632,
+      -0.2701189506538777
+     ],
+     [
+      0.8506807757321971,
+      0.047156069462993166,
+      -0.2798705660269041
+     ],
+     [
+      0.8360408418834322,
+      0.04862026217480159,
+      -0.31321053305643676
+     ],
+     [
+      0.8225514403016186,
+      0.09284976183031605,
+      -0.29445580336497645
+     ]
+    ],
+    "roi_corner_sources": [
+     "measured",
+     "surface",
+     "surface",
+     "measured",
+     "surface",
+     "surface",
+     "measured",
+     "measured",
+     "measured",
+     "measured",
+     "surface",
+     "measured",
+     "measured",
+     "measured",
+     "measured",
+     "measured"
+    ]
+   },
+   "document": {
+    "format": "alix.stain_detections",
+    "format_version": "1.0",
+    "detection_id": "20251209T000001.000Z_alix_perception_node",
+    "stamp_utc": "2025-12-09T00:00:01.000Z",
+    "stamp_unix_s": 1765238401.0,
+    "producer": {
+     "program": "alix_perception_node",
+     "version": "6e485043c0d34ea22bab8388b32f8ca7fa45ebbf",
+     "alix_core": "6e485043c0d34ea22bab8388b32f8ca7fa45ebbf"
+    },
+    "frame_id": "base_link",
+    "corner_order": [
+     "top_left",
+     "top_right",
+     "bottom_right",
+     "bottom_left"
+    ],
+    "camera": {
+     "frame": "camera_color_optical_frame",
+     "intrinsics": {
+      "fx": 924.2774,
+      "fy": 924.2774,
+      "cx": 640.0,
+      "cy": 360.0,
+      "width": 1280,
+      "height": 720
+     },
+     "image_roll_deg": -36.805,
+     "derotated": true
+    },
+    "transforms": {
+     "camera": [
+      [
+       0.725102508,
+       -0.66835746,
+       0.165906166,
+       0.50738
+      ],
+      [
+       -0.688171107,
+       -0.69436533,
+       0.210422281,
+       -0.09009
+      ],
+      [
+       -0.025437743,
+       -0.266749533,
+       -0.96343014,
+       0.9911
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "alix_ref_frame": [
+      [
+       1.0,
+       -0.0,
+       -0.0,
+       0.0
+      ],
+      [
+       -0.0,
+       1.0,
+       0.0,
+       -0.0
+      ],
+      [
+       0.0,
+       -0.0,
+       1.0,
+       0.62
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    "model": {
+     "backend": "local",
+     "manifest": "models_synthetic_real_v10.yaml",
+     "stain_model": "stain",
+     "runtime": "ultralytics",
+     "weights": "commode_stain_synthetic_real_v10.pt",
+     "weights_sha256": "0ad4109d2dcff2006c440ae656f7ad92d7d940042447d67fe918688ef8832eeb",
+     "confidence_min": 0.35,
+     "min_stain_mm": 15.0
+    },
+    "fixture": {
+     "type": "commode",
+     "state": "lid_seat_open",
+     "state_confidence": 0.9382,
+     "state_source": "colour"
+    },
+    "recommendation": "target-clean",
+    "success": true,
+    "message": "commode: lid_seat_open; 4 stain(s); de-rotated -37 deg",
+    "detections": [
+     {
+      "index": 0,
+      "decision": "clean",
+      "kind": "stain",
+      "label": "urine_fresh",
+      "confidence": 0.8344,
+      "severity": "moderate",
+      "region": "bowl_inside_back",
+      "region_source": "bands",
+      "corners": [
+       [
+        0.655053,
+        -0.132933,
+        0.419688
+       ],
+       [
+        0.661064,
+        -0.178855,
+        0.4214
+       ],
+       [
+        0.614378,
+        -0.18393,
+        0.421792
+       ],
+       [
+        0.607353,
+        -0.138744,
+        0.421622
+       ]
+      ],
+      "corner_sources": [
+       "measured",
+       "surface",
+       "surface",
+       "measured"
+      ],
+      "corners_px": [
+       [
+        886.74,
+        496.31
+       ],
+       [
+        951.06,
+        544.44
+       ],
+       [
+        904.93,
+        606.1
+       ],
+       [
+        840.61,
+        557.97
+       ]
+      ],
+      "center": [
+       0.634114,
+       -0.158745,
+       0.421862
+      ],
+      "center_source": "measured",
+      "range_m": 0.555,
+      "bbox_px": [
+       840.61,
+       496.31,
+       951.06,
+       606.1
+      ],
+      "surface": {
+       "normal": [
+        0.008396,
+        8.2e-05,
+        0.999965
+       ],
+       "rms_m": 0.00179,
+       "points": 3696
+      },
+      "size_m": {
+       "width": 0.066325,
+       "height": 0.065922
+      },
+      "action": "",
+      "hazard": false,
+      "rejected_reason": ""
+     },
+     {
+      "index": 1,
+      "decision": "clean",
+      "kind": "stain",
+      "label": "pink_biofilm",
+      "confidence": 0.5597,
+      "severity": "light",
+      "region": "bowl_inside_ring",
+      "region_source": "bands",
+      "corners": [
+       [
+        0.861064,
+        0.110339,
+        0.387268
+       ],
+       [
+        0.881721,
+        0.043443,
+        0.361372
+       ],
+       [
+        0.838025,
+        0.042018,
+        0.306727
+       ],
+       [
+        0.813683,
+        0.110992,
+        0.342511
+       ]
+      ],
+      "corner_sources": [
+       "surface",
+       "surface",
+       "measured",
+       "measured"
+      ],
+      "corners_px": [
+       [
+        821.29,
+        69.57
+       ],
+       [
+        899.36,
+        127.99
+       ],
+       [
+        847.09,
+        197.86
+       ],
+       [
+        769.01,
+        139.44
+       ]
+      ],
+      "center": [
+       0.849513,
+       0.077352,
+       0.349637
+      ],
+      "center_source": "measured",
+      "range_m": 0.71,
+      "bbox_px": [
+       769.01,
+       69.57,
+       899.36,
+       197.86
+      ],
+      "surface": {
+       "normal": [
+        -0.678049,
+        -0.437898,
+        0.590335
+       ],
+       "rms_m": 0.002335,
+       "points": 2036
+      },
+      "size_m": {
+       "width": 0.100132,
+       "height": 0.098545
+      },
+      "action": "",
+      "hazard": false,
+      "rejected_reason": ""
+     },
+     {
+      "index": 2,
+      "decision": "clean",
+      "kind": "stain",
+      "label": "urine_fresh",
+      "confidence": 0.5466,
+      "severity": "light",
+      "region": "bowl_inside_back",
+      "region_source": "bands",
+      "corners": [
+       [
+        0.596901,
+        -0.081177,
+        0.32341
+       ],
+       [
+        0.597688,
+        -0.102454,
+        0.342772
+       ],
+       [
+        0.576909,
+        -0.10479,
+        0.357762
+       ],
+       [
+        0.575387,
+        -0.084234,
+        0.339797
+       ]
+      ],
+      "corner_sources": [
+       "measured",
+       "measured",
+       "surface",
+       "measured"
+      ],
+      "corners_px": [
+       [
+        746.1,
+        516.97
+       ],
+       [
+        771.29,
+        535.81
+       ],
+       [
+        754.51,
+        558.24
+       ],
+       [
+        729.32,
+        539.39
+       ]
+      ],
+      "center": [
+       0.586254,
+       -0.093352,
+       0.343829
+      ],
+      "center_source": "measured",
+      "range_m": 0.636,
+      "bbox_px": [
+       729.32,
+       516.97,
+       771.29,
+       558.24
+      ],
+      "surface": {
+       "normal": [
+        0.455309,
+        0.590478,
+        0.666355
+       ],
+       "rms_m": 0.001248,
+       "points": 772
+      },
+      "size_m": {
+       "width": 0.028878,
+       "height": 0.028399
+      },
+      "action": "",
+      "hazard": false,
+      "rejected_reason": ""
+     },
+     {
+      "index": 3,
+      "decision": "clean",
+      "kind": "stain",
+      "label": "pink_biofilm",
+      "confidence": 0.4192,
+      "severity": "light",
+      "region": "bowl_inside_ring",
+      "region_source": "bands",
+      "corners": [
+       [
+        0.841576,
+        0.091854,
+        0.349881
+       ],
+       [
+        0.850681,
+        0.047156,
+        0.340129
+       ],
+       [
+        0.836041,
+        0.04862,
+        0.306789
+       ],
+       [
+        0.822551,
+        0.09285,
+        0.325544
+       ]
+      ],
+      "corner_sources": [
+       "measured",
+       "measured",
+       "measured",
+       "measured"
+      ],
+      "corners_px": [
+       [
+        813.33,
+        127.92
+       ],
+       [
+        861.72,
+        164.13
+       ],
+       [
+        839.36,
+        194.0
+       ],
+       [
+        790.98,
+        157.8
+       ]
+      ],
+      "center": [
+       0.837998,
+       0.070283,
+       0.330541
+      ],
+      "center_source": "measured",
+      "range_m": 0.725,
+      "bbox_px": [
+       790.98,
+       127.92,
+       861.72,
+       194.0
+      ],
+      "surface": {
+       "normal": [
+        -0.774924,
+        -0.431997,
+        0.46138
+       ],
+       "rms_m": 0.001928,
+       "points": 2129
+      },
+      "size_m": {
+       "width": 0.055493,
+       "height": 0.051837
+      },
+      "action": "",
+      "hazard": false,
+      "rejected_reason": ""
+     }
+    ],
+    "files": {
+     "colour": "colour.png",
+     "depth": "depth.png"
+    }
+   }
+  },
+  {
+   "stem": "render_000140",
+   "stamp_s": 1765238402.0,
+   "response": {
+    "success": true,
+    "message": "commode: lid_open; 1 stain(s); de-rotated -90 deg",
+    "fixture_state": "lid_open",
+    "recommendation": "target-clean",
+    "roi_regions": [
+     "side"
+    ],
+    "roi_centers": [
+     [
+      0.7863053888353349,
+      -0.0885977630505406,
+      -0.1930044536811933
+     ]
+    ],
+    "roi_corners": [
+     [
+      0.8039367412083155,
+      -0.07474374156738853,
+      -0.19913023803479574
+     ],
+     [
+      0.8004451556237722,
+      -0.10364876546151303,
+      -0.18745519667228422
+     ],
+     [
+      0.7736128769769922,
+      -0.10230772011033235,
+      -0.19513988971121127
+     ],
+     [
+      0.7745145113680812,
+      -0.07385810418036767,
+      -0.20321175156446836
+     ]
+    ],
+    "roi_corner_sources": [
+     "measured",
+     "measured",
+     "measured",
+     "surface"
+    ]
+   },
+   "document": {
+    "format": "alix.stain_detections",
+    "format_version": "1.0",
+    "detection_id": "20251209T000002.000Z_alix_perception_node",
+    "stamp_utc": "2025-12-09T00:00:02.000Z",
+    "stamp_unix_s": 1765238402.0,
+    "producer": {
+     "program": "alix_perception_node",
+     "version": "6e485043c0d34ea22bab8388b32f8ca7fa45ebbf",
+     "alix_core": "6e485043c0d34ea22bab8388b32f8ca7fa45ebbf"
+    },
+    "frame_id": "base_link",
+    "corner_order": [
+     "top_left",
+     "top_right",
+     "bottom_right",
+     "bottom_left"
+    ],
+    "camera": {
+     "frame": "camera_color_optical_frame",
+     "intrinsics": {
+      "fx": 924.2774,
+      "fy": 924.2774,
+      "cx": 640.0,
+      "cy": 360.0,
+      "width": 1280,
+      "height": 720
+     },
+     "image_roll_deg": -89.569,
+     "derotated": true
+    },
+    "transforms": {
+     "camera": [
+      [
+       0.69963394,
+       0.184188215,
+       0.690353027,
+       0.48809
+      ],
+      [
+       -0.010712115,
+       -0.963389575,
+       0.267891412,
+       -0.04719
+      ],
+      [
+       0.71442134,
+       -0.194821095,
+       -0.672046995,
+       1.01359
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "alix_ref_frame": [
+      [
+       1.0,
+       0.0,
+       -0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       -0.0,
+       0.0
+      ],
+      [
+       -0.0,
+       -0.0,
+       1.0,
+       0.62
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    "model": {
+     "backend": "local",
+     "manifest": "models_synthetic_real_v10.yaml",
+     "stain_model": "stain",
+     "runtime": "ultralytics",
+     "weights": "commode_stain_synthetic_real_v10.pt",
+     "weights_sha256": "0ad4109d2dcff2006c440ae656f7ad92d7d940042447d67fe918688ef8832eeb",
+     "confidence_min": 0.35,
+     "min_stain_mm": 15.0
+    },
+    "fixture": {
+     "type": "commode",
+     "state": "lid_open",
+     "state_confidence": 0.9375,
+     "state_source": "colour"
+    },
+    "recommendation": "target-clean",
+    "success": true,
+    "message": "commode: lid_open; 1 stain(s); de-rotated -90 deg",
+    "detections": [
+     {
+      "index": 0,
+      "decision": "clean",
+      "kind": "stain",
+      "label": "urine_fresh",
+      "confidence": 0.8215,
+      "severity": "moderate",
+      "region": "side",
+      "region_source": "bands",
+      "corners": [
+       [
+        0.803937,
+        -0.074744,
+        0.42087
+       ],
+       [
+        0.800445,
+        -0.103649,
+        0.432545
+       ],
+       [
+        0.773613,
+        -0.102308,
+        0.42486
+       ],
+       [
+        0.774515,
+        -0.073858,
+        0.416788
+       ]
+      ],
+      "corner_sources": [
+       "measured",
+       "measured",
+       "measured",
+       "surface"
+      ],
+      "corners_px": [
+       [
+        333.15,
+        663.83
+       ],
+       [
+        333.52,
+        712.08
+       ],
+       [
+        287.8,
+        712.42
+       ],
+       [
+        287.44,
+        664.18
+       ]
+      ],
+      "center": [
+       0.786305,
+       -0.088598,
+       0.426996
+      ],
+      "center_source": "measured",
+      "range_m": 0.589,
+      "bbox_px": [
+       287.44,
+       663.83,
+       333.52,
+       712.42
+      ],
+      "surface": {
+       "normal": [
+        -0.250166,
+        0.375604,
+        0.892378
+       ],
+       "rms_m": 0.001802,
+       "points": 1575
+      },
+      "size_m": {
+       "width": 0.029363,
+       "height": 0.030961
+      },
+      "action": "",
+      "hazard": false,
+      "rejected_reason": ""
+     }
+    ],
+    "files": {
+     "colour": "colour.png",
+     "depth": "depth.png"
+    }
+   }
+  },
+  {
+   "stem": "render_000200",
+   "stamp_s": 1765238403.0,
+   "response": {
+    "success": true,
+    "message": "commode: lid_open; 1 stain(s); de-rotated -91 deg",
+    "fixture_state": "lid_open",
+    "recommendation": "target-clean",
+    "roi_regions": [
+     "bottomlid"
+    ],
+    "roi_centers": [
+     [
+      0.8896238156945986,
+      0.046306333879612416,
+      -0.14961071317956864
+     ]
+    ],
+    "roi_corners": [
+     [
+      0.8906867207230545,
+      0.054973982384392814,
+      -0.13818595015655172
+     ],
+     [
+      0.8913077860469434,
+      0.034834915446317116,
+      -0.1395409532909504
+     ],
+     [
+      0.8900103640650768,
+      0.03784081015164306,
+      -0.1625646229456726
+     ],
+     [
+      0.8915286739392817,
+      0.059476234996867675,
+      -0.16314593304317684
+     ]
+    ],
+    "roi_corner_sources": [
+     "measured",
+     "measured",
+     "measured",
+     "measured"
+    ]
+   },
+   "document": {
+    "format": "alix.stain_detections",
+    "format_version": "1.0",
+    "detection_id": "20251209T000003.000Z_alix_perception_node",
+    "stamp_utc": "2025-12-09T00:00:03.000Z",
+    "stamp_unix_s": 1765238403.0,
+    "producer": {
+     "program": "alix_perception_node",
+     "version": "6e485043c0d34ea22bab8388b32f8ca7fa45ebbf",
+     "alix_core": "6e485043c0d34ea22bab8388b32f8ca7fa45ebbf"
+    },
+    "frame_id": "base_link",
+    "corner_order": [
+     "top_left",
+     "top_right",
+     "bottom_right",
+     "bottom_left"
+    ],
+    "camera": {
+     "frame": "camera_color_optical_frame",
+     "intrinsics": {
+      "fx": 924.2774,
+      "fy": 924.2774,
+      "cx": 640.0,
+      "cy": 360.0,
+      "width": 1280,
+      "height": 720
+     },
+     "image_roll_deg": -90.562,
+     "derotated": true
+    },
+    "transforms": {
+     "camera": [
+      [
+       0.875002509,
+       0.208450537,
+       0.436942486,
+       0.43202
+      ],
+      [
+       0.093567238,
+       -0.958352858,
+       0.269823811,
+       -0.09439
+      ],
+      [
+       0.474990036,
+       -0.195212936,
+       -0.858065321,
+       0.83993
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "alix_ref_frame": [
+      [
+       1.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       -0.0,
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       -0.0,
+       -0.0,
+       1.0,
+       0.62
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    "model": {
+     "backend": "local",
+     "manifest": "models_synthetic_real_v10.yaml",
+     "stain_model": "stain",
+     "runtime": "ultralytics",
+     "weights": "commode_stain_synthetic_real_v10.pt",
+     "weights_sha256": "0ad4109d2dcff2006c440ae656f7ad92d7d940042447d67fe918688ef8832eeb",
+     "confidence_min": 0.35,
+     "min_stain_mm": 15.0
+    },
+    "fixture": {
+     "type": "commode",
+     "state": "lid_open",
+     "state_confidence": 0.955,
+     "state_source": "colour"
+    },
+    "recommendation": "target-clean",
+    "success": true,
+    "message": "commode: lid_open; 1 stain(s); de-rotated -91 deg",
+    "detections": [
+     {
+      "index": 0,
+      "decision": "clean",
+      "kind": "stain",
+      "label": "urine_fresh",
+      "confidence": 0.4469,
+      "severity": "light",
+      "region": "bottomlid",
+      "region_source": "bands",
+      "corners": [
+       [
+        0.890687,
+        0.054974,
+        0.481814
+       ],
+       [
+        0.891308,
+        0.034835,
+        0.480459
+       ],
+       [
+        0.89001,
+        0.037841,
+        0.457435
+       ],
+       [
+        0.891529,
+        0.059476,
+        0.456854
+       ]
+      ],
+      "corner_sources": [
+       "measured",
+       "measured",
+       "measured",
+       "measured"
+      ],
+      "corners_px": [
+       [
+        1053.58,
+        397.74
+       ],
+       [
+        1053.25,
+        431.48
+       ],
+       [
+        1019.27,
+        431.14
+       ],
+       [
+        1019.6,
+        397.41
+       ]
+      ],
+      "center": [
+       0.889624,
+       0.046306,
+       0.470389
+      ],
+      "center_source": "measured",
+      "range_m": 0.555,
+      "bbox_px": [
+       1019.27,
+       397.41,
+       1053.58,
+       431.48
+      ],
+      "surface": {
+       "normal": [
+        -0.993878,
+        0.008224,
+        -0.110172
+       ],
+       "rms_m": 0.001369,
+       "points": 1088
+      },
+      "size_m": {
+       "width": 0.0206,
+       "height": 0.020459
+      },
+      "action": "",
+      "hazard": false,
+      "rejected_reason": ""
+     }
+    ],
+    "files": {
+     "colour": "colour.png",
+     "depth": "depth.png"
+    }
+   }
+  }
+ ]
+}
