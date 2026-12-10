@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UGV stop correction by the arm camera</title>
+<meta name="claude:search" content="A status page and answer form about correcting a mobile robot's parking position with a wrist depth camera. It lists what is built, what is left, and a numbered set of questions with input fields whose answers are saved for both teams. It reads like an engineering handover sheet with a top-view schematic and a simulation picture.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a precise handover sheet between two engineering teams: facts, status, then their answers.
+   IDEA: a test record form: printed sections above, ruled answer fields below, each signed and dated.
+   PICTURE: a top-view schematic of the UGV, the commode where it was taught (dashed) and where it is now, the camera's wedge.
+   COLOUR and TYPE: white, black, vermilion #ff4a1c for the camera and the correction; Sofia Sans Condensed 800 + Instrument Sans.
+   LAYOUT: modest title, picture with the loop steps, two status sections, then one calm column of questions. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#141414,#f3ece8);--mut:light-dark(#5b5753,#a89d97);
+--line:light-dark(#e4dfdb,#30271f);--panel:light-dark(#f7f4f1,#1c1512);--acc:light-dark(#e8400f,#ff5a2e);--ok:light-dark(#1f6b3a,#7fd39c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+h1,h2{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(28px,3.4vw,36px);margin-bottom:14px}
+.kick{color:var(--mut);font-size:14px;margin:0 0 10px}.lead{font-size:17px;max-width:68ch;margin:14px 0 0}
+nav.scroll{display:flex;gap:8px;margin-top:20px;overflow-x:auto}
+nav a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
+nav a:hover{border-color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center}
+.pic{background:var(--panel);border-radius:6px;padding:12px}.pic svg{display:block;width:100%;height:auto}
+.cap{color:var(--mut);font-size:14px;margin:8px 2px 0}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 16px 46px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:600}
+ol.steps li:last-child{padding-bottom:0}
+section+section{border-top:1px solid var(--line)}
+.items{display:grid;gap:22px}.item h3{font-size:18px;margin:0 0 4px}.item p{margin:0;max-width:72ch}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:4px;margin-bottom:6px;background:var(--panel);border:1px solid var(--line)}
+.tag.on{color:var(--ok)}.tag.part{color:var(--acc)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:6px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+.note{background:var(--panel);border-left:4px solid var(--acc);padding:14px 16px;border-radius:0 6px 6px 0;max-width:80ch;margin-top:22px}
+.note p{margin:0}.note p+p{margin-top:8px}
+.form{max-width:760px}.prog{display:flex;align-items:center;gap:12px;margin:4px 0 18px;color:var(--mut);font-size:14px}
+.bar{flex:1;height:8px;background:var(--panel);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}
+.msg{display:none;padding:12px 14px;border:1px solid var(--acc);border-radius:6px;margin-bottom:18px;font-size:15px}.msg.show{display:block}
+.q{border-top:1px solid var(--line);padding:20px 0}.q:last-of-type{border-bottom:1px solid var(--line)}
+.q label.t{display:block;font-weight:600;font-size:17px}.q .n{color:var(--acc);margin-right:8px}
+.q .h{color:var(--mut);font-size:14px;margin:4px 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-height:44px}
+input[type=number]{width:9em}textarea{width:100%;resize:vertical;min-height:72px}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.unit{color:var(--mut);white-space:nowrap}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:6px;padding:0 12px;min-height:44px;cursor:pointer}
+.seg input{min-height:0;width:18px;height:18px;accent-color:var(--acc)}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}button:disabled{opacity:.45;cursor:default}
+.st{font-size:14px;color:var(--mut)}.st.saved{color:var(--ok)}.st.err{color:var(--acc)}
+.foot{color:var(--mut);font-size:14px;margin-top:18px}
+@media(max-width:900px){.hero,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font-size:12px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<p class="kick">From the arm side (ALIX Studio Lite) to the UGV team · 10 Dec 2026</p>
+<h1>Correcting the UGV's stop with the arm camera: status and your answers</h1>
+<p class="lead">As agreed, the right arm's wrist camera will measure where the commode stands once the UGV has parked, and the arm side will send the UGV a correction until the stop is close enough. This answers the UGV's two errors at once: the error in choosing where to stand, and the miss when it drives there. The camera reads the result of both against the commode itself. Below is what is built, what is left, and the answers we need from you.</p>
+<nav class="scroll"><a href="#plan">The plan</a><a href="#built">Built</a><a href="#left">Still to do</a><a href="#answers">Your answers</a></nav>
+</div></header>
+
+<section class="band" id="plan"><div class="wrap hero">
+<figure class="pic">
+<svg viewBox="0 0 640 330" role="img" aria-label="Top view: the UGV on the left, its wrist camera looking at the front of the commode; the commode where the programs were taught is dashed, where it stands now is solid, offset and turned slightly.">
+<rect x="20" y="80" width="190" height="170" rx="14" fill="currentColor" style="color:var(--ink)"/>
+<text x="115" y="173" text-anchor="middle" font-size="30" font-weight="600" style="fill:var(--bg)">UGV</text>
+<polygon points="255,222 352,96 370,262" style="fill:var(--acc)" opacity=".16"/>
+<polyline points="352,96 255,222 370,262" fill="none" style="stroke:var(--acc)" stroke-width="2"/>
+<path d="M 580 85 L 420 85 A 80 80 0 0 0 420 245 L 580 245 Z" fill="none" style="stroke:var(--mut)" stroke-width="2.5" stroke-dasharray="9 7"/>
+<g transform="translate(26 -18) rotate(-6 470 165)"><path d="M 580 85 L 420 85 A 80 80 0 0 0 420 245 L 580 245 Z" style="fill:var(--bg);stroke:var(--ink)" stroke-width="3"/></g>
+<line x1="200" y1="222" x2="250" y2="222" style="stroke:var(--ink)" stroke-width="10" stroke-linecap="round"/>
+<circle cx="255" cy="222" r="10" style="fill:var(--acc)"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" style="fill:var(--acc)"/></marker></defs>
+<line x1="368" y1="161" x2="346" y2="165" style="stroke:var(--acc)" stroke-width="4" marker-end="url(#ah)"/>
+<text x="200" y="300" font-size="28" style="fill:var(--ink)">wrist camera</text>
+<text x="600" y="40" text-anchor="end" font-size="28" style="fill:var(--ink)">now</text>
+<text x="580" y="292" text-anchor="end" font-size="28" style="fill:var(--mut)">reference</text>
+</svg>
+<p class="cap">Top view. Dashed: the commode where the cleaning programs were taught (the reference). Solid: where it stands after this stop. Red wedge: the camera's view of the commode's front. Red arrow: the offset the camera reads, which goes back to the UGV as its correction.</p>
+</figure>
+<div>
+<h2>The loop</h2>
+<ol class="steps">
+<li>The UGV parks and reports its own offset from the lidar, as the link does today.</li>
+<li>The right arm moves to the front look. The camera reads where the commode stands, against a reference taken at the cubicle's op point.</li>
+<li>Close enough: the arm cleans. Not close enough: our reply carries the correction (dx, dy, turn in base_link), and the UGV moves by it from where it stands.</li>
+<li>Back to step 2, up to the agreed number of tries. Then CALL_OPERATOR.</li>
+</ol>
+</div>
+</div></section>
+
+<section class="band" id="built"><div class="wrap">
+<h2>Built on the arm side</h2>
+<div class="two">
+<div class="items">
+<div class="item"><span class="tag on">Built, tested with stand-ins</span><h3>The link between the UGV and the arm</h3>
+<p>The CleanFixture action over HTTP and JSON, in ALIX Studio Lite since 12 Nov: goals, status, cancel and results. The arrival offset is gated at ±10 mm in x and y and ±1° in turn. Each reject code carries the action the UGV takes (OFFSET_OUT_OF_TOLERANCE then RETRY_APPROACH; ATTEMPTS_EXHAUSTED then CALL_OPERATOR). Every goal gets a ledger row with its offsets, the turn included as you asked. A stand-in of the arm side lets your client test against it (tools/ugv_link_standin.py, plain Python). Not yet run with the real UGV.</p></div>
+<div class="item"><span class="tag part">Chosen in simulation, not yet on the robot</span><h3>The camera's front look</h3>
+<p>The look the arm uses today (inspection pose 4, pole 50 mm) loses the right half of the commode's front under the hand. The new look is the same pose with the pole at 200 mm, a height the arm already uses, and wrist joint 6 turned 20°. It sees the whole front edge for any stop within ±20 mm and ±2° of the reference, with the arm at least 238 mm clear of the commode. We checked it against the robot model and two real lab frames, in Lite's collision check (both arms, the measured room, the commode), and in Isaac Sim (picture).</p></div>
+<div class="item"><span class="tag part">Built in October, off since 5 Nov</span><h3>Reading where the commode stands from one depth frame</h3>
+<p>It fits the commode model to the depth image and gives x, y and turn. Readings from the same pose repeat within 0.25 to 1 mm. Known camera moves of 20 to 30 mm and 2 to 3° were read back within 0.1 to 0.6 mm and 0.3°. Its absolute values carry the camera mount's error, which is not calibrated yet, so only the change against a reference from the same pose is used. It was taken out of the runs on 5 Nov, when its stops interrupted programs. It now has to work from the new look.</p></div>
+<div class="item"><span class="tag">Measured 29 Nov</span><h3>Why the stop itself must be accurate</h3>
+<p>Of the 13 cleaning programs now on the arm controllers, 9 cannot follow a commode moved even 1 mm as they were taught. The other 4 can follow ±5 to ±10 mm. The arm cannot absorb the error for most programs, so the stop has to deliver it.</p></div>
+</div>
+<figure><img src="front_look_isaac.jpg" width="960" height="540" alt="Isaac Sim render from the wrist camera at the new look: the commode's lid from above with its whole front edge marked by red dots, the robot's body at the lower left, the hand at the lower right, clear of the edge.">
+<p class="cap">Isaac Sim, the wrist camera at the new front look. Red dots: the commode's front edge, all in view and clear of the hand (lower right). The robot's own body is at the lower left.</p></figure>
+</div>
+</div></section>
+
+<section class="band" id="left"><div class="wrap">
+<h2>Still to do</h2>
+<table class="stack">
+<thead><tr><th>What</th><th>Who</th><th>Needs</th></tr></thead>
+<tbody>
+<tr><td>The reading at the front look, against the reference, giving dx, dy and turn in base_link</td><td>Arm side</td><td></td></tr>
+<tr><td>The correction in the link: our reply carries the move to make; the loop and its limit of tries; the stop rule in millimetres at the cleaning contact points</td><td>Arm side, with you</td><td>Answers 1 to 6 and 11</td></tr>
+<tr><td>The reference frame taken together with "Record op point"</td><td>Both</td><td>Answer 9</td></tr>
+<tr><td>The rule for the UGV moving while the arm holds the look</td><td>Both</td><td>Answers 7 and 8</td></tr>
+<tr><td>Camera mount calibration (it shifts absolute values, not the change against the reference)</td><td>Arm side</td><td></td></tr>
+<tr><td>Lab tests: one frame at the new look; known UGV offsets, measured with the sticks, against the camera; the UGV's small moves measured by the camera</td><td>Both</td><td>The items above</td></tr>
+<tr><td>Network, and the items open since November</td><td>UGV side</td><td>Answers 10 and 12 to 14</td></tr>
+</tbody></table>
+<div class="note"><p><b>About the tolerance.</b> Today's gate is ±10 mm in x and y and ±1° in turn. Cleaning needs about ±5 mm at the contact points, and a 1° turn alone moves them 9 to 17 mm. So the loop will need a tighter target than today's gate. We will propose numbers once we have your answers 1 to 3: the loop cannot end closer than the UGV's smallest reliable move.</p>
+<p><b>Camera range.</b> The new look measures stops within ±20 mm and ±2° of the reference. Proposed: further than that, the UGV re-approaches as it does today.</p></div>
+</div></section>
+
+<section class="band" id="answers"><div class="wrap form">
+<h2>Your answers</h2>
+<p class="lead" style="margin:0 0 12px">Type an answer and press Save. Each answer is kept with your name and the time, and everyone who can open this page sees it. Say "measured" or "expected" where it matters.</p>
+<div class="prog"><span id="count">0 of 15 answered</span><div class="bar"><i id="fill"></i></div></div>
+<div class="msg" id="msg" role="status"></div>
+<form id="qs" novalidate></form>
+<div class="row" style="margin-top:20px"><button type="button" class="ghost" id="copy">Copy all answers</button><span class="st" id="copied"></span></div>
+<textarea id="copybox" readonly style="display:none;margin-top:10px" rows="8" aria-label="All answers as text"></textarea>
+<p class="foot">Answers save only for people the page is shared with as Contributor or above. If yours do not save, use Copy all answers and send the text.</p>
+</div></section>
+
+<script>
+{
+const Q=[
+{id:"move_xy",t:"num",u:"mm",q:"Smallest correction the UGV makes reliably in x and y",h:"The loop cannot end closer than this. In November the arrival settled to about 8 mm."},
+{id:"move_yaw",t:"num",u:"deg",q:"Smallest correction it makes reliably in turn",h:"A 1° turn about base_link moves the commode's front tip 8 mm and its back 17.5 mm."},
+{id:"move_error",t:"text",q:"Error of a small correction",h:"For example: commanded 5 mm, how far it actually moves; commanded 0.5°, how far it turns."},
+{id:"relative",t:"choice",o:["Yes","Partly","No"],q:"Can the UGV make a correction as a move from where it stands (dx, dy, turn in base_link), without driving to its map target again?",h:"Driving to the map target again brings back the error in choosing where to stand."},
+{id:"time",t:"num",u:"s",q:"Time for one correction: move and settle",h:""},
+{id:"tries",t:"num",u:"tries",q:"Corrections per arrival before giving up",h:"Proposed: 3, then CALL_OPERATOR, as the link does today for OFFSET_OUT_OF_TOLERANCE."},
+{id:"arm_out",t:"choice",o:["Yes","Yes, with limits","No"],q:"May the UGV make these small moves while the arm holds the front look?",h:"The arm is then at least 238 mm clear of the commode. If not, the arm goes back to its travel pose before each move: two more arm moves per correction."},
+{id:"parked",t:"text",q:"How will the UGV say it is parked and still, so the camera reads only then?",h:"For example a field in the arrival message, or a status the arm side can poll."},
+{id:"reference",t:"choice",o:["Yes","Not yet","No"],q:"Can “Record op point” also ask the arm side to take its reference frame at the same moment?",h:"The camera's correction is the change from that reference, which cancels the camera mount's own error."},
+{id:"yaw_acc",t:"num",u:"deg",q:"Your lidar's turn accuracy against the commode",h:"Open since November; about 3° was said then."},
+{id:"signs",t:"choice",o:["Confirmed","Different, see notes"],q:"Signs: your offset is the UGV's pose against its target in base_link (x forward, y left, turn anticlockwise seen from above). Our correction will be the move the UGV makes, in the same frame.",h:""},
+{id:"network",t:"text",q:"Network: the computer running the UGV client, its address, the port, and how the token is passed",h:"Open since November."},
+{id:"aborted",t:"text",q:"After ABORTED with safe_to_move true, what does the UGV do?",h:"Proposed in November: wait for a person until the link is trusted."},
+{id:"fixtures",t:"text",q:"The site's fixtures: cubicle names exactly as you will send them",h:""},
+{id:"other",t:"text",q:"Anything else we should know or change",h:""}];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const saved={},dirty=new Set(),busy=new Set();let db=null,user=null,names={};
+const KEY="ugvfb.draft.";
+const store={get(k){try{return localStorage.getItem(KEY+k)}catch(e){return null}},set(k,v){try{v?localStorage.setItem(KEY+k,v):localStorage.removeItem(KEY+k)}catch(e){}}};
+function field(q){
+  if(q.t==="num")return `<div class="row"><input type="number" step="any" inputmode="decimal" id="v_${q.id}" aria-labelledby="l_${q.id}"><span class="unit">${esc(q.u)}</span></div><textarea id="n_${q.id}" rows="2" placeholder="Notes (optional)" aria-label="Notes"></textarea>`;
+  if(q.t==="choice")return `<div class="seg" role="radiogroup" aria-labelledby="l_${q.id}">${q.o.map((o,i)=>`<label><input type="radio" name="v_${q.id}" value="${esc(o)}">${esc(o)}</label>`).join("")}</div><textarea id="n_${q.id}" rows="2" placeholder="Notes (optional)" aria-label="Notes" style="margin-top:10px"></textarea>`;
+  return `<textarea id="v_${q.id}" rows="3" aria-labelledby="l_${q.id}"></textarea>`;
+}
+$("qs").innerHTML=Q.map((q,i)=>`<div class="q" id="q_${q.id}"><label class="t" id="l_${q.id}"><span class="n">${i+1}</span>${esc(q.q)}</label>${q.h?`<p class="h">${esc(q.h)}</p>`:`<div style="height:10px"></div>`}${field(q)}<div class="row"><button type="button" data-save="${q.id}">Save</button><span class="st" id="s_${q.id}">Not answered yet</span></div></div>`).join("");
+function read(q){
+  const v=q.t==="choice"?(document.querySelector(`input[name="v_${q.id}"]:checked`)?.value||""):($("v_"+q.id).value||"").trim();
+  const n=q.t==="text"?"":($("n_"+q.id).value||"").trim();return {value:v,note:n};
+}
+function put(q,a){
+  if(q.t==="choice"){for(const r of document.querySelectorAll(`input[name="v_${q.id}"]`))r.checked=(r.value===a.value)}
+  else $("v_"+q.id).value=a.value||"";
+  if(q.t!=="text")$("n_"+q.id).value=a.note||"";
+}
+function stamp(ms){const d=new Date(ms);return d.toLocaleDateString(undefined,{day:"numeric",month:"short"})+" "+d.toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"})}
+function status(q){
+  const el=$("s_"+q.id),a=saved[q.id];el.className="st";
+  if(busy.has(q.id)){el.textContent="Saving…";return}
+  if(dirty.has(q.id)){el.textContent=a?"Changed, not saved yet":"Not saved yet";return}
+  if(a&&(a.value||a.note)){el.className="st saved";el.textContent=`Saved by ${names[a.by]||"someone"}, ${stamp(a.at)}`;return}
+  el.textContent="Not answered yet";
+}
+function count(){const n=Q.filter(q=>{const a=saved[q.id];return a&&(a.value||a.note)}).length;$("count").textContent=`${n} of ${Q.length} answered`;$("fill").style.width=(100*n/Q.length)+"%"}
+function msg(t){const m=$("msg");m.textContent=t;m.classList.toggle("show",!!t)}
+function draft(q){const a=read(q);store.set(q.id,JSON.stringify(a));const s=saved[q.id]||{value:"",note:""};if(a.value!==(s.value||"")||a.note!==(s.note||""))dirty.add(q.id);else dirty.delete(q.id);status(q)}
+for(const q of Q){
+  const d=store.get(q.id);if(d){try{put(q,JSON.parse(d));dirty.add(q.id)}catch(e){}}
+  $("q_"+q.id).addEventListener("input",()=>draft(q));$("q_"+q.id).addEventListener("change",()=>draft(q));status(q);
+}
+$("qs").addEventListener("submit",e=>e.preventDefault());
+$("qs").addEventListener("click",async e=>{
+  const id=e.target?.dataset?.save;if(!id)return;const q=Q.find(x=>x.id===id);
+  if(!db){msg("Answers cannot be saved in this view. Use Copy all answers and send the text.");return}
+  const a=read(q);busy.add(id);e.target.disabled=true;status(q);
+  try{
+    const by=user?await user.id():"";
+    await db.doc("answers/"+id).set({q:id,value:a.value,note:a.note,by,at:Date.now()});
+    saved[id]={q:id,value:a.value,note:a.note,by,at:Date.now()};dirty.delete(id);store.set(id,"");await resolve();
+  }catch(err){$("s_"+id).className="st err";busy.delete(id);e.target.disabled=false;$("s_"+id).textContent="Not saved: "+(err?.message||"refused");return}
+  busy.delete(id);e.target.disabled=false;status(q);count();
+});
+async function resolve(){
+  const ids=[...new Set(Object.values(saved).map(a=>a.by).filter(Boolean))];if(!user||!ids.length)return;
+  try{const ps=await user.profiles(ids);for(const i of ids)names[i]=ps?.[i]?.name||"someone"}catch(e){}
+}
+$("copy").addEventListener("click",async()=>{
+  const txt="UGV stop correction by the arm camera: answers\n\n"+Q.map((q,i)=>{const a=dirty.has(q.id)||!saved[q.id]?read(q):saved[q.id];return `${i+1}. ${q.q}\n   ${a.value||"(no answer)"}${q.t==="num"&&a.value?" "+q.u:""}${a.note?"\n   Notes: "+a.note:""}`}).join("\n\n");
+  try{await navigator.clipboard.writeText(txt);$("copied").textContent="Copied."}
+  catch(e){const b=$("copybox");b.style.display="block";b.value=txt;b.focus();b.select();$("copied").textContent="Select the text below and copy it."}
+});
+count();
+(async()=>{
+  const use=window.claude?.use;if(!use){msg("Answers cannot be saved in this view. Use Copy all answers and send the text.");return}
+  try{db=await use("db")}catch(e){db=null}
+  try{user=await use("user")}catch(e){user=null}
+  if(!db){msg("Answers cannot be saved in this view (signed out, or no access). Use Copy all answers and send the text.");return}
+  try{if(user&&(await user.can("data.write"))===false)msg("You can read the answers but not save them: ask for Contributor access, or use Copy all answers.")}catch(e){}
+  const t=setTimeout(()=>msg("Saved answers are slow to load. You can keep typing; nothing is lost."),10000);
+  db.collection("answers").onSnapshot(async snap=>{
+    clearTimeout(t);if(!$("msg").textContent.startsWith("You can read"))msg("");
+    for(const d of snap.docs){const a=d.data();const id=a.q||d.id;if(Q.some(q=>q.id===id))saved[id]={...a}}
+    await resolve();
+    for(const q of Q){if(!dirty.has(q.id)&&!busy.has(q.id)&&saved[q.id])put(q,saved[q.id]);status(q)}
+    count();
+  },err=>{clearTimeout(t);msg("Saved answers could not be loaded: "+(err?.message||"refused")+". Use Copy all answers.")});
+})();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+files 21
+|f-z| max   19.0  |f-z| range   17.1  |zero| range  114.8  20261023_150834_LEFT_arm_back_along_execute_path__re_lift_re
+|f-z| max   16.0  |f-z| range    2.2  |zero| range    2.3  20261023_145805_RIGHT_arm_move_to_inspect.frames.jsonl
+|f-z| max   15.9  |f-z| range    1.8  |zero| range    1.8  20261023_143856_RIGHT_arm_move_to_inspect.frames.jsonl
+|f-z| max   15.9  |f-z| range    1.9  |zero| range    2.0  20261023_150814_RIGHT_arm_move_to_inspect.frames.jsonl
+|f-z| max   15.8  |f-z| range    1.8  |zero| range    1.9  20261023_150129_RIGHT_arm_move_to_inspect.frames.jsonl
+|f-z| max    8.1  |f-z| range    6.9  |zero| range   89.6  20261023_150203_LEFT_arm_execute_path__re_lift_1__pre_planne

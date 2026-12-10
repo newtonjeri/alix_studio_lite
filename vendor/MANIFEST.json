@@ -877,6 +877,13 @@
       "bytes": 15177
     },
     {
+      "dest": "vendor/alix/Resource/reports/2026-12-09_stain_corners/golden_node_stains.json",
+      "source": "/home/newtonjeri/alix_ws/src/alix/Resource/reports/2026-12-09_stain_corners/golden_node_stains.json",
+      "origin": "alix",
+      "sha256": "be2eb7c279cdd78012c108beb6f5bc2e978ac17b51dad6c4fd9eb5320a1c1053",
+      "bytes": 24609
+    },
+    {
       "dest": "vendor/alix/Resource/tracks/taught/EXECUTION_MODEL.json",
       "source": "/home/newtonjeri/alix_ws/src/alix/Resource/tracks/taught/EXECUTION_MODEL.json",
       "origin": "alix",
@@ -1031,6 +1038,13 @@
       "bytes": 12383
     },
     {
+      "dest": "vendor/alix/core/python/alix_perception_core/models/commode_stain_synthetic_real_v10.pt",
+      "source": "/home/newtonjeri/alix_ws/src/alix/core/python/alix_perception_core/models/commode_stain_synthetic_real_v10.pt",
+      "origin": "alix",
+      "sha256": "0ad4109d2dcff2006c440ae656f7ad92d7d940042447d67fe918688ef8832eeb",
+      "bytes": 6766452
+    },
+    {
       "dest": "vendor/alix/core/python/alix_perception_core/models/commode_status_synthetic_real_v10.pt",
       "source": "/home/newtonjeri/alix_ws/src/alix/core/python/alix_perception_core/models/commode_status_synthetic_real_v10.pt",
       "origin": "alix",
@@ -1048,8 +1062,8 @@
       "dest": "vendor/alix/core/python/alix_perception_core/src/alix_perception_core/analysis.py",
       "source": "/home/newtonjeri/alix_ws/src/alix/core/python/alix_perception_core/src/alix_perception_core/analysis.py",
       "origin": "alix",
-      "sha256": "adee91d5f43d38fd3f40d20f8574260ae12538d75da83ea84b54a54cf16d57df",
-      "bytes": 30027
+      "sha256": "31263d982da1f85008cde8c851df431bfa4d073f3f759476531e55a4dc70c15d",
+      "bytes": 30124
     },
     {
       "dest": "vendor/alix/core/python/alix_perception_core/src/alix_perception_core/annotate.py",
@@ -1083,8 +1097,8 @@
       "dest": "vendor/alix/core/python/alix_perception_core/src/alix_perception_core/backends/local.py",
       "source": "/home/newtonjeri/alix_ws/src/alix/core/python/alix_perception_core/src/alix_perception_core/backends/local.py",
       "origin": "alix",
-      "sha256": "a47a11635b09ef6d0021eeaa88bd962d9a83ce0d4682dba0b7d3a689759d55a9",
-      "bytes": 27072
+      "sha256": "ad72f5ba0d9ff059177311c6af52157f9c812061a9b586081500d35b1486a6b6",
+      "bytes": 28288
     },
     {
       "dest": "vendor/alix/core/python/alix_perception_core/src/alix_perception_core/camera.py",
@@ -1181,8 +1195,8 @@
       "dest": "vendor/alix/core/python/alix_perception_core/src/alix_perception_core/geometry.py",
       "source": "/home/newtonjeri/alix_ws/src/alix/core/python/alix_perception_core/src/alix_perception_core/geometry.py",
       "origin": "alix",
-      "sha256": "f4b8463e531a37a8acc4b4f3371d761c20cccb8037c4ae30d2f1b374ff5a82c5",
-      "bytes": 9296
+      "sha256": "9b23c03b23f0e6f6a5b5041b20806ae9b961475dab900754c60fc4ddcf207368",
+      "bytes": 21681
     },
     {
       "dest": "vendor/alix/core/python/alix_perception_core/src/alix_perception_core/hand_eye.py",
@@ -1202,8 +1216,8 @@
       "dest": "vendor/alix/core/python/alix_perception_core/src/alix_perception_core/paths.py",
       "source": "/home/newtonjeri/alix_ws/src/alix/core/python/alix_perception_core/src/alix_perception_core/paths.py",
       "origin": "alix",
-      "sha256": "b170e07a3f9e855a0bab8d519e12b891626a24165b0195e495f49f7531df64b2",
-      "bytes": 3330
+      "sha256": "22287ec7b47a337b2a6a4bc08aa5b5274e0dcf787d0c95affbb30fa2d5e0d302",
+      "bytes": 4642
     },
     {
       "dest": "vendor/alix/core/python/alix_perception_core/src/alix_perception_core/prompts.py",
@@ -1232,6 +1246,20 @@
       "origin": "alix",
       "sha256": "8503415ced96c714d39cbc62112d36e68c5964ad845b9782754ec3f029417558",
       "bytes": 11129
+    },
+    {
+      "dest": "vendor/alix/core/python/alix_perception_core/src/alix_perception_core/schemas/STAIN_DETECTIONS.md",
+      "source": "/home/newtonjeri/alix_ws/src/alix/core/python/alix_perception_core/src/alix_perception_core/schemas/STAIN_DETECTIONS.md",
+      "origin": "alix",
+      "sha256": "9d716fd22be75f2523247fe7fab4f9ecefb71434841bd6f23df9ac2681b32312",
+      "bytes": 6195
+    },
+    {
+      "dest": "vendor/alix/core/python/alix_perception_core/src/alix_perception_core/schemas/stain_detections.schema.json",
+      "source": "/home/newtonjeri/alix_ws/src/alix/core/python/alix_perception_core/src/alix_perception_core/schemas/stain_detections.schema.json",
+      "origin": "alix",
+      "sha256": "6ef37c0aa565aef8e4a89b7fef5b948d451f89dfa1183c459f8d20dc26b02cb6",
+      "bytes": 9141
     },
     {
       "dest": "vendor/alix/core/python/alix_perception_core/src/alix_perception_core/sdg/__init__.py",
@@ -1290,11 +1318,18 @@
       "bytes": 25284
     },
     {
+      "dest": "vendor/alix/core/python/alix_perception_core/src/alix_perception_core/stain_detections.py",
+      "source": "/home/newtonjeri/alix_ws/src/alix/core/python/alix_perception_core/src/alix_perception_core/stain_detections.py",
+      "origin": "alix",
+      "sha256": "d5e26cb670426b910df27b9541e26def38b79616b54e385b84fb67108ce3343e",
+      "bytes": 13184
+    },
+    {
       "dest": "vendor/alix/core/python/alix_perception_core/src/alix_perception_core/types.py",
       "source": "/home/newtonjeri/alix_ws/src/alix/core/python/alix_perception_core/src/alix_perception_core/types.py",
       "origin": "alix",
-      "sha256": "ae18a0b44b6dd6bb6fc1b3f080dfe49317569234964c52eaceae34326b218d5a",
-      "bytes": 12804
+      "sha256": "182e1e18b0444cb9edd6123367793680ce049441be724b87a48b5f055926e827",
+      "bytes": 15305
     },
     {
       "dest": "vendor/alix/core/python/alix_perception_core/test/data/contours/20261105_005754_226_gap_check_seat_open_seat_lifted.json",
@@ -1848,6 +1883,90 @@
       "origin": "alix",
       "sha256": "56ecb80ee030b55d2819ce0f1967f96401635da36487d8f304c731b1eb7b1427",
       "bytes": 117868
+    },
+    {
+      "dest": "vendor/alix/core/python/alix_perception_core/test/data/stains/render_000000.jpg",
+      "source": "/home/newtonjeri/alix_ws/src/alix/core/python/alix_perception_core/test/data/stains/render_000000.jpg",
+      "origin": "alix",
+      "sha256": "776dc795309ee5eceaabcd47fb0ceb689ad4a487850ce831d90e6945428d7551",
+      "bytes": 97368
+    },
+    {
+      "dest": "vendor/alix/core/python/alix_perception_core/test/data/stains/render_000000.json",
+      "source": "/home/newtonjeri/alix_ws/src/alix/core/python/alix_perception_core/test/data/stains/render_000000.json",
+      "origin": "alix",
+      "sha256": "22463a67fe40f6a1768fe13a57e9da1aa5c61d5ae53c2cf6a8f50f52138bfa61",
+      "bytes": 2308
+    },
+    {
+      "dest": "vendor/alix/core/python/alix_perception_core/test/data/stains/render_000000_depth.png",
+      "source": "/home/newtonjeri/alix_ws/src/alix/core/python/alix_perception_core/test/data/stains/render_000000_depth.png",
+      "origin": "alix",
+      "sha256": "8e66b89ed1ccceb519939253f6693def1b772b580536b3f3118e92a521fd691f",
+      "bytes": 850022
+    },
+    {
+      "dest": "vendor/alix/core/python/alix_perception_core/test/data/stains/render_000060.jpg",
+      "source": "/home/newtonjeri/alix_ws/src/alix/core/python/alix_perception_core/test/data/stains/render_000060.jpg",
+      "origin": "alix",
+      "sha256": "67f0dcc19380c7c36065c51d5744e0930c0780fedba05861e32e6bede21d8f50",
+      "bytes": 116484
+    },
+    {
+      "dest": "vendor/alix/core/python/alix_perception_core/test/data/stains/render_000060.json",
+      "source": "/home/newtonjeri/alix_ws/src/alix/core/python/alix_perception_core/test/data/stains/render_000060.json",
+      "origin": "alix",
+      "sha256": "5f75754cd32099344c6fc2d7316f31e5fad362c72d51117514ae7ef00e60c05e",
+      "bytes": 4228
+    },
+    {
+      "dest": "vendor/alix/core/python/alix_perception_core/test/data/stains/render_000060_depth.png",
+      "source": "/home/newtonjeri/alix_ws/src/alix/core/python/alix_perception_core/test/data/stains/render_000060_depth.png",
+      "origin": "alix",
+      "sha256": "ddffd62a6626f8a3cf05e9638c409080398b6d3110504af5aed734c204dcef37",
+      "bytes": 787961
+    },
+    {
+      "dest": "vendor/alix/core/python/alix_perception_core/test/data/stains/render_000140.jpg",
+      "source": "/home/newtonjeri/alix_ws/src/alix/core/python/alix_perception_core/test/data/stains/render_000140.jpg",
+      "origin": "alix",
+      "sha256": "eef47b81d7e88666d0feec3adbd4c0c61ce997ace8d9588bd2350ffd421debe6",
+      "bytes": 129053
+    },
+    {
+      "dest": "vendor/alix/core/python/alix_perception_core/test/data/stains/render_000140.json",
+      "source": "/home/newtonjeri/alix_ws/src/alix/core/python/alix_perception_core/test/data/stains/render_000140.json",
+      "origin": "alix",
+      "sha256": "283adc410bd1f5f773e304c9c91cd37e2dbc78f5bb082a08ac4070a2e372b3b6",
+      "bytes": 2633
+    },
+    {
+      "dest": "vendor/alix/core/python/alix_perception_core/test/data/stains/render_000140_depth.png",
+      "source": "/home/newtonjeri/alix_ws/src/alix/core/python/alix_perception_core/test/data/stains/render_000140_depth.png",
+      "origin": "alix",
+      "sha256": "125500b2e0ebdc6baa151a360bc50e7307d9693f2f5bcb7b5ebfd8b2d7d5c85b",
+      "bytes": 942770
+    },
+    {
+      "dest": "vendor/alix/core/python/alix_perception_core/test/data/stains/render_000200.jpg",
+      "source": "/home/newtonjeri/alix_ws/src/alix/core/python/alix_perception_core/test/data/stains/render_000200.jpg",
+      "origin": "alix",
+      "sha256": "eb7fed4d382b09e3ec6a93be0469fce8808c8b7beccf1218475090078da674ce",
+      "bytes": 103857
+    },
+    {
+      "dest": "vendor/alix/core/python/alix_perception_core/test/data/stains/render_000200.json",
+      "source": "/home/newtonjeri/alix_ws/src/alix/core/python/alix_perception_core/test/data/stains/render_000200.json",
+      "origin": "alix",
+      "sha256": "58a5f981ee835ff0b866b8dd3f02d53f346e652f8015cd4b38ca773eb9c3efee",
+      "bytes": 2183
+    },
+    {
+      "dest": "vendor/alix/core/python/alix_perception_core/test/data/stains/render_000200_depth.png",
+      "source": "/home/newtonjeri/alix_ws/src/alix/core/python/alix_perception_core/test/data/stains/render_000200_depth.png",
+      "origin": "alix",
+      "sha256": "61c7d10407b3becf4fb8eeb1426682511b4396bdf4a9af11ac41f8918c351fe0",
+      "bytes": 717990
     },
     {
       "dest": "vendor/alix/core/python/alix_taskgen/src/alix_taskgen/__init__.py",
@@ -4960,6 +5079,132 @@
       "bytes": 4358
     },
     {
+      "dest": "vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/bottomlid_left_cleaning_points.yaml",
+      "source": "/home/newtonjeri/alix_ws/src/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/bottomlid_left_cleaning_points.yaml",
+      "origin": "alix",
+      "sha256": "62f744a6446744fc78c08a07f52988977b24126101b7f58052638f8ae4a8b5cb",
+      "bytes": 50421
+    },
+    {
+      "dest": "vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/bottomlid_right_cleaning_points.yaml",
+      "source": "/home/newtonjeri/alix_ws/src/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/bottomlid_right_cleaning_points.yaml",
+      "origin": "alix",
+      "sha256": "6b4a0f38d8f7377dc8f90b45a7736965c810c0cc1554e1359575d01fb24828ce",
+      "bytes": 37463
+    },
+    {
+      "dest": "vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/bowl_inside_back_left_cleaning_points.yaml",
+      "source": "/home/newtonjeri/alix_ws/src/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/bowl_inside_back_left_cleaning_points.yaml",
+      "origin": "alix",
+      "sha256": "8e3f9ea55347106267006c0c21cd01bbb68c37755f88578d6aefc89d14a84302",
+      "bytes": 49671
+    },
+    {
+      "dest": "vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/bowl_inside_front_back_left_cleaning_points.yaml",
+      "source": "/home/newtonjeri/alix_ws/src/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/bowl_inside_front_back_left_cleaning_points.yaml",
+      "origin": "alix",
+      "sha256": "f760308fa565a4b1767217f4141183c0c555de88fd2928bdc0312cd783a54e48",
+      "bytes": 31350
+    },
+    {
+      "dest": "vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/bowl_inside_front_right_cleaning_points.yaml",
+      "source": "/home/newtonjeri/alix_ws/src/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/bowl_inside_front_right_cleaning_points.yaml",
+      "origin": "alix",
+      "sha256": "09431890e7b086a75eb920c9a7e190c51aef4a7619609f5e7fc4094a6cf78e61",
+      "bytes": 52273
+    },
+    {
+      "dest": "vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/bowl_inside_rim_left_cleaning_points.yaml",
+      "source": "/home/newtonjeri/alix_ws/src/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/bowl_inside_rim_left_cleaning_points.yaml",
+      "origin": "alix",
+      "sha256": "d875682c842e4db19dd2d472a6de0de9f41278282e6078f969d0c3bde6db7d2a",
+      "bytes": 30255
+    },
+    {
+      "dest": "vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/bowl_inside_rim_right_cleaning_points.yaml",
+      "source": "/home/newtonjeri/alix_ws/src/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/bowl_inside_rim_right_cleaning_points.yaml",
+      "origin": "alix",
+      "sha256": "c57361e6802c3b5bd62843afe30438609e24741e6976e5817ba13bdd963a2a1b",
+      "bytes": 34845
+    },
+    {
+      "dest": "vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/bowl_inside_ring_left_cleaning_points.yaml",
+      "source": "/home/newtonjeri/alix_ws/src/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/bowl_inside_ring_left_cleaning_points.yaml",
+      "origin": "alix",
+      "sha256": "a59ed7f836806eb1bd0b4ffe991777676fdfb6f564f1ddb67cbf263089940942",
+      "bytes": 39186
+    },
+    {
+      "dest": "vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/bowl_inside_ring_right_cleaning_points.yaml",
+      "source": "/home/newtonjeri/alix_ws/src/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/bowl_inside_ring_right_cleaning_points.yaml",
+      "origin": "alix",
+      "sha256": "6895f35c4792cd72de415910fa8fe0ead63c271fcda580d4aefa4f30a8c2d939",
+      "bytes": 46894
+    },
+    {
+      "dest": "vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/front_left_cleaning_points.yaml",
+      "source": "/home/newtonjeri/alix_ws/src/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/front_left_cleaning_points.yaml",
+      "origin": "alix",
+      "sha256": "6c63623871f78b08f5d7f4581dbc9ac28bbb3731310d0685e69a6922fbec7684",
+      "bytes": 52964
+    },
+    {
+      "dest": "vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/front_right_cleaning_points.yaml",
+      "source": "/home/newtonjeri/alix_ws/src/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/front_right_cleaning_points.yaml",
+      "origin": "alix",
+      "sha256": "502a7289a4df3aeaedb5434caa79f72b485859670ee0d097233228fd0f60b11c",
+      "bytes": 43177
+    },
+    {
+      "dest": "vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/hinge_area_left_cleaning_points.yaml",
+      "source": "/home/newtonjeri/alix_ws/src/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/hinge_area_left_cleaning_points.yaml",
+      "origin": "alix",
+      "sha256": "5ee8521947b5e7cda3dbbb761b294a683208febb33e676aa3a852d771fb3d10f",
+      "bytes": 47110
+    },
+    {
+      "dest": "vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/hinge_area_right_cleaning_points.yaml",
+      "source": "/home/newtonjeri/alix_ws/src/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/hinge_area_right_cleaning_points.yaml",
+      "origin": "alix",
+      "sha256": "c3c5872e56fc86a74c61792877e02e52fc0165844d37b348293827c65987ae1b",
+      "bytes": 70108
+    },
+    {
+      "dest": "vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/lid_seat_front_right_cleaning_points.yaml",
+      "source": "/home/newtonjeri/alix_ws/src/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/lid_seat_front_right_cleaning_points.yaml",
+      "origin": "alix",
+      "sha256": "9c7d8738ba4ca5e1459db3d0eeb2dd9d445849590631912182daad0932bbc987",
+      "bytes": 32014
+    },
+    {
+      "dest": "vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/lid_seat_hinge_area_left_cleaning_points.yaml",
+      "source": "/home/newtonjeri/alix_ws/src/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/lid_seat_hinge_area_left_cleaning_points.yaml",
+      "origin": "alix",
+      "sha256": "dd2a7945c6b6a07bee4de1edee2545191fdf7de5120feb00bb3e6092fd7a2076",
+      "bytes": 32614
+    },
+    {
+      "dest": "vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/lid_seat_hinge_area_right_cleaning_points.yaml",
+      "source": "/home/newtonjeri/alix_ws/src/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/lid_seat_hinge_area_right_cleaning_points.yaml",
+      "origin": "alix",
+      "sha256": "e3b6b79264ca4d052d59354808db478840412a0be393260945b4b03f2212c30f",
+      "bytes": 29173
+    },
+    {
+      "dest": "vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/lid_side_left_cleaning_points.yaml",
+      "source": "/home/newtonjeri/alix_ws/src/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/lid_side_left_cleaning_points.yaml",
+      "origin": "alix",
+      "sha256": "6c3d9239f6106c7eaf8a48fc1cbc1cf1f93d160d335bfaae19a2ca1fda7a4be5",
+      "bytes": 30342
+    },
+    {
+      "dest": "vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/lid_side_right_cleaning_points.yaml",
+      "source": "/home/newtonjeri/alix_ws/src/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/lid_side_right_cleaning_points.yaml",
+      "origin": "alix",
+      "sha256": "a59832270c0ef29ec6dad9ac73509f3f663d02cf1bf4ec01c40c4db3033082ac",
+      "bytes": 35118
+    },
+    {
       "dest": "vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/models/body.stl",
       "source": "/home/newtonjeri/alix_ws/src/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/models/body.stl",
       "origin": "alix",
@@ -5028,6 +5273,90 @@
       "origin": "alix",
       "sha256": "9142df18ce56b59bbcc662fd3e902eb14520ef8b0b283c6b1541d624a5cf3a07",
       "bytes": 4704
+    },
+    {
+      "dest": "vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/seat_body_hinge_area_left_cleaning_points.yaml",
+      "source": "/home/newtonjeri/alix_ws/src/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/seat_body_hinge_area_left_cleaning_points.yaml",
+      "origin": "alix",
+      "sha256": "9a1025dd219707592db7e25ac574ae7523d9562de98ac456030c7ccdc6caaa0a",
+      "bytes": 46740
+    },
+    {
+      "dest": "vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/seat_body_hinge_area_right_cleaning_points.yaml",
+      "source": "/home/newtonjeri/alix_ws/src/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/seat_body_hinge_area_right_cleaning_points.yaml",
+      "origin": "alix",
+      "sha256": "ba20524152afa6e027e8c2c3c529e03e6f5722bbd74695745cbcf5610ea9e021",
+      "bytes": 46760
+    },
+    {
+      "dest": "vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/seat_ring_bottom_left_cleaning_points.yaml",
+      "source": "/home/newtonjeri/alix_ws/src/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/seat_ring_bottom_left_cleaning_points.yaml",
+      "origin": "alix",
+      "sha256": "f36d99bc86cdb63587271710ef678ced68a47a38d660e5f075549b6b962249ff",
+      "bytes": 51392
+    },
+    {
+      "dest": "vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/seat_ring_bottom_right_cleaning_points.yaml",
+      "source": "/home/newtonjeri/alix_ws/src/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/seat_ring_bottom_right_cleaning_points.yaml",
+      "origin": "alix",
+      "sha256": "1d9dcdc9d82af295a2d4769ab644c5519b44593cf894c268d605dcf7d526a8f9",
+      "bytes": 41555
+    },
+    {
+      "dest": "vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/seat_ring_left_cleaning_points.yaml",
+      "source": "/home/newtonjeri/alix_ws/src/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/seat_ring_left_cleaning_points.yaml",
+      "origin": "alix",
+      "sha256": "6ca33eab6751c70fff386f64cb20f79094588c42f3f3da567f933b4a1ee798aa",
+      "bytes": 44885
+    },
+    {
+      "dest": "vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/seat_ring_right_cleaning_points.yaml",
+      "source": "/home/newtonjeri/alix_ws/src/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/seat_ring_right_cleaning_points.yaml",
+      "origin": "alix",
+      "sha256": "5c04f160c7920ae1411617c44b0ba8a99f8948aeee68d3ca9f9282f2b0f5845f",
+      "bytes": 37607
+    },
+    {
+      "dest": "vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/side_left_cleaning_points.yaml",
+      "source": "/home/newtonjeri/alix_ws/src/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/side_left_cleaning_points.yaml",
+      "origin": "alix",
+      "sha256": "4e4f6b624b333a5d15b999ba25bd81e090a1b74ea688da8df0afe6c054def337",
+      "bytes": 46862
+    },
+    {
+      "dest": "vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/side_right_cleaning_points.yaml",
+      "source": "/home/newtonjeri/alix_ws/src/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/side_right_cleaning_points.yaml",
+      "origin": "alix",
+      "sha256": "a98e36eac10ba292e28a93c94fe0df1530ba721923be6541d0a551e3f2d84bb2",
+      "bytes": 23452
+    },
+    {
+      "dest": "vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/top_left_cleaning_points.yaml",
+      "source": "/home/newtonjeri/alix_ws/src/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/top_left_cleaning_points.yaml",
+      "origin": "alix",
+      "sha256": "d3308f331f136117309d387de4f2df5da45f6dd762fa01a884e06f29321f164f",
+      "bytes": 6592
+    },
+    {
+      "dest": "vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/top_right_cleaning_points.yaml",
+      "source": "/home/newtonjeri/alix_ws/src/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/top_right_cleaning_points.yaml",
+      "origin": "alix",
+      "sha256": "10223f9960fe70ace10fe43c22e45edaf468d2aaf1481b623f34bb1b9a1ded55",
+      "bytes": 60705
+    },
+    {
+      "dest": "vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/toplid_left_cleaning_points.yaml",
+      "source": "/home/newtonjeri/alix_ws/src/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/toplid_left_cleaning_points.yaml",
+      "origin": "alix",
+      "sha256": "db089b94364dfc584ea9facbbf5936dcb4a93d8eff087cbd98674cb1100f128f",
+      "bytes": 42509
+    },
+    {
+      "dest": "vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/toplid_right_cleaning_points.yaml",
+      "source": "/home/newtonjeri/alix_ws/src/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/toplid_right_cleaning_points.yaml",
+      "origin": "alix",
+      "sha256": "33558f780e1c3ff870e692d148e8165f1edba79d4f5986ab56be1ee69b073913",
+      "bytes": 30748
     },
     {
       "dest": "vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/fixtures.yaml",
@@ -5152,8 +5481,8 @@
       "dest": "vendor/alix/ros/perception/alix_perception/config/perception.yaml",
       "source": "/home/newtonjeri/alix_ws/src/alix/ros/perception/alix_perception/config/perception.yaml",
       "origin": "alix",
-      "sha256": "8e53a5f8971d0ade5328fe5c946c43cdc0ed53b65a54f0f37029b8cf60527470",
-      "bytes": 29484
+      "sha256": "794c25235d1754f982570c19b6c217ac08b57d17dae7aa42f69e926783ccf13b",
+      "bytes": 29656
     },
     {
       "dest": "vendor/alix/tools/ament_index_shim.py",

@@ -120,6 +120,13 @@ class Detection:
     #: One of `SEVERITIES`. See `SEVERITY_IS_CONFIDENCE_NOT_AREA`.
     severity: str = ""
 
+    #: The model's own box as four corners, ((x, y) x 4), when it is not
+    #: axis-aligned in this image: a box found in the de-rotated image and mapped
+    #: back (`geometry.unrotate_detection`). Order: the box's top-left, top-right,
+    #: bottom-right, bottom-left in the image the model ran on. None = the
+    #: corners of `bbox`, in that order. `bbox` stays the axis-aligned bound.
+    quad_px: tuple | None = None
+
     def __post_init__(self) -> None:
         if not self.severity:
             self.severity = (PERMANENT if self.kind == KIND_PERMANENT
@@ -134,6 +141,14 @@ class Detection:
     def size_px(self) -> tuple[float, float]:
         x0, y0, x1, y1 = self.bbox
         return abs(x1 - x0), abs(y1 - y0)
+
+    @property
+    def corners_px(self) -> tuple:
+        """The box's four corners, ((x, y) x 4), in `quad_px`'s order."""
+        if self.quad_px is not None:
+            return tuple((float(x), float(y)) for x, y in self.quad_px)
+        x0, y0, x1, y1 = (float(v) for v in self.bbox)
+        return ((x0, y0), (x1, y0), (x1, y1), (x0, y1))
 
 
 @dataclass
@@ -185,6 +200,33 @@ class ROI3D:
     #: status model's box), or "" (unrouted). The two disagree at every pose
     #: the bands were not authored for, and a consumer should know which it got.
     region_source: str = ""
+
+    #: THE BOX IN 3D (2026-12-09): its four corners in the target frame, metres,
+    #: in `corners_px` order (the model's box: top-left, top-right, bottom-right,
+    #: bottom-left in the image it ran on), each on the surface the stain lies on
+    #: (`geometry.lift_corners`). `width`/`height` above are unchanged (the
+    #: centre's range).
+    corners: tuple | None = None
+
+    #: How each corner was placed, in `corners` order: "measured" (its own
+    #: pixel's depth, which runs on from the box centre without a jump: the
+    #: stain's own surface), "surface" (past a jump or gap: where its ray meets
+    #: the plane fitted to the depth inside the box, `geometry.surface_in_box`),
+    #: "centre_depth" (neither: at the centre's measured range, square to the
+    #: camera, as `width`/`height` assume) or "fallback" (no measured range at
+    #: all: `fallback_depth_m`). A consumer that cannot tell a measured corner
+    #: from a guessed one will act on both.
+    corner_sources: tuple | None = None
+
+    #: The corners' pixels ((x, y) x 4) in the ORIGINAL image, `corners` order.
+    corners_px: tuple | None = None
+
+    #: The fitted surface: its unit normal in the target frame (pointing toward
+    #: the camera), the RMS distance of its depth points from it (m), and how
+    #: many depth points it was fitted to (0 = no surface; corners not "surface").
+    surface_normal: tuple | None = None
+    surface_rms_m: float | None = None
+    surface_points: int = 0
 
 
 @dataclass
@@ -266,6 +308,11 @@ class SceneAssessment:
     #: of `rois` because `rois` is what gets WIPED, and a pad passed over a
     #: tissue cleans nothing. The orchestrator clears these first.
     waste: list[ROI3D] = field(default_factory=list)
+
+    #: Escalate-class detections (and waste whose action is escalate), located:
+    #: `escalation_reason` names them, this says where (the stain detections
+    #: file lists them, 2026-12-09).
+    escalations: list[ROI3D] = field(default_factory=list)
 
     #: Set when an escalate-class detection forced `ESCALATE`, naming what did
     #: it. An escalation with no reason attached is not actionable by the person

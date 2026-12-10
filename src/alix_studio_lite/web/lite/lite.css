@@ -953,6 +953,17 @@ html[data-theme="dark"] .queue-status.lite-prerecorded { border-color: var(--lit
 .lite-mech-notice { margin-top: 12px; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
 #view-teach.lite-prerecorded #pipeline, #view-teach.lite-prerecorded .stage { display: none !important; }
 .lite-s2-camera-img { display: block; max-width: 100%; margin-top: 8px; border-radius: 8px; border: 1px solid var(--line); }
+.lite-stain-view { position: relative; display: inline-block; max-width: 100%; margin-top: 8px; }
+.lite-stain-view .lite-s2-camera-img { margin-top: 0; }
+.lite-stain-view svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.lite-stain-view polygon { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.lite-stain-view .lite-stain-clean { stroke: var(--lite-stain-clean); }
+.lite-stain-view .lite-stain-leave { stroke: var(--lite-stain-leave); }
+.lite-stain-view .lite-stain-clear { stroke: var(--lite-stain-clear); }
+.lite-stain-view .lite-stain-escalate { stroke: var(--lite-stain-escalate); }
+.lite-stain-view .lite-stain-rejected { stroke: var(--lite-stain-rejected); stroke-dasharray: 4 3; }
+.lite-stain-view text { font-size: 11px; font-weight: 600; fill: var(--lite-stain-clean); paint-order: stroke; stroke: var(--lite-stain-halo); stroke-width: 2px; }
+.lite-stain-list { margin: 6px 0 0; padding-left: 18px; font-size: 12px; }
 /* The teaching screen's arm cards: the previous and the next task beside the current picture (neighbours.js; the
    owner, 19 Oct). The current picture stays the page's own element, in the middle and larger; the side panels show
    that arm's step of the task before and after with its pole height and hand pose. The first task has an empty left,

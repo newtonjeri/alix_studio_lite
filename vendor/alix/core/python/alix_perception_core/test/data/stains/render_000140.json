@@ -1,0 +1,164 @@
+{
+ "source": "commode_c_soil_v6_inspect_real_look/rgb/000140.png (index 140), scaled to 1280 x 720, depth with D435-like noise and holes (seed 20261209)",
+ "pose": "inspection_pose_1",
+ "fixture_state": "lid_open",
+ "intrinsics": {
+  "fx": 924.277379745929,
+  "fy": 924.277379745929,
+  "cx": 640.0,
+  "cy": 360.0,
+  "width": 1280,
+  "height": 720
+ },
+ "camera_to_base": [
+  [
+   0.69963394,
+   0.184188215,
+   0.690353027,
+   0.48809
+  ],
+  [
+   -0.010712115,
+   -0.963389575,
+   0.267891412,
+   -0.04719
+  ],
+  [
+   0.71442134,
+   -0.194821095,
+   -0.672046995,
+   1.01359
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "ref_to_base": [
+  [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0,
+   0.62
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "ref_to_base_note": "a fixed stand-in: the renders carry no pole frame",
+ "model": {
+  "backend": "local",
+  "manifest": "models_synthetic_real_v10.yaml",
+  "stain_model": "stain",
+  "runtime": "ultralytics",
+  "weights": "commode_stain_synthetic_real_v10.pt",
+  "weights_sha256": "0ad4109d2dcff2006c440ae656f7ad92d7d940042447d67fe918688ef8832eeb",
+  "confidence_min": 0.35,
+  "min_stain_mm": 15.0
+ },
+ "status": {
+  "fixture_type": "commode",
+  "fixture_state": "lid_open",
+  "confidence": 0.9374700784683228,
+  "bbox": [
+   227.44070434570312,
+   240.9368896484375,
+   728.2594604492188,
+   1282.385498046875
+  ],
+  "state_is_default": false
+ },
+ "detections": [
+  {
+   "bbox": [
+    666.0188598632812,
+    951.6233520507812,
+    714.2612915039062,
+    997.3395385742188
+   ],
+   "confidence": 0.8215328454971313,
+   "label": "urine_fresh",
+   "region": "commode_side",
+   "kind": "stain",
+   "severity": "moderate",
+   "quad_px": null
+  }
+ ],
+ "placed_stains": [
+  {
+   "label": "limescale",
+   "component": "body",
+   "region": "hinge_area",
+   "bbox_px": null,
+   "position_stage": [
+    0.95823,
+    -0.04791,
+    0.44312
+   ],
+   "size_mm": 69.5,
+   "visible_px": 0
+  },
+  {
+   "label": "mould",
+   "component": "body",
+   "region": "hinge_area",
+   "bbox_px": null,
+   "position_stage": [
+    0.96984,
+    0.11528,
+    0.44506
+   ],
+   "size_mm": 12.8,
+   "visible_px": 0
+  },
+  {
+   "label": "urine_fresh",
+   "component": "seat",
+   "region": "seat_ring",
+   "bbox_px": [
+    426.0,
+    1000.0,
+    505.0,
+    1075.0
+   ],
+   "position_stage": [
+    0.78761,
+    -0.09198,
+    0.45031
+   ],
+   "size_mm": 29.5,
+   "visible_px": 3221
+  }
+ ],
+ "analysed_here": {
+  "kept": 1,
+  "permanent": 0,
+  "waste": 0,
+  "rejected": 0,
+  "sources": [
+   [
+    "measured",
+    "measured",
+    "measured",
+    "surface"
+   ]
+  ]
+ }
+}

@@ -20,8 +20,8 @@ class Controller:
     """Enough of the SDK for a reading, and one call that never answers on the first controller (``stuck``); anything
     else answers -1."""
 
-    def __init__(self, stuck: bool = False):
-        self.block, self.calls = threading.Event(), []
+    def __init__(self, stuck: bool = False, hang_from: int = 2):
+        self.block, self.calls, self.hang_from = threading.Event(), [], hang_from
         if not stuck:
             self.block.set()
 
@@ -43,9 +43,10 @@ class Controller:
     def rm_get_io_state(self, n):
         return 0, {"io_state": 1, "io_config": {"io_mode": 5}}
 
-    def rm_set_plan_speed(self, pct):                       # the call that never comes back
-        self.calls.append("rm_set_plan_speed")
-        self.block.wait()
+    def rm_set_plan_speed(self, pct):                       # the call that never comes back, from its ``hang_from``-th:
+        self.calls.append("rm_set_plan_speed")              # Connect's own (the slider's speed, UI 2.10) is the first
+        if self.calls.count("rm_set_plan_speed") >= self.hang_from:
+            self.block.wait()
         return 0
 
     def rm_delete_robot_arm(self):
@@ -58,9 +59,9 @@ class Controller:
 
 
 @contextmanager
-def lite(tmp_path, monkeypatch, watch_s):
+def lite(tmp_path, monkeypatch, watch_s, hang_from=2):
     """A robot linked to fake controllers (a new one per connection), its thresholds short; every blocked call is
-    released at the end so no thread outlives the test."""
+    released at the end so no thread outlives the test. ``hang_from`` 1: Connect's own set-speed is the one that hangs."""
     monkeypatch.setattr(robot_link, "CALL_SLOW_S", 0.1)
     monkeypatch.setattr(robot_link, "CALL_STUCK_S", 0.4)
     monkeypatch.setattr(robot_standin, "WATCH_PERIOD_S", watch_s)
@@ -73,7 +74,7 @@ def lite(tmp_path, monkeypatch, watch_s):
 
     def open_arm(side, ip=None, port=None, **kw):
         commands = len(conns) % per_link == per_link - 1          # the last of a link's connections is the commands'
-        c = Controller(stuck=commands and not made)               # the first link's commands' controller is the one that hangs
+        c = Controller(stuck=commands and not made, hang_from=hang_from)   # the first link's commands' controller hangs
         conns.append(c)
         if commands:
             made.append(c)
@@ -133,6 +134,27 @@ def test_a_call_that_never_comes_back_is_seen_given_up_and_the_arm_connected_aga
         made[0].block.set()                                      # the lost thread ends; the job's ending stays as given up
         time.sleep(0.3)
         assert job.state == "failed" and any("came back" in e["text"] for e in job.events)
+
+
+def test_connect_does_not_hang_on_its_own_set_speed_that_never_comes_back(tmp_path, monkeypatch):
+    """UI 2.10 sets the slider's speed on the controller as the arm connects. When that call never comes back, Connect
+    still returns (it waits SPEED_PUSH_WAIT_S for it), and the watch gives that connection up and connects the arm
+    again, as for any stuck call."""
+    monkeypatch.setattr(robot_standin, "SPEED_PUSH_WAIT_S", 0.5)
+    with lite(tmp_path, monkeypatch, watch_s=0.1, hang_from=1) as (r, jobs, log, made):
+        t0 = time.monotonic()
+        r.connect("right")
+        took = time.monotonic() - t0
+        assert made[0].calls == ["rm_set_plan_speed"] and not made[0].block.is_set()   # its call still hangs
+        assert took < 8.0, took
+        t_end = time.time() + 5
+        said = []
+        while time.time() < t_end and not any("connected again" in s for s in said):
+            time.sleep(0.05)
+            said = [a["text"] for a in log.alerts_view()]
+        assert any("has not answered rm_set_plan_speed for" in s for s in said), said
+        assert any("connected again" in s for s in said), said
+        assert len(made) == 2 and r.arms["right"].connected
 
 
 def test_stop_pressed_while_a_call_is_stuck_goes_through_the_readings_connection(tmp_path, monkeypatch):

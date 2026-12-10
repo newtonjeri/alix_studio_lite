@@ -265,7 +265,8 @@ function armPanel(side) {
         el('div', { class: 'field lite-grow' }, el('label', { for: `liteS2_${side}_pose`, text: "ALIX's inspection pose (the right arm carries the camera)" }),
           el('select', { id: `liteS2_${side}_pose` })),
         btn('MOVE RIGHT ARM', () => movePose(side), 'btn light'),
-        btn('CHECK THE CAMERA', () => cameraCheck(side), 'btn light')),
+        btn('CHECK THE CAMERA', () => cameraCheck(side), 'btn light'),
+        btn('FIND STAINS', () => cameraStains(side), 'btn light')),
       el('div', { id: `liteS2Camera_${side}`, class: 'lite-s2-camera' })),
     el('div', { class: 'lite-table-scroll lite-s2-table' }, el('table', { class: 'lite-table' },
       el('thead', {}, el('tr', {}, ['#', 'TYPE', 'TARGET', 'OPTIONS', 'POLE (MM)', 'HAND'].map(h => el('th', { text: h })))),
@@ -822,6 +823,51 @@ async function cameraCheck(side) {
     const gate = r.gate && r.gate !== 'depth_state_poses empty' ? ` Depth state gate: ${r.gate}.` : '';
     box.replaceChildren(el('div', { class: `lite-status ${r.ok ? 'ok' : 'warn'}`, text: said + where + gate }),
     r.picture ? el('img', { src: r.picture, alt: 'What the wrist camera sees', class: 'lite-s2-camera-img' }) : '');
+  } catch (err) { box.replaceChildren(); tell(err); }
+}
+
+// What the stain model finds in the wrist camera's view now, each box's four corners in base_link, as ALIX's perception
+// node's stain_detection finds them; the stain detections file another process reads is written (mechanism.camera_stains,
+// Resources/Logs/stains_latest.json the newest). Nothing moves.
+const STAIN_WORDS = { clean: 'to clean', leave: 'permanent mark, left', clear: 'waste to pick up', escalate: 'a person looks',
+  rejected: 'discarded' };
+function stainPicture(r) {
+  const NS = 'http://www.w3.org/2000/svg', [w, h] = r.picture_size || [0, 0];
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.setAttribute('preserveAspectRatio', 'none');
+  (r.detections || []).forEach((d) => {
+    const poly = document.createElementNS(NS, 'polygon');
+    poly.setAttribute('points', d.box.map(p => p.join(',')).join(' '));
+    poly.setAttribute('class', `lite-stain-${d.decision}`);
+    svg.appendChild(poly);
+    const label = document.createElementNS(NS, 'text');
+    label.setAttribute('x', String(Math.min(...d.box.map(p => p[0]))));
+    label.setAttribute('y', String(Math.max(10, Math.min(...d.box.map(p => p[1])) - 3)));
+    label.textContent = String(d.index + 1);
+    svg.appendChild(label);
+  });
+  return el('div', { class: 'lite-stain-view' },
+    el('img', { src: r.picture, alt: 'What the wrist camera sees, the stain boxes drawn', class: 'lite-s2-camera-img' }), svg);
+}
+
+async function cameraStains(side) {
+  const box = $(`liteS2Camera_${side}`);
+  box.replaceChildren(el('div', { class: 'mini-note', text: 'Asking the stain model...' }));
+  try {
+    const r = await post('/api/mechanism/camera/stains', {});
+    const found = r.detections || [];
+    const toClean = found.filter(d => d.decision === 'clean').length;
+    const said = r.ok
+      ? `The stain model found ${found.length} (${toClean} to clean). Corners in ${r.frame_id}, saved in ${r.file}.`
+      : `No stain file: ${r.message}`;
+    const rows = found.map(d => el('li', { text:
+      `${d.label.replace(/_/g, ' ')} ${Math.round(d.confidence * 100)} %, ${STAIN_WORDS[d.decision] || d.decision}`
+      + `${d.region ? ` on ${d.region.replace(/_/g, ' ')}` : ''}; corners (mm): `
+      + d.corners_mm.map((c, i) => `(${c.join(', ')}) ${d.corner_sources[i]}`).join('; ') }));
+    box.replaceChildren(el('div', { class: `lite-status ${r.ok ? 'ok' : 'warn'}`, text: said }),
+      rows.length ? el('ol', { class: 'lite-stain-list' }, ...rows) : '',
+      r.picture ? stainPicture(r) : '');
   } catch (err) { box.replaceChildren(); tell(err); }
 }
 

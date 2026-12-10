@@ -59,6 +59,9 @@ ALIX_TREES = [
     ("core/python/alix_perception_core/test/data/seat_rise", []),
     # the lab's frames of every lid state for the contour reading (depth_contours; tests/test_depth_contours.py, 6 Nov)
     ("core/python/alix_perception_core/test/data/contours", []),
+    # the stain test frames ALIX's node and Lite must write the same stain detections file from (9 Dec;
+    # tests/test_alix_stain_equivalence.py)
+    ("core/python/alix_perception_core/test/data/stains", []),
 ]
 ALIX_FILES = [
     # alix_taskgen: only the light modules Lite uses (no generator, no Studio server)
@@ -154,14 +157,15 @@ ALIX_FILES = [
     "ros/perception/alix_perception/config/perception.yaml",
     # ALIX's node on those frames (Resource/reports/2026-10-24_fixture_state/golden_node_frames.py)
     "Resource/reports/2026-10-24_fixture_state/golden_node_frames.json",
+    # ALIX's node answering stain_detection on the stain test frames (9 Dec; golden_node_stains.py)
+    "Resource/reports/2026-12-09_stain_corners/golden_node_stains.json",
     # a plan's pole and hand speeds as ALIX's robot executive sets them (server/device_speed.py, 24 Oct): the pole and
     # hand controllers' parameters, and the hardware constants tests/test_device_speed.py holds the port to
     "ros/mobility/alix_control/config/controllers_real.yaml",
     "ros/hw/alix_hw/include/alix_hw/conversions.hpp",
     "ros/hw/alix_hw/urdf/rm_side.ros2_control.xacro",
-    # the status model the robot's bringup uses (models_synthetic_real_v10.yaml; the stain model is for cleaning
-    # inspections, not the lid and seat), and the fixture's corrected region meshes its locator and depth state read
-    "core/python/alix_perception_core/models/commode_status_synthetic_real_v10.pt",
+    # the models: since 9 Dec the weights every model manifest named below lists (model_files), so a new stain model
+    # perception.yaml switches to comes along; and the fixture's corrected region meshes its locator and depth state read
     # the wrist camera's eye-in-hand calibration (RealMan's method, ALIX 2026-10-13): the offline solve of a session's
     # samples.yaml (ROS-free) and the board to print; Lite captures the session itself (server/hand_eye_cal.py, 4 Nov)
     "tools/perception/compute_hand_eye.py",
@@ -345,7 +349,7 @@ def main() -> None:
 
     for rel, excl in ALIX_TREES:
         c.tree(alix / rel, va / rel, "alix", excl)
-    for rel in ALIX_FILES:
+    for rel in ALIX_FILES + model_files(alix) + cleaning_task_files(alix):
         c.file(alix / rel, va / rel, "alix")
 
     # Robot meshes: exactly the files the URDF references, placed under their package in vendor/alix.
@@ -416,13 +420,57 @@ def main() -> None:
         print("MISSING:", *c.missing, sep="\n  ")
 
 
+DEFAULT_MODELS = "synthetic_real_v10"      #: = alix_perception_core.paths.DEFAULT_MODELS: what runs when nothing names any
+
+
+def model_files(alix: Path) -> list[str]:
+    """The weights Lite needs (9 Dec): those of the default manifest and of the one perception.yaml's models_manifest
+    names (a name: config/<name> or config/models_<name>.yaml, alix_perception_core.paths.manifest_path's rule), as
+    paths in ALIX. A new stain model switched on with ALIX's add_stain_model.py --use is then copied by
+    ``--only 'core/python/alix_perception_core/*'`` with nothing listed by hand."""
+    import yaml
+
+    config = alix / "core/python/alix_perception_core/src/alix_perception_core/config"
+    names = {DEFAULT_MODELS}
+    try:
+        params = yaml.safe_load((alix / "ros/perception/alix_perception/config/perception.yaml").read_text()) or {}
+        chosen = str(((params.get("perception_node") or {}).get("ros__parameters") or {}).get("models_manifest") or "")
+    except OSError:
+        chosen = ""
+    if chosen.strip() and "/" not in chosen:
+        names.add(chosen.strip())
+    out = []
+    for name in sorted(names):
+        manifest = next((p for p in ([config / "models.yaml"] if name == "shipped" else
+                                     [config / name, config / f"models_{name}.yaml"]) if p.is_file()), None)
+        if manifest is None:
+            continue
+        for spec in ((yaml.safe_load(manifest.read_text()) or {}).get("models") or {}).values():
+            weights = (manifest.parent / str((spec or {}).get("weights") or "")).resolve()
+            if weights.is_file():
+                rel = weights.relative_to(alix.resolve()).as_posix()
+                if rel not in out:
+                    out.append(rel)
+    return out
+
+
+def cleaning_task_files(alix: Path) -> list[str]:
+    """Commode C's cleaning task configs (``*_cleaning_points.yaml`` in its model directory), as paths in ALIX (9 Dec).
+    Lite never reads them: ALIX's region vocabulary counts a region cleanable only where one exists
+    (alix_perception_core/regions.py ``_has_cleaning_config``), and the stain detections file's recommendation follows
+    it. Without them every stain read "no cleaning task" in Lite, where ALIX's node, on the same frame, said
+    target-clean."""
+    base = alix / "ros/orchestration/alix_tasks/config/commode_cleaning/commode_c"
+    return sorted(p.relative_to(alix).as_posix() for p in base.glob("*_cleaning_points.yaml") if p.is_file())
+
+
 def collect(alix: Path) -> list[dict]:
     """What a full run copies from ALIX (its listed trees and files and the URDF's meshes), copying nothing."""
     va = LITE / "vendor" / "alix"
     c = Copier(dry_run=True)
     for rel, excl in ALIX_TREES:
         c.tree(alix / rel, va / rel, "alix", excl)
-    for rel in ALIX_FILES:
+    for rel in ALIX_FILES + model_files(alix) + cleaning_task_files(alix):
         c.file(alix / rel, va / rel, "alix")
     return c.entries
 

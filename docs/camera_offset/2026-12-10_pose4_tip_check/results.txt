@@ -1,0 +1,59 @@
+# run from alix_studio_lite/Resources/Logs with: env -u PYTHONPATH python3 -I <script> <frame stem>
+## tip.py 2026-11-13/checks/20261113_014216_542_gap_check_lid_closed_lid_closed
+13_014216_542_gap_check_lid_closed_lid_closed: pole cam z 0.786  commode-top pts 188741
+  x p0.0  =   443.0 mm   at y   30.0 mm, z 419.9   pixels u 177-182 v 441-443 (image 848x480)
+  x p0.1  =   455.6 mm   at y   26.5 mm, z 440.1   pixels u 143-211 v 403-452 (image 848x480)
+  x p1.0  =   467.8 mm   at y   29.8 mm, z 441.8   pixels u 125-229 v 370-452 (image 848x480)
+  share of the frontmost 0.5 % on the image border: 0 %
+## tip.py 2026-11-13/checks/20261113_014437_338_gap_check_lid_closed_lid_open
+1113_014437_338_gap_check_lid_closed_lid_open: pole cam z 0.785  commode-top pts 141652
+  x p0.0  =   444.2 mm   at y   25.9 mm, z 428.3   pixels u 172-184 v 438-446 (image 848x480)
+  x p0.1  =   449.1 mm   at y   30.1 mm, z 428.9   pixels u 151-222 v 416-446 (image 848x480)
+  x p1.0  =   461.4 mm   at y   42.6 mm, z 429.2   pixels u 124-237 v 376-446 (image 848x480)
+  share of the frontmost 0.5 % on the image border: 0 %
+## outline.py
+4216_542_gap_check_lid_closed_lid_closed lid band z 0.440+-0.02, y range seen -300..198 mm
+  y   -240  front x  978.7  (n 729)
+  y   -220  front x  981.6  (n 688)
+  y   -200  front x  982.7  (n 712)
+  y   -180  front x  579.9  (n 1206)
+  y   -160  front x  616.8  (n 7243)
+  y   -140  front x  606.4  (n 8210)
+  y   -120  front x  598.2  (n 8397)
+  y   -100  front x  585.4  (n 8633)
+  y    -80  front x  574.9  (n 8239)
+  y    -60  front x  560.8  (n 8839)
+  y    -40  front x  537.7  (n 8954)
+  y    -20  front x  496.9  (n 10217)
+  y     -0  front x  463.2  (n 11382)
+  y     20  front x  459.3  (n 11068)
+  y     40  front x  460.7  (n 10743)
+  y     60  front x  464.2  (n 10115)
+  y     80  front x  471.5  (n 9549)
+  y    100  front x  481.1  (n 8771)
+  y    120  front x  494.4  (n 7980)
+  y    140  front x  510.2  (n 7153)
+  y    160  front x  531.0  (n 6283)
+  y    180  front x  560.4  (n 5155)
+  y    200  front x  608.2  (n 767)
+## side.py
+  x    480  left side y  124.1  (n 8395)
+  x    520  left side y  160.9  (n 11929)
+  x    560  left side y  179.8  (n 14108)
+  x    600  left side y  188.2  (n 18357)
+  x    640  left side y  191.9  (n 18922)
+  x    680  left side y  193.2  (n 17128)
+  x    720  left side y  191.6  (n 15467)
+  x    760  left side y  190.7  (n 14450)
+  x    800  left side y  191.2  (n 13944)
+  x    840  left side y  187.8  (n 10628)
+  x    880  left side y  121.5  (n 102)
+  x    920  left side y  103.8  (n 4457)
+  x    960  left side y   70.9  (n 5787)
+  x   1000  left side y   -7.7  (n 8466)
+  straight part x 0.58-0.86: slope -0.27 deg, rms 1.8 mm
+## floor.py
+61113_014216_542_gap_check_lid_closed_lid_closed  cam z 786  floor z at (0.6,0)    7.7 mm  tilt 0.87 deg  n 84440
+0261113_014437_338_gap_check_lid_closed_lid_open  cam z 785  floor z at (0.6,0)    5.9 mm  tilt 0.62 deg  n 83896
+61115_081738_129_gap_check_lid_closed_lid_closed  cam z 746  floor z at (0.6,0)   20.4 mm  tilt 3.12 deg  n 95652
+61115_081739_705_gap_check_lid_closed_lid_closed  cam z 746  floor z at (0.6,0)   21.0 mm  tilt 2.92 deg  n 96197

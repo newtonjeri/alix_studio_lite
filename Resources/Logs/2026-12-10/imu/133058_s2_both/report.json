@@ -1,0 +1,31 @@
+{
+ "test": "frames",
+ "frames": 31651,
+ "crc16_bad": 0,
+ "end_bad": 0,
+ "skipped": 0,
+ "crc8_table": "maxim",
+ "crc8_other": 0,
+ "stale": 0,
+ "lost": 0,
+ "out_of_order": 38,
+ "types": {
+  "0x41": 6318,
+  "0x40": 25270,
+  "0xF0": 63
+ },
+ "imu_rate_hz": 400.0,
+ "imu_step_us": 2500.0,
+ "imu_ts_gaps": 0,
+ "imu_ts_back": 0,
+ "drift_ppm": 28.7,
+ "arrival_p50_ms": 0.65,
+ "arrival_p99_ms": 61.63,
+ "arrival_max_ms": 141.25,
+ "frames_per_read_max": 65,
+ "temp_c": [
+  30.76,
+  30.54
+ ],
+ "ok": true
+}

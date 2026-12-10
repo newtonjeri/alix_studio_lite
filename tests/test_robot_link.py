@@ -158,6 +158,72 @@ def test_the_hand_is_read_in_a_lull_and_a_command_waits_only_for_a_hand_read_und
     assert waited < 0.1
 
 
+def test_the_fingers_force_is_read_after_the_angles_in_its_own_turn(monkeypatch):
+    """The user, 8 Dec: the hand's Modbus gives the fingers' force too (FORCE_ACT 1582, signed grams). It is read right
+    after the angles and logged with them (hand_force, hand_force_t); not when a command came during the angles' read
+    (it goes first), not again for HAND_FORCE_RETRY_S after a read that failed, and none while the hand is silent."""
+    import threading
+    from types import SimpleNamespace
+
+    from alix_dispatch import peripherals, runmode
+
+    from alix_studio_lite.server import robot_link
+    from alix_studio_lite.server.robot_link import ArmLink
+
+    monkeypatch.setattr(robot_link, "HAND_LULL_S", 0.0)
+    monkeypatch.setattr(robot_link, "_joint_floats", lambda *a, **k: None)
+    monkeypatch.setattr(robot_link, "_controller_state", lambda robot: None)
+    monkeypatch.setattr(runmode, "read_run_mode", lambda robot: (0, 1))
+    monkeypatch.setattr(peripherals, "Pole", lambda robot, log=None: SimpleNamespace(height_m=lambda: 0.15, state=lambda: {"pos": 150, "err_flag": 0, "mode": 0}))
+    link = ArmLink("left", "127.0.0.1")
+    link.handle, link.reader = SimpleNamespace(robot=object()), SimpleNamespace(robot=object())
+    regs = []
+    answer = {"force": [120, 0, 65535, 300, 65036, 7]}
+
+    class Hand:
+        def _read_reg(self, address):
+            regs.append(address)
+            return answer["force"]
+
+    def read_hand(robot):
+        link._hand = Hand()
+        return [500] * 6
+
+    link._read_hand = read_hand
+    link._read_if_idle()
+    assert regs == [robot_link.HAND_REG_FORCE_ACT]
+    fb = link.feedback
+    assert fb["hand"] == [500] * 6 and fb["hand_force"] == [120, 0, -1, 300, -500, 7]
+    assert abs(fb["hand_force_t"] - time.time()) < 2
+    rest = link._read_rest(link.reader.robot)                     # a reading without the hand keeps the last force
+    assert rest["hand_force"] == [120, 0, -1, 300, -500, 7] and rest["hand_force_t"] == fb["hand_force_t"]
+
+    def slow_angles(robot):                                       # a command arrives during the angles' read
+        time.sleep(0.2)
+        link._hand = Hand()
+        return [600] * 6
+
+    link._read_hand = slow_angles
+    reading = threading.Thread(target=link._read_if_idle)
+    reading.start()
+    time.sleep(0.05)
+    with link.busy("moving the hand"):
+        time.sleep(0.05)
+    reading.join()
+    assert regs == [robot_link.HAND_REG_FORCE_ACT]                # the command went first: no force read
+    assert link.feedback["hand"] == [600] * 6
+
+    link._read_hand = read_hand
+    link._ended = 0.0
+    answer["force"] = None                                        # a hand without the register
+    link._read_if_idle()
+    link._read_if_idle()
+    assert len(regs) == 2                                         # failed once, not tried again for HAND_FORCE_RETRY_S
+    link._read_hand = lambda robot: None                          # the hand falls silent: no force shown
+    link._read_if_idle()
+    assert link.feedback["hand"] is None and link.feedback["hand_force"] is None
+
+
 def test_the_readings_connection_is_opened_first_and_a_refused_one_leaves_the_old_way(monkeypatch):
     """ALIX's emulator stamps its arrival events with the handle made last, which must be the commands'; on the robot the
     order does not matter. A second connection the controller refuses is not an error: the readings then pause while a

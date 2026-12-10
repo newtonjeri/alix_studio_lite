@@ -566,7 +566,10 @@ def pole_with_hand(plan: list[dict]) -> list[dict]:
     moves while the pole travels (``RealArm.pole_and_hand``), and what comes after waits for both; the arm does not
     move during it. Runner v14 ended its Pole step only when the pole's travel model had run out (1.5 s of creep plus
     the distance at the pole's measured speed), then began the Hand: 3.1 to 4.6 s from the pole's start to the hand's in
-    the lab's logs. The two rows keep their numbers (``_rows``)."""
+    the lab's logs. The two rows keep their numbers (``_rows``). Since 2 Dec (the user: the pole and the hand move at
+    the same time everywhere but in the lid and seat plans) a Hand row with a Pole row straight after it is one step
+    too, unless a Hand row follows that Pole (that Pole goes with it, as above). A row between them (a Wait, a
+    Wait-for, a Program) keeps them one after the other."""
     out = []
     for st in plan:
         if st["kind"] == "mechanism":
@@ -577,11 +580,14 @@ def pole_with_hand(plan: list[dict]) -> list[dict]:
             mine, i = [], 0
             while i < len(steps):
                 x = steps[i]
-                if x["type"] == "pole" and i + 1 < len(steps) and steps[i + 1]["type"] == "hand":
-                    h = steps[i + 1]
-                    own = x.get("_own") or h.get("_own")      # a Program's own: it finishes no row (its Program does)
-                    mine.append({"type": "pole_hand", "mm": float(x["mm"]), "values": [int(v) for v in h["values"]],
-                                 "_row": h.get("_row"), "_rows": [] if own else [x.get("_row"), h.get("_row")],
+                nxt = steps[i + 1]["type"] if i + 1 < len(steps) else None
+                if (x["type"], nxt) == ("pole", "hand") or ((x["type"], nxt) == ("hand", "pole") and not (
+                        i + 2 < len(steps) and steps[i + 2]["type"] == "hand")):
+                    p, h = (x, steps[i + 1]) if x["type"] == "pole" else (steps[i + 1], x)
+                    later = steps[i + 1]
+                    own = x.get("_own") or later.get("_own")  # a Program's own: it finishes no row (its Program does)
+                    mine.append({"type": "pole_hand", "mm": float(p["mm"]), "values": [int(v) for v in h["values"]],
+                                 "_row": later.get("_row"), "_rows": [] if own else [x.get("_row"), later.get("_row")],
                                  **({"_own": own} if own else {})})
                     i += 2
                     continue

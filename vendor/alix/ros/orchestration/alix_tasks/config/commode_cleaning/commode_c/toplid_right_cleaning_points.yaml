@@ -1,0 +1,2106 @@
+# TEST ONLY (2026-12-06): never deploy; built from the slanted-ellipse plan.
+provenance:
+  generated_by: Resource/reports/2026-12-06_ellipse_whole_lid/plan/build_config.py
+  hand_authored: false
+  authoring: slanted stretched-ellipse plan (ellipse_plan.py) on Newton's start and pre-start, TEST ONLY
+  note: diagnostics only; the gates of this config are run as CHECKS (validate.sh), not blockers (Newton 2026-12-06)
+  plan:
+    loops: 6
+    pathLengthM: 3.265
+    knots: 176
+    loopSizesMm:
+    - a: 104.9
+      b: 42.1
+      q: 42.1
+    - a: 156.4
+      b: 50.0
+      q: 84.1
+    - a: 184.8
+      b: 50.0
+      q: 134.1
+    - a: 132.8
+      b: 50.0
+      q: 184.1
+    - a: 86.6
+      b: 34.5
+      q: 234.1
+    - a: 75.6
+      b: 30.0
+      q: 247.0
+    minRadiusMm: 9.5
+    insetMm: 30.0
+    slantDeg: -45.0
+    bNomMm: 50.0
+    aspectFloor: 2.5
+    maxExcursionPastInsetMm: 0.1
+    shareAreaM2: 0.13227
+    coveredFraction: 0.9733
+    passesMean: 4.13
+    atLeast2Fraction: 0.8826
+    uncoveredM2: 0.00353
+    startXY:
+    - 0.7926
+    - 0.2237
+    corner:
+    - 0.8966
+    - 0.3026
+    startFromCornerMm: 130.5
+  liftAboveLidMm: 5.22
+  normalChangeMaxDeg: 6.59
+task_parameters:
+  use_prestart_stage: true
+  commode_fixture_type: closed
+  enable_washroom_structure: true
+  ugv_standoff_m: 0.25
+  primary_planning_group: rm75_arm_right
+  ik_frame: R_glove_frame_5
+  task_type: cleaning
+  reference_frame: alix_ref_frame
+  max_velocity_scaling: 1.0
+  max_acceleration_scaling: 1.0
+  stroke_swivel_mode: authored
+cartesian_poses:
+  start_pose:
+  - 0.7926
+  - 0.2237
+  - -0.0764
+  - -0.11661
+  - 0.75466
+  - 0.11297
+  - 0.63571
+  pre_start_pose:
+  - 0.79358785
+  - 0.22278165
+  - 0.0235818
+  - -0.11661
+  - 0.75466
+  - 0.11297
+  - 0.63571
+cleaning_points:
+  point1:
+    translation:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - -0.0
+    - 0.0
+    - 0.0
+  point2:
+    translation:
+    - 0.033885
+    - -0.046577
+    - -0.000357
+    rotation:
+    - -0.6475
+    - -3.2761
+    - -0.066
+  point3:
+    translation:
+    - 0.049143
+    - -0.080427
+    - 0.000313
+    rotation:
+    - -1.086
+    - -4.7297
+    - -0.1104
+  point4:
+    translation:
+    - 0.05324
+    - -0.099536
+    - 0.000631
+    rotation:
+    - -1.2067
+    - -5.1983
+    - -0.1266
+  point5:
+    translation:
+    - 0.053232
+    - -0.110692
+    - 0.000682
+    rotation:
+    - -1.2601
+    - -5.282
+    - -0.1305
+  point6:
+    translation:
+    - 0.051585
+    - -0.118202
+    - 0.000568
+    rotation:
+    - -1.2601
+    - -5.1444
+    - -0.1264
+  point7:
+    translation:
+    - 0.049219
+    - -0.123291
+    - 0.000416
+    rotation:
+    - -1.2665
+    - -4.8813
+    - -0.1188
+  point8:
+    translation:
+    - 0.046226
+    - -0.127172
+    - 0.000239
+    rotation:
+    - -1.2569
+    - -4.6913
+    - -0.113
+  point9:
+    translation:
+    - 0.042474
+    - -0.130271
+    - 2.4e-05
+    rotation:
+    - -1.2629
+    - -4.3801
+    - -0.104
+  point10:
+    translation:
+    - 0.037985
+    - -0.13255
+    - -0.000199
+    rotation:
+    - -1.2727
+    - -3.9382
+    - -0.0911
+  point11:
+    translation:
+    - 0.031763
+    - -0.134149
+    - -0.000461
+    rotation:
+    - -1.2813
+    - -3.4035
+    - -0.0754
+  point12:
+    translation:
+    - 0.022846
+    - -0.134472
+    - -0.00074
+    rotation:
+    - -1.2557
+    - -2.4947
+    - -0.0484
+  point13:
+    translation:
+    - 0.007839
+    - -0.131692
+    - -0.000934
+    rotation:
+    - -1.2492
+    - -1.03
+    - -0.0055
+  point14:
+    translation:
+    - -0.018926
+    - -0.120403
+    - -0.000369
+    rotation:
+    - -1.127
+    - 0.5582
+    - 0.038
+  point15:
+    translation:
+    - -0.065501
+    - -0.088013
+    - 0.001428
+    rotation:
+    - -0.5796
+    - 1.0571
+    - 0.0362
+  point16:
+    translation:
+    - -0.115748
+    - -0.035541
+    - 0.003824
+    rotation:
+    - -0.3772
+    - 0.7565
+    - 0.0238
+  point17:
+    translation:
+    - -0.13906
+    - 0.001348
+    - 0.004906
+    rotation:
+    - -0.5912
+    - 0.4046
+    - 0.0212
+  point18:
+    translation:
+    - -0.145642
+    - 0.019163
+    - 0.005197
+    rotation:
+    - -0.7598
+    - 0.2687
+    - 0.0217
+  point19:
+    translation:
+    - -0.146917
+    - 0.028413
+    - 0.005275
+    rotation:
+    - -0.8663
+    - 0.2145
+    - 0.0227
+  point20:
+    translation:
+    - -0.146439
+    - 0.033838
+    - 0.005276
+    rotation:
+    - -0.9228
+    - 0.1993
+    - 0.0235
+  point21:
+    translation:
+    - -0.145339
+    - 0.03726
+    - 0.005263
+    rotation:
+    - -0.9451
+    - 0.2015
+    - 0.024
+  point22:
+    translation:
+    - -0.143807
+    - 0.0398
+    - 0.005234
+    rotation:
+    - -0.9419
+    - 0.2191
+    - 0.0244
+  point23:
+    translation:
+    - -0.142057
+    - 0.04162
+    - 0.005194
+    rotation:
+    - -0.9393
+    - 0.2149
+    - 0.0243
+  point24:
+    translation:
+    - -0.139594
+    - 0.043238
+    - 0.00514
+    rotation:
+    - -0.9239
+    - 0.2488
+    - 0.0248
+  point25:
+    translation:
+    - -0.136233
+    - 0.044448
+    - 0.005057
+    rotation:
+    - -0.9178
+    - 0.2585
+    - 0.025
+  point26:
+    translation:
+    - -0.131322
+    - 0.045006
+    - 0.004917
+    rotation:
+    - -0.8967
+    - 0.2694
+    - 0.0248
+  point27:
+    translation:
+    - -0.123238
+    - 0.044131
+    - 0.004706
+    rotation:
+    - -0.8381
+    - 0.322
+    - 0.0248
+  point28:
+    translation:
+    - -0.107298
+    - 0.038727
+    - 0.004248
+    rotation:
+    - -0.6916
+    - 0.429
+    - 0.0241
+  point29:
+    translation:
+    - -0.07139
+    - 0.017166
+    - 0.002935
+    rotation:
+    - -0.239
+    - 0.8497
+    - 0.0221
+  point30:
+    translation:
+    - -0.009306
+    - -0.03911
+    - -0.000319
+    rotation:
+    - -0.3892
+    - 0.4474
+    - 0.0174
+  point31:
+    translation:
+    - 0.043863
+    - -0.112095
+    - 6.4e-05
+    rotation:
+    - -1.2193
+    - -4.39
+    - -0.1034
+  point32:
+    translation:
+    - 0.062608
+    - -0.153492
+    - 0.001589
+    rotation:
+    - -1.3672
+    - -6.1019
+    - -0.1583
+  point33:
+    translation:
+    - 0.06698
+    - -0.173947
+    - 0.002099
+    rotation:
+    - -1.5295
+    - -6.4066
+    - -0.1734
+  point34:
+    translation:
+    - 0.066897
+    - -0.184826
+    - 0.002207
+    rotation:
+    - -1.6516
+    - -6.3285
+    - -0.1753
+  point35:
+    translation:
+    - 0.065313
+    - -0.191693
+    - 0.002154
+    rotation:
+    - -1.6899
+    - -6.272
+    - -0.1748
+  point36:
+    translation:
+    - 0.063031
+    - -0.196518
+    - 0.002015
+    rotation:
+    - -1.741
+    - -6.0708
+    - -0.1698
+  point37:
+    translation:
+    - 0.060229
+    - -0.200114
+    - 0.00183
+    rotation:
+    - -1.7872
+    - -5.6549
+    - -0.1571
+  point38:
+    translation:
+    - 0.056709
+    - -0.202991
+    - 0.001593
+    rotation:
+    - -1.8155
+    - -5.4302
+    - -0.1502
+  point39:
+    translation:
+    - 0.052012
+    - -0.205318
+    - 0.001281
+    rotation:
+    - -1.848
+    - -4.9591
+    - -0.1348
+  point40:
+    translation:
+    - 0.045883
+    - -0.206794
+    - 0.000896
+    rotation:
+    - -1.8882
+    - -4.5062
+    - -0.1199
+  point41:
+    translation:
+    - 0.036048
+    - -0.20699
+    - 0.000381
+    rotation:
+    - -1.9393
+    - -3.4656
+    - -0.0841
+  point42:
+    translation:
+    - 0.018738
+    - -0.203451
+    - -0.000202
+    rotation:
+    - -1.923
+    - -2.0329
+    - -0.0335
+  point43:
+    translation:
+    - -0.016574
+    - -0.187727
+    - 8.0e-06
+    rotation:
+    - -1.7495
+    - 0.2553
+    - 0.0432
+  point44:
+    translation:
+    - -0.088124
+    - -0.135976
+    - 0.001944
+    rotation:
+    - -0.8815
+    - 0.6942
+    - 0.0355
+  point45:
+    translation:
+    - -0.163239
+    - -0.055587
+    - 0.004964
+    rotation:
+    - -0.4231
+    - 0.3062
+    - 0.0151
+  point46:
+    translation:
+    - -0.189557
+    - -0.012751
+    - 0.005891
+    rotation:
+    - -0.7143
+    - -0.2224
+    - 0.0086
+  point47:
+    translation:
+    - -0.195387
+    - 0.004111
+    - 0.006058
+    rotation:
+    - -0.8475
+    - -0.4454
+    - 0.0053
+  point48:
+    translation:
+    - -0.196225
+    - 0.011898
+    - 0.006105
+    rotation:
+    - -0.9181
+    - -0.5251
+    - 0.0043
+  point49:
+    translation:
+    - -0.195755
+    - 0.01601
+    - 0.006112
+    rotation:
+    - -0.9411
+    - -0.5318
+    - 0.0045
+  point50:
+    translation:
+    - -0.194664
+    - 0.019052
+    - 0.006101
+    rotation:
+    - -0.9685
+    - -0.5203
+    - 0.0052
+  point51:
+    translation:
+    - -0.193444
+    - 0.020943
+    - 0.006094
+    rotation:
+    - -0.972
+    - -0.5214
+    - 0.0052
+  point52:
+    translation:
+    - -0.191872
+    - 0.022493
+    - 0.006079
+    rotation:
+    - -0.9771
+    - -0.4946
+    - 0.006
+  point53:
+    translation:
+    - -0.189969
+    - 0.023693
+    - 0.006053
+    rotation:
+    - -0.9778
+    - -0.4668
+    - 0.0068
+  point54:
+    translation:
+    - -0.187313
+    - 0.024633
+    - 0.006024
+    rotation:
+    - -0.9757
+    - -0.3961
+    - 0.0086
+  point55:
+    translation:
+    - -0.183249
+    - 0.025132
+    - 0.005973
+    rotation:
+    - -0.9635
+    - -0.3547
+    - 0.0095
+  point56:
+    translation:
+    - -0.176106
+    - 0.024409
+    - 0.005869
+    rotation:
+    - -0.933
+    - -0.2101
+    - 0.0129
+  point57:
+    translation:
+    - -0.161654
+    - 0.019611
+    - 0.00557
+    rotation:
+    - -0.8394
+    - 0.0326
+    - 0.0174
+  point58:
+    translation:
+    - -0.123785
+    - -0.002908
+    - 0.004442
+    rotation:
+    - -0.52
+    - 0.5715
+    - 0.0234
+  point59:
+    translation:
+    - -0.036874
+    - -0.082162
+    - 0.000339
+    rotation:
+    - -0.6967
+    - 1.0189
+    - 0.0387
+  point60:
+    translation:
+    - 0.024754
+    - -0.164416
+    - -0.000539
+    rotation:
+    - -1.5409
+    - -2.6283
+    - -0.0532
+  point61:
+    translation:
+    - 0.041808
+    - -0.201369
+    - 0.000583
+    rotation:
+    - -1.8366
+    - -4.2252
+    - -0.1092
+  point62:
+    translation:
+    - 0.045734
+    - -0.219204
+    - 0.00109
+    rotation:
+    - -2.004
+    - -4.4993
+    - -0.122
+  point63:
+    translation:
+    - 0.045722
+    - -0.228605
+    - 0.001228
+    rotation:
+    - -2.105
+    - -4.4069
+    - -0.1205
+  point64:
+    translation:
+    - 0.044344
+    - -0.234847
+    - 0.00128
+    rotation:
+    - -2.1851
+    - -4.2759
+    - -0.1171
+  point65:
+    translation:
+    - 0.042339
+    - -0.239173
+    - 0.001271
+    rotation:
+    - -2.2351
+    - -3.9964
+    - -0.1074
+  point66:
+    translation:
+    - 0.039536
+    - -0.242766
+    - 0.001215
+    rotation:
+    - -2.3083
+    - -3.8143
+    - -0.1015
+  point67:
+    translation:
+    - 0.035986
+    - -0.245609
+    - 0.001136
+    rotation:
+    - -2.3876
+    - -3.4826
+    - -0.0895
+  point68:
+    translation:
+    - 0.031182
+    - -0.247896
+    - 0.001009
+    rotation:
+    - -2.4201
+    - -2.9812
+    - -0.07
+  point69:
+    translation:
+    - 0.024271
+    - -0.249415
+    - 0.000861
+    rotation:
+    - -2.4226
+    - -2.4426
+    - -0.0487
+  point70:
+    translation:
+    - 0.013267
+    - -0.249351
+    - 0.000721
+    rotation:
+    - -2.3645
+    - -1.4983
+    - -0.0117
+  point71:
+    translation:
+    - -0.007564
+    - -0.244611
+    - 0.000782
+    rotation:
+    - -2.2442
+    - -0.1855
+    - 0.0373
+  point72:
+    translation:
+    - -0.052128
+    - -0.223768
+    - 0.001521
+    rotation:
+    - -1.9543
+    - 0.3204
+    - 0.05
+  point73:
+    translation:
+    - -0.129668
+    - -0.166061
+    - 0.003116
+    rotation:
+    - -1.0408
+    - 0.4254
+    - 0.0323
+  point74:
+    translation:
+    - -0.187673
+    - -0.102395
+    - 0.005003
+    rotation:
+    - -0.4491
+    - 0.0436
+    - 0.0098
+  point75:
+    translation:
+    - -0.206165
+    - -0.071042
+    - 0.005693
+    rotation:
+    - -0.4821
+    - -0.3048
+    - 0.0026
+  point76:
+    translation:
+    - -0.210857
+    - -0.056834
+    - 0.005899
+    rotation:
+    - -0.5702
+    - -0.4451
+    - 0.0009
+  point77:
+    translation:
+    - -0.211633
+    - -0.049408
+    - 0.005959
+    rotation:
+    - -0.634
+    - -0.5076
+    - 0.0004
+  point78:
+    translation:
+    - -0.211033
+    - -0.044536
+    - 0.005989
+    rotation:
+    - -0.6515
+    - -0.5044
+    - 0.0007
+  point79:
+    translation:
+    - -0.209943
+    - -0.041555
+    - 0.005997
+    rotation:
+    - -0.6653
+    - -0.5029
+    - 0.001
+  point80:
+    translation:
+    - -0.208331
+    - -0.039054
+    - 0.005996
+    rotation:
+    - -0.6767
+    - -0.4878
+    - 0.0015
+  point81:
+    translation:
+    - -0.206477
+    - -0.037274
+    - 0.005985
+    rotation:
+    - -0.6811
+    - -0.4435
+    - 0.0027
+  point82:
+    translation:
+    - -0.203895
+    - -0.035704
+    - 0.005962
+    rotation:
+    - -0.6785
+    - -0.4228
+    - 0.0031
+  point83:
+    translation:
+    - -0.200396
+    - -0.034545
+    - 0.005924
+    rotation:
+    - -0.663
+    - -0.3173
+    - 0.0054
+  point84:
+    translation:
+    - -0.194827
+    - -0.034007
+    - 0.005843
+    rotation:
+    - -0.6427
+    - -0.2253
+    - 0.0073
+  point85:
+    translation:
+    - -0.185312
+    - -0.035203
+    - 0.005664
+    rotation:
+    - -0.5814
+    - -0.0574
+    - 0.0101
+  point86:
+    translation:
+    - -0.166138
+    - -0.042041
+    - 0.005196
+    rotation:
+    - -0.4924
+    - 0.2085
+    - 0.0145
+  point87:
+    translation:
+    - -0.126817
+    - -0.06637
+    - 0.003809
+    rotation:
+    - -0.3878
+    - 0.6538
+    - 0.0219
+  point88:
+    translation:
+    - -0.075957
+    - -0.113727
+    - 0.001636
+    rotation:
+    - -0.7547
+    - 0.8762
+    - 0.0368
+  point89:
+    translation:
+    - -0.04092
+    - -0.164284
+    - 0.000503
+    rotation:
+    - -1.4458
+    - 0.6269
+    - 0.048
+  point90:
+    translation:
+    - -0.027665
+    - -0.196049
+    - 0.000437
+    rotation:
+    - -1.8329
+    - 0.4608
+    - 0.0521
+  point91:
+    translation:
+    - -0.024462
+    - -0.213981
+    - 0.000627
+    rotation:
+    - -2.0265
+    - 0.3841
+    - 0.0539
+  point92:
+    translation:
+    - -0.024954
+    - -0.224945
+    - 0.000842
+    rotation:
+    - -2.0963
+    - 0.3563
+    - 0.0545
+  point93:
+    translation:
+    - -0.026948
+    - -0.232175
+    - 0.001029
+    rotation:
+    - -2.1002
+    - 0.3151
+    - 0.0531
+  point94:
+    translation:
+    - -0.02975
+    - -0.237405
+    - 0.001206
+    rotation:
+    - -2.0933
+    - 0.2929
+    - 0.0521
+  point95:
+    translation:
+    - -0.033162
+    - -0.241366
+    - 0.001369
+    rotation:
+    - -2.082
+    - 0.2728
+    - 0.0511
+  point96:
+    translation:
+    - -0.037353
+    - -0.244517
+    - 0.001521
+    rotation:
+    - -2.0741
+    - 0.2577
+    - 0.0504
+  point97:
+    translation:
+    - -0.042765
+    - -0.247007
+    - 0.001694
+    rotation:
+    - -2.0704
+    - 0.2408
+    - 0.0497
+  point98:
+    translation:
+    - -0.050647
+    - -0.24872
+    - 0.0019
+    rotation:
+    - -2.0446
+    - 0.2138
+    - 0.0482
+  point99:
+    translation:
+    - -0.062229
+    - -0.248683
+    - 0.002174
+    rotation:
+    - -2.009
+    - 0.1937
+    - 0.0467
+  point100:
+    translation:
+    - -0.081099
+    - -0.244533
+    - 0.002549
+    rotation:
+    - -1.899
+    - 0.1934
+    - 0.0443
+  point101:
+    translation:
+    - -0.113788
+    - -0.229604
+    - 0.003103
+    rotation:
+    - -1.6719
+    - 0.2037
+    - 0.0398
+  point102:
+    translation:
+    - -0.159223
+    - -0.196193
+    - 0.003921
+    rotation:
+    - -1.2356
+    - 0.1574
+    - 0.029
+  point103:
+    translation:
+    - -0.194277
+    - -0.157682
+    - 0.00471
+    rotation:
+    - -0.8142
+    - 0.0023
+    - 0.0162
+  point104:
+    translation:
+    - -0.208091
+    - -0.134227
+    - 0.0051
+    rotation:
+    - -0.6503
+    - -0.1517
+    - 0.0092
+  point105:
+    translation:
+    - -0.211865
+    - -0.122681
+    - 0.00525
+    rotation:
+    - -0.5994
+    - -0.1996
+    - 0.0071
+  point106:
+    translation:
+    - -0.212479
+    - -0.116364
+    - 0.005316
+    rotation:
+    - -0.5676
+    - -0.2378
+    - 0.0057
+  point107:
+    translation:
+    - -0.21202
+    - -0.112736
+    - 0.005341
+    rotation:
+    - -0.5479
+    - -0.2501
+    - 0.005
+  point108:
+    translation:
+    - -0.211139
+    - -0.110228
+    - 0.005348
+    rotation:
+    - -0.5273
+    - -0.2422
+    - 0.0049
+  point109:
+    translation:
+    - -0.209979
+    - -0.108359
+    - 0.005348
+    rotation:
+    - -0.5171
+    - -0.2385
+    - 0.0048
+  point110:
+    translation:
+    - -0.208465
+    - -0.10684
+    - 0.005339
+    rotation:
+    - -0.504
+    - -0.2015
+    - 0.0054
+  point111:
+    translation:
+    - -0.206623
+    - -0.105661
+    - 0.005321
+    rotation:
+    - -0.4941
+    - -0.1712
+    - 0.0059
+  point112:
+    translation:
+    - -0.204181
+    - -0.104772
+    - 0.005292
+    rotation:
+    - -0.4851
+    - -0.1518
+    - 0.0062
+  point113:
+    translation:
+    - -0.200688
+    - -0.104292
+    - 0.005233
+    rotation:
+    - -0.4787
+    - -0.1259
+    - 0.0066
+  point114:
+    translation:
+    - -0.19509
+    - -0.104743
+    - 0.005123
+    rotation:
+    - -0.4685
+    - -0.0347
+    - 0.0085
+  point115:
+    translation:
+    - -0.184938
+    - -0.107813
+    - 0.004889
+    rotation:
+    - -0.4703
+    - 0.0931
+    - 0.0114
+  point116:
+    translation:
+    - -0.165842
+    - -0.118417
+    - 0.004335
+    rotation:
+    - -0.5325
+    - 0.274
+    - 0.0168
+  point117:
+    translation:
+    - -0.135656
+    - -0.144417
+    - 0.003346
+    rotation:
+    - -0.7594
+    - 0.4535
+    - 0.0263
+  point118:
+    translation:
+    - -0.09818
+    - -0.191056
+    - 0.002358
+    rotation:
+    - -1.4291
+    - 0.4083
+    - 0.0408
+  point119:
+    translation:
+    - -0.087408
+    - -0.213171
+    - 0.002268
+    rotation:
+    - -1.7006
+    - 0.32
+    - 0.0443
+  point120:
+    translation:
+    - -0.084333
+    - -0.225751
+    - 0.00235
+    rotation:
+    - -1.8093
+    - 0.2643
+    - 0.0448
+  point121:
+    translation:
+    - -0.084157
+    - -0.233628
+    - 0.002462
+    rotation:
+    - -1.8454
+    - 0.2209
+    - 0.0441
+  point122:
+    translation:
+    - -0.085159
+    - -0.238566
+    - 0.002554
+    rotation:
+    - -1.8627
+    - 0.1927
+    - 0.0435
+  point123:
+    translation:
+    - -0.08676
+    - -0.242166
+    - 0.00264
+    rotation:
+    - -1.8656
+    - 0.1814
+    - 0.0432
+  point124:
+    translation:
+    - -0.088832
+    - -0.244915
+    - 0.002725
+    rotation:
+    - -1.8711
+    - 0.163
+    - 0.0427
+  point125:
+    translation:
+    - -0.091434
+    - -0.247116
+    - 0.002815
+    rotation:
+    - -1.8704
+    - 0.1425
+    - 0.0419
+  point126:
+    translation:
+    - -0.094566
+    - -0.248746
+    - 0.002912
+    rotation:
+    - -1.8652
+    - 0.1218
+    - 0.0411
+  point127:
+    translation:
+    - -0.098899
+    - -0.249941
+    - 0.003019
+    rotation:
+    - -1.8119
+    - 0.0892
+    - 0.0389
+  point128:
+    translation:
+    - -0.105488
+    - -0.250275
+    - 0.003162
+    rotation:
+    - -1.7631
+    - 0.1014
+    - 0.0383
+  point129:
+    translation:
+    - -0.115857
+    - -0.248508
+    - 0.003374
+    rotation:
+    - -1.732
+    - 0.1077
+    - 0.0378
+  point130:
+    translation:
+    - -0.133932
+    - -0.241218
+    - 0.003681
+    rotation:
+    - -1.843
+    - 0.1631
+    - 0.0421
+  point131:
+    translation:
+    - -0.162108
+    - -0.22231
+    - 0.00411
+    rotation:
+    - -1.6029
+    - 0.0995
+    - 0.0349
+  point132:
+    translation:
+    - -0.191502
+    - -0.192538
+    - 0.004593
+    rotation:
+    - -1.0779
+    - -0.0538
+    - 0.0198
+  point133:
+    translation:
+    - -0.207039
+    - -0.168605
+    - 0.00491
+    rotation:
+    - -0.8848
+    - -0.1357
+    - 0.0139
+  point134:
+    translation:
+    - -0.212325
+    - -0.154735
+    - 0.005048
+    rotation:
+    - -0.7756
+    - -0.1982
+    - 0.0103
+  point135:
+    translation:
+    - -0.213425
+    - -0.147178
+    - 0.005107
+    rotation:
+    - -0.7424
+    - -0.2021
+    - 0.0097
+  point136:
+    translation:
+    - -0.213056
+    - -0.142392
+    - 0.005128
+    rotation:
+    - -0.6972
+    - -0.2055
+    - 0.0088
+  point137:
+    translation:
+    - -0.212134
+    - -0.139423
+    - 0.005131
+    rotation:
+    - -0.6922
+    - -0.1862
+    - 0.0091
+  point138:
+    translation:
+    - -0.210834
+    - -0.137134
+    - 0.005125
+    rotation:
+    - -0.6771
+    - -0.1875
+    - 0.0088
+  point139:
+    translation:
+    - -0.209301
+    - -0.135435
+    - 0.005111
+    rotation:
+    - -0.664
+    - -0.1595
+    - 0.0093
+  point140:
+    translation:
+    - -0.207199
+    - -0.133957
+    - 0.005087
+    rotation:
+    - -0.6511
+    - -0.1306
+    - 0.0097
+  point141:
+    translation:
+    - -0.204434
+    - -0.132837
+    - 0.005047
+    rotation:
+    - -0.6446
+    - -0.0788
+    - 0.0108
+  point142:
+    translation:
+    - -0.200592
+    - -0.132217
+    - 0.004985
+    rotation:
+    - -0.6409
+    - -0.0609
+    - 0.0112
+  point143:
+    translation:
+    - -0.194706
+    - -0.132549
+    - 0.004862
+    rotation:
+    - -0.6286
+    - 0.0084
+    - 0.0126
+  point144:
+    translation:
+    - -0.184578
+    - -0.135366
+    - 0.004625
+    rotation:
+    - -0.6612
+    - 0.1012
+    - 0.0155
+  point145:
+    translation:
+    - -0.166394
+    - -0.144939
+    - 0.004149
+    rotation:
+    - -0.7382
+    - 0.2511
+    - 0.0208
+  point146:
+    translation:
+    - -0.139203
+    - -0.167414
+    - 0.003377
+    rotation:
+    - -1.0068
+    - 0.3755
+    - 0.0301
+  point147:
+    translation:
+    - -0.111846
+    - -0.200224
+    - 0.002779
+    rotation:
+    - -1.4523
+    - 0.3415
+    - 0.0393
+  point148:
+    translation:
+    - -0.102062
+    - -0.219274
+    - 0.002703
+    rotation:
+    - -1.6672
+    - 0.2694
+    - 0.0418
+  point149:
+    translation:
+    - -0.099167
+    - -0.230076
+    - 0.002763
+    rotation:
+    - -1.7588
+    - 0.2193
+    - 0.0422
+  point150:
+    translation:
+    - -0.098879
+    - -0.236473
+    - 0.002847
+    rotation:
+    - -1.7902
+    - 0.1923
+    - 0.0419
+  point151:
+    translation:
+    - -0.099632
+    - -0.240714
+    - 0.002921
+    rotation:
+    - -1.78
+    - 0.167
+    - 0.0409
+  point152:
+    translation:
+    - -0.100814
+    - -0.243542
+    - 0.00298
+    rotation:
+    - -1.7967
+    - 0.1366
+    - 0.0402
+  point153:
+    translation:
+    - -0.102334
+    - -0.245712
+    - 0.003038
+    rotation:
+    - -1.7967
+    - 0.1366
+    - 0.0402
+  point154:
+    translation:
+    - -0.104277
+    - -0.247485
+    - 0.003102
+    rotation:
+    - -1.7706
+    - 0.1039
+    - 0.0385
+  point155:
+    translation:
+    - -0.106858
+    - -0.248957
+    - 0.003177
+    rotation:
+    - -1.7495
+    - 0.1018
+    - 0.038
+  point156:
+    translation:
+    - -0.110188
+    - -0.249958
+    - 0.003265
+    rotation:
+    - -1.7286
+    - 0.102
+    - 0.0376
+  point157:
+    translation:
+    - -0.115069
+    - -0.25034
+    - 0.003381
+    rotation:
+    - -1.7111
+    - 0.0912
+    - 0.0369
+  point158:
+    translation:
+    - -0.123062
+    - -0.249233
+    - 0.003535
+    rotation:
+    - -1.678
+    - 0.0593
+    - 0.0351
+  point159:
+    translation:
+    - -0.136795
+    - -0.244139
+    - 0.003769
+    rotation:
+    - -1.8358
+    - 0.1266
+    - 0.0407
+  point160:
+    translation:
+    - -0.160489
+    - -0.229158
+    - 0.00412
+    rotation:
+    - -1.6271
+    - 0.0852
+    - 0.0349
+  point161:
+    translation:
+    - -0.188633
+    - -0.202032
+    - 0.004552
+    rotation:
+    - -1.1443
+    - -0.0618
+    - 0.0209
+  point162:
+    translation:
+    - -0.20598
+    - -0.17672
+    - 0.004875
+    rotation:
+    - -0.937
+    - -0.1407
+    - 0.0148
+  point163:
+    translation:
+    - -0.212314
+    - -0.161301
+    - 0.005019
+    rotation:
+    - -0.8193
+    - -0.1913
+    - 0.0113
+  point164:
+    translation:
+    - -0.213826
+    - -0.152725
+    - 0.005083
+    rotation:
+    - -0.7742
+    - -0.2112
+    - 0.01
+  point165:
+    translation:
+    - -0.213595
+    - -0.147398
+    - 0.005108
+    rotation:
+    - -0.7424
+    - -0.2021
+    - 0.0097
+  point166:
+    translation:
+    - -0.212585
+    - -0.143711
+    - 0.005113
+    rotation:
+    - -0.7069
+    - -0.2004
+    - 0.0091
+  point167:
+    translation:
+    - -0.211164
+    - -0.141093
+    - 0.005103
+    rotation:
+    - -0.6922
+    - -0.1862
+    - 0.0091
+  point168:
+    translation:
+    - -0.209431
+    - -0.139123
+    - 0.005088
+    rotation:
+    - -0.6854
+    - -0.1561
+    - 0.0097
+  point169:
+    translation:
+    - -0.207299
+    - -0.137555
+    - 0.005063
+    rotation:
+    - -0.6731
+    - -0.136
+    - 0.01
+  point170:
+    translation:
+    - -0.204506
+    - -0.136326
+    - 0.005024
+    rotation:
+    - -0.6572
+    - -0.0951
+    - 0.0107
+  point171:
+    translation:
+    - -0.200633
+    - -0.135547
+    - 0.00496
+    rotation:
+    - -0.6453
+    - -0.064
+    - 0.0112
+  point172:
+    translation:
+    - -0.194718
+    - -0.135637
+    - 0.004845
+    rotation:
+    - -0.6479
+    - -0.0065
+    - 0.0127
+  point173:
+    translation:
+    - -0.184958
+    - -0.137895
+    - 0.004618
+    rotation:
+    - -0.6724
+    - 0.0958
+    - 0.0156
+  point174:
+    translation:
+    - -0.167646
+    - -0.146027
+    - 0.004175
+    rotation:
+    - -0.7515
+    - 0.2336
+    - 0.0207
+  point175:
+    translation:
+    - -0.140803
+    - -0.166225
+    - 0.003418
+    rotation:
+    - -0.994
+    - 0.3737
+    - 0.0298
+  point176:
+    translation:
+    - -0.135092
+    - -0.171687
+    - 0.003269
+    rotation:
+    - -1.0864
+    - 0.3871
+    - 0.0323
+cleaning_sequence:
+- - point1
+  - point2
+- - point2
+  - point3
+- - point3
+  - point4
+- - point4
+  - point5
+- - point5
+  - point6
+- - point6
+  - point7
+- - point7
+  - point8
+- - point8
+  - point9
+- - point9
+  - point10
+- - point10
+  - point11
+- - point11
+  - point12
+- - point12
+  - point13
+- - point13
+  - point14
+- - point14
+  - point15
+- - point15
+  - point16
+- - point16
+  - point17
+- - point17
+  - point18
+- - point18
+  - point19
+- - point19
+  - point20
+- - point20
+  - point21
+- - point21
+  - point22
+- - point22
+  - point23
+- - point23
+  - point24
+- - point24
+  - point25
+- - point25
+  - point26
+- - point26
+  - point27
+- - point27
+  - point28
+- - point28
+  - point29
+- - point29
+  - point30
+- - point30
+  - point31
+- - point31
+  - point32
+- - point32
+  - point33
+- - point33
+  - point34
+- - point34
+  - point35
+- - point35
+  - point36
+- - point36
+  - point37
+- - point37
+  - point38
+- - point38
+  - point39
+- - point39
+  - point40
+- - point40
+  - point41
+- - point41
+  - point42
+- - point42
+  - point43
+- - point43
+  - point44
+- - point44
+  - point45
+- - point45
+  - point46
+- - point46
+  - point47
+- - point47
+  - point48
+- - point48
+  - point49
+- - point49
+  - point50
+- - point50
+  - point51
+- - point51
+  - point52
+- - point52
+  - point53
+- - point53
+  - point54
+- - point54
+  - point55
+- - point55
+  - point56
+- - point56
+  - point57
+- - point57
+  - point58
+- - point58
+  - point59
+- - point59
+  - point60
+- - point60
+  - point61
+- - point61
+  - point62
+- - point62
+  - point63
+- - point63
+  - point64
+- - point64
+  - point65
+- - point65
+  - point66
+- - point66
+  - point67
+- - point67
+  - point68
+- - point68
+  - point69
+- - point69
+  - point70
+- - point70
+  - point71
+- - point71
+  - point72
+- - point72
+  - point73
+- - point73
+  - point74
+- - point74
+  - point75
+- - point75
+  - point76
+- - point76
+  - point77
+- - point77
+  - point78
+- - point78
+  - point79
+- - point79
+  - point80
+- - point80
+  - point81
+- - point81
+  - point82
+- - point82
+  - point83
+- - point83
+  - point84
+- - point84
+  - point85
+- - point85
+  - point86
+- - point86
+  - point87
+- - point87
+  - point88
+- - point88
+  - point89
+- - point89
+  - point90
+- - point90
+  - point91
+- - point91
+  - point92
+- - point92
+  - point93
+- - point93
+  - point94
+- - point94
+  - point95
+- - point95
+  - point96
+- - point96
+  - point97
+- - point97
+  - point98
+- - point98
+  - point99
+- - point99
+  - point100
+- - point100
+  - point101
+- - point101
+  - point102
+- - point102
+  - point103
+- - point103
+  - point104
+- - point104
+  - point105
+- - point105
+  - point106
+- - point106
+  - point107
+- - point107
+  - point108
+- - point108
+  - point109
+- - point109
+  - point110
+- - point110
+  - point111
+- - point111
+  - point112
+- - point112
+  - point113
+- - point113
+  - point114
+- - point114
+  - point115
+- - point115
+  - point116
+- - point116
+  - point117
+- - point117
+  - point118
+- - point118
+  - point119
+- - point119
+  - point120
+- - point120
+  - point121
+- - point121
+  - point122
+- - point122
+  - point123
+- - point123
+  - point124
+- - point124
+  - point125
+- - point125
+  - point126
+- - point126
+  - point127
+- - point127
+  - point128
+- - point128
+  - point129
+- - point129
+  - point130
+- - point130
+  - point131
+- - point131
+  - point132
+- - point132
+  - point133
+- - point133
+  - point134
+- - point134
+  - point135
+- - point135
+  - point136
+- - point136
+  - point137
+- - point137
+  - point138
+- - point138
+  - point139
+- - point139
+  - point140
+- - point140
+  - point141
+- - point141
+  - point142
+- - point142
+  - point143
+- - point143
+  - point144
+- - point144
+  - point145
+- - point145
+  - point146
+- - point146
+  - point147
+- - point147
+  - point148
+- - point148
+  - point149
+- - point149
+  - point150
+- - point150
+  - point151
+- - point151
+  - point152
+- - point152
+  - point153
+- - point153
+  - point154
+- - point154
+  - point155
+- - point155
+  - point156
+- - point156
+  - point157
+- - point157
+  - point158
+- - point158
+  - point159
+- - point159
+  - point160
+- - point160
+  - point161
+- - point161
+  - point162
+- - point162
+  - point163
+- - point163
+  - point164
+- - point164
+  - point165
+- - point165
+  - point166
+- - point166
+  - point167
+- - point167
+  - point168
+- - point168
+  - point169
+- - point169
+  - point170
+- - point170
+  - point171
+- - point171
+  - point172
+- - point172
+  - point173
+- - point173
+  - point174
+- - point174
+  - point175
+- - point175
+  - point176
+stage_sequence:
+- stage: setup_washroom_scene
+  conditional: true
+  condition_param: enable_washroom_scene
+- stage: current_state
+- stage: hand_grasp
+  pose_name: thumb_grasp
+  planning_group: inspire_hand_right
+- stage: move_pole_to_half_height
+  pose_name: half_length
+  planning_group: pole_right
+- stage: allow_collision
+  contact_surface: lid
+- stage: move_to_pre_start
+  pose_name: pre_start_pose
+  planning_group: rm75_arm_right
+  conditional: true
+  condition_param: use_prestart_stage
+  planner:
+  - joint
+  - pipeline:LazyPRMstarkConfigDefault
+  - pipeline:BiTRRTkConfigDefault
+  - pipeline:RRTConnectkConfigDefault
+  planner_timeouts:
+  - 1.5
+  - 20.0
+  - 5.0
+  - 20.0
+  speed_class: joint_target
+- stage: move_to_start
+  pose_name: start_pose
+  planning_group: rm75_arm_right
+- stage: execute_path
+  path: waypoint_sequence1
+  ik_frame: R_glove_frame_5
+- stage: move_to_pre_start
+  pose_name: pre_start_pose
+  planning_group: rm75_arm_right
+  conditional: true
+  condition_param: use_prestart_stage
+- stage: forbid_collision
+  contact_surface: lid
+- stage: move_to_rest
+  pose_name: rest_pose
+  planning_group: rm75_arm_right
+  planner:
+  - joint
+  - pipeline:LazyPRMstarkConfigDefault
+  - pipeline:BiTRRTkConfigDefault
+  - pipeline:RRTConnectkConfigDefault
+  planner_timeouts:
+  - 1.5
+  - 20.0
+  - 5.0
+  - 20.0
+  speed_class: joint_target
+- stage: hand_grasp
+  pose_name: thumb_grasp
+  planning_group: inspire_hand_right
+swivel_plan:
+  frame: arc_length
+  units: deg
+  convention: stereographic
+  singular_direction:
+  - -1.0
+  - 0.0
+  - 0.0
+  reference_direction:
+  - 0.0
+  - 0.0
+  - 1.0
+  path_length_m: 3.25478
+  band_deg: 0.0
+  knots:
+  - - 0.0
+    - -113.601
+  - - 1.08493
+    - -113.601
+  - - 2.16985
+    - -113.601
+  - - 3.25478
+    - -113.601
+joint_space_poses:
+  rm75_arm_right:
+    pre_start_seed:
+    - -116.8979
+    - -84.708
+    - 25.9802
+    - 105.8059
+    - 31.0047
+    - -49.0221
+    - 82.9432

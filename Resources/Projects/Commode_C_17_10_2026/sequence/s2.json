@@ -40,23 +40,30 @@
   {
    "type": "program",
    "id": 21,
-   "name": "21_21_L_P1_pl50_cp_imu_v1p1.txt",
+   "name": "21_L_P1_pl50_cp_imu_v1p1.txt",
    "speed": 100,
    "transit_speed": 30,
    "together": true,
+   "pole_mm": 50.0,
+   "hand": [
+    1000,
+    1000,
+    1000,
+    1000,
+    0,
+    1000
+   ],
    "uid": "8bd82ed8"
+  },
+  {
+   "type": "wait",
+   "seconds": 20.0,
+   "uid": "cb8a41d5"
   },
   {
    "type": "wait",
    "seconds": 5.0,
    "uid": "f0f9ca3c"
-  },
-  {
-   "type": "wait_for",
-   "target": {
-    "uid": "038f6d1d"
-   },
-   "uid": "9be372f6"
   },
   {
    "type": "pole",
@@ -81,7 +88,17 @@
    "name": "22_L_P2_pl200_cp_XY_V2p1.txt",
    "speed": 100,
    "transit_speed": 30,
-   "uid": "c9120e17"
+   "together": true,
+   "pole_mm": 200.0,
+   "hand": [
+    1000,
+    1000,
+    1000,
+    1000,
+    0,
+    1000
+   ],
+   "uid": "edeab455"
   },
   {
    "type": "pole",
@@ -103,9 +120,18 @@
   {
    "type": "program",
    "id": 23,
-   "name": "23_23_L_P2_pl200_gp_XY_V2p1.txt",
+   "name": "23_L_P2_pl200_gp_XY_V2p1.txt",
    "speed": 100,
    "transit_speed": 30,
+   "pole_mm": 200.0,
+   "hand": [
+    0,
+    0,
+    0,
+    0,
+    150,
+    1000
+   ],
    "uid": "0ec8487d"
   },
   {
@@ -143,6 +169,15 @@
    "name": "24_L_P3_pl200_cp_XY_V1p1.txt",
    "speed": 100,
    "transit_speed": 30,
+   "pole_mm": 200.0,
+   "hand": [
+    1000,
+    1000,
+    1000,
+    1000,
+    0,
+    1000
+   ],
    "uid": "233130a9"
   },
   {
@@ -165,9 +200,18 @@
   {
    "type": "program",
    "id": 25,
-   "name": "25_25_L_P3_pl200_gp_XY_V1p1.txt",
+   "name": "25_L_P3_pl200_gp_XY_V2p1.txt",
    "speed": 100,
    "transit_speed": 30,
+   "pole_mm": 200.0,
+   "hand": [
+    0,
+    0,
+    0,
+    0,
+    150,
+    1000
+   ],
    "uid": "e14bf374"
   },
   {
@@ -245,11 +289,25 @@
   {
    "type": "program",
    "id": 21,
-   "name": "21_21_R_P1_pl200_cp_imu_v1p1.txt",
+   "name": "21_R_P1_pl200_cp_imu_v1p1.txt",
    "speed": 100,
    "transit_speed": 30,
    "together": true,
+   "pole_mm": 200.0,
+   "hand": [
+    1000,
+    1000,
+    1000,
+    1000,
+    0,
+    1000
+   ],
    "uid": "0d05c3da"
+  },
+  {
+   "type": "wait",
+   "seconds": 20.0,
+   "uid": "1bba40fe"
   },
   {
    "type": "wait",
@@ -274,17 +332,22 @@
    "uid": "cd89097a"
   },
   {
-   "type": "wait",
-   "seconds": 3.0,
-   "uid": "4366477d"
-  },
-  {
    "type": "program",
    "id": 22,
    "name": "22_R_P2_pl200_gp_XY_V2p1.txt",
    "speed": 100,
    "transit_speed": 30,
-   "uid": "dafa32e0"
+   "together": true,
+   "pole_mm": 200.0,
+   "hand": [
+    0,
+    0,
+    0,
+    0,
+    150,
+    1000
+   ],
+   "uid": "630135da"
   },
   {
    "type": "pole",
@@ -306,9 +369,18 @@
   {
    "type": "program",
    "id": 23,
-   "name": "23_23_R_P2_pl200_cp_XY_V2p1.txt",
+   "name": "23_R_P2_pl200_cp_XY_V2p1.txt",
    "speed": 100,
    "transit_speed": 30,
+   "pole_mm": 200.0,
+   "hand": [
+    1000,
+    1000,
+    1000,
+    1000,
+    0,
+    1000
+   ],
    "uid": "63ab0ff4"
   },
   {
@@ -331,9 +403,18 @@
   {
    "type": "program",
    "id": 24,
-   "name": "24_24_1_R_P2_pl50_cp_XY_V2p1.txt",
+   "name": "24_1_R_P2_pl50_cp_XY_V2p1.txt",
    "speed": 100,
    "transit_speed": 30,
+   "pole_mm": 50.0,
+   "hand": [
+    1000,
+    1000,
+    1000,
+    1000,
+    0,
+    1000
+   ],
    "uid": "7637b372"
   },
   {
@@ -369,6 +450,15 @@
    "name": "25_R_P3_pl50_gp_XY_V2p1.txt",
    "speed": 100,
    "transit_speed": 30,
+   "pole_mm": 50.0,
+   "hand": [
+    0,
+    0,
+    0,
+    0,
+    150,
+    1000
+   ],
    "uid": "20114ff5"
   },
   {
@@ -410,5 +500,5 @@
    "uid": "453ac573"
   }
  ],
- "updated": "2026-11-30 21:48:44"
+ "updated": "2026-12-10 13:30:21"
 }

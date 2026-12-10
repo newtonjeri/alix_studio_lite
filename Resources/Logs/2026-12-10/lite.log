@@ -1,3 +1,553 @@
+13:26:04.052 [activity] - page: NAVIGATION · Open screen
+13:26:04.066 [activity] - page: SYSTEM · ASL frontend initialized
+13:26:04.111 [RIGHT] camera · fixture calibration: {'seat': {'seat_ring': 0.0086}, 'lid': {'toplid': 0.0092}} (/home/alai-labs-dell/alix_studio_lite/vendor/alix/core/python/alix_perception_core/src/alix_perception_core/config/fixtures/commode_c_calibration.yaml)
+13:26:04.403 [RIGHT] camera · regions routed by the fixture meshes: 16 regions from /home/alai-labs-dell/alix_studio_lite/vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/models, fixture at [1.005, 0.0, 0.42] in base_link
+13:26:04.404 [RIGHT] camera · perception core: local backend, models_synthetic_real_v10.yaml, 21 regions, fixture at [1.005, 0.0, 0.42] in base_link
+13:26:08.401 [activity] - POST /api/auth/login
+13:26:08.452 [activity] operator:a68800 page: UI · Button action
+13:26:09.546 [activity] operator:a68800 page: AUTH · Operator login
+13:26:09.658 [activity] operator:a68800 page: NAVIGATION · Open screen
+13:26:16.706 [activity] operator:a68800 page: PROJECT · Button action
+13:26:16.777 [RIGHT] camera · perception warmed up in 23.4 s: its core built, the colour model loaded
+13:26:22.761 [activity] operator:a68800 page: NAVIGATION · Task loaded
+13:26:22.774 [activity] operator:a68800 page: SETUP · Arm selected
+13:26:22.804 [activity] operator:a68800 page: NAVIGATION · Teaching stage changed
+13:26:22.857 [activity] operator:a68800 page: SETUP · Arm selected
+13:26:22.871 [activity] operator:a68800 page: NAVIGATION · Open screen
+13:26:24.179 [activity] operator:a68800 page: SEQUENCE · Button action
+13:26:24.279 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:26:31.122 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:26:39.265 [activity] operator:a68800 page: SYSTEM · Session active
+13:26:55.186 [LEFT] read global speed ret=0 · not reported
+13:26:55.199 [activity] operator:a68800 page: UI · Button action
+13:26:55.232 [activity] - LEFT global speed not reported by the controller: taken as 50 %; the speed slider is at 60 %
+13:26:55.411 [LEFT] read drag sensitivity ret=0 · 100 %
+13:26:55.750 [LEFT] device check · controller: answers at 192.168.1.10:8080 (model RM_75, 7 joints, controller generation 3, run mode REAL); estop: IO3 in the E-stop mode (5), level 1: released; pole: answers: 183 mm; hand: answers on the end's RS485 (Modbus ID 1, 115200 baud): 1000, 1000, 1000, 998, 1000, 953; feed: recorded on UDP port 8089 of this computer (192.168.1.112)
+13:26:55.779 [activity] operator:a68800 POST /api/robots/left/connect
+13:26:56.197 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:26:56.383 [activity] operator:a68800 page: UI · Button action
+13:26:56.666 [RIGHT] read global speed ret=0 · not reported
+13:26:56.814 [activity] - RIGHT global speed not reported by the controller: taken as 50 %; the speed slider is at 60 %
+13:26:56.871 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:26:57.135 [RIGHT] read drag sensitivity ret=0 · 100 %
+13:26:57.506 [RIGHT] device check · controller: answers at 192.168.1.103:8080 (model RM_75, 7 joints, controller generation 3, run mode REAL); estop: IO3 in the E-stop mode (5), level 1: released; pole: answers: 287 mm; hand: answers on the end's RS485 (Modbus ID 1, 115200 baud): 999, 1000, 1000, 1000, 4, 952; feed: recorded on UDP port 8090 of this computer (192.168.1.112)
+13:26:57.530 [activity] operator:a68800 POST /api/robots/right/connect
+13:26:57.618 [LEFT] program list · 35 programs
+13:26:57.713 [RIGHT] program list · 33 programs
+13:26:57.729 [LEFT] global points · 4 point(s)
+13:26:57.812 [RIGHT] global points · 6 point(s)
+13:27:01.227 [activity] operator:a68800 page: SYSTEM · 3D device
+13:27:03.687 [activity] operator:a68800 POST /api/robots/mode -> REFUSED: Switching to the real robot needs your confirmation.
+13:27:04.555 [activity] operator:a68800 page: ROBOT · Button action
+13:27:05.063 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:27:09.306 [activity] operator:a68800 page: SYSTEM · Session active
+13:27:09.943 [LEFT] run mode REAL
+13:27:10.045 [RIGHT] run mode REAL
+13:27:10.186 [activity] operator:a68800 POST /api/robots/mode
+13:27:10.513 [activity] operator:a68800 page: ROBOT · Button action
+13:27:11.407 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:27:23.901 [activity] operator:a68800 page: UI · Button action
+13:27:24.198 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:27:27.433 [activity] operator:a68800 page: NAVIGATION · Scrolled view
+13:27:29.263 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:27:34.324 [activity] operator:a68800 page: NAVIGATION · Scrolled view
+13:27:35.598 [activity] operator:a68800 page: ROBOT · Button action
+13:27:35.604 [activity] operator:a68800 page: UI · Button action
+13:27:36.541 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:27:36.617 [RIGHT] program list · 33 programs
+13:27:36.665 [RIGHT] global points · 6 point(s)
+13:27:36.826 [LEFT] program list · 35 programs
+13:27:36.863 [LEFT] global points · 4 point(s)
+13:27:37.345 [activity] operator:a68800 page: NAVIGATION · Scrolled view
+13:27:38.934 [RIGHT] program list · 33 programs
+13:27:38.984 [RIGHT] global points · 6 point(s)
+13:27:39.268 [activity] operator:a68800 page: SYSTEM · Session active
+13:27:39.532 [LEFT] program list · 35 programs
+13:27:39.565 [LEFT] global points · 4 point(s)
+13:27:40.752 [activity] operator:a68800 page: NAVIGATION · Scrolled view
+13:27:43.866 [activity] operator:a68800 page: NAVIGATION · Scrolled view
+13:27:48.381 [activity] operator:a68800 POST /api/projects/alix_mvbvk1fk_zti6s/workflow/frames
+13:27:48.417 [activity] operator:a68800 page: NAVIGATION · Scrolled view
+13:27:49.596 [activity] operator:a68800 POST /api/projects/alix_mvbvk1fk_zti6s/workflow/frames
+13:27:50.365 [activity] operator:a68800 page: NAVIGATION · Scrolled view
+13:27:52.218 [activity] operator:a68800 POST /api/projects/alix_mvbvk1fk_zti6s/workflow/frames
+13:27:52.374 [activity] operator:a68800 POST /api/projects/alix_mvbvk1fk_zti6s/workflow/frames
+13:27:53.118 [activity] operator:a68800 POST /api/projects/alix_mvbvk1fk_zti6s/workflow/frames
+13:27:55.479 [activity] operator:a68800 page: NAVIGATION · Scrolled view
+13:27:55.516 [activity] operator:a68800 page: UI · Button action
+13:27:56.139 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:27:56.187 [activity] operator:a68800 POST /api/projects/alix_mvbvk1fk_zti6s/workflow/frames
+13:27:57.799 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:27:58.935 [LEFT] controller data · 35 programs; IO default 0; tracks not available
+13:27:58.980 [LEFT] global points · 4 point(s)
+13:27:59.864 [activity] operator:a68800 page: ROBOT · Button action
+13:28:00.751 [activity] operator:a68800 page: UI · Button action
+13:28:00.803 [activity] operator:a68800 page: UI · Button action
+13:28:01.198 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:28:02.548 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:28:04.063 [activity] operator:a68800 page: SYSTEM · Page slow
+13:28:04.463 [LEFT] program list · 35 programs
+13:28:04.734 [RIGHT] controller data · 33 programs; IO default 0; tracks not available
+13:28:04.798 [RIGHT] global points · 6 point(s)
+13:28:05.793 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:28:09.342 [activity] operator:a68800 page: SYSTEM · Session active
+13:28:09.436 [activity] operator:a68800 page: NAVIGATION · Scrolled view
+13:28:12.260 [RIGHT] program list · 33 programs
+13:28:12.406 [RIGHT] program list · 33 programs
+13:28:12.469 [RIGHT] global points · 6 point(s)
+13:28:12.828 [LEFT] controller data · 35 programs; IO default 0; tracks not available
+13:28:12.861 [activity] operator:a68800 page: NAVIGATION · Scrolled view
+13:28:12.883 [LEFT] global points · 4 point(s)
+13:28:15.330 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:28:15.874 [activity] operator:a68800 page: NAVIGATION · Scrolled view
+13:28:15.997 [LEFT] program list · 35 programs
+13:28:16.018 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:28:17.436 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:28:19.775 [activity] operator:a68800 page: UI · Button action
+13:28:19.867 [LEFT] controller data · 35 programs; IO default 0; tracks not available
+13:28:19.887 [LEFT] global points · 4 point(s)
+13:28:20.067 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:28:20.590 [activity] operator:a68800 page: NAVIGATION · Scrolled view
+13:28:20.592 [activity] operator:a68800 page: UI · Button action
+13:28:20.808 [LEFT] program list · 35 programs
+13:28:21.561 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:28:24.120 [LEFT] controller data · 35 programs; IO default 0; tracks not available
+13:28:24.134 [LEFT] global points · 4 point(s)
+13:28:25.437 [LEFT] program list · 35 programs
+13:28:28.032 [LEFT] controller data · 35 programs; IO default 0; tracks not available
+13:28:28.046 [LEFT] global points · 4 point(s)
+13:28:28.969 [LEFT] program list · 35 programs
+13:28:32.113 [LEFT] controller data · 35 programs; IO default 0; tracks not available
+13:28:32.128 [LEFT] global points · 4 point(s)
+13:28:33.051 [LEFT] program list · 35 programs
+13:28:39.267 [activity] operator:a68800 page: SYSTEM · Session active
+13:29:02.486 [activity] operator:a68800 POST /api/projects/alix_mvbvk1fk_zti6s/workflow/left/load
+13:29:03.332 [activity] operator:a68800 page: SEQUENCE · Setting changed
+13:29:03.333 [activity] operator:a68800 page: UI · Input updated
+13:29:03.335 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:29:05.005 [activity] operator:a68800 page: UI · Button action
+13:29:05.339 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:29:09.263 [activity] operator:a68800 page: SYSTEM · Session active
+13:29:11.808 [activity] operator:a68800 POST /api/projects/alix_mvbvk1fk_zti6s/workflow/right/load
+13:29:12.473 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:29:12.540 [activity] operator:a68800 page: SEQUENCE · Setting changed
+13:29:12.543 [activity] operator:a68800 page: UI · Input updated
+13:29:17.042 [activity] operator:a68800 page: NAVIGATION · Scrolled view
+13:29:20.447 [activity] operator:a68800 page: NAVIGATION · Scrolled view
+13:29:22.320 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:29:24.045 [activity] operator:a68800 page: NAVIGATION · Scrolled view
+13:29:27.082 [activity] operator:a68800 page: NAVIGATION · Scrolled view
+13:29:28.805 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:29:29.924 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:29:30.687 [activity] operator:a68800 page: NAVIGATION · Scrolled view
+13:29:31.617 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:29:34.157 [activity] operator:a68800 page: SEQUENCE · Button action
+13:29:34.424 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:29:37.261 [activity] operator:a68800 page: UI · Button action
+13:29:37.263 [activity] operator:a68800 page: SEQUENCE · Button action
+13:29:38.222 [activity] operator:a68800 page: ROBOT · Button action
+13:29:38.476 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:29:39.267 [activity] operator:a68800 page: SYSTEM · Session active
+13:29:41.056 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:29:41.469 [activity] operator:a68800 page: ROBOT · Button action
+13:29:41.747 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:29:43.914 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:29:47.387 [activity] operator:a68800 page: NAVIGATION · Scrolled view
+13:29:49.139 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:29:53.975 [activity] operator:a68800 page: UI · Button action
+13:29:53.976 [activity] operator:a68800 page: SEQUENCE · Button action
+13:29:54.785 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:29:56.098 [activity] operator:a68800 page: ROBOT · Button action
+13:29:56.382 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:29:58.269 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:29:58.993 [activity] operator:a68800 page: SEQUENCE · Input updated
+13:29:59.617 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s/workflow/left
+13:29:59.957 [activity] operator:a68800 page: SEQUENCE · Setting changed
+13:29:59.958 [activity] operator:a68800 page: SEQUENCE · Button action
+13:30:00.427 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:30:01.625 [activity] operator:a68800 page: UI · Button action
+13:30:01.627 [activity] operator:a68800 page: UI · Button action
+13:30:01.627 [activity] operator:a68800 page: UI · Button action
+13:30:01.628 [activity] operator:a68800 page: UI · Button action
+13:30:02.447 [activity] operator:a68800 page: UI · Button action
+13:30:02.448 [activity] operator:a68800 page: UI · Button action
+13:30:02.449 [activity] operator:a68800 page: UI · Button action
+13:30:02.450 [activity] operator:a68800 page: UI · Button action
+13:30:03.297 [activity] operator:a68800 page: UI · Button action
+13:30:03.298 [activity] operator:a68800 page: UI · Button action
+13:30:03.299 [activity] operator:a68800 page: UI · Button action
+13:30:03.300 [activity] operator:a68800 page: UI · Button action
+13:30:04.186 [activity] operator:a68800 page: UI · Button action
+13:30:04.188 [activity] operator:a68800 page: UI · Button action
+13:30:04.189 [activity] operator:a68800 page: UI · Button action
+13:30:04.190 [activity] operator:a68800 page: UI · Button action
+13:30:04.764 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s/workflow/left
+13:30:05.049 [activity] operator:a68800 page: UI · Button action
+13:30:05.051 [activity] operator:a68800 page: UI · Button action
+13:30:05.057 [activity] operator:a68800 page: UI · Button action
+13:30:05.058 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s/workflow/left
+13:30:05.863 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:30:08.902 [activity] operator:a68800 page: SEQUENCE · Button action
+13:30:08.903 [activity] operator:a68800 page: SYSTEM · Session active
+13:30:09.326 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:30:10.057 [activity] operator:a68800 page: ROBOT · Button action
+13:30:10.329 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:30:12.249 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:30:12.968 [activity] operator:a68800 page: SEQUENCE · Input updated
+13:30:13.556 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s/workflow/right
+13:30:13.950 [activity] operator:a68800 page: SEQUENCE · Setting changed
+13:30:13.953 [activity] operator:a68800 page: SEQUENCE · Button action
+13:30:14.377 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:30:15.737 [activity] operator:a68800 page: UI · Button action
+13:30:15.739 [activity] operator:a68800 page: UI · Button action
+13:30:15.740 [activity] operator:a68800 page: UI · Button action
+13:30:15.741 [activity] operator:a68800 page: UI · Button action
+13:30:16.576 [activity] operator:a68800 page: UI · Button action
+13:30:16.578 [activity] operator:a68800 page: UI · Button action
+13:30:16.579 [activity] operator:a68800 page: UI · Button action
+13:30:16.580 [activity] operator:a68800 page: UI · Button action
+13:30:17.472 [activity] operator:a68800 page: UI · Button action
+13:30:17.474 [activity] operator:a68800 page: UI · Button action
+13:30:17.476 [activity] operator:a68800 page: NAVIGATION · Scrolled view
+13:30:17.477 [activity] operator:a68800 page: UI · Button action
+13:30:17.478 [activity] operator:a68800 page: UI · Button action
+13:30:18.348 [activity] operator:a68800 page: UI · Button action
+13:30:18.350 [activity] operator:a68800 page: UI · Button action
+13:30:18.351 [activity] operator:a68800 page: UI · Button action
+13:30:18.352 [activity] operator:a68800 page: UI · Button action
+13:30:18.896 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s/workflow/right
+13:30:19.162 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s/workflow/right
+13:30:19.241 [activity] operator:a68800 page: UI · Button action
+13:30:19.242 [activity] operator:a68800 page: UI · Button action
+13:30:19.243 [activity] operator:a68800 page: UI · Button action
+13:30:19.961 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:30:21.173 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s/workflow/right
+13:30:21.811 [activity] operator:a68800 page: UI · Button action
+13:30:21.995 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:30:25.919 [activity] operator:a68800 page: NAVIGATION · Scrolled view
+13:30:31.308 [activity] operator:a68800 page: NAVIGATION · Scrolled view
+13:30:31.695 [activity] operator:a68800 POST /api/projects/alix_mvbvk1fk_zti6s/workflow/simulate
+13:30:32.466 [activity] operator:a68800 page: UI · Button action
+13:30:32.543 [LEFT] program list · 35 programs
+13:30:32.801 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:30:33.425 [RIGHT] program list · 33 programs
+13:30:33.443 [LEFT] global points · 4 point(s)
+13:30:33.460 [RIGHT] global points · 6 point(s)
+13:30:36.316 [activity] operator:a68800 POST /api/jobs/simulate-1/cancel
+13:30:36.628 [activity] operator:a68800 page: SAFETY · Button action
+13:30:36.947 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:30:37.795 [activity] - job simulate cancelled: S2 simulation (both arms)
+13:30:37.852 [activity] operator:a68800 page: NAVIGATION · Scrolled view
+13:30:38.833 [activity] operator:a68800 page: SAFETY · Button action
+13:30:38.835 [activity] operator:a68800 page: SYSTEM · Session active
+13:30:38.836 [activity] operator:a68800 page: UI · Button action
+13:30:39.765 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:30:40.470 [activity] operator:a68800 page: UI · Button action
+13:30:40.589 [LEFT] program list · 35 programs
+13:30:40.811 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:30:41.542 [RIGHT] program list · 33 programs
+13:30:41.599 [LEFT] global points · 4 point(s)
+13:30:41.643 [RIGHT] global points · 6 point(s)
+13:30:43.295 [activity] operator:a68800 page: UI · Button action
+13:30:43.379 [activity] operator:a68800 POST /api/projects/alix_mvbvk1fk_zti6s/workflow/run -> REFUSED: This run has not been run in Simulation Mode as it is now: changed since it was simulated: its steps, the LEFT programs Lite sent, the LEFT global points (as read from the controller), the RIGHT programs Lite sent, the RIGHT global points (as read from the controller).
+13:30:44.106 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:30:44.388 [LEFT] program list · 35 programs
+13:30:45.165 [activity] operator:a68800 page: ROBOT · Button action
+13:30:45.170 [activity] operator:a68800 page: NAVIGATION · Scrolled view
+13:30:45.465 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:30:46.022 [LEFT] program list · 35 programs
+13:30:46.027 [RIGHT] program list · 33 programs
+13:30:46.047 [LEFT] global points · 4 point(s)
+13:30:46.068 [RIGHT] global points · 6 point(s)
+13:30:47.388 [RIGHT] program list · 33 programs
+13:30:47.513 [LEFT] global points · 4 point(s)
+13:30:47.539 [RIGHT] global points · 6 point(s)
+13:30:49.455 [activity] operator:a68800 POST /api/projects/alix_mvbvk1fk_zti6s/workflow/run -> REFUSED: This run has not been run in Simulation Mode as it is now: changed since it was simulated: its steps, the LEFT programs Lite sent, the LEFT global points (as read from the controller), the RIGHT programs Lite sent, the RIGHT global points (as read from the controller).
+13:30:50.739 [LEFT] program list · 35 programs
+13:30:50.761 [LEFT] global points · 4 point(s)
+13:30:50.991 [RIGHT] program list · 33 programs
+13:30:51.017 [RIGHT] global points · 6 point(s)
+13:30:51.114 [activity] operator:a68800 POST /api/projects/alix_mvbvk1fk_zti6s/workflow/run -> REFUSED: Real Machine Mode on the real robot needs your confirmation.
+13:30:51.345 [activity] operator:a68800 page: NAVIGATION · Scrolled view
+13:30:51.355 [activity] operator:a68800 page: ROBOT · Button action
+13:30:51.830 [LEFT] program list · 35 programs
+13:30:51.895 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:30:52.570 [RIGHT] program list · 33 programs
+13:30:52.598 [LEFT] global points · 4 point(s)
+13:30:52.629 [RIGHT] global points · 6 point(s)
+13:30:53.138 [activity] operator:a68800 page: ROBOT · Button action
+13:30:53.548 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:30:54.148 [LEFT] program list · 35 programs
+13:30:55.133 [activity] operator:a68800 page: NAVIGATION · Scrolled view
+13:30:55.281 [RIGHT] program list · 33 programs
+13:30:55.343 [LEFT] global points · 4 point(s)
+13:30:55.381 [RIGHT] global points · 6 point(s)
+13:30:55.593 [LEFT] program list · 35 programs
+13:30:55.618 [LEFT] global points · 4 point(s)
+13:30:55.724 [RIGHT] program list · 33 programs
+13:30:55.744 [RIGHT] global points · 6 point(s)
+13:30:55.798 [activity] operator:a68800 POST /api/projects/alix_mvbvk1fk_zti6s/workflow/run -> REFUSED: Real Machine Mode on the real robot needs your confirmation.
+13:30:56.977 [LEFT] program list · 35 programs
+13:30:56.991 [LEFT] global points · 4 point(s)
+13:30:57.094 [RIGHT] program list · 33 programs
+13:30:57.114 [RIGHT] global points · 6 point(s)
+13:30:58.783 [activity] operator:a68800 POST /api/projects/alix_mvbvk1fk_zti6s/workflow/run
+13:30:58.818 [LEFT] run mode REAL
+13:30:58.847 [RIGHT] run mode REAL
+13:30:59.180 [RIGHT] alix · recording UDP push -> /home/alai-labs-dell/alix_studio_lite/Resources/Logs/2026-12-10/canfd/20261210_133058_RIGHT_s2_01_PART_1.frames.jsonl (target 192.168.1.112:8090, cycle 20 ms, all sections on)
+13:30:59.182 [RIGHT] s2 feed {"cycle_ms": 20, "file": "20261210_133058_RIGHT_s2_01_PART_1.frames.jsonl"} · recording
+13:30:59.190 [LEFT] alix · recording UDP push -> /home/alai-labs-dell/alix_studio_lite/Resources/Logs/2026-12-10/canfd/20261210_133058_LEFT_s2_01_PART_1.frames.jsonl (target 192.168.1.112:8089, cycle 20 ms, all sections on)
+13:30:59.192 [LEFT] s2 feed {"cycle_ms": 20, "file": "20261210_133058_LEFT_s2_01_PART_1.frames.jsonl"} · recording
+13:30:59.236 [RIGHT] clear warning · clean
+13:30:59.239 [LEFT] clear warning · clean
+13:30:59.240 [RIGHT] runner v14 · WORKFLOW START: 2 step(s) on 192.168.1.103; one persistent controller connection // FAST PROGRAM SWITCH // overall 60%
+13:30:59.246 [LEFT] runner v14 · WORKFLOW START: 2 step(s) on 192.168.1.10; one persistent controller connection // FAST PROGRAM SWITCH // overall 60%
+13:30:59.246 [RIGHT] runner v14 · WORKFLOW START MOTION: each stored Program uses its own start/transit speed to reach the first point; trajectory playback then follows the stored controller program timing.
+13:30:59.249 [LEFT] runner v14 · WORKFLOW START MOTION: each stored Program uses its own start/transit speed to reach the first point; trajectory playback then follows the stored controller program timing.
+13:30:59.265 [LEFT] runner v14 ·   01. GLOBAL: REST_POSE // MOVEJ // speed 30% // wait 0s
+13:30:59.267 [LEFT] runner v14 ·   02. GLOBAL: L_HME_POS // MOVEJ // speed 50% // wait 0s
+13:30:59.268 [RIGHT] runner v14 ·   01. GLOBAL: REST_POSE // MOVEJ // speed 30% // wait 0s
+13:30:59.270 [RIGHT] runner v14 ·   02. GLOBAL: R_HME_POS // MOVEJ // speed 50% // wait 0s
+13:30:59.288 [LEFT] runner v14 · WORKFLOW OVERALL SPEED: 60% // ret=0
+13:30:59.289 [RIGHT] runner v14 · WORKFLOW OVERALL SPEED: 60% // ret=0
+13:30:59.290 [LEFT] runner v14 · WORKFLOW STEP START 1/2: GLOBAL
+13:30:59.292 [RIGHT] runner v14 · WORKFLOW STEP START 1/2: GLOBAL
+13:30:59.331 [LEFT] runner v14 · GLOBAL MOVE START: REST_POSE // MOVEJ // speed 30%
+13:30:59.336 [RIGHT] runner v14 · GLOBAL MOVE START: REST_POSE // MOVEJ // speed 30%
+13:30:59.821 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:31:02.920 [RIGHT] runner v14 · GLOBAL MOVE COMPLETE: REST_POSE // MOVEJ
+13:31:02.924 [RIGHT] runner v14 · WORKFLOW STEP COMPLETE 1/2: GLOBAL
+13:31:02.925 [RIGHT] runner v14 · WORKFLOW STEP START 2/2: GLOBAL
+13:31:02.968 [RIGHT] runner v14 · GLOBAL MOVE START: R_HME_POS // MOVEJ // speed 50%
+13:31:03.300 [activity] operator:a68800 page: NAVIGATION · Scrolled view
+13:31:04.420 [LEFT] runner v14 · GLOBAL MOVE COMPLETE: REST_POSE // MOVEJ
+13:31:04.422 [LEFT] runner v14 · WORKFLOW STEP COMPLETE 1/2: GLOBAL
+13:31:04.424 [LEFT] runner v14 · WORKFLOW STEP START 2/2: GLOBAL
+13:31:04.465 [LEFT] runner v14 · GLOBAL MOVE START: L_HME_POS // MOVEJ // speed 50%
+13:31:05.910 [RIGHT] runner v14 · GLOBAL MOVE COMPLETE: R_HME_POS // MOVEJ
+13:31:05.912 [RIGHT] runner v14 · WORKFLOW STEP COMPLETE 2/2: GLOBAL
+13:31:05.914 [RIGHT] runner v14 · WORKFLOW COMPLETE: 2/2 step(s), 6.6 s
+13:31:05.957 [RIGHT] runner v14 · WORKFLOW SPEED RESTORE: 50% // ret=0
+13:31:06.060 [RIGHT] workflow {"steps": 2, "overall_speed": 60, "restore_speed": 50} ret=0 (6.821 s)
+13:31:07.727 [LEFT] runner v14 · GLOBAL MOVE COMPLETE: L_HME_POS // MOVEJ
+13:31:07.730 [LEFT] runner v14 · WORKFLOW STEP COMPLETE 2/2: GLOBAL
+13:31:07.732 [LEFT] runner v14 · WORKFLOW COMPLETE: 2/2 step(s), 8.4 s
+13:31:07.756 [LEFT] runner v14 · WORKFLOW SPEED RESTORE: 50% // ret=0
+13:31:07.758 [LEFT] workflow {"steps": 2, "overall_speed": 60, "restore_speed": 50} ret=0 (8.513 s)
+13:31:08.402 [RIGHT] pole and hand {"mm": 200.0, "hand": [1000, 1000, 1000, 1000, 0, 1000]} (2.330 s) · pole 287.0 -> 201.0 mm in 2.16 s, the hand moving meanwhile; hand [999, 1000, 1000, 1000, 4, 978]
+13:31:08.793 [RIGHT] alix · push config restored to 192.168.1.112:8090 enable=False (ret=0)
+13:31:08.794 [RIGHT] alix · recorded 482 frames
+13:31:08.795 [RIGHT] s2 feed {"file": "20261210_133058_RIGHT_s2_01_PART_1.frames.jsonl"} · 482 frames
+13:31:09.273 [activity] operator:a68800 page: SYSTEM · Session active
+13:31:10.563 [LEFT] pole and hand {"mm": 50.0, "hand": [1000, 1000, 1000, 1000, 0, 1000]} (2.792 s) · pole 183.0 -> 51.0 mm in 2.626 s, the hand moving meanwhile; hand [1000, 1000, 1000, 998, 162, 982]
+13:31:10.906 [LEFT] alix · push config restored to 192.168.1.112:8089 enable=False (ret=0)
+13:31:10.907 [LEFT] alix · recorded 591 frames
+13:31:10.908 [LEFT] s2 feed {"file": "20261210_133058_LEFT_s2_01_PART_1.frames.jsonl"} · 591 frames
+13:31:11.239 [LEFT] alix · recording UDP push -> /home/alai-labs-dell/alix_studio_lite/Resources/Logs/2026-12-10/canfd/20261210_133110_LEFT_s2_02_PART_2.frames.jsonl (target 192.168.1.112:8089, cycle 20 ms, all sections on)
+13:31:11.243 [LEFT] s2 feed {"cycle_ms": 20, "file": "20261210_133110_LEFT_s2_02_PART_2.frames.jsonl"} · recording
+13:31:11.251 [RIGHT] alix · recording UDP push -> /home/alai-labs-dell/alix_studio_lite/Resources/Logs/2026-12-10/canfd/20261210_133110_RIGHT_s2_02_PART_2.frames.jsonl (target 192.168.1.112:8090, cycle 20 ms, all sections on)
+13:31:11.253 [RIGHT] s2 feed {"cycle_ms": 20, "file": "20261210_133110_RIGHT_s2_02_PART_2.frames.jsonl"} · recording
+13:31:11.258 [RIGHT] runner v14 · WORKFLOW START: 3 step(s) on 192.168.1.103; one persistent controller connection // FAST PROGRAM SWITCH // overall 60%
+13:31:11.259 [LEFT] runner v14 · WORKFLOW START: 3 step(s) on 192.168.1.10; one persistent controller connection // FAST PROGRAM SWITCH // overall 60%
+13:31:11.262 [RIGHT] runner v14 · WORKFLOW START MOTION: each stored Program uses its own start/transit speed to reach the first point; trajectory playback then follows the stored controller program timing.
+13:31:11.262 [LEFT] runner v14 · WORKFLOW START MOTION: each stored Program uses its own start/transit speed to reach the first point; trajectory playback then follows the stored controller program timing.
+13:31:11.398 [RIGHT] runner v14 ·   01. PROGRAM: Program 21 21_R_P1_pl200_cp_imu_v1p1.txt // start/transit 30% // stored trajectory timing
+13:31:11.399 [LEFT] runner v14 ·   01. PROGRAM: Program 21 21_L_P1_pl50_cp_imu_v1p1.txt // start/transit 30% // stored trajectory timing
+13:31:11.400 [RIGHT] runner v14 ·   02. WAIT: 20 s
+13:31:11.403 [LEFT] runner v14 ·   02. WAIT: 20 s
+13:31:11.405 [RIGHT] runner v14 ·   03. WAIT: 5 s
+13:31:11.408 [LEFT] runner v14 ·   03. WAIT: 5 s
+13:31:11.426 [RIGHT] runner v14 · WORKFLOW OVERALL SPEED: 60% // ret=0
+13:31:11.428 [LEFT] runner v14 · WORKFLOW OVERALL SPEED: 60% // ret=0
+13:31:11.429 [RIGHT] runner v14 · WORKFLOW STEP START 1/3: PROGRAM
+13:31:11.431 [LEFT] runner v14 · WORKFLOW STEP START 1/3: PROGRAM
+13:31:11.467 [RIGHT] runner v14 · WORKFLOW PROGRAM 1/3: slot 21 (21_R_P1_pl200_cp_imu_v1p1.txt) // START/TRANSIT 30% // stored trajectory timing // overall 60%
+13:31:11.476 [LEFT] runner v14 · WORKFLOW PROGRAM 1/3: slot 21 (21_L_P1_pl50_cp_imu_v1p1.txt) // START/TRANSIT 30% // stored trajectory timing // overall 60%
+13:31:13.340 [RIGHT] runner v14 · WORKFLOW PROGRAM RUNNING 1/3: slot 21 // start ack 1.833 s
+13:31:13.574 [LEFT] runner v14 · WORKFLOW PROGRAM RUNNING 1/3: slot 21 // start ack 2.068 s
+13:31:13.576 [-] start together {"rows": {"left": 6, "right": 6}, "programs": {"left": 21, "right": 21}, "delay": {"left": 0.0, "right": 0.0}, "played_apart_s": 0.235, "sent_apart_s": 0.0, "ack": {"right": 1.833, "left": 2.068}, "held_s": {"left": 0.0, "right": 0.009}} · Started together: LEFT row 6 (Program 21) and RIGHT row 6 (Program 21) began to play 0.23 s apart (RIGHT first); started at the same moment (within 0.000 s); their controllers read their files in LEFT 2.07 s, RIGHT 1.83 s.
+13:31:39.264 [activity] operator:a68800 page: SYSTEM · Session active
+13:31:51.747 [LEFT] runner v14 · WORKFLOW PROGRAM COMPLETE 1/3: 38.201 s
+13:31:51.749 [LEFT] runner v14 · WORKFLOW FAST SWITCH 1/3: 0.123 s
+13:31:51.751 [LEFT] runner v14 · WORKFLOW STEP COMPLETE 1/3: PROGRAM
+13:31:51.753 [LEFT] runner v14 · WORKFLOW STEP START 2/3: WAIT
+13:31:51.762 [LEFT] runner v14 · WORKFLOW WAIT: 20 s
+13:31:54.267 [RIGHT] runner v14 · WORKFLOW PROGRAM COMPLETE 1/3: 40.955 s
+13:31:54.269 [RIGHT] runner v14 · WORKFLOW FAST SWITCH 1/3: 0.114 s
+13:31:54.272 [RIGHT] runner v14 · WORKFLOW STEP COMPLETE 1/3: PROGRAM
+13:31:54.274 [RIGHT] runner v14 · WORKFLOW STEP START 2/3: WAIT
+13:31:54.289 [RIGHT] runner v14 · WORKFLOW WAIT: 20 s
+13:32:00.705 [activity] operator:a68800 page: UI · Button action
+13:32:01.018 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:32:01.210 [activity] operator:a68800 POST /api/robots/stop-both
+13:32:01.212 [RIGHT] runner v14 · ** WORKFLOW STOP REQUESTED
+13:32:01.225 [RIGHT] runner v14 ·   arm slow-stop ret=0
+13:32:01.251 [LEFT] runner v14 · ** WORKFLOW STOP REQUESTED
+13:32:01.257 [RIGHT] runner v14 · WORKFLOW SPEED RESTORE: 50% // ret=0
+13:32:01.261 [RIGHT] workflow {"steps": 3, "overall_speed": 60, "restore_speed": 50} ret=1 (50.003 s) · WORKFLOW STOP REQUESTED
+13:32:01.266 [LEFT] runner v14 ·   arm slow-stop ret=0
+13:32:01.291 [LEFT] runner v14 · WORKFLOW SPEED RESTORE: 50% // ret=0
+13:32:01.293 [LEFT] workflow {"steps": 3, "overall_speed": 60, "restore_speed": 50} ret=1 (50.035 s) · WORKFLOW STOP REQUESTED
+13:32:01.662 [activity] operator:a68800 page: SAFETY · Button action
+13:32:01.680 [LEFT] alix · push config restored to 192.168.1.112:8089 enable=False (ret=0)
+13:32:01.682 [LEFT] alix · recorded 2519 frames
+13:32:01.683 [LEFT] s2 feed {"file": "20261210_133110_LEFT_s2_02_PART_2.frames.jsonl"} · 2519 frames
+13:32:01.842 [RIGHT] alix · push config restored to 192.168.1.112:8090 enable=False (ret=0)
+13:32:01.844 [RIGHT] alix · recorded 2517 frames
+13:32:01.846 [RIGHT] s2 feed {"file": "20261210_133110_RIGHT_s2_02_PART_2.frames.jsonl"} · 2517 frames
+13:32:01.904 [LEFT] restore global speed {"pct": 50} ret=0
+13:32:01.936 [RIGHT] restore global speed {"pct": 50} ret=0
+13:32:01.963 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:32:01.972 [activity] - job run cancelled: S2 Real Machine: both arms
+13:32:04.175 [activity] operator:a68800 POST /api/robots/left/recover
+13:32:04.270 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:32:04.923 [activity] operator:a68800 page: UI · Button action
+13:32:05.333 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:32:07.565 [activity] operator:a68800 POST /api/robots/right/recover
+13:32:08.364 [activity] operator:a68800 page: UI · Button action
+13:32:08.631 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:32:09.264 [activity] operator:a68800 page: SYSTEM · Session active
+13:32:09.265 [activity] operator:a68800 page: UI · Button action
+13:32:09.743 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:32:39.265 [activity] operator:a68800 page: SYSTEM · Session active
+13:32:42.772 [LEFT] program list · 35 programs
+13:32:42.808 [activity] operator:a68800 page: UI · Button action
+13:32:43.100 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:32:43.696 [RIGHT] program list · 33 programs
+13:32:43.763 [LEFT] global points · 4 point(s)
+13:32:43.780 [RIGHT] global points · 6 point(s)
+13:32:45.608 [activity] operator:a68800 POST /api/projects/alix_mvbvk1fk_zti6s/workflow/run -> REFUSED: This run has not been run in Simulation Mode as it is now: changed since it was simulated: its steps, the LEFT programs Lite sent, the LEFT global points (as read from the controller), the RIGHT programs Lite sent, the RIGHT global points (as read from the controller).
+13:32:46.756 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:32:47.834 [activity] operator:a68800 page: ROBOT · Button action
+13:32:47.836 [activity] operator:a68800 page: NAVIGATION · Scrolled view
+13:32:47.915 [LEFT] program list · 35 programs
+13:32:48.122 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:32:48.649 [RIGHT] program list · 33 programs
+13:32:48.670 [LEFT] global points · 4 point(s)
+13:32:48.693 [RIGHT] global points · 6 point(s)
+13:32:50.314 [LEFT] program list · 35 programs
+13:32:50.341 [LEFT] global points · 4 point(s)
+13:32:50.495 [RIGHT] program list · 33 programs
+13:32:50.511 [RIGHT] global points · 6 point(s)
+13:32:50.524 [activity] operator:a68800 POST /api/projects/alix_mvbvk1fk_zti6s/workflow/run -> REFUSED: Real Machine Mode on the real robot needs your confirmation.
+13:32:52.257 [LEFT] program list · 35 programs
+13:32:52.330 [activity] operator:a68800 page: ROBOT · Button action
+13:32:52.332 [activity] operator:a68800 page: NAVIGATION · Scrolled view
+13:32:52.643 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:32:53.117 [RIGHT] program list · 33 programs
+13:32:53.148 [LEFT] global points · 4 point(s)
+13:32:53.179 [RIGHT] global points · 6 point(s)
+13:32:54.706 [LEFT] program list · 35 programs
+13:32:54.721 [LEFT] global points · 4 point(s)
+13:32:54.896 [RIGHT] program list · 33 programs
+13:32:54.921 [RIGHT] global points · 6 point(s)
+13:32:56.066 [activity] operator:a68800 POST /api/projects/alix_mvbvk1fk_zti6s/workflow/run
+13:32:56.112 [LEFT] run mode REAL
+13:32:56.134 [RIGHT] run mode REAL
+13:32:56.434 [RIGHT] alix · recording UDP push -> /home/alai-labs-dell/alix_studio_lite/Resources/Logs/2026-12-10/canfd/20261210_133256_RIGHT_s2_01_PART_1.frames.jsonl (target 192.168.1.112:8090, cycle 20 ms, all sections on)
+13:32:56.436 [RIGHT] s2 feed {"cycle_ms": 20, "file": "20261210_133256_RIGHT_s2_01_PART_1.frames.jsonl"} · recording
+13:32:56.516 [LEFT] alix · recording UDP push -> /home/alai-labs-dell/alix_studio_lite/Resources/Logs/2026-12-10/canfd/20261210_133256_LEFT_s2_01_PART_1.frames.jsonl (target 192.168.1.112:8089, cycle 20 ms, all sections on)
+13:32:56.518 [LEFT] s2 feed {"cycle_ms": 20, "file": "20261210_133256_LEFT_s2_01_PART_1.frames.jsonl"} · recording
+13:32:56.545 [RIGHT] clear warning · clean
+13:32:56.549 [RIGHT] runner v14 · WORKFLOW START: 2 step(s) on 192.168.1.103; one persistent controller connection // FAST PROGRAM SWITCH // overall 60%
+13:32:56.552 [RIGHT] runner v14 · WORKFLOW START MOTION: each stored Program uses its own start/transit speed to reach the first point; trajectory playback then follows the stored controller program timing.
+13:32:56.559 [LEFT] clear warning · clean
+13:32:56.562 [LEFT] runner v14 · WORKFLOW START: 2 step(s) on 192.168.1.10; one persistent controller connection // FAST PROGRAM SWITCH // overall 60%
+13:32:56.564 [LEFT] runner v14 · WORKFLOW START MOTION: each stored Program uses its own start/transit speed to reach the first point; trajectory playback then follows the stored controller program timing.
+13:32:56.568 [RIGHT] runner v14 ·   01. GLOBAL: REST_POSE // MOVEJ // speed 30% // wait 0s
+13:32:56.570 [RIGHT] runner v14 ·   02. GLOBAL: R_HME_POS // MOVEJ // speed 50% // wait 0s
+13:32:56.580 [LEFT] runner v14 ·   01. GLOBAL: REST_POSE // MOVEJ // speed 30% // wait 0s
+13:32:56.582 [LEFT] runner v14 ·   02. GLOBAL: L_HME_POS // MOVEJ // speed 50% // wait 0s
+13:32:56.600 [RIGHT] runner v14 · WORKFLOW OVERALL SPEED: 60% // ret=0
+13:32:56.602 [RIGHT] runner v14 · WORKFLOW STEP START 1/2: GLOBAL
+13:32:56.605 [LEFT] runner v14 · WORKFLOW OVERALL SPEED: 60% // ret=0
+13:32:56.607 [LEFT] runner v14 · WORKFLOW STEP START 1/2: GLOBAL
+13:32:56.646 [LEFT] runner v14 · GLOBAL MOVE START: REST_POSE // MOVEJ // speed 30%
+13:32:56.666 [RIGHT] runner v14 · GLOBAL MOVE START: REST_POSE // MOVEJ // speed 30%
+13:33:01.401 [RIGHT] runner v14 · GLOBAL MOVE COMPLETE: REST_POSE // MOVEJ
+13:33:01.403 [RIGHT] runner v14 · WORKFLOW STEP COMPLETE 1/2: GLOBAL
+13:33:01.405 [RIGHT] runner v14 · WORKFLOW STEP START 2/2: GLOBAL
+13:33:01.461 [RIGHT] runner v14 · GLOBAL MOVE START: R_HME_POS // MOVEJ // speed 50%
+13:33:02.000 [LEFT] runner v14 · GLOBAL MOVE COMPLETE: REST_POSE // MOVEJ
+13:33:02.002 [LEFT] runner v14 · WORKFLOW STEP COMPLETE 1/2: GLOBAL
+13:33:02.004 [LEFT] runner v14 · WORKFLOW STEP START 2/2: GLOBAL
+13:33:02.048 [LEFT] runner v14 · GLOBAL MOVE START: L_HME_POS // MOVEJ // speed 50%
+13:33:04.400 [RIGHT] runner v14 · GLOBAL MOVE COMPLETE: R_HME_POS // MOVEJ
+13:33:04.402 [RIGHT] runner v14 · WORKFLOW STEP COMPLETE 2/2: GLOBAL
+13:33:04.404 [RIGHT] runner v14 · WORKFLOW COMPLETE: 2/2 step(s), 7.8 s
+13:33:04.425 [RIGHT] runner v14 · WORKFLOW SPEED RESTORE: 50% // ret=0
+13:33:04.427 [RIGHT] workflow {"steps": 2, "overall_speed": 60, "restore_speed": 50} ret=0 (7.878 s)
+13:33:04.954 [RIGHT] pole and hand {"mm": 200.0, "hand": [1000, 1000, 1000, 1000, 0, 1000]} (0.513 s) · pole 200.0 -> 200.0 mm in 0.354 s, the hand moving meanwhile; hand [999, 1000, 1000, 1000, 4, 985]
+13:33:05.363 [LEFT] runner v14 · GLOBAL MOVE COMPLETE: L_HME_POS // MOVEJ
+13:33:05.364 [RIGHT] alix · push config restored to 192.168.1.112:8090 enable=False (ret=0)
+13:33:05.368 [LEFT] runner v14 · WORKFLOW STEP COMPLETE 2/2: GLOBAL
+13:33:05.369 [RIGHT] alix · recorded 445 frames
+13:33:05.372 [LEFT] runner v14 · WORKFLOW COMPLETE: 2/2 step(s), 8.8 s
+13:33:05.374 [RIGHT] s2 feed {"file": "20261210_133256_RIGHT_s2_01_PART_1.frames.jsonl"} · 445 frames
+13:33:05.396 [LEFT] runner v14 · WORKFLOW SPEED RESTORE: 50% // ret=0
+13:33:05.398 [LEFT] workflow {"steps": 2, "overall_speed": 60, "restore_speed": 50} ret=0 (8.835 s)
+13:33:06.050 [LEFT] pole and hand {"mm": 50.0, "hand": [1000, 1000, 1000, 1000, 0, 1000]} (0.640 s) · pole 50.0 -> 50.0 mm in 0.474 s, the hand moving meanwhile; hand [1000, 1000, 999, 998, 1, 985]
+13:33:06.447 [LEFT] alix · push config restored to 192.168.1.112:8089 enable=False (ret=0)
+13:33:06.449 [LEFT] alix · recorded 500 frames
+13:33:06.450 [LEFT] s2 feed {"file": "20261210_133256_LEFT_s2_01_PART_1.frames.jsonl"} · 500 frames
+13:33:06.841 [LEFT] alix · recording UDP push -> /home/alai-labs-dell/alix_studio_lite/Resources/Logs/2026-12-10/canfd/20261210_133306_LEFT_s2_02_PART_2.frames.jsonl (target 192.168.1.112:8089, cycle 20 ms, all sections on)
+13:33:06.842 [LEFT] s2 feed {"cycle_ms": 20, "file": "20261210_133306_LEFT_s2_02_PART_2.frames.jsonl"} · recording
+13:33:07.024 [RIGHT] alix · recording UDP push -> /home/alai-labs-dell/alix_studio_lite/Resources/Logs/2026-12-10/canfd/20261210_133306_RIGHT_s2_02_PART_2.frames.jsonl (target 192.168.1.112:8090, cycle 20 ms, all sections on)
+13:33:07.030 [RIGHT] s2 feed {"cycle_ms": 20, "file": "20261210_133306_RIGHT_s2_02_PART_2.frames.jsonl"} · recording
+13:33:07.036 [LEFT] runner v14 · WORKFLOW START: 3 step(s) on 192.168.1.10; one persistent controller connection // FAST PROGRAM SWITCH // overall 60%
+13:33:07.038 [RIGHT] runner v14 · WORKFLOW START: 3 step(s) on 192.168.1.103; one persistent controller connection // FAST PROGRAM SWITCH // overall 60%
+13:33:07.038 [LEFT] runner v14 · WORKFLOW START MOTION: each stored Program uses its own start/transit speed to reach the first point; trajectory playback then follows the stored controller program timing.
+13:33:07.042 [RIGHT] runner v14 · WORKFLOW START MOTION: each stored Program uses its own start/transit speed to reach the first point; trajectory playback then follows the stored controller program timing.
+13:33:07.239 [LEFT] runner v14 ·   01. PROGRAM: Program 21 21_L_P1_pl50_cp_imu_v1p1.txt // start/transit 30% // stored trajectory timing
+13:33:07.241 [LEFT] runner v14 ·   02. WAIT: 20 s
+13:33:07.243 [LEFT] runner v14 ·   03. WAIT: 5 s
+13:33:07.265 [RIGHT] runner v14 ·   01. PROGRAM: Program 21 21_R_P1_pl200_cp_imu_v1p1.txt // start/transit 30% // stored trajectory timing
+13:33:07.267 [RIGHT] runner v14 ·   02. WAIT: 20 s
+13:33:07.269 [RIGHT] runner v14 ·   03. WAIT: 5 s
+13:33:07.271 [LEFT] runner v14 · WORKFLOW OVERALL SPEED: 60% // ret=0
+13:33:07.275 [LEFT] runner v14 · WORKFLOW STEP START 1/3: PROGRAM
+13:33:07.291 [RIGHT] runner v14 · WORKFLOW OVERALL SPEED: 60% // ret=0
+13:33:07.293 [RIGHT] runner v14 · WORKFLOW STEP START 1/3: PROGRAM
+13:33:07.311 [LEFT] runner v14 · WORKFLOW PROGRAM 1/3: slot 21 (21_L_P1_pl50_cp_imu_v1p1.txt) // START/TRANSIT 30% // stored trajectory timing // overall 60%
+13:33:07.327 [RIGHT] runner v14 · WORKFLOW PROGRAM 1/3: slot 21 (21_R_P1_pl200_cp_imu_v1p1.txt) // START/TRANSIT 30% // stored trajectory timing // overall 60%
+13:33:08.906 [RIGHT] runner v14 · WORKFLOW PROGRAM RUNNING 1/3: slot 21 // start ack 1.558 s
+13:33:09.266 [activity] operator:a68800 page: SYSTEM · Session active
+13:33:09.365 [LEFT] runner v14 · WORKFLOW PROGRAM RUNNING 1/3: slot 21 // start ack 2.020 s
+13:33:09.367 [-] start together {"rows": {"left": 6, "right": 6}, "programs": {"left": 21, "right": 21}, "delay": {"right": 0.0, "left": 0.0}, "played_apart_s": 0.456, "sent_apart_s": -0.0, "ack": {"right": 1.558, "left": 2.02}, "held_s": {"left": 0.017, "right": 0.0}} · Started together: LEFT row 6 (Program 21) and RIGHT row 6 (Program 21) began to play 0.46 s apart (RIGHT first); started at the same moment (within 0.000 s); their controllers read their files in LEFT 2.02 s, RIGHT 1.56 s.
+13:33:39.266 [activity] operator:a68800 page: SYSTEM · Session active
+13:33:47.581 [LEFT] runner v14 · WORKFLOW PROGRAM COMPLETE 1/3: 38.231 s
+13:33:47.583 [LEFT] runner v14 · WORKFLOW FAST SWITCH 1/3: 0.116 s
+13:33:47.585 [LEFT] runner v14 · WORKFLOW STEP COMPLETE 1/3: PROGRAM
+13:33:47.588 [LEFT] runner v14 · WORKFLOW STEP START 2/3: WAIT
+13:33:47.595 [LEFT] runner v14 · WORKFLOW WAIT: 20 s
+13:33:49.814 [RIGHT] runner v14 · WORKFLOW PROGRAM COMPLETE 1/3: 40.928 s
+13:33:49.817 [RIGHT] runner v14 · WORKFLOW FAST SWITCH 1/3: 0.114 s
+13:33:49.818 [RIGHT] runner v14 · WORKFLOW STEP COMPLETE 1/3: PROGRAM
+13:33:49.820 [RIGHT] runner v14 · WORKFLOW STEP START 2/3: WAIT
+13:33:49.835 [RIGHT] runner v14 · WORKFLOW WAIT: 20 s
+13:33:52.923 [activity] operator:a68800 POST /api/robots/stop-both
+13:33:52.947 [RIGHT] runner v14 · ** WORKFLOW STOP REQUESTED
+13:33:52.955 [RIGHT] runner v14 ·   arm slow-stop ret=0
+13:33:52.967 [LEFT] runner v14 · ** WORKFLOW STOP REQUESTED
+13:33:52.974 [RIGHT] runner v14 · WORKFLOW SPEED RESTORE: 50% // ret=0
+13:33:52.978 [RIGHT] workflow {"steps": 3, "overall_speed": 60, "restore_speed": 50} ret=1 (45.941 s) · WORKFLOW STOP REQUESTED
+13:33:52.980 [LEFT] runner v14 ·   arm slow-stop ret=0
+13:33:53.009 [LEFT] runner v14 · WORKFLOW SPEED RESTORE: 50% // ret=0
+13:33:53.012 [LEFT] workflow {"steps": 3, "overall_speed": 60, "restore_speed": 50} ret=1 (45.976 s) · WORKFLOW STOP REQUESTED
+13:33:53.351 [activity] operator:a68800 page: SAFETY · Button action
+13:33:53.407 [RIGHT] alix · push config restored to 192.168.1.112:8090 enable=False (ret=0)
+13:33:53.409 [RIGHT] alix · recorded 2335 frames
+13:33:53.410 [RIGHT] s2 feed {"file": "20261210_133306_RIGHT_s2_02_PART_2.frames.jsonl"} · 2335 frames
+13:33:53.512 [LEFT] alix · push config restored to 192.168.1.112:8089 enable=False (ret=0)
+13:33:53.513 [LEFT] alix · recorded 2337 frames
+13:33:53.514 [LEFT] s2 feed {"file": "20261210_133306_LEFT_s2_02_PART_2.frames.jsonl"} · 2337 frames
+13:33:53.577 [LEFT] restore global speed {"pct": 50} ret=0
+13:33:53.609 [RIGHT] restore global speed {"pct": 50} ret=0
+13:33:53.643 [activity] operator:a68800 PUT /api/projects/alix_mvbvk1fk_zti6s
+13:33:53.652 [activity] - job run cancelled: S2 Real Machine: both arms
+13:34:09.270 [activity] operator:a68800 page: SYSTEM · Session active
+13:34:16.415 [LEFT] restore global speed {"pct": 50} ret=0
+13:34:16.433 [RIGHT] restore global speed {"pct": 50} ret=0
 14:21:44.901 [RIGHT] camera · fixture calibration: {'seat': {'seat_ring': 0.0086}, 'lid': {'toplid': 0.0092}} (/home/alai-labs-dell/alix_studio_lite/vendor/alix/core/python/alix_perception_core/src/alix_perception_core/config/fixtures/commode_c_calibration.yaml)
 14:21:45.192 [RIGHT] camera · regions routed by the fixture meshes: 16 regions from /home/alai-labs-dell/alix_studio_lite/vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/models, fixture at [1.005, 0.0, 0.42] in base_link
 14:21:45.193 [RIGHT] camera · perception core: local backend, models_synthetic_real_v10.yaml, 21 regions, fixture at [1.005, 0.0, 0.42] in base_link

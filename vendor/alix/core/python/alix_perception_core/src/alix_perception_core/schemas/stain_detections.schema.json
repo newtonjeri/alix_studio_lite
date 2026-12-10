@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://alix.local/schemas/alix.stain_detections/1.0",
+  "title": "ALIX stain detections",
+  "description": "One wrist-camera frame's stain detections: each detection's box with its four corners in 3D. Written by ALIX's perception node and ALIX Studio Lite with the same code (alix_perception_core/stain_detections.py). Lengths in metres, pixels in the colour image's pixels, every 3D value in frame_id. See STAIN_DETECTIONS.md beside this file.",
+  "type": "object",
+  "required": ["format", "format_version", "detection_id", "stamp_utc", "stamp_unix_s", "producer", "frame_id",
+               "corner_order", "camera", "transforms", "model", "fixture", "recommendation", "success", "message",
+               "detections", "files"],
+  "additionalProperties": false,
+  "properties": {
+    "format": {"const": "alix.stain_detections"},
+    "format_version": {"type": "string", "pattern": "^1\\.[0-9]+$",
+                       "description": "MAJOR.MINOR. A reader accepts any 1.x: a minor version only adds fields."},
+    "detection_id": {"type": "string", "minLength": 1, "description": "Unique for this frame: the time and the producer."},
+    "stamp_utc": {"type": "string", "format": "date-time", "description": "When the frame was analysed, ISO 8601, UTC."},
+    "stamp_unix_s": {"type": "number", "description": "The same moment, seconds since 1970-01-01 UTC."},
+    "producer": {
+      "type": "object",
+      "required": ["program", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "program": {"type": "string", "description": "alix_perception_node or alix_studio_lite."},
+        "version": {"type": ["string", "null"], "description": "The program's git commit, when known."},
+        "alix_core": {"type": ["string", "null"], "description": "The ALIX commit alix_perception_core came from, when known."}
+      }
+    },
+    "frame_id": {"type": "string", "minLength": 1,
+                 "description": "The frame every 3D value is in: base_link when the camera's pose was known, else the camera's optical frame."},
+    "corner_order": {"const": ["top_left", "top_right", "bottom_right", "bottom_left"],
+                     "description": "The order of every corners list: the model's box as it saw it (in the de-rotated, upright image when the frame was de-rotated)."},
+    "camera": {
+      "type": "object",
+      "required": ["frame", "intrinsics", "image_roll_deg", "derotated"],
+      "additionalProperties": false,
+      "properties": {
+        "frame": {"type": "string", "description": "The colour camera's optical frame (+x right, +y down, +z forward)."},
+        "intrinsics": {"$ref": "#/$defs/intrinsics"},
+        "image_roll_deg": {"type": "number"},
+        "derotated": {"type": "boolean", "description": "The model ran on the image turned upright by image_roll_deg."}
+      }
+    },
+    "transforms": {
+      "type": "object",
+      "description": "4 x 4 homogeneous matrices, row-major: frame_id <- the named frame, at capture.",
+      "required": ["camera"],
+      "additionalProperties": {"$ref": "#/$defs/matrix4"},
+      "properties": {
+        "camera": {"$ref": "#/$defs/matrix4"},
+        "alix_ref_frame": {"$ref": "#/$defs/matrix4"}
+      }
+    },
+    "model": {
+      "type": "object",
+      "required": ["backend", "manifest", "stain_model", "weights", "weights_sha256", "min_stain_mm"],
+      "additionalProperties": true,
+      "properties": {
+        "backend": {"type": "string"},
+        "manifest": {"type": ["string", "null"]},
+        "stain_model": {"type": ["string", "null"]},
+        "weights": {"type": ["string", "null"]},
+        "weights_sha256": {"type": ["string", "null"]},
+        "confidence_min": {"type": ["number", "null"]},
+        "min_stain_mm": {"type": "number"}
+      }
+    },
+    "fixture": {
+      "type": "object",
+      "required": ["type", "state", "state_confidence", "state_source"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {"type": "string"},
+        "state": {"type": "string"},
+        "state_confidence": {"type": "number"},
+        "state_source": {"type": "string"}
+      }
+    },
+    "recommendation": {"type": "string", "description": "The scene's decision: pass, re-clean, target-clean, clear-waste or escalate_to_human."},
+    "success": {"type": "boolean"},
+    "message": {"type": "string"},
+    "detections": {"type": "array", "items": {"$ref": "#/$defs/detection"}},
+    "files": {
+      "type": "object",
+      "description": "Images saved with this file, paths relative to it: colour (8-bit RGB PNG, the frame the model saw before any de-rotation) and depth (16-bit PNG, millimetres, aligned to colour; 0 = no data).",
+      "additionalProperties": {"type": "string"}
+    }
+  },
+  "$defs": {
+    "vec3": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+    "pixel": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+    "matrix4": {"type": "array", "minItems": 4, "maxItems": 4,
+                "items": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4}},
+    "intrinsics": {
+      "type": "object",
+      "required": ["fx", "fy", "cx", "cy", "width", "height"],
+      "additionalProperties": false,
+      "properties": {
+        "fx": {"type": "number"}, "fy": {"type": "number"}, "cx": {"type": "number"}, "cy": {"type": "number"},
+        "width": {"type": "integer"}, "height": {"type": "integer"}
+      }
+    },
+    "detection": {
+      "type": "object",
+      "required": ["index", "decision", "kind", "label", "confidence", "severity", "region", "region_source",
+                   "corners", "corner_sources", "corners_px", "center", "center_source", "range_m", "bbox_px",
+                   "surface", "size_m", "action", "hazard", "rejected_reason"],
+      "additionalProperties": false,
+      "properties": {
+        "index": {"type": "integer", "minimum": 0},
+        "decision": {"enum": ["clean", "leave", "clear", "escalate", "rejected"],
+                     "description": "clean: a stain to clean; leave: a permanent mark, recorded, never cleaned; clear: waste to pick up; escalate: a person looks; rejected: found and discarded (rejected_reason says why)."},
+        "kind": {"type": "string", "description": "What the model's class means: stain, permanent, waste, escalate."},
+        "label": {"type": "string", "description": "The model's class name."},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "severity": {"type": "string"},
+        "region": {"type": "string", "description": "The fixture region it is on, empty when none."},
+        "region_source": {"type": "string", "description": "mesh, bands or empty."},
+        "corners": {"type": "array", "items": {"$ref": "#/$defs/vec3"}, "minItems": 4, "maxItems": 4,
+                    "description": "The box's four corners in frame_id, metres, in corner_order."},
+        "corner_sources": {"type": "array", "minItems": 4, "maxItems": 4,
+                           "items": {"enum": ["measured", "surface", "centre_depth", "fallback"]},
+                           "description": "measured: the corner pixel's own measured depth, the depth running on to it from the box centre without a jump (the stain's own surface); surface: past a jump or a gap, where the corner's ray meets the plane fitted to the measured depth in the box; centre_depth: at the centre's measured range, square to the camera; fallback: at a constant range, nothing measured."},
+        "corners_px": {"type": "array", "items": {"$ref": "#/$defs/pixel"}, "minItems": 4, "maxItems": 4,
+                       "description": "The corners in the colour image's pixels."},
+        "center": {"$ref": "#/$defs/vec3"},
+        "center_source": {"enum": ["measured", "fallback", "invalid"]},
+        "range_m": {"type": "number", "description": "The centre's range along the camera's z."},
+        "bbox_px": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4,
+                    "description": "x_min, y_min, x_max, y_max of the corners in the colour image."},
+        "surface": {
+          "type": ["object", "null"],
+          "required": ["normal", "rms_m", "points"],
+          "additionalProperties": false,
+          "properties": {
+            "normal": {"$ref": "#/$defs/vec3"},
+            "rms_m": {"type": "number"},
+            "points": {"type": "integer", "minimum": 0}
+          },
+          "description": "The fitted surface: unit normal in frame_id toward the camera, RMS of its depth points (m), how many. null: no surface."
+        },
+        "size_m": {
+          "type": "object",
+          "required": ["width", "height"],
+          "additionalProperties": false,
+          "properties": {"width": {"type": "number"}, "height": {"type": "number"}},
+          "description": "The box at the centre's range (the older estimate the size gate uses)."
+        },
+        "action": {"type": "string"},
+        "hazard": {"type": "boolean"},
+        "rejected_reason": {"type": "string"}
+      }
+    }
+  }
+}

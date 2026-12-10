@@ -1,0 +1,144 @@
+{
+ "source": "commode_c_soil_v6_inspect_real_look/rgb/000000.png (index 0), scaled to 1280 x 720, depth with D435-like noise and holes (seed 20261209)",
+ "pose": "inspection_pose_1",
+ "fixture_state": "closed",
+ "intrinsics": {
+  "fx": 924.277379745929,
+  "fy": 924.277379745929,
+  "cx": 640.0,
+  "cy": 360.0,
+  "width": 1280,
+  "height": 720
+ },
+ "camera_to_base": [
+  [
+   0.814121575,
+   0.052205385,
+   0.578343061,
+   0.52382
+  ],
+  [
+   0.149019919,
+   -0.981380176,
+   -0.121185877,
+   -0.09627
+  ],
+  [
+   0.561247861,
+   0.184844667,
+   -0.806742416,
+   0.8825
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "ref_to_base": [
+  [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0,
+   0.62
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "ref_to_base_note": "a fixed stand-in: the renders carry no pole frame",
+ "model": {
+  "backend": "local",
+  "manifest": "models_synthetic_real_v10.yaml",
+  "stain_model": "stain",
+  "runtime": "ultralytics",
+  "weights": "commode_stain_synthetic_real_v10.pt",
+  "weights_sha256": "0ad4109d2dcff2006c440ae656f7ad92d7d940042447d67fe918688ef8832eeb",
+  "confidence_min": 0.35,
+  "min_stain_mm": 15.0
+ },
+ "status": {
+  "fixture_type": "commode",
+  "fixture_state": "closed",
+  "confidence": 0.8534020781517029,
+  "bbox": [
+   57.39634323120117,
+   501.3268127441406,
+   540.3887939453125,
+   1372.154052734375
+  ],
+  "state_is_default": false
+ },
+ "detections": [
+  {
+   "bbox": [
+    152.63088989257812,
+    775.4429931640625,
+    211.26734924316406,
+    847.146484375
+   ],
+   "confidence": 0.4220372438430786,
+   "label": "hair",
+   "region": "toplid",
+   "kind": "waste",
+   "severity": "light",
+   "quad_px": null
+  }
+ ],
+ "placed_stains": [
+  {
+   "label": "faecal",
+   "component": "lid",
+   "region": "toplid",
+   "bbox_px": [
+    808.0,
+    51.0,
+    904.0,
+    162.0
+   ],
+   "position_stage": [
+    0.76741,
+    -0.01039,
+    0.46856
+   ],
+   "size_mm": 32.0,
+   "visible_px": 4535
+  },
+  {
+   "label": "soap_scum",
+   "component": "lid",
+   "region": "toplid",
+   "bbox_px": null,
+   "position_stage": [
+    0.84025,
+    0.17266,
+    0.47078
+   ],
+   "size_mm": 34.8,
+   "visible_px": 0
+  }
+ ],
+ "analysed_here": {
+  "kept": 0,
+  "permanent": 0,
+  "waste": 1,
+  "rejected": 0,
+  "sources": []
+ }
+}

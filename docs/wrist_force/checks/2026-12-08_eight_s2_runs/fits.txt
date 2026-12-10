@@ -1,0 +1,71 @@
+20261107_114031_LEFT_s2_02_PART_2.frames.jsonl: 9862 frames over 197.3 s, 3063 with the hand hardly accelerating (1465 of them fitted as free of contact), 900 still; 0 one-frame glitch(es) replaced
+  hand's weight on the sensor: 9.52 N (0.971 kg), lever 95 mm; from this feed
+  the sensor's axes: the flange's (Link7's), turned 1.5 deg about its axis; turned 180 deg more, they explain the whole feed 1.5 x worse
+  sensor offset (N): -12.1, -2.6, +1.4; (N m): +0.02, +0.09, -0.14
+  left over on the frames free of contact, sd (N): 0.43, 0.40, 0.22
+  check, the still moments alone: weight 10.17 N, lever 85 mm, turn 16.8 deg
+  contact force, size (N): median 2.04, still 0.87, p95 5.20, max 15.1
+  the controller's own compensation, |force - zero_force| (N): p5 11.3, p50 12.8, p95 14.6 (one size per run: it never carries a contact)
+
+20261107_114031_RIGHT_s2_02_PART_2.frames.jsonl: 10859 frames over 217.2 s, 5304 with the hand hardly accelerating (3034 of them fitted as free of contact), 1830 still; 0 one-frame glitch(es) replaced
+  hand's weight on the sensor: 8.53 N (0.870 kg), lever 86 mm; from this feed
+  the sensor's axes: the flange's (Link7's), turned 359.5 deg about its axis; turned 180 deg more, they explain the whole feed 3.3 x worse
+  sensor offset (N): -6.1, -4.4, -0.0; (N m): -0.28, +0.04, -0.01
+  left over on the frames free of contact, sd (N): 0.22, 0.23, 0.21
+  check, the still moments alone: weight 8.57 N, lever 86 mm, turn 359.8 deg
+  contact force, size (N): median 1.20, still 0.37, p95 4.99, max 21.8
+  the controller's own compensation, |force - zero_force| (N): p5 6.3, p50 7.8, p95 9.0 (one size per run: it never carries a contact)
+
+20261113_001814_LEFT_s2_02_PART_2.frames.jsonl: 9348 frames over 187.3 s, 3490 with the hand hardly accelerating (1953 of them fitted as free of contact), 810 still; 0 one-frame glitch(es) replaced
+  hand's weight on the sensor: 9.40 N (0.958 kg), lever 90 mm; from this feed
+  the sensor's axes: the flange's (Link7's), turned 181.2 deg about its axis; turned 180 deg more, they explain the whole feed 3.8 x worse
+  sensor offset (N): -11.9, -3.3, -3.3; (N m): -0.06, -0.40, +0.36
+  left over on the frames free of contact, sd (N): 0.28, 0.31, 0.27
+  check, the still moments alone: weight 8.73 N, lever 93 mm, turn 180.8 deg
+  contact force, size (N): median 2.05, still 0.41, p95 22.12, max 67.4
+  the controller's own compensation, |force - zero_force| (N): p5 1.6, p50 2.8, p95 4.2 (one size per run: it never carries a contact)
+
+20261113_001814_RIGHT_s2_02_PART_2.frames.jsonl: 8002 frames over 160.0 s, 3724 with the hand hardly accelerating (2068 of them fitted as free of contact), 776 still; 0 one-frame glitch(es) replaced
+  hand's weight on the sensor: 7.56 N (0.771 kg), lever 79 mm; from this feed
+  the sensor's axes: the flange's (Link7's), turned 0.2 deg about its axis; turned 180 deg more, they explain the whole feed 3.0 x worse
+  sensor offset (N): -67.4, +171.3, -1081.0; (N m): +2.14, -60.01, -3.79
+  left over on the frames free of contact, sd (N): 0.33, 0.32, 0.38
+  check, the still moments alone: weight 8.31 N, lever 78 mm, turn 359.8 deg
+  contact force, size (N): median 2.05, still 0.41, p95 27.48, max 87.9
+  the controller's own compensation, |force - zero_force| (N): p5 6.9, p50 14.2, p95 15.4 (one size per run: it never carries a contact)
+
+20261124_190616_LEFT_s2_02_PART_2.frames.jsonl: 8245 frames over 164.8 s, 3449 with the hand hardly accelerating (2115 of them fitted as free of contact), 1139 still; 1 one-frame glitch(es) replaced
+  hand's weight on the sensor: 7.24 N (0.738 kg), lever 57 mm; from this feed
+  the sensor's axes: the flange's (Link7's), turned 4.0 deg about its axis; turned 180 deg more, they explain the whole feed 1.8 x worse
+  sensor offset (N): -502.5, -368.8, -397.9; (N m): +1.44, -70.25, -2.86
+  left over on the frames free of contact, sd (N): 0.29, 0.34, 0.40
+  check, the still moments alone: weight 8.27 N, lever 79 mm, turn 2.8 deg
+  contact force, size (N): median 1.34, still 0.55, p95 3.56, max 44.7
+  the controller's own compensation, |force - zero_force| (N): p5 1.4, p50 2.3, p95 3.5 (one size per run: it never carries a contact)
+
+20261124_190616_RIGHT_s2_02_PART_2.frames.jsonl: 8233 frames over 164.5 s, 3827 with the hand hardly accelerating (2141 of them fitted as free of contact), 955 still; 0 one-frame glitch(es) replaced
+  hand's weight on the sensor: 6.98 N (0.712 kg), lever 72 mm; from this feed
+  the sensor's axes: the flange's (Link7's), turned 357.8 deg about its axis; turned 180 deg more, they explain the whole feed 2.3 x worse
+  sensor offset (N): +24.8, -26.0, -46.3; (N m): -0.19, -0.09, +0.01
+  left over on the frames free of contact, sd (N): 0.25, 0.22, 0.17
+  check, the still moments alone: weight 7.75 N, lever 65 mm, turn 8.0 deg
+  contact force, size (N): median 1.10, still 0.31, p95 3.14, max 54.5
+  the controller's own compensation, |force - zero_force| (N): p5 39.3, p50 40.5, p95 41.5 (one size per run: it never carries a contact)
+
+20261127_205419_LEFT_s2_02_PART_2.frames.jsonl: 9762 frames over 194.9 s, 3720 with the hand hardly accelerating (1809 of them fitted as free of contact), 1210 still; 0 one-frame glitch(es) replaced
+  hand's weight on the sensor: 7.94 N (0.810 kg), lever 60 mm; from this feed
+  the sensor's axes: the flange's (Link7's), turned 5.0 deg about its axis; turned 180 deg more, they explain the whole feed 2.2 x worse
+  sensor offset (N): -497.0, -364.5, -400.6; (N m): +1.43, -69.46, -2.65
+  left over on the frames free of contact, sd (N): 0.32, 0.35, 0.64
+  check, the still moments alone: weight 8.53 N, lever 81 mm, turn 4.8 deg
+  contact force, size (N): median 1.84, still 0.93, p95 29.46, max 51.9
+  the controller's own compensation, |force - zero_force| (N): p5 1.4, p50 2.3, p95 3.6 (one size per run: it never carries a contact)
+
+20261127_205419_RIGHT_s2_02_PART_2.frames.jsonl: 8384 frames over 167.6 s, 4029 with the hand hardly accelerating (2656 of them fitted as free of contact), 1068 still; 0 one-frame glitch(es) replaced
+  hand's weight on the sensor: 7.31 N (0.746 kg), lever 77 mm; from this feed
+  the sensor's axes: the flange's (Link7's), turned 182.2 deg about its axis; turned 180 deg more, they explain the whole feed 2.6 x worse
+  sensor offset (N): -33.8, -31.9, -48.2; (N m): -0.25, +0.15, +0.23
+  left over on the frames free of contact, sd (N): 0.48, 0.40, 0.25
+  check, the still moments alone: weight 8.64 N, lever 56 mm, turn 159.0 deg
+  contact force, size (N): median 1.35, still 0.64, p95 15.18, max 94.6
+  the controller's own compensation, |force - zero_force| (N): p5 39.0, p50 40.5, p95 41.7 (one size per run: it never carries a contact)

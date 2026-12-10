@@ -1,0 +1,2747 @@
+{
+ "side": "right",
+ "pole_mm": 150.0,
+ "lines": 8099,
+ "taught_margins": [
+  169.13,
+  17.34,
+  136.24,
+  26.57,
+  168.75,
+  28.26,
+  341.33
+ ],
+ "taught_reach_mm": 126.0,
+ "directions": {
+  "+X": {
+   "direction": "+X",
+   "unit": "mm",
+   "path": {
+    "max": 87.5,
+    "beyond_ladder": false,
+    "first_fail": {
+     "at": 88.125,
+     "offset": [
+      88.125,
+      0.0,
+      0.0
+     ],
+     "verdict": "CANNOT",
+     "reasons": [
+      "J2 comes 0.38 deg from its limit"
+     ],
+     "unsolved": 0,
+     "margins": [
+      167.82,
+      0.38,
+      125.73,
+      9.65,
+      169.24,
+      15.88,
+      336.72
+     ],
+     "reach_mm": 135.3,
+     "step_deg": 0.577
+    }
+   },
+   "as_timed": {
+    "max": 38.125,
+    "beyond_ladder": false,
+    "first_fail": {
+     "at": 38.75,
+     "offset": [
+      38.75,
+      0.0,
+      0.0
+     ],
+     "verdict": "RETIME",
+     "reasons": [
+      "speed J6 0.31 -> 0.34 of its bar"
+     ],
+     "unsolved": 0,
+     "margins": [
+      168.44,
+      9.81,
+      132.35,
+      18.61,
+      168.89,
+      23.52,
+      339.41
+     ],
+     "reach_mm": 132.9,
+     "step_deg": 0.539
+    }
+   },
+   "curve": [
+    {
+     "at": 5,
+     "verdict": "FOLLOWS",
+     "margins": [
+      169.04,
+      16.36,
+      135.8,
+      25.48,
+      168.76,
+      27.72,
+      341.09
+     ],
+     "reach_mm": 127.1
+    },
+    {
+     "at": 10,
+     "verdict": "FOLLOWS",
+     "margins": [
+      168.95,
+      15.38,
+      135.34,
+      24.4,
+      168.77,
+      27.15,
+      340.85
+     ],
+     "reach_mm": 128.2
+    },
+    {
+     "at": 20,
+     "verdict": "FOLLOWS",
+     "margins": [
+      168.77,
+      13.44,
+      134.37,
+      22.31,
+      168.81,
+      25.96,
+      340.36
+     ],
+     "reach_mm": 130.1
+    },
+    {
+     "at": 30,
+     "verdict": "FOLLOWS",
+     "margins": [
+      168.59,
+      11.51,
+      133.33,
+      20.3,
+      168.85,
+      24.69,
+      339.86
+     ],
+     "reach_mm": 131.8
+    },
+    {
+     "at": 35.0,
+     "verdict": "FOLLOWS",
+     "margins": [
+      168.51,
+      10.54,
+      132.77,
+      19.33,
+      168.87,
+      24.03,
+      339.61
+     ],
+     "reach_mm": 132.5
+    },
+    {
+     "at": 37.5,
+     "verdict": "FOLLOWS",
+     "margins": [
+      168.46,
+      10.05,
+      132.49,
+      18.85,
+      168.89,
+      23.69,
+      339.48
+     ],
+     "reach_mm": 132.8
+    },
+    {
+     "at": 38.125,
+     "verdict": "FOLLOWS",
+     "margins": [
+      168.45,
+      9.93,
+      132.42,
+      18.73,
+      168.89,
+      23.61,
+      339.44
+     ],
+     "reach_mm": 132.9
+    },
+    {
+     "at": 38.75,
+     "verdict": "RETIME",
+     "margins": [
+      168.44,
+      9.81,
+      132.35,
+      18.61,
+      168.89,
+      23.52,
+      339.41
+     ],
+     "reach_mm": 132.9
+    },
+    {
+     "at": 40,
+     "verdict": "RETIME",
+     "margins": [
+      168.42,
+      9.56,
+      132.2,
+      18.38,
+      168.9,
+      23.35,
+      339.35
+     ],
+     "reach_mm": 133.1
+    },
+    {
+     "at": 60,
+     "verdict": "RETIME",
+     "margins": [
+      168.12,
+      5.7,
+      129.73,
+      14.62,
+      169.02,
+      20.44,
+      338.29
+     ],
+     "reach_mm": 134.9
+    },
+    {
+     "at": 80,
+     "verdict": "RETIME",
+     "margins": [
+      167.89,
+      1.9,
+      126.95,
+      11.03,
+      169.17,
+      17.25,
+      337.18
+     ],
+     "reach_mm": 135.4
+    },
+    {
+     "at": 85.0,
+     "verdict": "RETIME",
+     "margins": [
+      167.85,
+      0.97,
+      126.2,
+      10.17,
+      169.21,
+      16.41,
+      336.89
+     ],
+     "reach_mm": 135.4
+    },
+    {
+     "at": 87.5,
+     "verdict": "RETIME",
+     "margins": [
+      167.83,
+      0.5,
+      125.82,
+      9.76,
+      169.23,
+      15.98,
+      336.75
+     ],
+     "reach_mm": 135.4
+    },
+    {
+     "at": 88.125,
+     "verdict": "CANNOT",
+     "margins": [
+      167.82,
+      0.38,
+      125.73,
+      9.65,
+      169.24,
+      15.88,
+      336.72
+     ],
+     "reach_mm": 135.3
+    },
+    {
+     "at": 88.75,
+     "verdict": "CANNOT",
+     "margins": [
+      167.82,
+      0.27,
+      125.63,
+      9.55,
+      169.25,
+      15.77,
+      336.68
+     ],
+     "reach_mm": 135.3
+    },
+    {
+     "at": 90.0,
+     "verdict": "CANNOT",
+     "margins": [
+      167.81,
+      0.04,
+      125.44,
+      9.35,
+      169.26,
+      15.56,
+      336.61
+     ],
+     "reach_mm": 135.3
+    },
+    {
+     "at": 100,
+     "verdict": "CANNOT",
+     "margins": null,
+     "reach_mm": null
+    }
+   ]
+  },
+  "-X": {
+   "direction": "-X",
+   "unit": "mm",
+   "path": {
+    "max": 163.75,
+    "beyond_ladder": false,
+    "first_fail": {
+     "at": 164.375,
+     "offset": [
+      -164.375,
+      0.0,
+      0.0
+     ],
+     "verdict": "CANNOT",
+     "reasons": [
+      "130 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 8.23 s"
+     ],
+     "unsolved": 130,
+     "margins": null,
+     "reach_mm": null,
+     "step_deg": 0.867
+    }
+   },
+   "as_timed": {
+    "max": 161.25,
+    "beyond_ladder": false,
+    "first_fail": {
+     "at": 161.875,
+     "offset": [
+      -161.875,
+      0.0,
+      0.0
+     ],
+     "verdict": "RETIME",
+     "reasons": [
+      "jerk J4 0.55 -> 0.63 of its bar",
+      "nearer a singularity than the taught file: 11.2 deg (type 2 (J4 at 0: the arm straight) at 8.34 s) against 68.0"
+     ],
+     "unsolved": 0,
+     "margins": [
+      163.05,
+      51.57,
+      140.66,
+      68.94,
+      167.62,
+      33.39,
+      347.14
+     ],
+     "reach_mm": 2.2,
+     "step_deg": 0.433
+    }
+   },
+   "curve": [
+    {
+     "at": 5,
+     "verdict": "FOLLOWS",
+     "margins": [
+      169.19,
+      18.31,
+      136.67,
+      27.5,
+      168.67,
+      28.79,
+      341.57
+     ],
+     "reach_mm": 124.8
+    },
+    {
+     "at": 10,
+     "verdict": "FOLLOWS",
+     "margins": [
+      169.18,
+      19.3,
+      137.07,
+      28.44,
+      168.58,
+      29.29,
+      341.81
+     ],
+     "reach_mm": 123.5
+    },
+    {
+     "at": 20,
+     "verdict": "FOLLOWS",
+     "margins": [
+      169.15,
+      21.27,
+      137.83,
+      30.41,
+      168.31,
+      30.23,
+      342.29
+     ],
+     "reach_mm": 120.8
+    },
+    {
+     "at": 30,
+     "verdict": "FOLLOWS",
+     "margins": [
+      169.11,
+      23.27,
+      138.52,
+      32.46,
+      167.92,
+      31.09,
+      342.76
+     ],
+     "reach_mm": 117.8
+    },
+    {
+     "at": 40,
+     "verdict": "FOLLOWS",
+     "margins": [
+      169.05,
+      25.28,
+      139.15,
+      34.56,
+      167.57,
+      31.86,
+      343.23
+     ],
+     "reach_mm": 114.4
+    },
+    {
+     "at": 60,
+     "verdict": "FOLLOWS",
+     "margins": [
+      168.87,
+      29.34,
+      140.22,
+      39.04,
+      167.02,
+      33.14,
+      343.73
+     ],
+     "reach_mm": 96.4
+    },
+    {
+     "at": 80,
+     "verdict": "FOLLOWS",
+     "margins": [
+      168.56,
+      33.48,
+      141.04,
+      43.91,
+      166.68,
+      34.04,
+      344.27
+     ],
+     "reach_mm": 78.2
+    },
+    {
+     "at": 100,
+     "verdict": "FOLLOWS",
+     "margins": [
+      167.97,
+      37.7,
+      141.61,
+      49.2,
+      166.58,
+      34.56,
+      344.87
+     ],
+     "reach_mm": 59.9
+    },
+    {
+     "at": 130,
+     "verdict": "FOLLOWS",
+     "margins": [
+      166.74,
+      44.23,
+      141.94,
+      58.04,
+      166.94,
+      34.56,
+      345.88
+     ],
+     "reach_mm": 32.0
+    },
+    {
+     "at": 160,
+     "verdict": "FOLLOWS",
+     "margins": [
+      163.48,
+      51.12,
+      140.99,
+      68.25,
+      167.57,
+      33.5,
+      347.06
+     ],
+     "reach_mm": 4.0
+    },
+    {
+     "at": 161.25,
+     "verdict": "FOLLOWS",
+     "margins": [
+      163.2,
+      51.42,
+      140.77,
+      68.71,
+      167.6,
+      33.43,
+      347.11
+     ],
+     "reach_mm": 2.8
+    },
+    {
+     "at": 161.875,
+     "verdict": "RETIME",
+     "margins": [
+      163.05,
+      51.57,
+      140.66,
+      68.94,
+      167.62,
+      33.39,
+      347.14
+     ],
+     "reach_mm": 2.2
+    },
+    {
+     "at": 162.5,
+     "verdict": "RETIME",
+     "margins": [
+      162.89,
+      51.72,
+      140.54,
+      69.18,
+      167.64,
+      33.36,
+      347.17
+     ],
+     "reach_mm": 1.6
+    },
+    {
+     "at": 163.75,
+     "verdict": "RETIME",
+     "margins": [
+      162.58,
+      52.02,
+      140.31,
+      69.65,
+      167.67,
+      33.28,
+      347.22
+     ],
+     "reach_mm": 0.4
+    },
+    {
+     "at": 164.375,
+     "verdict": "CANNOT",
+     "margins": null,
+     "reach_mm": null
+    },
+    {
+     "at": 165.0,
+     "verdict": "CANNOT",
+     "margins": null,
+     "reach_mm": null
+    },
+    {
+     "at": 170.0,
+     "verdict": "CANNOT",
+     "margins": null,
+     "reach_mm": null
+    },
+    {
+     "at": 180.0,
+     "verdict": "CANNOT",
+     "margins": null,
+     "reach_mm": null
+    },
+    {
+     "at": 200,
+     "verdict": "CANNOT",
+     "margins": null,
+     "reach_mm": null
+    }
+   ]
+  },
+  "+Y": {
+   "direction": "+Y",
+   "unit": "mm",
+   "path": {
+    "max": 250,
+    "beyond_ladder": true,
+    "first_fail": null
+   },
+   "as_timed": {
+    "max": 250,
+    "beyond_ladder": true,
+    "first_fail": null
+   },
+   "curve": [
+    {
+     "at": 5,
+     "verdict": "FOLLOWS",
+     "margins": [
+      168.04,
+      17.46,
+      135.69,
+      26.71,
+      169.1,
+      28.32,
+      340.77
+     ],
+     "reach_mm": 125.4
+    },
+    {
+     "at": 10,
+     "verdict": "FOLLOWS",
+     "margins": [
+      166.96,
+      17.6,
+      135.14,
+      26.87,
+      169.46,
+      28.37,
+      340.22
+     ],
+     "reach_mm": 124.6
+    },
+    {
+     "at": 20,
+     "verdict": "FOLLOWS",
+     "margins": [
+      164.82,
+      17.89,
+      134.09,
+      27.28,
+      170.18,
+      28.44,
+      339.11
+     ],
+     "reach_mm": 123.0
+    },
+    {
+     "at": 30,
+     "verdict": "FOLLOWS",
+     "margins": [
+      162.71,
+      18.21,
+      133.1,
+      27.8,
+      170.89,
+      28.47,
+      338.02
+     ],
+     "reach_mm": 121.0
+    },
+    {
+     "at": 40,
+     "verdict": "FOLLOWS",
+     "margins": [
+      160.64,
+      18.57,
+      132.17,
+      28.42,
+      171.6,
+      28.46,
+      336.95
+     ],
+     "reach_mm": 118.8
+    },
+    {
+     "at": 60,
+     "verdict": "FOLLOWS",
+     "margins": [
+      156.57,
+      19.39,
+      130.46,
+      30.0,
+      173.0,
+      28.33,
+      334.84
+     ],
+     "reach_mm": 113.6
+    },
+    {
+     "at": 80,
+     "verdict": "FOLLOWS",
+     "margins": [
+      152.6,
+      20.34,
+      128.97,
+      32.01,
+      172.8,
+      28.03,
+      332.77
+     ],
+     "reach_mm": 107.3
+    },
+    {
+     "at": 100,
+     "verdict": "FOLLOWS",
+     "margins": [
+      148.7,
+      21.44,
+      127.67,
+      34.44,
+      170.77,
+      27.54,
+      330.33
+     ],
+     "reach_mm": 100.0
+    },
+    {
+     "at": 130,
+     "verdict": "FOLLOWS",
+     "margins": [
+      142.91,
+      23.4,
+      126.05,
+      38.84,
+      168.01,
+      26.43,
+      326.57
+     ],
+     "reach_mm": 87.4
+    },
+    {
+     "at": 160,
+     "verdict": "FOLLOWS",
+     "margins": [
+      137.07,
+      25.75,
+      124.78,
+      44.17,
+      165.6,
+      24.78,
+      322.66
+     ],
+     "reach_mm": 72.8
+    },
+    {
+     "at": 200,
+     "verdict": "FOLLOWS",
+     "margins": [
+      128.77,
+      29.65,
+      123.49,
+      52.78,
+      162.94,
+      21.47,
+      317.04
+     ],
+     "reach_mm": 46.8
+    },
+    {
+     "at": 250,
+     "verdict": "FOLLOWS",
+     "margins": [
+      114.86,
+      36.5,
+      122.31,
+      66.37,
+      160.53,
+      13.95,
+      308.58
+     ],
+     "reach_mm": 5.7
+    }
+   ]
+  },
+  "-Y": {
+   "direction": "-Y",
+   "unit": "mm",
+   "path": {
+    "max": 250,
+    "beyond_ladder": true,
+    "first_fail": null
+   },
+   "as_timed": {
+    "max": 250,
+    "beyond_ladder": true,
+    "first_fail": null
+   },
+   "curve": [
+    {
+     "at": 5,
+     "verdict": "FOLLOWS",
+     "margins": [
+      170.17,
+      17.22,
+      136.82,
+      25.76,
+      168.38,
+      28.2,
+      341.89
+     ],
+     "reach_mm": 126.6
+    },
+    {
+     "at": 10,
+     "verdict": "FOLLOWS",
+     "margins": [
+      171.15,
+      17.11,
+      137.4,
+      24.97,
+      168.0,
+      28.12,
+      342.46
+     ],
+     "reach_mm": 127.1
+    },
+    {
+     "at": 20,
+     "verdict": "FOLLOWS",
+     "margins": [
+      170.38,
+      16.9,
+      138.61,
+      23.46,
+      167.18,
+      27.95,
+      343.61
+     ],
+     "reach_mm": 127.9
+    },
+    {
+     "at": 30,
+     "verdict": "FOLLOWS",
+     "margins": [
+      168.99,
+      16.73,
+      139.88,
+      22.05,
+      166.34,
+      27.75,
+      344.77
+     ],
+     "reach_mm": 128.4
+    },
+    {
+     "at": 40,
+     "verdict": "FOLLOWS",
+     "margins": [
+      167.62,
+      16.59,
+      141.2,
+      20.74,
+      165.49,
+      27.52,
+      345.95
+     ],
+     "reach_mm": 128.6
+    },
+    {
+     "at": 60,
+     "verdict": "FOLLOWS",
+     "margins": [
+      164.92,
+      16.41,
+      143.98,
+      18.44,
+      163.34,
+      26.98,
+      348.38
+     ],
+     "reach_mm": 128.1
+    },
+    {
+     "at": 80,
+     "verdict": "FOLLOWS",
+     "margins": [
+      161.79,
+      16.34,
+      146.93,
+      16.58,
+      161.22,
+      26.35,
+      350.88
+     ],
+     "reach_mm": 126.4
+    },
+    {
+     "at": 100,
+     "verdict": "FOLLOWS",
+     "margins": [
+      158.32,
+      16.38,
+      150.0,
+      15.18,
+      159.21,
+      25.64,
+      353.44
+     ],
+     "reach_mm": 123.6
+    },
+    {
+     "at": 130,
+     "verdict": "FOLLOWS",
+     "margins": [
+      153.21,
+      16.68,
+      154.67,
+      13.98,
+      156.2,
+      24.46,
+      353.65
+     ],
+     "reach_mm": 117.3
+    },
+    {
+     "at": 160,
+     "verdict": "FOLLOWS",
+     "margins": [
+      148.24,
+      17.31,
+      158.99,
+      13.89,
+      152.37,
+      23.2,
+      348.96
+     ],
+     "reach_mm": 108.5
+    },
+    {
+     "at": 200,
+     "verdict": "FOLLOWS",
+     "margins": [
+      141.42,
+      18.69,
+      160.75,
+      15.5,
+      147.66,
+      21.43,
+      342.24
+     ],
+     "reach_mm": 93.4
+    },
+    {
+     "at": 250,
+     "verdict": "FOLLOWS",
+     "margins": [
+      132.61,
+      21.0,
+      158.28,
+      20.16,
+      142.6,
+      19.02,
+      333.51
+     ],
+     "reach_mm": 69.3
+    }
+   ]
+  },
+  "+yaw": {
+   "direction": "+yaw",
+   "unit": "deg",
+   "path": {
+    "max": 45,
+    "beyond_ladder": true,
+    "first_fail": null
+   },
+   "as_timed": {
+    "max": 45,
+    "beyond_ladder": true,
+    "first_fail": null
+   },
+   "curve": [
+    {
+     "at": 0.5,
+     "verdict": "FOLLOWS",
+     "margins": [
+      168.37,
+      17.17,
+      135.4,
+      26.4,
+      168.97,
+      28.19,
+      341.07
+     ],
+     "reach_mm": 125.9
+    },
+    {
+     "at": 1,
+     "verdict": "FOLLOWS",
+     "margins": [
+      167.62,
+      17.0,
+      134.57,
+      26.24,
+      169.2,
+      28.12,
+      340.81
+     ],
+     "reach_mm": 125.9
+    },
+    {
+     "at": 2,
+     "verdict": "FOLLOWS",
+     "margins": [
+      166.14,
+      16.66,
+      132.92,
+      25.96,
+      169.67,
+      27.96,
+      340.27
+     ],
+     "reach_mm": 125.6
+    },
+    {
+     "at": 3,
+     "verdict": "FOLLOWS",
+     "margins": [
+      164.69,
+      16.32,
+      131.31,
+      25.73,
+      170.15,
+      27.79,
+      339.74
+     ],
+     "reach_mm": 125.2
+    },
+    {
+     "at": 5,
+     "verdict": "FOLLOWS",
+     "margins": [
+      161.9,
+      15.63,
+      128.18,
+      25.44,
+      171.15,
+      27.41,
+      338.69
+     ],
+     "reach_mm": 124.1
+    },
+    {
+     "at": 7.5,
+     "verdict": "FOLLOWS",
+     "margins": [
+      158.62,
+      14.77,
+      124.48,
+      25.37,
+      172.47,
+      26.87,
+      337.44
+     ],
+     "reach_mm": 122.1
+    },
+    {
+     "at": 10,
+     "verdict": "FOLLOWS",
+     "margins": [
+      155.54,
+      13.91,
+      121.02,
+      25.65,
+      171.23,
+      26.25,
+      336.24
+     ],
+     "reach_mm": 119.4
+    },
+    {
+     "at": 15,
+     "verdict": "FOLLOWS",
+     "margins": [
+      149.97,
+      12.2,
+      114.92,
+      27.19,
+      166.65,
+      24.83,
+      334.0
+     ],
+     "reach_mm": 112.2
+    },
+    {
+     "at": 20,
+     "verdict": "FOLLOWS",
+     "margins": [
+      144.98,
+      10.56,
+      109.95,
+      30.04,
+      161.78,
+      23.2,
+      331.95
+     ],
+     "reach_mm": 102.6
+    },
+    {
+     "at": 30,
+     "verdict": "FOLLOWS",
+     "margins": [
+      135.77,
+      7.88,
+      103.54,
+      39.34,
+      153.0,
+      19.55,
+      328.12
+     ],
+     "reach_mm": 77.3
+    },
+    {
+     "at": 45,
+     "verdict": "FOLLOWS",
+     "margins": [
+      118.01,
+      6.51,
+      103.7,
+      61.94,
+      143.25,
+      12.54,
+      318.81
+     ],
+     "reach_mm": 17.3
+    }
+   ]
+  },
+  "-yaw": {
+   "direction": "-yaw",
+   "unit": "deg",
+   "path": {
+    "max": 38.848,
+    "beyond_ladder": false,
+    "first_fail": {
+     "at": 38.906,
+     "offset": [
+      0.0,
+      0.0,
+      -38.9062
+     ],
+     "verdict": "CANNOT",
+     "reasons": [
+      "128 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 8.20 s"
+     ],
+     "unsolved": 128,
+     "margins": null,
+     "reach_mm": null,
+     "step_deg": 0.778
+    }
+   },
+   "as_timed": {
+    "max": 37.734,
+    "beyond_ladder": false,
+    "first_fail": {
+     "at": 37.793,
+     "offset": [
+      0.0,
+      0.0,
+      -37.793
+     ],
+     "verdict": "RETIME",
+     "reasons": [
+      "jerk J4 0.55 -> 0.61 of its bar",
+      "nearer a singularity than the taught file: 17.6 deg (type 2 (J4 at 0: the arm straight) at 8.36 s) against 68.0"
+     ],
+     "unsolved": 0,
+     "margins": [
+      116.34,
+      29.01,
+      144.17,
+      48.67,
+      139.62,
+      25.13,
+      345.47
+     ],
+     "reach_mm": 5.4,
+     "step_deg": 0.48
+    }
+   },
+   "curve": [
+    {
+     "at": 0.5,
+     "verdict": "FOLLOWS",
+     "margins": [
+      169.8,
+      17.5,
+      137.09,
+      26.36,
+      168.47,
+      28.33,
+      341.59
+     ],
+     "reach_mm": 126.1
+    },
+    {
+     "at": 1,
+     "verdict": "FOLLOWS",
+     "margins": [
+      170.4,
+      17.67,
+      137.94,
+      26.17,
+      168.2,
+      28.39,
+      341.85
+     ],
+     "reach_mm": 126.1
+    },
+    {
+     "at": 2,
+     "verdict": "FOLLOWS",
+     "margins": [
+      171.59,
+      18.0,
+      139.67,
+      25.82,
+      167.58,
+      28.51,
+      342.38
+     ],
+     "reach_mm": 126.0
+    },
+    {
+     "at": 3,
+     "verdict": "FOLLOWS",
+     "margins": [
+      171.33,
+      18.33,
+      141.41,
+      25.53,
+      166.94,
+      28.62,
+      342.91
+     ],
+     "reach_mm": 125.8
+    },
+    {
+     "at": 5,
+     "verdict": "FOLLOWS",
+     "margins": [
+      169.49,
+      18.98,
+      144.95,
+      25.11,
+      165.69,
+      28.78,
+      343.43
+     ],
+     "reach_mm": 125.2
+    },
+    {
+     "at": 7.5,
+     "verdict": "FOLLOWS",
+     "margins": [
+      166.11,
+      19.78,
+      149.43,
+      24.9,
+      164.16,
+      28.92,
+      343.95
+     ],
+     "reach_mm": 123.7
+    },
+    {
+     "at": 10,
+     "verdict": "FOLLOWS",
+     "margins": [
+      162.66,
+      20.55,
+      153.94,
+      25.04,
+      162.52,
+      28.98,
+      344.49
+     ],
+     "reach_mm": 121.5
+    },
+    {
+     "at": 15,
+     "verdict": "FOLLOWS",
+     "margins": [
+      155.55,
+      22.05,
+      158.66,
+      26.38,
+      158.27,
+      28.87,
+      345.64
+     ],
+     "reach_mm": 108.1
+    },
+    {
+     "at": 20,
+     "verdict": "FOLLOWS",
+     "margins": [
+      148.16,
+      23.49,
+      152.53,
+      29.07,
+      153.57,
+      28.48,
+      346.96
+     ],
+     "reach_mm": 88.5
+    },
+    {
+     "at": 30,
+     "verdict": "FOLLOWS",
+     "margins": [
+      132.26,
+      26.44,
+      144.84,
+      38.25,
+      145.17,
+      26.99,
+      349.62
+     ],
+     "reach_mm": 43.7
+    },
+    {
+     "at": 37.5,
+     "verdict": "FOLLOWS",
+     "margins": [
+      117.2,
+      28.91,
+      144.28,
+      48.23,
+      139.82,
+      25.22,
+      345.63
+     ],
+     "reach_mm": 6.9
+    },
+    {
+     "at": 37.7344,
+     "verdict": "FOLLOWS",
+     "margins": [
+      116.52,
+      28.99,
+      144.19,
+      48.58,
+      139.66,
+      25.15,
+      345.5
+     ],
+     "reach_mm": 5.7
+    },
+    {
+     "at": 37.793,
+     "verdict": "RETIME",
+     "margins": [
+      116.34,
+      29.01,
+      144.17,
+      48.67,
+      139.62,
+      25.13,
+      345.47
+     ],
+     "reach_mm": 5.4
+    },
+    {
+     "at": 37.8516,
+     "verdict": "RETIME",
+     "margins": [
+      116.16,
+      29.03,
+      144.15,
+      48.76,
+      139.58,
+      25.12,
+      345.44
+     ],
+     "reach_mm": 5.2
+    },
+    {
+     "at": 37.9688,
+     "verdict": "RETIME",
+     "margins": [
+      115.79,
+      29.08,
+      144.11,
+      48.94,
+      139.51,
+      25.08,
+      345.38
+     ],
+     "reach_mm": 4.6
+    },
+    {
+     "at": 38.4375,
+     "verdict": "RETIME",
+     "margins": [
+      114.09,
+      29.24,
+      143.95,
+      49.66,
+      139.2,
+      24.94,
+      345.12
+     ],
+     "reach_mm": 2.2
+    },
+    {
+     "at": 38.6719,
+     "verdict": "RETIME",
+     "margins": [
+      112.97,
+      29.33,
+      143.87,
+      50.03,
+      139.05,
+      24.87,
+      344.99
+     ],
+     "reach_mm": 1.0
+    },
+    {
+     "at": 38.7891,
+     "verdict": "RETIME",
+     "margins": [
+      112.19,
+      29.37,
+      143.83,
+      50.21,
+      138.97,
+      24.84,
+      344.92
+     ],
+     "reach_mm": 0.4
+    },
+    {
+     "at": 38.8477,
+     "verdict": "RETIME",
+     "margins": [
+      111.59,
+      29.39,
+      143.81,
+      50.31,
+      138.49,
+      24.82,
+      344.89
+     ],
+     "reach_mm": 0.1
+    },
+    {
+     "at": 38.9062,
+     "verdict": "CANNOT",
+     "margins": null,
+     "reach_mm": null
+    },
+    {
+     "at": 39.375,
+     "verdict": "CANNOT",
+     "margins": null,
+     "reach_mm": null
+    },
+    {
+     "at": 41.25,
+     "verdict": "CANNOT",
+     "margins": null,
+     "reach_mm": null
+    },
+    {
+     "at": 45,
+     "verdict": "CANNOT",
+     "margins": null,
+     "reach_mm": null
+    }
+   ]
+  },
+  "+X+Y": {
+   "direction": "+X+Y",
+   "unit": "mm",
+   "path": {
+    "max": 250,
+    "beyond_ladder": true,
+    "first_fail": null
+   },
+   "as_timed": {
+    "max": 115.0,
+    "beyond_ladder": false,
+    "first_fail": {
+     "at": 115.938,
+     "offset": [
+      81.98019244381534,
+      81.98019244381534,
+      0.0
+     ],
+     "verdict": "RETIME",
+     "reasons": [
+      "speed J6 0.31 -> 0.34 of its bar"
+     ],
+     "unsolved": 0,
+     "margins": [
+      152.54,
+      5.6,
+      122.38,
+      17.64,
+      166.79,
+      18.18,
+      327.44
+     ],
+     "reach_mm": 115.5,
+     "step_deg": 0.532
+    }
+   },
+   "curve": [
+    {
+     "at": 5,
+     "verdict": "FOLLOWS",
+     "margins": [
+      168.3,
+      16.74,
+      135.54,
+      25.89,
+      169.01,
+      27.92,
+      340.76
+     ],
+     "reach_mm": 126.4
+    },
+    {
+     "at": 10,
+     "verdict": "FOLLOWS",
+     "margins": [
+      167.48,
+      16.14,
+      134.84,
+      25.23,
+      169.29,
+      27.57,
+      340.19
+     ],
+     "reach_mm": 126.7
+    },
+    {
+     "at": 20,
+     "verdict": "FOLLOWS",
+     "margins": [
+      165.87,
+      14.97,
+      133.46,
+      23.98,
+      169.86,
+      26.84,
+      339.04
+     ],
+     "reach_mm": 127.0
+    },
+    {
+     "at": 30,
+     "verdict": "FOLLOWS",
+     "margins": [
+      164.3,
+      13.83,
+      132.11,
+      22.84,
+      170.47,
+      26.06,
+      337.88
+     ],
+     "reach_mm": 127.0
+    },
+    {
+     "at": 40,
+     "verdict": "FOLLOWS",
+     "margins": [
+      162.77,
+      12.73,
+      130.79,
+      21.81,
+      171.12,
+      25.25,
+      336.7
+     ],
+     "reach_mm": 126.8
+    },
+    {
+     "at": 60,
+     "verdict": "FOLLOWS",
+     "margins": [
+      159.85,
+      10.64,
+      128.28,
+      20.07,
+      172.51,
+      23.53,
+      334.32
+     ],
+     "reach_mm": 125.4
+    },
+    {
+     "at": 80,
+     "verdict": "FOLLOWS",
+     "margins": [
+      157.09,
+      8.67,
+      125.96,
+      18.78,
+      171.72,
+      21.69,
+      331.9
+     ],
+     "reach_mm": 122.9
+    },
+    {
+     "at": 100,
+     "verdict": "FOLLOWS",
+     "margins": [
+      154.5,
+      6.89,
+      123.87,
+      17.95,
+      168.98,
+      19.76,
+      329.44
+     ],
+     "reach_mm": 119.2
+    },
+    {
+     "at": 115.0,
+     "verdict": "FOLLOWS",
+     "margins": [
+      152.65,
+      5.67,
+      122.46,
+      17.65,
+      166.92,
+      18.27,
+      327.56
+     ],
+     "reach_mm": 115.7
+    },
+    {
+     "at": 115.9375,
+     "verdict": "RETIME",
+     "margins": [
+      152.54,
+      5.6,
+      122.38,
+      17.64,
+      166.79,
+      18.18,
+      327.44
+     ],
+     "reach_mm": 115.5
+    },
+    {
+     "at": 116.875,
+     "verdict": "RETIME",
+     "margins": [
+      152.43,
+      5.53,
+      122.3,
+      17.63,
+      166.67,
+      18.08,
+      327.33
+     ],
+     "reach_mm": 115.3
+    },
+    {
+     "at": 118.75,
+     "verdict": "RETIME",
+     "margins": [
+      152.2,
+      5.39,
+      122.13,
+      17.61,
+      166.41,
+      17.89,
+      327.09
+     ],
+     "reach_mm": 114.8
+    },
+    {
+     "at": 122.5,
+     "verdict": "RETIME",
+     "margins": [
+      151.76,
+      5.12,
+      121.81,
+      17.59,
+      165.89,
+      17.51,
+      326.61
+     ],
+     "reach_mm": 113.8
+    },
+    {
+     "at": 130,
+     "verdict": "RETIME",
+     "margins": [
+      150.88,
+      4.59,
+      121.2,
+      17.61,
+      164.86,
+      16.75,
+      325.66
+     ],
+     "reach_mm": 111.7
+    },
+    {
+     "at": 160,
+     "verdict": "RETIME",
+     "margins": [
+      147.52,
+      2.83,
+      119.12,
+      18.34,
+      160.74,
+      13.68,
+      321.77
+     ],
+     "reach_mm": 101.8
+    },
+    {
+     "at": 200,
+     "verdict": "RETIME",
+     "margins": [
+      143.34,
+      1.45,
+      117.27,
+      20.71,
+      155.31,
+      9.61,
+      314.11
+     ],
+     "reach_mm": 85.3
+    },
+    {
+     "at": 250,
+     "verdict": "FOLLOWS",
+     "margins": [
+      138.32,
+      1.49,
+      116.36,
+      22.93,
+      148.85,
+      4.7,
+      302.21
+     ],
+     "reach_mm": 60.1
+    }
+   ]
+  },
+  "+X-Y": {
+   "direction": "+X-Y",
+   "unit": "mm",
+   "path": {
+    "max": 113.125,
+    "beyond_ladder": false,
+    "first_fail": {
+     "at": 114.062,
+     "offset": [
+      80.65436722909057,
+      -80.65436722909057,
+      0.0
+     ],
+     "verdict": "CANNOT",
+     "reasons": [
+      "J2 comes 0.43 deg from its limit"
+     ],
+     "unsolved": 0,
+     "margins": [
+      157.41,
+      0.43,
+      136.0,
+      1.69,
+      159.98,
+      14.83,
+      348.34
+     ],
+     "reach_mm": 135.8,
+     "step_deg": 0.58
+    }
+   },
+   "as_timed": {
+    "max": 41.25,
+    "beyond_ladder": false,
+    "first_fail": {
+     "at": 41.875,
+     "offset": [
+      29.610096462186675,
+      -29.610096462186675,
+      0.0
+     ],
+     "verdict": "RETIME",
+     "reasons": [
+      "speed J6 0.31 -> 0.34 of its bar"
+     ],
+     "unsolved": 0,
+     "margins": [
+      168.43,
+      10.9,
+      136.76,
+      16.53,
+      166.44,
+      24.14,
+      343.41
+     ],
+     "reach_mm": 134.1,
+     "step_deg": 0.537
+    }
+   },
+   "curve": [
+    {
+     "at": 5,
+     "verdict": "FOLLOWS",
+     "margins": [
+      169.84,
+      16.56,
+      136.34,
+      25.35,
+      168.5,
+      27.83,
+      341.56
+     ],
+     "reach_mm": 127.2
+    },
+    {
+     "at": 10,
+     "verdict": "FOLLOWS",
+     "margins": [
+      170.54,
+      15.78,
+      136.42,
+      24.13,
+      168.24,
+      27.39,
+      341.79
+     ],
+     "reach_mm": 128.4
+    },
+    {
+     "at": 20,
+     "verdict": "FOLLOWS",
+     "margins": [
+      170.9,
+      14.24,
+      136.56,
+      21.71,
+      167.71,
+      26.44,
+      342.27
+     ],
+     "reach_mm": 130.5
+    },
+    {
+     "at": 30,
+     "verdict": "FOLLOWS",
+     "margins": [
+      169.77,
+      12.72,
+      136.67,
+      19.31,
+      167.15,
+      25.43,
+      342.78
+     ],
+     "reach_mm": 132.3
+    },
+    {
+     "at": 40,
+     "verdict": "FOLLOWS",
+     "margins": [
+      168.64,
+      11.19,
+      136.75,
+      16.96,
+      166.55,
+      24.35,
+      343.31
+     ],
+     "reach_mm": 133.8
+    },
+    {
+     "at": 41.25,
+     "verdict": "FOLLOWS",
+     "margins": [
+      168.5,
+      11.0,
+      136.75,
+      16.67,
+      166.48,
+      24.21,
+      343.38
+     ],
+     "reach_mm": 134.0
+    },
+    {
+     "at": 41.875,
+     "verdict": "RETIME",
+     "margins": [
+      168.43,
+      10.9,
+      136.76,
+      16.53,
+      166.44,
+      24.14,
+      343.41
+     ],
+     "reach_mm": 134.1
+    },
+    {
+     "at": 42.5,
+     "verdict": "RETIME",
+     "margins": [
+      168.36,
+      10.81,
+      136.76,
+      16.39,
+      166.4,
+      24.07,
+      343.44
+     ],
+     "reach_mm": 134.2
+    },
+    {
+     "at": 45.0,
+     "verdict": "RETIME",
+     "margins": [
+      168.07,
+      10.42,
+      136.77,
+      15.81,
+      166.24,
+      23.79,
+      343.58
+     ],
+     "reach_mm": 134.5
+    },
+    {
+     "at": 50.0,
+     "verdict": "RETIME",
+     "margins": [
+      167.51,
+      9.67,
+      136.78,
+      14.69,
+      165.93,
+      23.22,
+      343.87
+     ],
+     "reach_mm": 135.1
+    },
+    {
+     "at": 60,
+     "verdict": "RETIME",
+     "margins": [
+      166.39,
+      8.16,
+      136.78,
+      12.48,
+      165.28,
+      22.03,
+      344.46
+     ],
+     "reach_mm": 136.0
+    },
+    {
+     "at": 80,
+     "verdict": "RETIME",
+     "margins": [
+      163.48,
+      5.2,
+      136.66,
+      8.24,
+      163.42,
+      19.5,
+      345.75
+     ],
+     "reach_mm": 137.0
+    },
+    {
+     "at": 100,
+     "verdict": "RETIME",
+     "margins": [
+      159.98,
+      2.36,
+      136.34,
+      4.28,
+      161.43,
+      16.81,
+      347.2
+     ],
+     "reach_mm": 136.7
+    },
+    {
+     "at": 107.5,
+     "verdict": "RETIME",
+     "margins": [
+      158.62,
+      1.32,
+      136.17,
+      2.88,
+      160.66,
+      15.76,
+      347.8
+     ],
+     "reach_mm": 136.3
+    },
+    {
+     "at": 111.25,
+     "verdict": "RETIME",
+     "margins": [
+      157.93,
+      0.81,
+      136.07,
+      2.19,
+      160.27,
+      15.23,
+      348.11
+     ],
+     "reach_mm": 136.0
+    },
+    {
+     "at": 113.125,
+     "verdict": "RETIME",
+     "margins": [
+      157.59,
+      0.56,
+      136.02,
+      1.86,
+      160.08,
+      14.97,
+      348.26
+     ],
+     "reach_mm": 135.9
+    },
+    {
+     "at": 114.0625,
+     "verdict": "CANNOT",
+     "margins": [
+      157.41,
+      0.43,
+      136.0,
+      1.69,
+      159.98,
+      14.83,
+      348.34
+     ],
+     "reach_mm": 135.8
+    },
+    {
+     "at": 115.0,
+     "verdict": "CANNOT",
+     "margins": [
+      157.24,
+      0.31,
+      135.97,
+      1.53,
+      159.88,
+      14.7,
+      348.42
+     ],
+     "reach_mm": 135.7
+    },
+    {
+     "at": 130,
+     "verdict": "CANNOT",
+     "margins": null,
+     "reach_mm": null
+    }
+   ]
+  },
+  "-X+Y": {
+   "direction": "-X+Y",
+   "unit": "mm",
+   "path": {
+    "max": 183.75,
+    "beyond_ladder": false,
+    "first_fail": {
+     "at": 184.375,
+     "offset": [
+      -130.3728127812697,
+      130.3728127812697,
+      0.0
+     ],
+     "verdict": "CANNOT",
+     "reasons": [
+      "749 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 1.16 s"
+     ],
+     "unsolved": 749,
+     "margins": null,
+     "reach_mm": null,
+     "step_deg": 1.154
+    }
+   },
+   "as_timed": {
+    "max": 179.375,
+    "beyond_ladder": false,
+    "first_fail": {
+     "at": 180.0,
+     "offset": [
+      -127.27922061357854,
+      127.27922061357854,
+      0.0
+     ],
+     "verdict": "RETIME",
+     "reasons": [
+      "jerk J6 0.55 -> 0.60 of its bar",
+      "nearer a singularity than the taught file: 14.0 deg (type 2 (J4 at 0: the arm straight) at 4.60 s) against 68.0"
+     ],
+     "unsolved": 0,
+     "margins": [
+      126.7,
+      49.08,
+      125.62,
+      75.22,
+      171.63,
+      28.61,
+      332.56
+     ],
+     "reach_mm": 3.4,
+     "step_deg": 0.41
+    }
+   },
+   "curve": [
+    {
+     "at": 5,
+     "verdict": "FOLLOWS",
+     "margins": [
+      168.42,
+      18.11,
+      136.15,
+      27.46,
+      168.95,
+      28.67,
+      341.11
+     ],
+     "reach_mm": 124.7
+    },
+    {
+     "at": 10,
+     "verdict": "FOLLOWS",
+     "margins": [
+      167.7,
+      18.9,
+      136.04,
+      28.36,
+      169.15,
+      29.07,
+      340.89
+     ],
+     "reach_mm": 123.4
+    },
+    {
+     "at": 20,
+     "verdict": "FOLLOWS",
+     "margins": [
+      166.26,
+      20.48,
+      135.8,
+      30.24,
+      169.52,
+      29.8,
+      340.46
+     ],
+     "reach_mm": 120.4
+    },
+    {
+     "at": 30,
+     "verdict": "FOLLOWS",
+     "margins": [
+      164.79,
+      22.08,
+      135.54,
+      32.22,
+      169.86,
+      30.45,
+      340.05
+     ],
+     "reach_mm": 117.2
+    },
+    {
+     "at": 40,
+     "verdict": "FOLLOWS",
+     "margins": [
+      163.29,
+      23.69,
+      135.24,
+      34.28,
+      170.17,
+      31.02,
+      339.65
+     ],
+     "reach_mm": 113.8
+    },
+    {
+     "at": 60,
+     "verdict": "FOLLOWS",
+     "margins": [
+      160.16,
+      26.98,
+      134.56,
+      38.69,
+      170.6,
+      31.91,
+      338.56
+     ],
+     "reach_mm": 104.3
+    },
+    {
+     "at": 80,
+     "verdict": "FOLLOWS",
+     "margins": [
+      156.8,
+      30.35,
+      133.75,
+      43.5,
+      171.06,
+      32.44,
+      337.46
+     ],
+     "reach_mm": 88.3
+    },
+    {
+     "at": 100,
+     "verdict": "FOLLOWS",
+     "margins": [
+      153.07,
+      33.8,
+      132.8,
+      48.72,
+      171.64,
+      32.61,
+      336.42
+     ],
+     "reach_mm": 71.9
+    },
+    {
+     "at": 130,
+     "verdict": "FOLLOWS",
+     "margins": [
+      146.33,
+      39.18,
+      131.08,
+      57.43,
+      172.91,
+      32.07,
+      334.94
+     ],
+     "reach_mm": 46.7
+    },
+    {
+     "at": 160,
+     "verdict": "FOLLOWS",
+     "margins": [
+      136.85,
+      44.93,
+      128.95,
+      67.49,
+      174.55,
+      30.46,
+      333.52
+     ],
+     "reach_mm": 20.9
+    },
+    {
+     "at": 170.0,
+     "verdict": "FOLLOWS",
+     "margins": [
+      132.45,
+      46.96,
+      127.3,
+      71.23,
+      174.36,
+      29.62,
+      333.04
+     ],
+     "reach_mm": 12.2
+    },
+    {
+     "at": 175.0,
+     "verdict": "FOLLOWS",
+     "margins": [
+      129.81,
+      48.01,
+      126.45,
+      73.19,
+      173.26,
+      29.14,
+      332.8
+     ],
+     "reach_mm": 7.8
+    },
+    {
+     "at": 177.5,
+     "verdict": "FOLLOWS",
+     "margins": [
+      128.33,
+      48.55,
+      126.03,
+      74.2,
+      172.55,
+      28.88,
+      332.68
+     ],
+     "reach_mm": 5.6
+    },
+    {
+     "at": 178.75,
+     "verdict": "FOLLOWS",
+     "margins": [
+      127.54,
+      48.81,
+      125.82,
+      74.71,
+      172.12,
+      28.75,
+      332.62
+     ],
+     "reach_mm": 4.5
+    },
+    {
+     "at": 179.375,
+     "verdict": "FOLLOWS",
+     "margins": [
+      127.13,
+      48.95,
+      125.72,
+      74.96,
+      171.88,
+      28.68,
+      332.59
+     ],
+     "reach_mm": 4.0
+    },
+    {
+     "at": 180.0,
+     "verdict": "RETIME",
+     "margins": [
+      126.7,
+      49.08,
+      125.62,
+      75.22,
+      171.63,
+      28.61,
+      332.56
+     ],
+     "reach_mm": 3.4
+    },
+    {
+     "at": 182.5,
+     "verdict": "RETIME",
+     "margins": [
+      124.9,
+      49.63,
+      125.21,
+      76.26,
+      170.32,
+      28.33,
+      332.44
+     ],
+     "reach_mm": 1.2
+    },
+    {
+     "at": 183.75,
+     "verdict": "RETIME",
+     "margins": [
+      123.9,
+      49.91,
+      125.02,
+      76.79,
+      169.18,
+      28.18,
+      332.38
+     ],
+     "reach_mm": 0.1
+    },
+    {
+     "at": 184.375,
+     "verdict": "CANNOT",
+     "margins": null,
+     "reach_mm": null
+    },
+    {
+     "at": 185.0,
+     "verdict": "CANNOT",
+     "margins": null,
+     "reach_mm": null
+    },
+    {
+     "at": 190.0,
+     "verdict": "CANNOT",
+     "margins": null,
+     "reach_mm": null
+    },
+    {
+     "at": 200,
+     "verdict": "CANNOT",
+     "margins": null,
+     "reach_mm": null
+    }
+   ]
+  },
+  "-X-Y": {
+   "direction": "-X-Y",
+   "unit": "mm",
+   "path": {
+    "max": 203.125,
+    "beyond_ladder": false,
+    "first_fail": {
+     "at": 203.906,
+     "offset": [
+      -144.18345674598038,
+      -144.18345674598038,
+      0.0
+     ],
+     "verdict": "CANNOT",
+     "reasons": [
+      "542 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 6.21 s"
+     ],
+     "unsolved": 542,
+     "margins": null,
+     "reach_mm": null,
+     "step_deg": 1.069
+    }
+   },
+   "as_timed": {
+    "max": 196.25,
+    "beyond_ladder": false,
+    "first_fail": {
+     "at": 196.875,
+     "offset": [
+      -139.21164754610155,
+      -139.21164754610155,
+      0.0
+     ],
+     "verdict": "RETIME",
+     "reasons": [
+      "jerk J4 0.55 -> 0.61 of its bar",
+      "nearer a singularity than the taught file: 17.4 deg (type 2 (J4 at 0: the arm straight) at 8.36 s) against 68.0"
+     ],
+     "unsolved": 0,
+     "margins": [
+      142.52,
+      46.41,
+      161.62,
+      49.78,
+      155.19,
+      30.95,
+      340.26
+     ],
+     "reach_mm": 5.3,
+     "step_deg": 0.443
+    }
+   },
+   "curve": [
+    {
+     "at": 5,
+     "verdict": "FOLLOWS",
+     "margins": [
+      169.88,
+      17.94,
+      136.95,
+      26.65,
+      168.43,
+      28.59,
+      341.9
+     ],
+     "reach_mm": 125.6
+    },
+    {
+     "at": 10,
+     "verdict": "FOLLOWS",
+     "margins": [
+      170.56,
+      18.56,
+      137.66,
+      26.75,
+      168.12,
+      28.91,
+      342.46
+     ],
+     "reach_mm": 125.1
+    },
+    {
+     "at": 20,
+     "verdict": "FOLLOWS",
+     "margins": [
+      171.49,
+      19.81,
+      139.09,
+      27.03,
+      167.36,
+      29.51,
+      343.58
+     ],
+     "reach_mm": 123.9
+    },
+    {
+     "at": 30,
+     "verdict": "FOLLOWS",
+     "margins": [
+      170.67,
+      21.08,
+      140.52,
+      27.43,
+      166.49,
+      30.07,
+      344.7
+     ],
+     "reach_mm": 122.4
+    },
+    {
+     "at": 40,
+     "verdict": "FOLLOWS",
+     "margins": [
+      169.85,
+      22.39,
+      141.96,
+      27.94,
+      165.67,
+      30.57,
+      345.82
+     ],
+     "reach_mm": 120.6
+    },
+    {
+     "at": 60,
+     "verdict": "FOLLOWS",
+     "margins": [
+      168.04,
+      25.06,
+      144.81,
+      29.29,
+      164.21,
+      31.44,
+      348.05
+     ],
+     "reach_mm": 111.0
+    },
+    {
+     "at": 80,
+     "verdict": "FOLLOWS",
+     "margins": [
+      165.26,
+      27.83,
+      147.62,
+      31.07,
+      163.03,
+      32.08,
+      350.0
+     ],
+     "reach_mm": 96.8
+    },
+    {
+     "at": 100,
+     "verdict": "FOLLOWS",
+     "margins": [
+      162.4,
+      30.7,
+      150.32,
+      33.27,
+      162.16,
+      32.51,
+      351.9
+     ],
+     "reach_mm": 82.1
+    },
+    {
+     "at": 130,
+     "verdict": "FOLLOWS",
+     "margins": [
+      157.84,
+      35.2,
+      154.14,
+      37.34,
+      159.84,
+      32.72,
+      351.79
+     ],
+     "reach_mm": 59.2
+    },
+    {
+     "at": 160,
+     "verdict": "FOLLOWS",
+     "margins": [
+      152.6,
+      39.98,
+      157.68,
+      42.34,
+      157.53,
+      32.35,
+      346.7
+     ],
+     "reach_mm": 35.5
+    },
+    {
+     "at": 180.0,
+     "verdict": "FOLLOWS",
+     "margins": [
+      148.15,
+      43.37,
+      159.88,
+      46.19,
+      156.19,
+      31.74,
+      343.21
+     ],
+     "reach_mm": 19.2
+    },
+    {
+     "at": 190.0,
+     "verdict": "FOLLOWS",
+     "margins": [
+      145.21,
+      45.15,
+      160.92,
+      48.28,
+      155.58,
+      31.3,
+      341.46
+     ],
+     "reach_mm": 11.0
+    },
+    {
+     "at": 195.0,
+     "verdict": "FOLLOWS",
+     "margins": [
+      143.34,
+      46.06,
+      161.43,
+      49.36,
+      155.29,
+      31.05,
+      340.58
+     ],
+     "reach_mm": 6.8
+    },
+    {
+     "at": 196.25,
+     "verdict": "FOLLOWS",
+     "margins": [
+      142.8,
+      46.29,
+      161.56,
+      49.64,
+      155.22,
+      30.98,
+      340.37
+     ],
+     "reach_mm": 5.8
+    },
+    {
+     "at": 196.875,
+     "verdict": "RETIME",
+     "margins": [
+      142.52,
+      46.41,
+      161.62,
+      49.78,
+      155.19,
+      30.95,
+      340.26
+     ],
+     "reach_mm": 5.3
+    },
+    {
+     "at": 197.5,
+     "verdict": "RETIME",
+     "margins": [
+      142.22,
+      46.52,
+      161.68,
+      49.92,
+      155.15,
+      30.92,
+      340.15
+     ],
+     "reach_mm": 4.8
+    },
+    {
+     "at": 200,
+     "verdict": "RETIME",
+     "margins": [
+      140.87,
+      46.98,
+      161.93,
+      50.47,
+      155.01,
+      30.77,
+      339.71
+     ],
+     "reach_mm": 2.7
+    },
+    {
+     "at": 203.125,
+     "verdict": "RETIME",
+     "margins": [
+      138.05,
+      47.57,
+      162.24,
+      51.19,
+      154.84,
+      30.59,
+      339.16
+     ],
+     "reach_mm": 0.1
+    },
+    {
+     "at": 203.9062,
+     "verdict": "CANNOT",
+     "margins": null,
+     "reach_mm": null
+    },
+    {
+     "at": 204.6875,
+     "verdict": "CANNOT",
+     "margins": null,
+     "reach_mm": null
+    },
+    {
+     "at": 206.25,
+     "verdict": "CANNOT",
+     "margins": null,
+     "reach_mm": null
+    },
+    {
+     "at": 212.5,
+     "verdict": "CANNOT",
+     "margins": null,
+     "reach_mm": null
+    },
+    {
+     "at": 225.0,
+     "verdict": "CANNOT",
+     "margins": null,
+     "reach_mm": null
+    },
+    {
+     "at": 250,
+     "verdict": "CANNOT",
+     "margins": null,
+     "reach_mm": null
+    }
+   ]
+  }
+ },
+ "file": "OFF_5P_TES.txt",
+ "made": "2026-11-29 14:47:06",
+ "seconds": 71.0
+}

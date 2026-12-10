@@ -616,44 +616,26 @@ class RealArm:
 
     # ── the pole and the hand
     def stage(self, stage) -> dict:
-        """The pole and the hand to ``stage`` (staging.Stage), each read back. Raises when either
-        did not arrive: then nothing else may run."""
-        from alix_dispatch import staging as alix_staging
+        """The pole and the hand to ``stage`` (staging.Stage) at the same time, as S2's Pole and Hand rows go
+        (pole_and_hand: the hand moving while the pole travels, each read back; the user, 2 Dec: the pole and the hand
+        move together everywhere but in the lid and seat plans), once the arm reads at rest (ALIX's F9 interlock, kept
+        from its stage_arm: a pole command never meets a moving arm). Until 2 Dec this was ALIX's stage_arm: the hand
+        opened, the pole, then the hand. Raises when either did not arrive: then nothing else may run. Returns
+        stage_arm's form (``pole.found_m``, ``hand.read``)."""
+        from alix_dispatch import track
 
-        log = self._alix_log()
-        self._hand_last = self._hand_port = self._pole_last = None     # staging moves the hand and the pole its own way
-        with self.link.busy("staging the pole and the hand"):
-            if self._hand is not None:               # a lid or seat run's hand, opened once (keep_hand), at the staging speed
-                from alix_dispatch import peripherals
-
-                pole, hand, opened = peripherals.Pole(self.robot, log=log), self._hand, {"ok": True}
-                self._hand_speeds_to(hand, [HAND_SPEED_SET] * 6)
-            else:
-                pole, hand, opened = alix_staging.open_devices(self.handle, log=log, speed_set=HAND_SPEED_SET)
-            if hand is None:
-                self._hw("stage", text=f"refused: {_words(opened.get('refusal'))}", ok=False)
-                raise UserError(f"The {self.SIDE} hand cannot be reached (Modbus), so nothing was staged.",
-                                "Check the hand's cable and power, then try again.")
-            task = {"side": self.side, "pre_stroke": {"pole_m": stage.pole_mm / 1000.0, "hand_counts": list(stage.hand)}}
-            out = alix_staging.stage_arm(self.handle, task, pole=pole, hand=hand, log=log, pole_speed_pct=POLE_SPEED_PCT)
-        p, h = out.get("pole") or {}, out.get("hand") or {}
-        if not out.get("ok") and out.get("refusal") == "hand_unverified" and _settled(out):
-            # the control program's rule (vendor/control_app/hand.py, Hand.command): a hand that has
-            # ARRIVED or SETTLED is done, "fingers closing on a tool stop early on force"
-            out = dict(out, ok=True, refusal=None, settled=True)
-            self._hw("hand settled", args=dict(target=list(stage.hand)), ok=True,
-                     text=f"stopped at {h.get('read')} (on the tool): done, as the control program takes it")
-        found = p.get("found_m")
-        self._pole_last = found * 1000.0 if out.get("ok") and found is not None else None
-        self._hand_seen(h.get("read"))
-        self._hw("stage", args=dict(pole_mm=stage.pole_mm, hand=list(stage.hand), speed_pct=POLE_SPEED_PCT),
-                 ok=bool(out.get("ok")), text=(f"pole {found * 1000:.0f} mm" if found is not None else "pole not read")
-                 + f", hand {h.get('read')}" + ("" if out.get("ok") else f"; refused: {_words(out.get('refusal'))}"))
-        if not out.get("ok"):
-            raise UserError(f"The {self.SIDE} arm was not staged: {_words(out.get('refusal'))} "
-                            f"(pole {'?' if found is None else f'{found * 1000:.0f}'} mm of {stage.pole_mm:.0f} mm). "
-                            "Nothing else ran.", "Check the pole and the hand, then try again.")
-        return out
+        with self.link.busy("checking the arm is at rest before the pole"):
+            rest = track.wait_until_at_rest(self.robot, timeout_s=5.0)
+        if not rest.get("at_rest"):
+            moving = f"the arm is still moving ({float(rest.get('peak_deg_s') or 0.0):.1f} deg/s)"
+            self._hw("stage", args=dict(pole_mm=stage.pole_mm, hand=list(stage.hand)), ok=False, text=f"refused: {moving}")
+            raise UserError(f"The {self.SIDE} arm was not staged: {moving}. Nothing else ran.",
+                            "Wait for the arm to stop, then try again.")
+        self.drop_hand()                              # pole_and_hand's own hand session (a lid or seat run's kept one let go)
+        got = self.pole_and_hand(float(stage.pole_mm), list(stage.hand))
+        mm = got.get("pole_mm")
+        return dict(ok=True, pole={"found_m": None if mm is None else mm / 1000.0}, hand={"read": got.get("hand")},
+                    pole_and_hand=got)
 
     def pole_to(self, mm: float, duration_s: float | None = None) -> dict:
         """The pole alone to ``mm`` (Prepare's Apply beside the pole, Advanced, a lid or seat plan's pole entry), arrival

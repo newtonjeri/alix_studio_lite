@@ -60,6 +60,12 @@ HAND_SILENT_N = 2                  # reads in a row that fail right after the en
 HAND_RETRY_S = 5.0                 # a hand that does not answer is read again this often, not in every reading
 HAND_READ_MAX_S = 4.0              # a hand read under way (after the rest of the reading was published) keeps it fresh this long
 HAND_SLOW_S = 0.3                  # a hand read that took longer is followed at once by the rest of the reading again
+# The fingers' force (the user, 8 Dec: "modbus channel can log force data"): FORCE_ACT, six signed values in grams, one
+# per finger (ALIX alix_hw bench/hand_modbus.hpp; docs/hand_force/REPORT.md). Logged, nothing decides on it. Read after
+# the angles, in its own turn: not when a command or a STOP has come during the angles' read, so neither waits longer
+# than today (one register read); about 60 ms a reading on the end port's Modbus (ALIX BENCHMARKS.md 3.8).
+HAND_REG_FORCE_ACT = 1582
+HAND_FORCE_RETRY_S = 30.0          # a force read that fails (no such register on this hand) is tried again this often only
 POLE_SILENT_N = 3                  # failed pole reads in a row ...
 POLE_SILENT_S = 1.5                # ... over at least this long: the pole does not answer (lab 24 Oct - 6 Nov: one at most)
 DEVICE_WORDS = {"hand": "hand", "pole": "lift pole"}
@@ -274,6 +280,7 @@ class ArmLink:
         self.feedback: dict = {}
         self._hand = None
         self._modbus_reopened = 0.0                 # when the end port was last put back in Modbus mode for a reading
+        self._force_retry_at = 0.0                  # a force read that failed is not tried again before this
         # the hand and the pole, each judged on its own: ok None (not judged yet), True (answers), False (does not)
         self._devices = {name: dict(ok=None, since=None, why=None, fails=0, fail_since=None, tried=0.0) for name in DEVICE_WORDS}
         self._hand_reading: float | None = None     # a hand read under way since (monotonic)
@@ -648,6 +655,24 @@ class ArmLink:
         self._hand_answer(counts, after_reopen=False)
         return counts
 
+    def _read_hand_force(self) -> list[int] | None:
+        """The fingers' force (FORCE_ACT, grams, signed) on the hand just read, None when it does not answer: then not
+        tried again for HAND_FORCE_RETRY_S (a failed read can hold the readings' connection about a second)."""
+        if self._hand is None or time.monotonic() < self._force_retry_at:
+            return None
+        try:
+            vals = self._hand._read_reg(HAND_REG_FORCE_ACT)
+        except Exception:                                                # noqa: BLE001
+            vals = None
+        if vals is None:
+            self._force_retry_at = time.monotonic() + HAND_FORCE_RETRY_S
+            return None
+        return [v - 65536 if v >= 32768 else v for v in vals]
+
+    def _force_turn(self) -> bool:
+        """The force read may go: no command and no STOP has come since the angles were read."""
+        return not self._busy and not self._stopping.is_set()
+
     # ── each device judged on its own (HAND_SILENT_N, POLE_SILENT_N)
     def _judge(self, name: str, ok: bool, why: str | None = None) -> None:
         with self._lock:
@@ -974,15 +999,21 @@ class ArmLink:
         if not hand or not self._hand_due():
             return fb
         self._arm_answers = fb["ok"]                # a controller that does not answer is not its hand's silence
-        read, counts = False, None
+        read, counts, force = False, None, None
         self._hand_reading = t_hand = time.monotonic()
         try:
             if self.reader is not None:             # the end port is the commands' too: not under one, nor between two that
                 with self._hand_lock:               # come close (HAND_LULL_S); busy() waits for a read under way here
                     if not self._busy and time.monotonic() - self._ended >= HAND_LULL_S:
                         read, counts = True, self._read_hand(robot)
+                if read and counts is not None and time.monotonic() - t_hand <= HAND_SLOW_S:
+                    with self._hand_lock:           # its own turn: a command or a STOP that came meanwhile goes first
+                        if self._force_turn():
+                            force = self._read_hand_force()
             else:
                 read, counts = True, self._read_hand(robot)
+                if counts is not None and time.monotonic() - t_hand <= HAND_SLOW_S and self._force_turn():
+                    force = self._read_hand_force()
             if not read:
                 return fb
             if time.monotonic() - t_hand > HAND_SLOW_S and not self._stop.is_set():
@@ -990,8 +1021,14 @@ class ArmLink:
             with self._lock:
                 changed = fb.get("hand") != counts
                 fb["hand"] = counts
+                extra = {"hand": counts}
+                if force is not None:
+                    extra.update(hand_force=force, hand_force_t=round(time.time(), 3))
+                elif counts is None:
+                    extra.update(hand_force=None, hand_force_t=None)
+                fb.update(extra)
                 if self.feedback is not fb and self.feedback.get("t") == fb["t"]:
-                    self.feedback = dict(self.feedback, hand=counts)
+                    self.feedback = dict(self.feedback, **extra)
         finally:
             self._hand_reading = None
         if changed and self.on_read is not None:    # told at once only when it moved (the next reading tells the rest)
@@ -1049,6 +1086,9 @@ class ArmLink:
         if hand is self._UNREAD:                    # until the hand is read, the last read stands (a command runs, or not the lull)
             hand = None if self._devices["hand"]["ok"] is False else self.feedback.get("hand")
         fb["hand"] = hand
+        silent = hand is None
+        fb["hand_force"] = None if silent else self.feedback.get("hand_force")      # with its own time: hand_force_t
+        fb["hand_force_t"] = None if silent else self.feedback.get("hand_force_t")
         fb["busy"], fb["ok"] = None, ok
         with self._lock:
             self.feedback = fb

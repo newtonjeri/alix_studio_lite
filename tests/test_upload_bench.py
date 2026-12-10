@@ -63,11 +63,24 @@ def test_the_controller_check_sees_any_change_but_the_bench_s_own():
     assert ub.changes(before, after(programs={61: ["61_L_P1_pole50_cleaningpose_48.2", 555157, 0],
                                               70: before["programs"][70]}), mine)                         # size
     assert ub.changes(before, after(programs={70: before["programs"][70]}), mine)                         # gone
+    assert ub.changes(before, after(programs={**before["programs"], 72: ["72_UPBENCH_400.txt", 1, 0]}), mine)
+    #                                                                                its own file, outside its slots
     sped = after(programs={61: ["61_L_P1_pole50_cleaningpose_48.2", 555156, 60], 70: before["programs"][70]})
     assert ub.changes(before, sped, mine)                                                                # not seen running
     notes = []
     assert ub.changes(before, sped, mine, ran={61}, notes=notes) == [] and "slot 61" in notes[0]
     assert ub.changes(before, after(io_default=71), mine) and ub.changes(before, after(points=[]), mine)
+
+
+def test_a_delete_counts_only_once_the_controller_no_longer_lists_the_file():
+    ub = _bench()
+    snap = dict(kind="snapshot", side="left", io_default=0, points=[])
+    lab = {61: ["61_lab.txt", 9, 0]}
+    recs = [dict(snap, when="before", programs=lab, restorable={61: None}),
+            dict(kind="delete", side="left", slot=90, ret=0, s=0.4), dict(kind="delete", side="left", slot=91, ret=0, s=0.4),
+            dict(snap, when="after deleting the bench's files", programs={**lab, 90: ["90_UPBENCH_400.txt", 5, 0]})]
+    d = ub.summarise(recs)["deletes"]                    # the SDK answered 0 twice; the read after lists slot 90 still
+    assert d["deleted"] == 1 and d["why"] == ["left slot 90 answered 0 but is still listed"]
 
 
 DRIVER = textwrap.dedent("""
@@ -86,13 +99,39 @@ DRIVER = textwrap.dedent("""
     ep.ProgramSurface.rm_send_project = slow
     IO = dict(ret=0)                     # the emulator has no IO default program: here none (0), as the lab's arms say
     ep.ProgramSurface.rm_get_default_run_program = lambda self: (IO["ret"], 0)
+
+    def delete(self, slot):              # nor a delete: tests/emulated_lite.py's (1 for a slot that holds none)
+        with self._store.lock:
+            return 0 if self._store.slots.pop(int(slot), None) is not None else 1
+
+    ep.ProgramSurface.rm_delete_program_trajectory = delete
     sys.exit(ub.main(sys.argv[1:]))
 """)
+
+LAB_PROGRAMS = textwrap.dedent("""
+    from pathlib import Path
+    from alix_dispatch import connect
+    lab = Path({tmp!r}) / "lab_61.txt"
+    lab.write_text('{{"point":[0,0,0,0,0,0,0]}}\\n' * 50)
+    for side in ("left", "right"):                           # a lab Program on each controller, in a slot not the bench's
+        h = connect.open_arm(side)
+        ub.upload_one(h.robot, ub._rmu(), dict(test="x", side=side, slot=61, file=str(lab), name="lab_61"))
+""")
+
+
+def _left_as_found(records, side, held):
+    """The controller's last read (after the bench's deletes) lists what its first read listed, ``held``, and nothing more."""
+    snaps = [r for r in records if r.get("kind") == "snapshot" and r["side"] == side]
+    assert snaps[0]["when"] == "before" and snaps[-1]["when"] == "after deleting the bench's files"
+    assert sorted(snaps[0]["programs"]) == sorted(snaps[-1]["programs"]) == held, (snaps[0], snaps[-1])
+    for slot in held:
+        assert snaps[-1]["programs"][slot][:2] == snaps[0]["programs"][slot][:2]          # same name and size
 
 
 def test_the_live_tests_run_through_on_the_emulator(tmp_path):
     driver = tmp_path / "driver.py"
-    driver.write_text(DRIVER.format(tools=str(ROOT / "tools")))
+    driver.write_text(DRIVER.format(tools=str(ROOT / "tools")).replace(
+        "sys.exit(ub.main", LAB_PROGRAMS.format(tmp=str(tmp_path)) + "\nsys.exit(ub.main"))
     out = tmp_path / "bench"
     proc = subprocess.run([sys.executable, str(driver), "live", "--emulated", "--side", "left", "--slots", "90-94",
                            "--other-slots", "90", "--lines", "400,2000", "--repeat", "2", "--hold-s", "30",
@@ -108,16 +147,18 @@ def test_the_live_tests_run_through_on_the_emulator(tmp_path):
     assert s["both_controllers"]["stored"] and s["both_controllers"]["overlap_s"] > 0
     assert all(r["complete"] for r in s["runs"].values()) and set(s["runs"]) == {"baseline", "during", "batch"}
     assert s["library_lock"]["longest_write_s"] is not None and s["watcher"]["longest_during_sends_s"] is not None
-    assert s["deletes"]["n"] == 6 and s["deletes"]["deleted"] == 0                # the emulator has no delete
+    assert s["deletes"]["n"] == 6 and s["deletes"]["deleted"] == 6                # left 90-94, right 90
     for side in ("left", "right"):                       # read before the first write and after every step: unchanged
         d = s["controller_data"][side]
-        assert d["changes"] == [] and d["checks"] >= 2 and d["last_check"] == "after deleting the bench's files"
-    assert s["controller_data"]["left"]["checks"] == 7   # the still Program, five tests, the deletes
+        assert d["changes"] == [] and d["checks"] == 7 and d["last_check"] == "after deleting the bench's files"
+        assert d["programs"] == 1                        # the lab's Program in slot 61, seen at the start
     text = (out / "summary.md").read_text()
     assert "EMULATED" in text and "One upload while a Program runs:** yes" in text
     records = [json.loads(ln) for ln in (out / "results.jsonl").read_text().splitlines()]
     hold = next(r for r in records if r.get("test") == "hold")
     assert hold["ok"] and hold["lines"] == 6001                                     # 30 s at 5 ms a line, D26
+    for side in ("left", "right"):                       # the still Program, five tests, the deletes: left as found
+        _left_as_found(records, side, ["61"])
 
 
 LITE_RUNS = textwrap.dedent("""
@@ -163,6 +204,9 @@ def test_external_runs_are_waited_for_and_uploaded_during(tmp_path):
     runs = [r for r in records if r.get("kind") == "run"]
     assert [r["slot"] for r in runs] == [80, 80] and all(r["external"] and r["complete"] for r in runs)
     assert not [r for r in records if r.get("test") == "hold"]                   # no still Program of its own
+    wrote = {r["slot"] for r in records if r.get("kind") == "upload"}            # the batch reuses its own slot 90
+    assert sorted(r["slot"] for r in records if r.get("kind") == "delete" and r["ret"] == 0) == sorted(wrote) == [90, 91]
+    _left_as_found(records, "left", ["80"])                                       # Lite's Program stays, the bench's go
 
 
 CHANGE_A_LAB_PROGRAM = textwrap.dedent("""
@@ -234,7 +278,7 @@ def test_a_controller_part_it_cannot_read_again_stops_the_sends_but_not_its_own_
     assert "could not be read after storing the still Program" in proc.stdout
     records = [json.loads(ln) for ln in (out / "results.jsonl").read_text().splitlines()]
     assert not [r for r in records if r.get("kind") in ("upload", "run") and r.get("test") != "hold"]
-    assert [r["slot"] for r in records if r.get("kind") == "delete"] == [90]       # its own still Program, read first
+    assert [(r["slot"], r["ret"]) for r in records if r.get("kind") == "delete"] == [(90, 0)]   # its own still Program
     s = json.loads((out / "summary.json").read_text())["controller_data"]["left"]
     assert s["changes"] == [] and s["unread_later"] == ["the IO default program"] and s["io_default"] == 0
 

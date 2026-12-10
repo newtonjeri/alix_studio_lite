@@ -300,6 +300,7 @@ class PerceptionCore:
         """
         out = SceneAssessment()
         work, inverse, out.image_roll_deg = self._prepare(image, camera_to_world)
+        out.diagnostics["derotated"] = inverse is not None
 
         extra = self._appendix_kwargs(prompt_appendix)
         try:
@@ -449,6 +450,7 @@ class PerceptionCore:
         out.permanent = permanent
         out.rejected = rejected
         out.waste = waste
+        out.escalations = escalations
         out.unservable_regions = sorted(set(unservable))
         if escalations:
             out.escalation_reason = self._escalation_reason(escalations)

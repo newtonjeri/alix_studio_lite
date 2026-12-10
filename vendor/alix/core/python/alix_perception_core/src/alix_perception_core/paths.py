@@ -86,3 +86,33 @@ def models_manifest() -> Path | None:
         return candidate if candidate.is_file() else None
     packaged = Path(__file__).resolve().parent / "config" / "models.yaml"
     return packaged if packaged.is_file() else None
+
+
+#: The package's config directory (the model manifests, the camera spec).
+CONFIG_DIR = Path(__file__).resolve().parent / "config"
+
+#: The models that run when nothing names any: the robot bringup's default
+#: (perception.launch.py DEFAULT_MODELS) and ALIX Studio Lite's.
+DEFAULT_MODELS = "synthetic_real_v10"
+
+#: Names that are not config/models_<name>.yaml.
+_NAMED_MANIFESTS = {"shipped": "models.yaml"}
+
+
+def manifest_path(name: str | None = None) -> Path:
+    """A model manifest named as perception.yaml's `models_manifest` and the
+    launch's `models:=` name it (perception.launch.py `_packaged_manifest`, the
+    same rule): empty = `DEFAULT_MODELS`; a path (it has a '/') as it is; else
+    config/<name>, then config/models_<name>.yaml (`shipped` = config/models.yaml).
+    Raises FileNotFoundError naming every place looked."""
+    name = str(name or "").strip() or DEFAULT_MODELS
+    if "/" in name:
+        tried = [Path(name).expanduser()]
+    elif name in _NAMED_MANIFESTS:
+        tried = [CONFIG_DIR / _NAMED_MANIFESTS[name]]
+    else:
+        tried = [CONFIG_DIR / name, CONFIG_DIR / f"models_{name}.yaml"]
+    for path in tried:
+        if path.is_file():
+            return path.resolve()
+    raise FileNotFoundError(f"model manifest {name!r}: none at {' or '.join(str(p) for p in tried)}")

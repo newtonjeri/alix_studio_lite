@@ -1,0 +1,138 @@
+{
+ "source": "commode_c_soil_v6_inspect_real_look/rgb/000200.png (index 200), scaled to 1280 x 720, depth with D435-like noise and holes (seed 20261209)",
+ "pose": "inspection_pose_1",
+ "fixture_state": "lid_open",
+ "intrinsics": {
+  "fx": 924.277379745929,
+  "fy": 924.277379745929,
+  "cx": 640.0,
+  "cy": 360.0,
+  "width": 1280,
+  "height": 720
+ },
+ "camera_to_base": [
+  [
+   0.875002509,
+   0.208450537,
+   0.436942486,
+   0.43202
+  ],
+  [
+   0.093567238,
+   -0.958352858,
+   0.269823811,
+   -0.09439
+  ],
+  [
+   0.474990036,
+   -0.195212936,
+   -0.858065321,
+   0.83993
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "ref_to_base": [
+  [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0,
+   0.62
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "ref_to_base_note": "a fixed stand-in: the renders carry no pole frame",
+ "model": {
+  "backend": "local",
+  "manifest": "models_synthetic_real_v10.yaml",
+  "stain_model": "stain",
+  "runtime": "ultralytics",
+  "weights": "commode_stain_synthetic_real_v10.pt",
+  "weights_sha256": "0ad4109d2dcff2006c440ae656f7ad92d7d940042447d67fe918688ef8832eeb",
+  "confidence_min": 0.35,
+  "min_stain_mm": 15.0
+ },
+ "status": {
+  "fixture_type": "commode",
+  "fixture_state": "lid_open",
+  "confidence": 0.9550060629844666,
+  "bbox": [
+   107.75519561767578,
+   0.0,
+   732.0,
+   1027.6326904296875
+  ],
+  "state_is_default": false
+ },
+ "detections": [
+  {
+   "bbox": [
+    399.68115234375,
+    229.07167053222656,
+    433.4216613769531,
+    263.0487976074219
+   ],
+   "confidence": 0.44688665866851807,
+   "label": "urine_fresh",
+   "region": "bottomlid",
+   "kind": "stain",
+   "severity": "light",
+   "quad_px": null
+  }
+ ],
+ "placed_stains": [
+  {
+   "label": "urine_fresh",
+   "component": "lid",
+   "region": "bottomlid",
+   "bbox_px": [
+    1507.0,
+    592.0,
+    1586.0,
+    651.0
+   ],
+   "position_stage": [
+    0.89274,
+    0.04726,
+    0.48563
+   ],
+   "size_mm": 24.5,
+   "visible_px": 2234
+  }
+ ],
+ "analysed_here": {
+  "kept": 1,
+  "permanent": 0,
+  "waste": 0,
+  "rejected": 0,
+  "sources": [
+   [
+    "measured",
+    "measured",
+    "measured",
+    "measured"
+   ]
+  ]
+ }
+}

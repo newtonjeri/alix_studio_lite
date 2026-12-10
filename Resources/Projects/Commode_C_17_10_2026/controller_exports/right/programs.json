@@ -1,8 +1,48 @@
 {
  "arm": "right",
- "kept": "2026-11-24 21:21:21",
+ "kept": "2026-12-10 13:30:33",
  "programs": [],
  "not_kept": [
+  {
+   "slot": 1,
+   "name": "1_R_DWPUSHIN_2X.txt",
+   "why": "not sent by Lite: the controller gives no program's points back"
+  },
+  {
+   "slot": 11,
+   "name": "11_R_DWPUSHIN_2X.txt",
+   "why": "not sent by Lite: the controller gives no program's points back"
+  },
+  {
+   "slot": 21,
+   "name": "21_R_P1_pl200_cp_imu_v1p1.txt",
+   "why": "not sent by Lite: the controller gives no program's points back"
+  },
+  {
+   "slot": 22,
+   "name": "22_R_P2_pl200_gp_XY_V2p1.txt",
+   "why": "not sent by Lite: the controller gives no program's points back"
+  },
+  {
+   "slot": 23,
+   "name": "23_R_P2_pl200_cp_XY_V2p1.txt",
+   "why": "not sent by Lite: the controller gives no program's points back"
+  },
+  {
+   "slot": 24,
+   "name": "24_1_R_P2_pl50_cp_XY_V2p1.txt",
+   "why": "not sent by Lite: the controller gives no program's points back"
+  },
+  {
+   "slot": 25,
+   "name": "25_R_P3_pl50_gp_XY_V2p1.txt",
+   "why": "not sent by Lite: the controller gives no program's points back"
+  },
+  {
+   "slot": 50,
+   "name": "50_right_lid_top_opt.txt",
+   "why": "not sent by Lite: the controller gives no program's points back"
+  },
   {
    "slot": 61,
    "name": "61_R_P1_pole200_cleaningpose_53.",
@@ -32,9 +72,113 @@
    "slot": 66,
    "name": "66_R_P3_pole200_allopen_wait_73.",
    "why": "not sent by Lite: the controller gives no program's points back"
+  },
+  {
+   "slot": 71,
+   "name": "71_R_P1_pl200_cp_42p8s_20pct.txt",
+   "why": "not sent by Lite: the controller gives no program's points back"
+  },
+  {
+   "slot": 72,
+   "name": "72_R_P2_pl200_gp_10p4s_new_R.txt",
+   "why": "not sent by Lite: the controller gives no program's points back"
+  },
+  {
+   "slot": 73,
+   "name": "73_R_P2_pl200_cp_7p4s_30pct_.txt",
+   "why": "not sent by Lite: the controller gives no program's points back"
+  },
+  {
+   "slot": 74,
+   "name": "74_1_R_P2_pl50_cp_8p3s_new_R.txt",
+   "why": "not sent by Lite: the controller gives no program's points back"
+  },
+  {
+   "slot": 75,
+   "name": "75_R_P3_pl50_gp_31p9s_new_R0.txt",
+   "why": "not sent by Lite: the controller gives no program's points back"
+  },
+  {
+   "slot": 81,
+   "name": "81_R_P1_pl200_cp_34p2s_20pct.txt",
+   "why": "not sent by Lite: the controller gives no program's points back"
+  },
+  {
+   "slot": 82,
+   "name": "82_R_P2_pl200_gp_8p1s_new_R0.txt",
+   "why": "not sent by Lite: the controller gives no program's points back"
+  },
+  {
+   "slot": 83,
+   "name": "83_R_P2_pl200_cp_5p5s_30pct_.txt",
+   "why": "not sent by Lite: the controller gives no program's points back"
+  },
+  {
+   "slot": 84,
+   "name": "84_1_R_P2_pl50_cp_7p2s_new_R.txt",
+   "why": "not sent by Lite: the controller gives no program's points back"
+  },
+  {
+   "slot": 85,
+   "name": "85_R_P3_pl50_gp_27p0s_new_R0.txt",
+   "why": "not sent by Lite: the controller gives no program's points back"
+  },
+  {
+   "slot": 91,
+   "name": "91_21_R_P1_pl200_cp_imu_v1.1_x+0",
+   "why": "not sent by Lite: the controller gives no program's points back"
+  },
+  {
+   "slot": 92,
+   "name": "92_22_R_P2_pl200_gp_XY_V2.1_x-25",
+   "why": "not sent by Lite: the controller gives no program's points back"
+  },
+  {
+   "slot": 93,
+   "name": "93_23_R_P2_pl200_cp_XY_V2.1_x+0_",
+   "why": "not sent by Lite: the controller gives no program's points back"
+  },
+  {
+   "slot": 94,
+   "name": "94_24_1_R_P2_pl50_cp_XY_V2.1_x+0",
+   "why": "not sent by Lite: the controller gives no program's points back"
+  },
+  {
+   "slot": 95,
+   "name": "95_R_P3_pl50_gp_27p7s_new_R0.txt",
+   "why": "not sent by Lite: the controller gives no program's points back"
+  },
+  {
+   "slot": 97,
+   "name": "97_R97_10600.txt",
+   "why": "not sent by Lite: the controller gives no program's points back"
+  },
+  {
+   "slot": 98,
+   "name": "98_98.txt",
+   "why": "not sent by Lite: the controller gives no program's points back"
+  },
+  {
+   "slot": 99,
+   "name": "99_99.txt",
+   "why": "not sent by Lite: the controller gives no program's points back"
+  },
+  {
+   "slot": 100,
+   "name": "100_100.txt",
+   "why": "not sent by Lite: the controller gives no program's points back"
   }
  ],
  "points": {
+  "REST_POSE": [
+   -1.028,
+   -114.207,
+   -0.377,
+   45.401,
+   0.406,
+   -72.905,
+   6.323
+  ],
   "R_HME_POS": [
    -2.52,
    -94.793,
@@ -44,14 +188,41 @@
    84.541,
    6.184
   ],
-  "REST_POSE": [
-   -1.597,
-   -115.208,
-   0.779,
-   94.205,
-   0.002,
-   101.974,
-   6.219
+  "glove_start": [
+   -2.197,
+   -90.904,
+   -20.978,
+   54.437,
+   13.454,
+   113.361,
+   5.392
+  ],
+  "left_glove_start": [
+   -2.868,
+   -85.81,
+   -37.57,
+   105.22,
+   -10.185,
+   57.573,
+   6.243
+  ],
+  "right_start": [
+   -2.894,
+   -89.672,
+   -32.626,
+   82.172,
+   8.942,
+   73.666,
+   6.223
+  ],
+  "right_start_pose": [
+   -3.282,
+   -87.009,
+   -34.902,
+   92.916,
+   3.97,
+   60.659,
+   10.77
   ]
  }
 }

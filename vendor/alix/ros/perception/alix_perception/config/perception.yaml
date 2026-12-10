@@ -28,12 +28,14 @@ perception_node:
     # cloud backend — a missing model is an error that says so.
     inference_backend: "local"
 
-    # Path to the model manifest. EMPTY USES THE PACKAGED DEFAULT, which
-    # declares both models ported from butterfli — so the node works with no
-    # configuration. Their measured quality is poor (76 false positives over 13
-    # clean images; see the manifest header) and that is a model problem to fix
-    # by retraining, not a reason for the pipeline to refuse to run.
-    # Set this, or export ALIX_PERCEPTION_MODELS, to use your own.
+    # Which models run (2026-12-09: THE one switch, for the robot and for ALIX
+    # Studio Lite, which reads this file): a name (synthetic_real_v10, shipped, or
+    # any alix_perception_core/config/models_<name>.yaml) or a path. EMPTY = the
+    # launch's default, synthetic_real_v10 (perception.launch.py: models:= and
+    # models_manifest:= on the command line still win). A new stain model:
+    #   python3 tools/perception/add_stain_model.py <weights> --name <name> --use
+    # writes its manifest and sets this. Run without the launch, an empty value
+    # loads config/models.yaml (butterfli's pair) as before.
     models_manifest: ""
 
     # ── Fixture ──────────────────────────────────────────────────────
