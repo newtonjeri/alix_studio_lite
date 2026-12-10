@@ -93,3 +93,160 @@
 16:50:17.322 [activity] operator:a344b3 page: SYSTEM · Page slow
 16:50:50.109 [LEFT] restore global speed {"pct": 60} ret=0
 16:50:50.133 [RIGHT] restore global speed {"pct": 60} ret=0
+17:03:30.883 [RIGHT] camera · fixture calibration: {'seat': {'seat_ring': 0.0086}, 'lid': {'toplid': 0.0092}} (/home/alai-labs-dell/alix_studio_lite/vendor/alix/core/python/alix_perception_core/src/alix_perception_core/config/fixtures/commode_c_calibration.yaml)
+17:03:31.201 [RIGHT] camera · regions routed by the fixture meshes: 16 regions from /home/alai-labs-dell/alix_studio_lite/vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/models, fixture at [1.005, 0.0, 0.42] in base_link
+17:03:31.202 [RIGHT] camera · perception core: local backend, models_synthetic_real_v10.yaml, 21 regions, fixture at [1.005, 0.0, 0.42] in base_link
+17:03:38.506 [RIGHT] camera · perception warmed up in 14.0 s: its core built, the colour model loaded
+17:03:50.119 [activity] - page: NAVIGATION · Open screen
+17:03:50.121 [activity] - page: SYSTEM · ASL frontend initialized
+17:03:51.198 [activity] - POST /api/auth/login
+17:03:52.027 [activity] operator:089072 page: AUTH · Operator login
+17:03:52.029 [activity] operator:089072 page: NAVIGATION · Open screen
+17:03:52.030 [activity] operator:089072 page: NAVIGATION · Open screen
+17:04:00.176 [activity] operator:089072 page: NAVIGATION · Task loaded
+17:04:00.208 [activity] operator:089072 page: SETUP · Arm selected
+17:04:00.233 [activity] operator:089072 page: NAVIGATION · Teaching stage changed
+17:04:00.240 [activity] operator:089072 page: SETUP · Arm selected
+17:04:00.257 [activity] operator:089072 page: NAVIGATION · Open screen
+17:04:02.006 [LEFT] read global speed ret=0 · not reported
+17:04:02.023 [activity] - LEFT global speed not reported by the controller: taken as 50 %; the speed slider is at 60 %
+17:04:02.067 [LEFT] restore global speed {"pct": 60} ret=0
+17:04:02.075 [activity] - LEFT global speed set to 60 % (the teach pendant shows it)
+17:04:02.115 [LEFT] read drag sensitivity ret=0 · 100 %
+17:04:02.585 [LEFT] device check · controller: answers at 192.168.1.10:8080 (model RM_75, 7 joints, controller generation 3, run mode REAL); estop: IO3 in the E-stop mode (5), level 1: released; pole: answers: 50 mm; hand: answers on the end's RS485 (Modbus ID 1, 115200 baud): 1000, 1000, 999, 998, 0, 950; feed: recorded on UDP port 8089 of this computer (192.168.1.112)
+17:04:02.599 [activity] operator:089072 POST /api/robots/left/connect
+17:04:03.004 [RIGHT] read global speed ret=0 · not reported
+17:04:03.012 [activity] - RIGHT global speed not reported by the controller: taken as 50 %; the speed slider is at 60 %
+17:04:03.057 [RIGHT] restore global speed {"pct": 60} ret=0
+17:04:03.065 [activity] - RIGHT global speed set to 60 % (the teach pendant shows it)
+17:04:03.078 [RIGHT] read drag sensitivity ret=0 · 100 %
+17:04:03.412 [RIGHT] device check · controller: answers at 192.168.1.103:8080 (model RM_75, 7 joints, controller generation 3, run mode REAL); estop: IO3 in the E-stop mode (5), level 1: released; pole: answers: 200 mm; hand: answers on the end's RS485 (Modbus ID 1, 115200 baud): 1000, 1000, 1000, 1000, 7, 953; feed: recorded on UDP port 8090 of this computer (192.168.1.112)
+17:04:03.418 [activity] operator:089072 POST /api/robots/right/connect
+17:04:03.432 [LEFT] program list · 35 programs
+17:04:03.550 [LEFT] program list · 35 programs
+17:04:03.588 [LEFT] global points · 4 point(s)
+17:04:03.621 [LEFT] global points · 4 point(s)
+17:04:03.947 [RIGHT] program list · 33 programs
+17:04:04.077 [RIGHT] global points · 6 point(s)
+17:04:07.197 [LEFT] rm_get_arm_power_state [] ret=0 (0.002 s)
+17:04:07.216 [RIGHT] rm_get_arm_power_state [] ret=0 (0.007 s)
+17:04:11.670 [activity] operator:089072 POST /api/robots/mode -> REFUSED: Switching to the real robot needs your confirmation.
+17:04:13.728 [LEFT] run mode REAL
+17:04:13.796 [RIGHT] run mode REAL
+17:04:13.882 [activity] operator:089072 POST /api/robots/mode
+17:04:28.942 [RIGHT] program list · 33 programs
+17:04:29.066 [RIGHT] global points · 6 point(s)
+17:04:32.207 [LEFT] program list · 35 programs
+17:04:32.289 [LEFT] global points · 4 point(s)
+17:04:51.198 [activity] operator:089072 POST /api/projects/alix_mvbvk1fk_zti6s/merge-sources/right
+17:04:51.586 [activity] operator:089072 POST /api/projects/alix_mvbvk1fk_zti6s/merge-sources/left
+17:04:53.093 [activity] operator:089072 page: SYSTEM · Browser closing
+17:04:55.105 [RIGHT] program list · 33 programs
+17:04:55.136 [RIGHT] global points · 6 point(s)
+17:04:56.390 [LEFT] program list · 35 programs
+17:04:56.423 [LEFT] global points · 4 point(s)
+17:04:58.310 [RIGHT] program list · 33 programs
+17:04:58.363 [RIGHT] global points · 6 point(s)
+17:04:58.621 [RIGHT] program list · 33 programs
+17:04:58.678 [RIGHT] global points · 6 point(s)
+17:04:58.907 [LEFT] program list · 35 programs
+17:04:58.964 [LEFT] global points · 4 point(s)
+17:12:56.371 [RIGHT] camera · fixture calibration: {'seat': {'seat_ring': 0.0086}, 'lid': {'toplid': 0.0092}} (/home/alai-labs-dell/alix_studio_lite/vendor/alix/core/python/alix_perception_core/src/alix_perception_core/config/fixtures/commode_c_calibration.yaml)
+17:12:56.879 [RIGHT] camera · regions routed by the fixture meshes: 16 regions from /home/alai-labs-dell/alix_studio_lite/vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/models, fixture at [1.005, 0.0, 0.42] in base_link
+17:12:56.881 [RIGHT] camera · perception core: local backend, models_synthetic_real_v10.yaml, 21 regions, fixture at [1.005, 0.0, 0.42] in base_link
+17:13:04.458 [RIGHT] camera · perception warmed up in 15.2 s: its core built, the colour model loaded
+17:13:15.353 [activity] - page: NAVIGATION · Open screen
+17:13:15.354 [activity] - page: SYSTEM · ASL frontend initialized
+17:13:17.382 [activity] - POST /api/auth/login
+17:13:18.221 [activity] operator:4ef6f3 page: AUTH · Operator login
+17:13:18.222 [activity] operator:4ef6f3 page: NAVIGATION · Open screen
+17:13:18.223 [activity] operator:4ef6f3 page: NAVIGATION · Open screen
+17:13:24.282 [activity] operator:4ef6f3 page: NAVIGATION · Task loaded
+17:13:24.293 [activity] operator:4ef6f3 page: SETUP · Arm selected
+17:13:24.297 [activity] operator:4ef6f3 page: NAVIGATION · Teaching stage changed
+17:13:24.438 [activity] operator:4ef6f3 page: SETUP · Arm selected
+17:13:24.444 [activity] operator:4ef6f3 page: NAVIGATION · Open screen
+17:13:26.255 [LEFT] read global speed ret=0 · not reported
+17:13:26.261 [activity] - LEFT global speed not reported by the controller: taken as 50 %; the speed slider is at 60 %
+17:13:26.275 [RIGHT] read global speed ret=0 · not reported
+17:13:26.279 [activity] - RIGHT global speed not reported by the controller: taken as 50 %; the speed slider is at 60 %
+17:13:26.295 [LEFT] restore global speed {"pct": 60} ret=0
+17:13:26.303 [activity] - LEFT global speed set to 60 % (the teach pendant shows it)
+17:13:26.318 [RIGHT] restore global speed {"pct": 60} ret=0
+17:13:26.319 [LEFT] read drag sensitivity ret=0 · 100 %
+17:13:26.327 [activity] - RIGHT global speed set to 60 % (the teach pendant shows it)
+17:13:26.358 [RIGHT] read drag sensitivity ret=0 · 100 %
+17:13:26.644 [RIGHT] device check · controller: answers at 192.168.1.103:8080 (model RM_75, 7 joints, controller generation 3, run mode REAL); estop: IO3 in the E-stop mode (5), level 1: released; pole: answers: 200 mm; hand: answers on the end's RS485 (Modbus ID 1, 115200 baud): 1000, 1000, 1000, 1000, 7, 942; feed: recorded on UDP port 8090 of this computer (192.168.1.112)
+17:13:26.645 [LEFT] device check · controller: answers at 192.168.1.10:8080 (model RM_75, 7 joints, controller generation 3, run mode REAL); estop: IO3 in the E-stop mode (5), level 1: released; pole: answers: 50 mm; hand: answers on the end's RS485 (Modbus ID 1, 115200 baud): 1000, 1000, 999, 998, 0, 939; feed: recorded on UDP port 8089 of this computer (192.168.1.112)
+17:13:26.660 [activity] operator:4ef6f3 POST /api/robots/right/connect
+17:13:26.687 [activity] operator:4ef6f3 POST /api/robots/left/connect
+17:13:27.025 [RIGHT] program list · 33 programs
+17:13:27.066 [RIGHT] global points · 6 point(s)
+17:13:27.114 [LEFT] program list · 35 programs
+17:13:27.168 [LEFT] global points · 4 point(s)
+17:13:27.577 [LEFT] program list · 35 programs
+17:13:27.610 [LEFT] global points · 4 point(s)
+17:13:46.804 [RIGHT] program list · 33 programs
+17:13:46.952 [RIGHT] global points · 6 point(s)
+17:13:49.811 [LEFT] program list · 35 programs
+17:13:49.872 [LEFT] global points · 4 point(s)
+17:13:53.243 [LEFT] ALERT WARN · E-stop pressed: robot motion is blocked on both arms. (Make the cell safe, release the button, then press Recover.)
+17:13:54.254 [RIGHT] ALERT WARN · No fresh reading from the controller: robot motion is blocked. (Check the controller's power and cable; Lite reconnects by itself when it answers.)
+17:14:03.069 [activity] operator:4ef6f3 page: SYSTEM · 3D device
+17:14:03.753 [RIGHT] ALERT WARN · No fresh reading from the controller: robot motion is blocked. (Check the controller's power and cable; Lite reconnects by itself when it answers.)
+17:14:15.357 [activity] operator:4ef6f3 page: SYSTEM · Page slow
+17:14:24.266 [RIGHT] ALERT WARN · No fresh reading from the controller: robot motion is blocked. (Check the controller's power and cable; Lite reconnects by itself when it answers.)
+17:14:28.986 [LEFT] rm_get_arm_power_state [] ret=0 (0.005 s)
+17:14:29.793 [activity] operator:4ef6f3 page: ROBOT · Robot & mode opened
+17:14:30.730 [RIGHT] rm_get_arm_power_state [] ret=-2 (1.648 s) · -2 (The data reception fails, indicating that a problem occurs during the communication, or the controller has a return timeout.)
+17:14:30.769 [RIGHT] ALERT WARN · No fresh reading from the controller: robot motion is blocked. (Check the controller's power and cable; Lite reconnects by itself when it answers.)
+17:14:45.792 [RIGHT] ALERT WARN · No fresh reading from the controller: robot motion is blocked. (Check the controller's power and cable; Lite reconnects by itself when it answers.)
+17:14:46.268 [LEFT] rm_get_arm_power_state [] ret=0 (0.012 s)
+17:14:47.041 [activity] operator:4ef6f3 page: ROBOT · Robot & mode opened
+17:14:50.302 [RIGHT] rm_get_arm_power_state [] ret=-1 (0.000 s) · -1 (The data transmission fails, indicating that a problem occurs during the communication.)
+17:14:51.774 [RIGHT] rm_get_arm_power_state [] ret=-1 (0.000 s) · -1 (The data transmission fails, indicating that a problem occurs during the communication.)
+17:14:51.829 [LEFT] rm_get_arm_power_state [] ret=0 (0.009 s)
+17:14:52.570 [activity] operator:4ef6f3 page: ROBOT · Robot & mode opened
+17:14:53.927 [activity] operator:4ef6f3 POST /api/robots/mode -> REFUSED: The LEFT arm's E-stop is e-stop pressed. Robot motion is blocked on both arms until it is released and recovered.
+17:15:04.898 [RIGHT] rm_get_arm_power_state [] ret=-1 (0.000 s) · -1 (The data transmission fails, indicating that a problem occurs during the communication.)
+17:15:04.903 [LEFT] rm_get_arm_power_state [] ret=0 (0.007 s)
+17:15:09.392 [activity] operator:4ef6f3 POST /api/robots/left/recover
+17:15:13.692 [RIGHT] rm_get_arm_power_state [] ret=-1 (0.000 s) · -1 (The data transmission fails, indicating that a problem occurs during the communication.)
+17:15:13.710 [LEFT] rm_get_arm_power_state [] ret=0 (0.007 s)
+17:15:14.491 [activity] operator:4ef6f3 page: ROBOT · Robot & mode opened
+17:15:15.262 [activity] operator:4ef6f3 POST /api/robots/mode -> REFUSED: The RIGHT arm's E-stop is e-stop unknown. Robot motion is blocked on both arms until it is released and recovered.
+17:15:17.563 [LEFT] restore global speed {"pct": 60} ret=0
+17:15:17.643 [activity] operator:4ef6f3 POST /api/robots/left/disconnect
+17:15:17.654 [RIGHT] restore global speed {"pct": 60} ret=-1
+17:15:17.677 [activity] operator:4ef6f3 POST /api/robots/right/disconnect
+17:15:20.680 [LEFT] read global speed ret=0 · not reported
+17:15:20.681 [activity] - LEFT global speed not reported by the controller: taken as 50 %; the speed slider is at 60 %
+17:15:20.722 [LEFT] restore global speed {"pct": 60} ret=0
+17:15:20.724 [activity] - LEFT global speed set to 60 % (the teach pendant shows it)
+17:15:20.737 [LEFT] read drag sensitivity ret=0 · 100 %
+17:15:21.068 [LEFT] device check · controller: answers at 192.168.1.10:8080 (model RM_75, 7 joints, controller generation 3, run mode REAL); estop: IO3 in the E-stop mode (5), level 1: released; pole: answers: 50 mm; hand: answers on the end's RS485 (Modbus ID 1, 115200 baud): 1000, 1000, 999, 998, 0, 940; feed: recorded on UDP port 8089 of this computer (192.168.1.112)
+17:15:21.070 [activity] operator:4ef6f3 POST /api/robots/left/connect
+17:15:21.086 [LEFT] rm_get_arm_power_state [] ret=0 (0.007 s)
+17:15:21.558 [RIGHT] read global speed ret=0 · not reported
+17:15:21.559 [activity] - RIGHT global speed not reported by the controller: taken as 50 %; the speed slider is at 60 %
+17:15:21.594 [RIGHT] restore global speed {"pct": 60} ret=0
+17:15:21.595 [activity] - RIGHT global speed set to 60 % (the teach pendant shows it)
+17:15:21.623 [RIGHT] read drag sensitivity ret=0 · 100 %
+17:15:22.164 [LEFT] program list · 35 programs
+17:15:22.189 [LEFT] global points · 4 point(s)
+17:15:22.193 [RIGHT] device check · controller: answers at 192.168.1.103:8080 (model RM_75, 7 joints, controller generation 3, run mode REAL); estop: IO3 in the E-stop mode (5), level 1: released; pole: answers: 200 mm; hand: answers on the end's RS485 (Modbus ID 1, 115200 baud): 1000, 1000, 1000, 1000, 7, 942; feed: recorded on UDP port 8090 of this computer (192.168.1.112)
+17:15:22.201 [activity] operator:4ef6f3 POST /api/robots/right/connect
+17:15:22.673 [RIGHT] program list · 33 programs
+17:15:22.702 [RIGHT] rm_get_arm_power_state [] ret=0 (0.007 s)
+17:15:22.760 [RIGHT] global points · 6 point(s)
+17:15:23.707 [LEFT] program list · 35 programs
+17:15:23.731 [LEFT] global points · 4 point(s)
+17:15:26.016 [RIGHT] program list · 33 programs
+17:15:26.059 [RIGHT] global points · 6 point(s)
+17:15:26.773 [activity] operator:4ef6f3 POST /api/robots/mode -> REFUSED: Switching to the real robot needs your confirmation.
+17:15:29.209 [LEFT] run mode REAL
+17:15:29.240 [RIGHT] run mode REAL
+17:15:29.253 [activity] operator:4ef6f3 POST /api/robots/mode
+17:31:38.473 [activity] operator:4ef6f3 page: SYSTEM · Browser closing
+17:58:33.244 [LEFT] restore global speed {"pct": 60} ret=0
+17:58:33.269 [RIGHT] restore global speed {"pct": 60} ret=0

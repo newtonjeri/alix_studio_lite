@@ -23,6 +23,7 @@ import { installManage } from './manage.js';
 import { installNeighbours } from './neighbours.js';
 import { installNg } from './ng.js';
 import { installNotify } from './notify.js';
+import { installOptimize } from './optimize.js';
 import { installPlacement } from './placement.js';
 import { installPrepare } from './prepare.js';
 import { installProgress } from './progress.js';
@@ -85,6 +86,7 @@ installCalibration();     // the wrist camera's calibration, below Data Manageme
 installConnection();      // each arm's connection details and Test connection, below it (the user, 6 Nov)
 installFullSeq();         // Merge + Sequence: tabs S1 Merge & Upload, S2 Sequence (the owner, 16 Oct)
 installVp();              // every 3D viewport the same: a maximized one given back when the view changes
+installOptimize();        // 06 Optimization: both arms run with the IMU and the force recorded (the user, 10 Dec)
 installActivity();        // last: the page's audit trail goes to the server, its Activity Logs page reads it
 document.documentElement.dataset.lite = 'ready';
 installEasy();            // EASY 1.0 (8 Dec 2026): traffic light, plain words, what to do after every error

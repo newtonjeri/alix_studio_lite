@@ -156,3 +156,52 @@ def test_without_the_model_the_report_says_why(runs, tmp_path, monkeypatch):
     report = (cap / "analysis" / "report.md").read_text()
     assert "Not compared: the model is on another branch" in report
     assert "61_R_TEST_prog_for_imu_runs_analysis.txt" in report      # the lines are still found
+
+
+def add_force(runs, day: Path) -> float:
+    """The made-up day's RIGHT feed again, its wrist turning every way, with the wrist sensor's fields (an offset and
+    an 8.5 N hand) and the fingers' force in the status rows; the hand's weight is returned."""
+    wf = runs._wf()
+    wf._lite()
+    feed = next((day / "canfd").glob("*_RIGHT_*.frames.jsonl"))
+    t = np.arange(T0 - 10.0, T0 + 26.0, 0.02)
+    s = t - t[0]
+    q = (np.array([10.0, -60.0, 0.0, 90.0, 0.0, 60.0, 0.0])
+         + np.array([30.0, 20.0, 40.0, 25.0, 80.0, 50.0, 120.0])
+         * np.sin(2 * np.pi * np.outer(s, [0.021, 0.027, 0.023, 0.029, 0.033, 0.039, 0.041])))
+    u = wf.gravity_dirs(wf.frames("right", q, 200.0)["R7"])
+    weight, offset = 8.5, np.array([12.0, -30.0, 55.0, 0.8, -1.2, 0.3])
+    Fg = weight * u
+    raw = np.column_stack([offset[:3] + Fg, offset[3:] + np.cross([0.0, 0.0, 0.075], Fg)])
+    rows = [json.dumps({"t_mono": round(float(t[i]), 6), "frame": {
+        "joint_status": {"joint_position": [int(round(v * 1000)) for v in q[i]]},
+        "six_force_sensor": {"force": [int(round(v * 1000)) for v in raw[i]],
+                             "zero_force": [int(round(v * 1000)) for v in raw[i] - 5.0], "coordinate": 0}}})
+        for i in range(len(t))]
+    feed.write_text("\n".join(rows) + "\n")
+    st = [dict(t=float(x) + OFF, arms={"right": {"pole_mm": "200.0", "hand_force": [int(10 * x) % 300, 0, 0, 0, 0, -3],
+                                                 "hand_force_t": float(x) + OFF},
+                                       "left": {"pole_mm": "150.0"}})
+          for x in np.arange(T0 - 30, T0 + 40, 0.5)]
+    (day / "status.jsonl").write_text("".join(json.dumps(r) + "\n" for r in st))
+    return weight
+
+
+def test_the_timeline_draws_position_wrist_force_and_finger_force_with_and_without_the_imu(runs, tmp_path, monkeypatch):
+    monkeypatch.setattr(runs, "arm_moments", stand_in)
+    monkeypatch.setattr(runs, "model_available", lambda: None)
+    day, _ = make_day(tmp_path)
+    weight = add_force(runs, day)
+    out = tmp_path / "timeline"
+    assert runs.main(["timeline", str(day), "--out", str(out)]) == 0
+    s = json.loads((out / "timeline.json").read_text())
+    arm = s["arms"]["right"]
+    assert arm["fit"]["weight_n"] == pytest.approx(weight, abs=0.1)
+    assert arm["finger_readings"] == 72                          # every half second through the feed's 36 s
+    assert (out / "timeline_right.png").exists() and "IMU: none given" in (out / "timeline.md").read_text()
+    cap = tmp_path / "capture"
+    assert runs.main(["synth", "--logs", str(day), "--out", str(cap), "--pad", "12"]) == 0
+    assert runs.main(["timeline", str(day), "--imu", str(cap)]) == 0
+    md = (cap / "analysis" / "timeline" / "timeline.md").read_text()
+    assert "MADE-UP IMU CAPTURE" in md and "(-4, 0, 495) mm" in md
+    assert (cap / "analysis" / "timeline" / "timeline_right.png").exists()

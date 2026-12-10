@@ -9,6 +9,12 @@ serial port.
         [--programs <folder of Program files> ...]  [--model-src <a Lite checkout with motion/base_load.py>]
     python3 tools/imu_runs.py synth --logs Resources/Logs/2026-11-24 --match 20261124_2103 --out <folder>
         # a MADE-UP capture from a day's arm feeds, with a known gain and lag: it tests this analysis, it measures nothing
+    python3 tools/imu_runs.py timeline Resources/Logs/<day> --match 20261127_205419
+        [--imu Resources/Logs/<day>/imu/<HHMMSS>_s2_*]  [--calib <a feed of the wrist held still in several directions>]
+        [--lag-ms 0]  [--imu-at -4 0 495]  [--mount 180,0,0]  [--out <folder>]
+        # position, force and IMU of one run on one clock: per arm the hand tip and the pole, the contact force on the
+        # hand (tools/wrist_force.py: the sensor's offset and the hand's weight taken off) with the hand's inertia, the
+        # fingers' force (status.jsonl hand_force, read since 8 Dec), and the IMU's rotation rates and acceleration
 
 What it reads, all written on the same laptop:
 - the IMU recording: the one Lite makes with every Real Machine S2 run that records the feed (<day>/imu/<HHMMSS>_s2_*),
@@ -37,6 +43,10 @@ Each is compared, as its rate of change, with the measured roll and pitch rates:
 the share of the measured signal it explains (R^2).
 
 Written into <capture>/analysis/: report.md, sections.csv, summary.json, overview.png and one graph per Program run.
+The timeline writes timeline_<arm>.png and .html (zoomable), timeline.md and timeline.json, into <capture>/analysis/
+timeline/ (or <day>/analysis/timeline_<match>/ without --imu). The IMU sits at the centre of the UGV's top plate (the
+lab, 8 Dec: 465 x 445 mm, the board at its centre), base_link (-4, 0, 495) mm (URDF: the body's top face 463.5 x 443.6
+mm, centred 4.4 mm behind base_link): its acceleration is that point's; its rotation rates are the whole body's.
 """
 from __future__ import annotations
 
@@ -848,6 +858,280 @@ def cmd_analyse(a) -> int:
     return 0
 
 
+# ──────────────────────────────────────────────────────────────────────── timeline (position, force and IMU, one clock)
+
+IMU_AT_MM = (-4.0, 0.0, 495.0)   #: the IMU's place in base_link: the centre of the UGV's top plate (the lab, 8 Dec: 465 x
+                                 #: 445 mm; ALIX's URDF top plate 463.5 x 443.6 mm, centre x -4.4 mm, y 0, top 495.5 mm)
+COLOURS = ("#1f77b4", "#ff7f0e", "#2ca02c")       # x, y, z (and roll, pitch, yaw)
+FINGERS = ("little", "ring", "middle", "index", "thumb bend", "thumb rotate")
+
+
+def timeline_note(hand: bool, imu: bool) -> str:
+    """The graph's description (at most 30 words), naming the lines of the panels it has."""
+    return " ".join(["Shared time axis; Programs shaded. x blue, y orange, z green; pole grey; force size black, hand "
+                     "inertia dashed;"] + (["a line per finger;"] if hand else [])
+                    + (["IMU roll blue, pitch orange, yaw green."] if imu else [])).rstrip(";") + ("" if imu else ".")
+
+
+def _wf():
+    if str(TOOLS) not in sys.path:
+        sys.path.insert(0, str(TOOLS))
+    import wrist_force
+
+    return wrist_force
+
+
+def read_hand_force(status: Path, wall_minus_mono: float) -> dict:
+    """{side: (t, grams (N, 6))} from status.jsonl: the fingers' force (FORCE_ACT, register 1582, Lite's readings since
+    8 Dec), each reading once (by its own time, hand_force_t)."""
+    out = {"left": {}, "right": {}}
+    for r in _rows(status):
+        for side in out:
+            arm = (r.get("arms") or {}).get(side) or {}
+            g, t = arm.get("hand_force"), arm.get("hand_force_t")
+            if isinstance(g, list) and len(g) == 6 and isinstance(t, (int, float)):
+                out[side][float(t)] = g
+    res = {}
+    for side, d in out.items():
+        ts = sorted(d)
+        res[side] = (np.array(ts) - wall_minus_mono, np.array([d[t] for t in ts], dtype=float).reshape(-1, 6))
+    return res
+
+
+def _join(feeds: list[dict]) -> dict:
+    """One arm's feed files of a run as one feed (the same sensor, the same session: one fit)."""
+    order = np.argsort(np.concatenate([f["t"] for f in feeds]), kind="stable")
+    out = {k: np.concatenate([f[k] for f in feeds])[order] for k in ("t", "q", "raw", "zero", "tcp")}
+    return dict(out, name=" + ".join(f["name"] for f in feeds), side=feeds[0]["side"])
+
+
+def _programs(steps: list[dict], side: str) -> list[dict]:
+    return [w for w in steps if w["side"] == side and w["kind"] == "PROGRAM"]
+
+
+def _short(w: dict) -> str:
+    return f"P{w['slot']}" if w.get("slot") is not None else w["label"][:12]
+
+
+def _timeline_png(path: Path, side: str, arm: dict, imu: dict | None, hand: tuple | None, steps: list[dict],
+                  t0: float, title: str) -> None:
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    panels = ["pos", "force"] + (["hand"] if hand is not None else []) + (["rate", "acc"] if imu is not None else [])
+    height = 2.2 * len(panels) + 0.9
+    fig, axes = plt.subplots(len(panels), 1, figsize=(13, height), sharex=True)
+    axes = np.atleast_1d(axes)
+    fig.text(0.01, 1 - 0.08 / height, title, fontsize=11, ha="left", va="top")      # not suptitle: tight_layout
+                                                                                      # would keep room for it too
+    fig.text(0.01, 1 - 0.36 / height, timeline_note(hand is not None, imu is not None), fontsize=8.5, ha="left",
+             va="top", color="#444")
+    x = arm["t"] - t0
+    for ax, kind in zip(axes, panels):
+        if kind == "pos":
+            for k in range(3):
+                ax.plot(x, arm["tip_mm"][:, k], color=COLOURS[k], lw=0.9, label="xyz"[k])
+            ax.plot(x, arm["pole_mm"], color="#888", lw=0.9, label="pole")
+            ax.set_ylabel("hand tip, mm")
+        elif kind == "force":
+            for k in range(3):
+                ax.plot(x, arm["force"][:, k], color=COLOURS[k], lw=0.7, label="xyz"[k])
+            ax.plot(x, np.linalg.norm(arm["force"], axis=1), color="black", lw=0.9, label="size")
+            ax.plot(x, np.linalg.norm(arm["inertia"], axis=1), color="#555", lw=0.9, ls="--", label="hand inertia")
+            ax.set_ylabel("wrist force\non the hand, N")
+        elif kind == "hand":
+            ht, hg = hand
+            for k in range(6):
+                ax.plot(ht - t0, hg[:, k], lw=0.9, marker=".", ms=2, label=FINGERS[k])
+            ax.set_ylabel("finger force, g")
+        elif kind == "rate":
+            for k in range(3):
+                ax.plot(imu["t"] - t0, imu["rates"][:, k], color=COLOURS[k], lw=0.6 if k < 2 else 0.4,
+                        label=("roll", "pitch", "yaw")[k])
+            ax.set_ylabel("base rotation\nrate, deg/s")
+        elif kind == "acc":
+            for k in range(3):
+                ax.plot(imu["t"] - t0, imu["acc"][:, k], color=COLOURS[k], lw=0.5, label="xyz"[k])
+            ax.set_ylabel("base acceleration,\nm/s^2 (no gravity)")
+        ax.grid(alpha=0.3)
+        for h in ax.legend(loc="upper right", fontsize=7, ncol=7, framealpha=0.7).get_lines():
+            h.set_linewidth(1.6)                             # the thin lines' colours read grey in the legend otherwise
+    for i, w in enumerate(_programs(steps, side)):
+        for ax in axes:
+            ax.axvspan(w["t0"] - t0, w["t1"] - t0, color=("#dfe9f5" if i % 2 == 0 else "#f3e6d8"), lw=0, zorder=0)
+        axes[0].text((w["t0"] + w["t1"]) / 2 - t0, 1.01, _short(w), transform=axes[0].get_xaxis_transform(),
+                     ha="center", va="bottom", fontsize=7, color="#333")
+    axes[-1].set_xlabel("seconds from the start of the window")
+    fig.tight_layout(rect=(0, 0, 1, 1 - 0.5 / height))
+    fig.savefig(path, dpi=110)
+    plt.close(fig)
+
+
+def _timeline_html(path: Path, side: str, arm: dict, imu: dict | None, hand: tuple | None, steps: list[dict],
+                   t0: float, title: str) -> str | None:
+    """The same panels, zoomable (plotly). None when written; else why not (plotly is not installed)."""
+    try:
+        import plotly.graph_objects as go
+        from plotly.subplots import make_subplots
+    except ImportError:
+        return "plotly is not installed here, so only the PNG was written"
+    names = ["hand tip, mm", "wrist force on the hand, N"] + (["finger force, g"] if hand is not None else []) \
+        + (["base rotation rate, deg/s", "base acceleration, m/s^2"] if imu is not None else [])
+    fig = make_subplots(rows=len(names), cols=1, shared_xaxes=True, vertical_spacing=0.03, subplot_titles=names)
+    x = arm["t"] - t0
+    label = arm["step_label"]
+    for k in range(3):
+        fig.add_trace(go.Scattergl(x=x, y=arm["tip_mm"][:, k], name=f"tip {'xyz'[k]}", line=dict(color=COLOURS[k], width=1),
+                                   text=label, hovertemplate="%{y:.1f} mm<br>%{text}"), 1, 1)
+    fig.add_trace(go.Scattergl(x=x, y=arm["pole_mm"], name="pole", line=dict(color="#888", width=1)), 1, 1)
+    for k in range(3):
+        fig.add_trace(go.Scattergl(x=x, y=arm["force"][:, k], name=f"force {'xyz'[k]}", line=dict(color=COLOURS[k], width=1),
+                                   text=label, hovertemplate="%{y:.2f} N<br>%{text}"), 2, 1)
+    fig.add_trace(go.Scattergl(x=x, y=np.linalg.norm(arm["force"], axis=1), name="force size",
+                               line=dict(color="black", width=1.2)), 2, 1)
+    fig.add_trace(go.Scattergl(x=x, y=np.linalg.norm(arm["inertia"], axis=1), name="hand inertia",
+                               line=dict(color="#555", width=1, dash="dash")), 2, 1)
+    row = 3
+    if hand is not None:
+        ht, hg = hand
+        for k in range(6):
+            fig.add_trace(go.Scattergl(x=ht - t0, y=hg[:, k], name=FINGERS[k], mode="lines+markers",
+                                       marker=dict(size=3)), row, 1)
+        row += 1
+    if imu is not None:
+        keep = slice(None, None, max(1, int(round(0.01 / imu["dt"]))))       # 100 per second is plenty to look at
+        for k in range(3):
+            fig.add_trace(go.Scattergl(x=imu["t"][keep] - t0, y=imu["rates"][keep, k], name=("roll", "pitch", "yaw")[k],
+                                       line=dict(color=COLOURS[k], width=1)), row, 1)
+        for k in range(3):
+            fig.add_trace(go.Scattergl(x=imu["t"][keep] - t0, y=imu["acc"][keep, k], name=f"acc {'xyz'[k]}",
+                                       line=dict(color=COLOURS[k], width=1)), row + 1, 1)
+    for i, w in enumerate(_programs(steps, side)):
+        fig.add_vrect(x0=w["t0"] - t0, x1=w["t1"] - t0, fillcolor=("#dfe9f5" if i % 2 == 0 else "#f3e6d8"),
+                      line_width=0, layer="below", annotation_text=_short(w), annotation_position="top left",
+                      annotation_font_size=9)
+    fig.update_layout(title=dict(text=f"{title}<br><sup>{timeline_note(hand is not None, imu is not None)}</sup>", x=0.01), height=230 * len(names) + 120,
+                      hovermode="x unified", template="plotly_white", legend=dict(font=dict(size=10)))
+    fig.update_xaxes(title_text="seconds from the start of the window", row=len(names), col=1)
+    fig.write_html(str(path), include_plotlyjs="directory")
+    return None
+
+
+def cmd_timeline(a) -> int:
+    _lite(a.model_src)
+    wf = _wf()
+    day = Path(a.logs).resolve()
+    files = [f for f in sorted((day / "canfd").glob("*.frames.jsonl")) if a.match in f.name and feed_side(f.name)]
+    if not files:
+        raise SystemExit(f"{day / 'canfd'}: no arm feed file whose name holds '{a.match}'.")
+    cap = load_imu(Path(a.imu).resolve()) if a.imu else None
+    off = cap["wall_minus_mono"] if cap else _wall_offset(day)
+    by_side: dict = {}
+    for f in files:
+        try:
+            by_side.setdefault(feed_side(f.name), []).append(wf.read_feed(f))
+        except ValueError as e:
+            print(f"left out: {e}")
+    if not by_side:
+        raise SystemExit("no feed file held joints and the wrist sensor.")
+    spans = [(fd["t"][0], fd["t"][-1]) for fs in by_side.values() for fd in fs]
+    t_lo, t_hi = min(s[0] for s in spans), max(s[1] for s in spans)
+    if cap is not None:
+        t_lo, t_hi = max(t_lo, float(cap["t"][0])), min(t_hi, float(cap["t"][-1]))
+        if t_hi <= t_lo:
+            raise SystemExit("the IMU capture and the feed files do not overlap in time.")
+    steps = [w for w in read_steps(day / "hardware.jsonl", off) if w["t1"] >= t_lo and w["t0"] <= t_hi]
+    poles = read_poles(day / "status.jsonl", off)
+    hands = read_hand_force(day / "status.jsonl", off)
+    gravity = None
+    if a.calib:
+        cal = wf.analyse(wf.read_feed(Path(a.calib)))
+        gravity = dict(cal["fit"], M_from_name=Path(a.calib).name)
+
+    imu = None
+    if cap is not None:
+        feeds_ir = {s: [dict(name=fd["name"], t=fd["t"], q=fd["q"]) for fd in fs] for s, fs in by_side.items()}
+        feeds_ir.setdefault("left", [])
+        feeds_ir.setdefault("right", [])
+        imu = signals(cap, tuple(float(v) for v in a.mount.split(",")), a.still_s, a.lowpass,
+                      feed_still_spans(feeds_ir, steps, float(cap["t"][0]), float(cap["t"][-1])))
+        imu = dict(imu, t=imu["t"] - a.lag_ms / 1000.0)
+        sel = (imu["t"] >= t_lo) & (imu["t"] <= t_hi)
+        imu = dict(imu, t=imu["t"][sel], rates=imu["rates"][sel], acc=imu["acc"][sel])
+
+    out = Path(a.out).resolve() if a.out else (Path(a.imu).resolve() / "analysis" / "timeline" if a.imu
+                                              else day / "analysis" / f"timeline_{a.match or 'all'}")
+    out.mkdir(parents=True, exist_ok=True)
+    L = [f"# Position, force and IMU on one clock: {day.name} {a.match}\n"]
+    say = L.append
+    say(f"- Window: {t_hi - t_lo:.1f} s; feed files: {', '.join(f.name for f in files)}.")
+    if cap is not None and cap["meta"].get("synthetic"):
+        say("- **MADE-UP IMU CAPTURE** (`tools/imu_runs.py synth`): its panels test the drawing; they measure nothing.")
+    if cap is not None:
+        say(f"- IMU: {Path(a.imu).name}, {cap['rate_hz']:.0f} frames a second, at base_link "
+            f"({', '.join(f'{v:g}' for v in a.imu_at)}) mm (the centre of the UGV's top plate), mount {a.mount} "
+            f"(roll, pitch, yaw: sensor to base). "
+            + (f"Shifted {a.lag_ms:+.0f} ms (IMU later +)." if a.lag_ms else
+               "Not shifted: the lag between the IMU and the arms' feed is not measured yet (PLAN.md step D)."))
+        gb = imu["gravity_base"]
+        say(f"- Gravity at rest in base axes (m/s^2): {gb[0]:+.2f} {gb[1]:+.2f} {gb[2]:+.2f}; about 0 0 +9.81 when the "
+            "mount is right.")
+    else:
+        say("- IMU: none given (--imu): no run with both the IMU and the arms' feed yet; the IMU panels are left out.")
+    t0 = t_lo
+    written, notes = [], []
+    summary = dict(day=str(day), match=a.match, window_s=t_hi - t_lo, imu=a.imu, lag_ms=a.lag_ms, arms={})
+    for side in ("left", "right"):
+        if side not in by_side:
+            continue
+        feed = _join(by_side[side])
+        keep = (feed["t"] >= t_lo) & (feed["t"] <= t_hi)
+        feed = {k: (v[keep] if isinstance(v, np.ndarray) else v) for k, v in feed.items()}
+        pt, pv = poles[side]
+        pole = np.interp(feed["t"], pt, pv) if len(pt) else np.full(len(feed["t"]), 150.0)
+        res = wf.analyse(feed, pole, gravity)
+        lab = np.full(len(feed["t"]), "", dtype=object)
+        for w in steps:
+            if w["side"] == side:
+                lab[(feed["t"] >= w["t0"]) & (feed["t"] <= w["t1"])] = w["label"]
+        arm = dict(t=feed["t"], tip_mm=res["tip_mm"], pole_mm=pole, force=res["force"], inertia=res["inertia"],
+                   step_label=lab)
+        ht, hg = hands[side]
+        hsel = (ht >= t_lo) & (ht <= t_hi) if len(ht) else np.zeros(0, dtype=bool)
+        hand = (ht[hsel], hg[hsel]) if hsel.any() else None
+        made_up = cap is not None and bool(cap["meta"].get("synthetic"))
+        title = f"{side.upper()} arm, {day.name} {a.match}: position, wrist force" + (", finger force" if hand else "") \
+            + ((", IMU (MADE-UP capture: it tests the drawing, it measures nothing)" if made_up else ", IMU")
+               if imu is not None else "")
+        png = out / f"timeline_{side}.png"
+        _timeline_png(png, side, arm, imu, hand, steps, t0, title)
+        written.append(png.name)
+        why = _timeline_html(out / f"timeline_{side}.html", side, arm, imu, hand, steps, t0, title)
+        if why is None:
+            written.append(f"timeline_{side}.html")
+        elif why not in notes:
+            notes.append(why)
+        say(f"\n## {side.upper()} arm\n")
+        L.extend(f"- {line.strip()}" for line in wf.describe(res))
+        say(f"- Finger force: {len(hand[0])} reading(s) in the window." if hand else
+            f"- Finger force: none in the window ({len(ht)} that day): the hand is read only between the arm's commands."
+            if len(ht) else "- Finger force: not in this day's logs (Lite reads it since 8 Dec: status.jsonl hand_force).")
+        summary["arms"][side] = dict(fit=res["fit"], check=res["check"], controller_comp_n=res["controller_comp_n"],
+                                     spikes=res["feed"].get("spikes", 0), finger_readings=len(hand[0]) if hand else 0)
+    say("\n## Written\n")
+    for name in written:
+        say(f"- [{name}]({name})")
+    for n in notes:
+        say(f"- {n}")
+    (out / "timeline.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+    (out / "timeline.json").write_text(json.dumps(summary, indent=1, default=float), encoding="utf-8")
+    print("\n".join(L))
+    print(f"written: {out}")
+    return 0
+
+
 # ──────────────────────────────────────────────────────────────────────── synth (tests the analysis only)
 
 def _wall_offset(day: Path) -> float:
@@ -961,10 +1245,21 @@ def main(argv=None) -> int:
     for s in (an, sy):
         s.add_argument("--mount", default="180,0,0", help="sensor to base: roll,pitch,yaw in degrees")
         s.add_argument("--model-src", help="a Lite checkout whose src has motion/base_load.py")
-    an.add_argument("--still-s", type=float, default=30.0, help="still seconds at the start and the end (the bias)")
-    an.add_argument("--lowpass", type=float, default=30.0)
+    tl = sub.add_parser("timeline", help="position, wrist force, finger force and the IMU against one time axis, per arm")
+    tl.add_argument("logs", help="the Lite logs of the day (Resources/Logs/<day>)")
+    tl.add_argument("--match", default="", help="the feed files whose name holds this (e.g. 20261127_205419)")
+    tl.add_argument("--imu", help="the IMU capture of the same run (<day>/imu/<HHMMSS>_s2_*): adds its panels")
+    tl.add_argument("--calib", help="a feed of the wrist held still in several directions: the hand's weight from it")
+    tl.add_argument("--lag-ms", type=float, default=0.0, help="the IMU's lag behind the arms' feed (step D), taken off")
+    tl.add_argument("--imu-at", type=float, nargs=3, default=list(IMU_AT_MM), help="the IMU's place in base_link, mm")
+    tl.add_argument("--out", help="the folder to write to (default: <capture>/analysis/timeline, or <day>/analysis/)")
+    for s in (an, tl):
+        s.add_argument("--still-s", type=float, default=30.0, help="still seconds at the start and the end (the bias)")
+        s.add_argument("--lowpass", type=float, default=30.0)
+    tl.add_argument("--mount", default="180,0,0", help="sensor to base: roll,pitch,yaw in degrees")
+    tl.add_argument("--model-src", help="a Lite checkout whose src has motion/base_load.py")
     a = ap.parse_args(argv)
-    return cmd_analyse(a) if a.cmd == "analyse" else cmd_synth(a)
+    return cmd_analyse(a) if a.cmd == "analyse" else cmd_synth(a) if a.cmd == "synth" else cmd_timeline(a)
 
 
 if __name__ == "__main__":

@@ -1014,3 +1014,26 @@ html[data-theme="dark"] .queue-status.lite-prerecorded { border-color: var(--lit
 .lite-pm-tasks th { color: var(--muted); font-size: 12px; }
 .lite-pm-tasks .sub { color: var(--muted); font-size: 12px; }
 
+
+/* 06 Optimization (optimize.js): LEFT on the left half, RIGHT on the right, each with its three plots on one clock */
+.lite-opt-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.lite-opt-top select { min-width: 280px; max-width: 460px; }
+.lite-opt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 12px; }
+@media (max-width: 1100px) { .lite-opt-grid { grid-template-columns: minmax(0, 1fr); } }
+.lite-opt-arm { padding: 14px; min-width: 0; }
+.lite-opt-arm.lite-opt-off > :not(.lite-opt-arm-head) { opacity: .45; }
+.lite-opt-arm-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.lite-opt-arm-head h3 { margin: 0; }
+.lite-opt-use, .lite-opt-choice { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; cursor: pointer; }
+.lite-opt-source { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 6px; }
+.lite-opt-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 12px; }
+.lite-opt-fields[hidden] { display: none; }
+.lite-opt-row { display: flex; gap: 6px; }
+.lite-opt-row select { flex: 1; min-width: 0; }
+.lite-opt-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-top: 12px; }
+.lite-opt-metrics:empty, .lite-opt-notes:empty { display: none; }
+.lite-opt-metrics .lite-metric .v { font-size: 15px; }
+.lite-opt-notes { margin-top: 8px; display: grid; gap: 2px; }
+.lite-opt-plot-title { font-size: 12px; font-weight: 800; color: var(--muted); margin-top: 12px; }
+.lite-opt-plot { height: 230px; min-width: 0; border: 1px solid var(--line); border-radius: 10px; }
+.lite-opt-empty { height: 100%; display: grid; place-items: center; padding: 12px; text-align: center; color: var(--muted); font-size: 13px; }
