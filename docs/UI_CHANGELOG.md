@@ -9,6 +9,11 @@
   loaded before Lite's window opens; the terminal says "Preparing the wrist camera's lid and seat checks..." and then
   how long it took. The window opens about 15-30 s after the start, then every screen answers at once. A start
   without the real arms (stand-in) is unchanged.
+- **Open answers in about 2 s and no longer seems to hang (10 Dec).** Opening a project re-read every recording of
+  the fixture's library 51 times (about 5.4 million lines): 7 s on the stand-in, 13 s with the real arms, and each
+  extra click started another load. The library is now read once and again only when a file changes; Open, Continue
+  Last Project and Open / Manage's Open say "Opening…" and are disabled while it loads, and a second click waits for
+  the first (Lite and Easy pages).
 
 ## v2.30.0 — 2 Dec 2026
 

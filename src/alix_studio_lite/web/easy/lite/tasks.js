@@ -185,9 +185,39 @@ export function installTasks() {
 
   // Opens a project once the server has its task list (the newest Open wins). The project being
   // left is saved first, with its own task list, which this one's then replaces.
+  // While it loads, its Open button says so and is disabled, and a second Open of the same project
+  // waits for the first instead of asking the server again (UI 2.31, 10 Dec: repeated clicks on a slow
+  // Open each started another load, so the page seemed to hang).
   const pageOpen = window.openProjectById;
   let opening = 0;
-  window.openProjectById = async function openProjectById(id) {
+  let pending = null;                                          // { id, promise } of the open in progress
+  function markBusy(id) {
+    // the library's Open (onclick="openProjectById('<id>')") and the button just pressed in the Project Manager
+    // (Open / Manage's Open, Continue Last Project); a big card keeps its text and is only disabled
+    const btns = new Set([...document.querySelectorAll('button[onclick^="openProjectById("]')]
+      .filter(b => b.getAttribute('onclick').includes(`'${id}'`)));
+    const a = document.activeElement;
+    if (a && a.tagName === 'BUTTON' && a.closest('#projectManagerScreen, .modal-card')) btns.add(a);
+    const kept = [...btns].map(b => [b, b.innerHTML, b.disabled]);
+    kept.forEach(([b]) => {
+      b.disabled = true; b.setAttribute('aria-busy', 'true');
+      if ((b.textContent || '').trim().length <= 24) b.textContent = 'Opening…';
+    });
+    return () => {
+      kept.forEach(([b, html, dis]) => { b.innerHTML = html; b.disabled = dis; b.removeAttribute('aria-busy'); });
+    };
+  }
+  window.openProjectById = function openProjectById(id) {
+    if (pending && pending.id === id) return pending.promise;
+    const unmark = markBusy(id);
+    const promise = openNow(id).finally(() => {
+      unmark();
+      if (pending && pending.promise === promise) pending = null;
+    });
+    pending = { id, promise };
+    return promise;
+  };
+  async function openNow(id) {
     const mine = ++opening;
     let d;
     try { d = await get(`/api/projects/${id}/tasks`); } catch (err) { tell(err); return; }
@@ -202,7 +232,7 @@ export function installTasks() {
     if (currentProjectId !== id) { ctx.pid = null; return; }       // the page did not open it
     relabel();
     document.dispatchEvent(new CustomEvent('lite:step'));
-  };
+  }
 
   const pageCreate = window.createProject;
   window.createProject = async function createProject(name) {

@@ -256,24 +256,57 @@ class Project:
                     first_release=len(first))
 
 
+#: library()'s parsed <fixture>.yaml and each recording's line count, kept while the file on disk is unchanged
+#: (UI 2.31, 10 Dec: opening a project called library() 51 times, each re-reading every recording: 7-13 s per Open)
+_LIBRARY_YAML: dict[str, tuple[tuple[int, int], dict]] = {}
+_LIBRARY_LINES: dict[str, tuple[tuple[int, int], int]] = {}
+_LIBRARY_LOCK = threading.Lock()
+
+
+def _signature(path: Path) -> tuple[int, int] | None:
+    try:
+        st = path.stat()
+    except OSError:
+        return None
+    return (st.st_mtime_ns, st.st_size)
+
+
 def library(fixture: str) -> dict:
     """Existing taught recordings for a fixture (``assets/recordings/<fixture>.yaml``):
-    ``{folder, files: {name: {task, arm, pole_mm, hand, max_dev_mm, unit}}}``. Empty if none."""
+    ``{folder, files: {name: {task, arm, pole_mm, hand, max_dev_mm, unit}}}``. Empty if none.
+    The YAML and the line counts are re-read only when their file changes on disk."""
     import yaml
 
     f = LIBRARIES / f"{fixture}.yaml"
-    if not f.is_file():
+    sig = _signature(f) if f.is_file() else None
+    if sig is None:
         return {"folder": None, "files": {}}
-    d = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
+    with _LIBRARY_LOCK:
+        hit = _LIBRARY_YAML.get(str(f))
+    if hit and hit[0] == sig:
+        d = hit[1]
+    else:
+        d = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
+        with _LIBRARY_LOCK:
+            _LIBRARY_YAML[str(f)] = (sig, d)
     folder = Path(d.get("folder") or "")
     if not folder.is_absolute():
         folder = vendor_paths.LITE_ROOT / folder
     files = {}
     for name, meta in (d.get("files") or {}).items():
         path = folder / name
-        if path.is_file():
+        psig = _signature(path) if path.is_file() else None
+        if psig is None:
+            continue
+        with _LIBRARY_LOCK:
+            hit = _LIBRARY_LINES.get(str(path))
+        if hit and hit[0] == psig:
+            lines = hit[1]
+        else:
             lines = sum(1 for ln in path.read_bytes().split(b"\n") if ln.strip())
-            files[name] = dict(meta or {}, file=name, path=str(path), lines=lines)
+            with _LIBRARY_LOCK:
+                _LIBRARY_LINES[str(path)] = (psig, lines)
+        files[name] = dict(copy.deepcopy(meta or {}), file=name, path=str(path), lines=lines)
     return {"folder": str(folder), "files": files}
 
 
