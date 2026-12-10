@@ -132,6 +132,7 @@ _REPORTS_RE = re.compile(r"^!! the arm reports (.+) at ([\d.]+) s$")
 STOP_WAIT_S = 5.0                     # how long STOP's answer waits for each controller's confirmation
 CONNECT_WAIT_S = 20.0                 # a controller that has not answered a Connect by then is said not to
 WATCH_PERIOD_S = 1.0                  # how often the links are looked at for a call that never came back
+SPEED_PUSH_WAIT_S = 2.0               # Connect waits this long for the slider's speed to reach the controller (UI 2.10)
 # Each arm's connection in a process of its own (robot_process): a call into the SDK that never comes back dies with
 # that process, and the arm is connected again in a fresh one. LITE_LINK_PROCESS=0 keeps the links in this process.
 LINK_PROCESS = os.environ.get("LITE_LINK_PROCESS", "1") != "0"
@@ -665,7 +666,14 @@ class StandInRobot:
             self.log.activity(f"{side.upper()} global speed " + (f"read: {got} %" if got is not None else
                               f"not reported by the controller: taken as {staging.SPEED_FOUND_PCT} %")
                               + f"; the speed slider is at {self.speed_pct} %", detail=dict(side=side, found=got))
-        self._push_speed(side)                           # UI 2.10: the controller takes the slider's speed
+        self._push_speed_on_connect(side)                # UI 2.10: the controller takes the slider's speed
+
+    def _push_speed_on_connect(self, side: str) -> None:
+        """_push_speed as the arm connects, waited for at most SPEED_PUSH_WAIT_S (10 Dec): a set-speed call that never
+        comes back is the link watcher's to give up (_watch_links), as any stuck call, and Connect does not hang on it."""
+        t = threading.Thread(target=self._push_speed, args=(side,), name=f"lite-speed-{side}", daemon=True)
+        t.start()
+        t.join(SPEED_PUSH_WAIT_S)
 
     def _give_back_speed(self, side: str) -> None:
         real = self._real(side)

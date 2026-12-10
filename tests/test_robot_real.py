@@ -486,9 +486,10 @@ def test_the_speed_slider_moves_both_arms_and_each_controller_gets_its_speed_bac
     """Feedback v3 (15 Oct): one speed for every MoveJ / MoveL of both arms. On connecting, Lite reads the
     controller's global speed (the emulated arms report it; the real ones do not, then 50 % is taken, as
     ALIX and the runner leave it); each move runs with the global speed at 100 % and the slider's % (ALIX's
-    park move and guard), and the speed found is put back after it, on disconnecting and on closing."""
+    park move and guard). UI 2.10 (2 Dec): the slider is the controller's own global speed too, set on it as the arm
+    connects and as the slider moves, and it is what the controller gets back after each move and on disconnecting."""
     sp = call(server, "GET", "/api/robots/speed")
-    assert sp["found"]["left"]["read"] and sp["found"]["left"]["pct"] == 100 and sp["assumed"] == 50
+    assert sp["found"]["left"]["read"] and sp["found"]["left"]["pct"] == 60 and sp["assumed"] == 50   # the slider's, set
     assert sp["pct"] == 60                      # the slider starts at 60 % (the owner, 27 Oct; 15 % from 17 Oct) and connecting leaves it there
     assert "1 to 100" in call(server, "POST", "/api/robots/speed", {"pct": 0})["error"]
     assert call(server, "POST", "/api/robots/speed", {"pct": 35})["pct"] == 35
@@ -501,14 +502,14 @@ def test_the_speed_slider_moves_both_arms_and_each_controller_gets_its_speed_bac
     target[1] += 4
     assert wait(server, call(server, "POST", "/api/robots/left/move-joints", {"joints_deg": target, "name": "P2", "confirmed": True}))["state"] == "done"
     hw = [json.loads(x) for x in next((server["data"] / "logs").iterdir()).joinpath("hardware.jsonl").read_text().splitlines()]
-    assert [r for r in hw if r["verb"] == "read global speed"][0]["text"] == "100 %"
+    assert [r for r in hw if r["verb"] == "read global speed"][0]["text"] == "100 %"         # read before it is set
     assert [r for r in hw if r["verb"] == "movej global point"][-1]["args"]["speed"] == 35
-    assert {"speed": 35, "restore_speed": 100}.items() <= [r for r in hw if r["verb"] == "move to pose"][-1]["args"].items()
-    assert sum("global speed restored to 100" in (r.get("text") or "") for r in hw) >= 2       # after each move
+    assert {"speed": 35, "restore_speed": 35}.items() <= [r for r in hw if r["verb"] == "move to pose"][-1]["args"].items()
+    assert sum("global speed restored to 35" in (r.get("text") or "") for r in hw) >= 2        # after each move
     call(server, "POST", "/api/robots/left/disconnect", {})
     hw = [json.loads(x) for x in next((server["data"] / "logs").iterdir()).joinpath("hardware.jsonl").read_text().splitlines()]
     back = [r for r in hw if r["verb"] == "restore global speed"]
-    assert back and back[-1]["args"]["pct"] == 100 and back[-1]["ok"]
+    assert back and back[-1]["args"]["pct"] == 35 and back[-1]["ok"]
     assert call(server, "POST", "/api/robots/left/connect", {})["connected"]
     assert call(server, "GET", "/api/robots/speed")["pct"] == 35          # the other arm stayed connected: the slider stays
 

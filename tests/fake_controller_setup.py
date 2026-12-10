@@ -32,7 +32,7 @@ def _sdk_listens(cfg: dict) -> None:
 
 class Controller:
     def __init__(self, stuck: bool = False):
-        self.block = threading.Event()
+        self.block, self.speed_calls = threading.Event(), 0
         if not stuck:
             self.block.set()
 
@@ -54,8 +54,10 @@ class Controller:
     def rm_get_io_state(self, n):
         return 0, {"io_state": 1, "io_config": {"io_mode": 5}}
 
-    def rm_set_plan_speed(self, pct):                       # the call that never comes back
-        self.block.wait()
+    def rm_set_plan_speed(self, pct):                       # the call that never comes back, after Connect's own (the
+        self.speed_calls += 1                               # slider's speed, UI 2.10), which answers
+        if self.speed_calls > 1:
+            self.block.wait()
         return 0
 
     def rm_set_arm_stop(self):
