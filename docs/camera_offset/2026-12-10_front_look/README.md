@@ -49,6 +49,27 @@ real depth, green seen, red hidden):
 - Pose 1, pole 150 (Close the lid's end check): the whole front edge is seen, and the model's edge lies on the real
   edge.
 
+## Checked in Isaac Sim
+
+As an independent check, Isaac Sim rendered the three looks. It used ALIX's `isaac_camera_server.py` of 2 Nov, the same
+URDF, the commode at its scene place and ten places within ±20 mm and ±2°. The edge was judged on Isaac's depth with
+the tool's rule (`isaac_check.py`, `isaac/`). Isaac's camera was where Lite's model puts it, to 0.0 mm. Isaac renders
+the colour camera, 69° wide, against the depth camera's 87°, and has no stereo shadow. So it checks framing and line of
+sight.
+
+| Look | Left half seen | Right half seen |
+|---|---|---|
+| inspection_pose_4, pole 50 | 70 to 100 % | 0 to 48 % (under the hand) |
+| front_look | 74 to 96 % | 100 % at every place |
+| inspection_pose_1 | 22 to 100 % | 68 to 100 % |
+
+- front_look: the whole front arc is in view and clear of the hand at every place (`isaac/isaac_front_look.png`). The
+  left-half shortfall is the far end of the left side, outside the colour camera's narrower frame (3 of 27 points at
+  the scene place). The depth camera covers it, so the reading should use the native depth image, not depth aligned
+  to the colour camera.
+- inspection_pose_1: the arc runs along the image's left edge and is cut at several places. Its framing is marginal,
+  as the mount test above showed.
+
 ## Not covered yet
 
 - The camera mount is the URDF's. When it is corrected, enter the correction in the settings file and run `check`
