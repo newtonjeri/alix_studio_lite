@@ -1,10 +1,16 @@
 # ALIX Studio Lite EASY: changelog
 
 A copy of the ASL UI for non-technical operators, at `http://127.0.0.1:8766/easy/index.html`
-(files in `src/alix_studio_lite/web/easy/`). The normal Lite (UI 2.31.0, `web/index.html` + `web/lite/`) and the
+(files in `src/alix_studio_lite/web/easy/`). The normal Lite (UI 2.32.0, `web/index.html` + `web/lite/`) and the
 server are not changed: both pages use the same Lite, the same robot and the same projects.
 
 Start: `bash tools/run_robot_easy.sh`, or the "ALIX Studio Lite Easy" desktop icon (`bash tools/install_shortcut_easy.sh` once).
+
+## Easy 1.0.4 — 10 Dec 2026
+
+### Added
+- **06 Optimization**, the same page as the normal Lite's (UI 2.32.0): a program on each arm run together, then its
+  file, the IMU and the contact force plotted per arm. With the fix for its blank plots when another run is chosen.
 
 ## Easy 1.0.3 — 10 Dec 2026
 

@@ -256,10 +256,14 @@ function layout(pal, ytitle, range) {
     xaxis: axis(pal, 's from the run’s start', range ? { range } : {}), yaxis: axis(pal, ytitle), hovermode: 'x unified' };
 }
 
+// The plot before goes with its own drawing (purge), then the new one is drawn whole: clearing the box and then
+// Plotly.react drew into the old, removed drawing, so every run shown after the first was blank (10 Dec).
 async function plot(div, data, lay) {
-  if (!data.length) { window.Plotly.purge(div); delete div._liteSel; delete div._liteZoom; div.replaceChildren(el('div', { class: 'lite-opt-empty', text: lay })); return; }
+  window.Plotly.purge(div);
+  delete div._liteSel; delete div._liteZoom;            // purge drops their listeners: added again when drawn
   div.replaceChildren();
-  await window.Plotly.react(div, data, lay, PLOT_CONFIG);
+  if (!data.length) { div.append(el('div', { class: 'lite-opt-empty', text: lay })); return; }
+  await window.Plotly.newPlot(div, data, lay, PLOT_CONFIG);
   fitPlot(div);
 }
 

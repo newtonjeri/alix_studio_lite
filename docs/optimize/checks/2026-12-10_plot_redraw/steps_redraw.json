@@ -1,0 +1,7 @@
+[{"wait": 1000, "click": "Continue Last Project"},
+ {"wait": 5000, "eval": "(() => { document.querySelector('.navbtn[data-view=\"optimize\"]').click(); return 'opened'; })()"},
+ {"wait": 7000, "eval": "['LEFT','RIGHT'].map(s => ['PlotFile','PlotImu','PlotForce'].map(k => document.getElementById('liteOpt'+s+k).querySelectorAll('.main-svg').length).join(',')).join(' / ')"},
+ {"eval": "(() => { const s = document.getElementById('liteOptRuns'); s.dispatchEvent(new Event('change', { bubbles: true })); return 'same run chosen again'; })()"},
+ {"wait": 5000, "eval": "['LEFT','RIGHT'].map(s => ['PlotFile','PlotImu','PlotForce'].map(k => document.getElementById('liteOpt'+s+k).querySelectorAll('.main-svg').length).join(',')).join(' / ')"},
+ {"eval": "window.scrollTo(0, 420); 'ok'"},
+ {"wait": 800, "shot": "after_redraw"}]
