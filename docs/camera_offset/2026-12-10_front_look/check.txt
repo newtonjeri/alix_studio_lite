@@ -1,0 +1,6 @@
+inspection_pose_4: outline seen, worst half over the offsets 0 % (need 90); front face 0 % at the scene place; arm clear by 90 mm; camera at [554.3, -125.2, 785.6] mm; does not pass
+front_look: outline seen, worst half over the offsets 100 % (need 90); front face 1 % at the scene place; arm clear by 238 mm; camera at [513.5, -133.4, 903.2] mm; PASSES
+inspection_pose_1: outline seen, worst half over the offsets 100 % (need 90); front face 2 % at the scene place; arm clear by 312 mm; camera at [512.8, -74.6, 965.3] mm; PASSES
+written: docs/camera_offset/2026-12-10_front_look
+real frame 20261113_014216_542: outline seen, worst half over the offsets 0 % (need 90); front face 0 % at the scene place; arm clear by 90 mm; camera at [554.3, -125.5, 785.5] mm; does not pass
+real frame 20261113_014631_631: outline seen, worst half over the offsets 96 % (need 90); front face 2 % at the scene place; arm clear by 274 mm; camera at [512.4, -75.1, 965.1] mm; PASSES

@@ -1116,7 +1116,8 @@ def cmd_timeline(a) -> int:
         say(f"\n## {side.upper()} arm\n")
         L.extend(f"- {line.strip()}" for line in wf.describe(res))
         say(f"- Finger force: {len(hand[0])} reading(s) in the window." if hand else
-            "- Finger force: not in this run's logs (Lite reads it since 8 Dec: status.jsonl hand_force).")
+            f"- Finger force: none in the window ({len(ht)} that day): the hand is read only between the arm's commands."
+            if len(ht) else "- Finger force: not in this day's logs (Lite reads it since 8 Dec: status.jsonl hand_force).")
         summary["arms"][side] = dict(fit=res["fit"], check=res["check"], controller_comp_n=res["controller_comp_n"],
                                      spikes=res["feed"].get("spikes", 0), finger_readings=len(hand[0]) if hand else 0)
     say("\n## Written\n")

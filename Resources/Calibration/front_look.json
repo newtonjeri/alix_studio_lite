@@ -1,0 +1,39 @@
+{
+ "about": "Settings of tools/front_look.py (the wrist camera's front look). Edit and run: PYTHONPATH=src python3 tools/front_look.py check",
+ "looks": {
+  "inspection_pose_4": {
+   "note": "S2's INSPECT look as the lab ran it on 13 Nov: ALIX inspection_pose_4, right pole 50 mm",
+   "q_deg": [32.0, -95.999, 9.998, 112.002, -24.998, 60.0, -13.997],
+   "pole_mm": 50.0,
+   "hand": [212, 209, 214, 231, 138, 978]
+  },
+  "front_look": {
+   "note": "proposed 10 Dec: inspection_pose_4 at pole 200 (the lab's own Open the lid look) with J6 turned +20 deg (60 -> 80)",
+   "q_deg": [32.0, -95.999, 9.998, 112.002, -24.998, 80.0, -13.997],
+   "pole_mm": 200.0,
+   "hand": [212, 209, 214, 231, 138, 978]
+  },
+  "inspection_pose_1": {
+   "note": "ALIX inspection_pose_1 at its own pole (150 mm)",
+   "q_deg": [5.002, -97.002, -2.0, 86.998, 0.0, 67.999, -97.002],
+   "pole_mm": 150.0,
+   "hand": [212, 209, 214, 231, 138, 978]
+  }
+ },
+ "left": {
+  "note": "the left arm during INSPECT on 13 Nov",
+  "q_deg": [0.77, -98.64, -1.856, 92.319, 3.569, 94.45, 167.036],
+  "pole_mm": 200.0,
+  "hand": [120, 119, 136, 127, 140, 982]
+ },
+ "camera_mount_correction": {
+  "note": "the camera moved from the URDF's mount, in camera_link's own frame (x out of the lens, y to the camera's left, z up); zeros = the URDF as it is",
+  "x_mm": 0.0, "y_mm": 0.0, "z_mm": 0.0,
+  "roll_deg": 0.0, "pitch_deg": 0.0, "yaw_deg": 0.0
+ },
+ "glove_mm": 10.0,
+ "offsets": {"note": "the commode places a look must cover: every combination of these in x, y and turn", "xy_mm": 20.0, "yaw_deg": 2.0},
+ "clearance_mm": 50.0,
+ "fixture": "commode_c",
+ "phase": "lid_closed"
+}

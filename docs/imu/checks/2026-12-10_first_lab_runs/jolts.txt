@@ -1,0 +1,8 @@
+133058 left Program 21 starts 12.25 s
+   yaw  -17.7 deg/s at 24.56 s (12.31 s into P21); contact within 0.3 s: LEFT  39.5 N, RIGHT  14.2 N
+   yaw   +8.2 deg/s at 30.51 s (18.26 s into P21); contact within 0.3 s: LEFT  48.8 N, RIGHT   5.6 N
+   yaw   -7.9 deg/s at 50.68 s (38.43 s into P21); contact within 0.3 s: LEFT  42.3 N, RIGHT  10.2 N
+133256 left Program 21 starts 11.2 s
+   yaw  -17.1 deg/s at 23.37 s (12.17 s into P21); contact within 0.3 s: LEFT  17.6 N, RIGHT   7.5 N
+   yaw   -8.4 deg/s at 50.66 s (39.46 s into P21); contact within 0.3 s: LEFT   7.6 N, RIGHT  22.0 N
+   yaw   -7.1 deg/s at 17.69 s ( 6.49 s into P21); contact within 0.3 s: LEFT  13.1 N, RIGHT  12.5 N
