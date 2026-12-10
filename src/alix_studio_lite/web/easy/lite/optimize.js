@@ -4,12 +4,24 @@
 // contact force on the hand. Server: server/api_optimize.py, server/optimize.py.
 
 import { get, post, say } from './api.js';
-import { confirmDialog, ctx, el, fitPlot, jobLine, robotCall, stageDialog, tell, watchJob } from './ctx.js';
+import { HAND_CHOICES, confirmDialog, ctx, el, fitPlot, handPreset, jobLine, robotCall, stageDialog, tell, watchJob } from './ctx.js';
 
 const ARMS = ['left', 'right'];
 const S = (side) => side.toUpperCase();
 const $ = (id) => document.getElementById(id);
 const PLOT_CONFIG = { responsive: true, scrollZoom: true, displaylogo: false, modeBarButtonsToRemove: ['lasso2d', 'select2d'] };
+// The force plot's two marks (the user, 10 Dec), from their own pushes on the still hand: a firm push by hand is
+// 23-38 N (about 30 N). Marks to read the total force against, not limits: nothing warns or stops at them.
+const FORCE_FIRM_N = 30;       // orange: about a firm push by hand
+const FORCE_WARN_N = 40;       // red: firmer than any of the firm hand pushes
+// The pushes on the still hand, RealMan's External Force Data (the change from rest, the sensor's axes).
+const HAND_PUSHES = [
+  ['Palm', 'Fx up', '+34 N', 'about 35 N'],
+  ['Back of hand', 'Fx down', '−27 N', 'about 28 N'],
+  ['Little-finger side', 'Fy down', '−30 N', 'about 30 N'],
+  ['Thumb side', 'Fy up', '+23 N (peak +27)', 'about 23–28 N'],
+  ['Fingertips', 'Fz down', '−33 N (peak −37)', 'about 34–38 N'],
+];
 const UPLOAD_SLOT = { left: 99, right: 99 };   // the slot a file from this PC is sent to, unless the operator sets another
 
 let plotP = null;
@@ -30,7 +42,7 @@ function palette() {
     line: v('--line'), blue: v('--blue'), green: v('--green'), orange: v('--orange'), violet: v('--violet'), red: v('--red') };
 }
 
-const state = { runs: [], shown: null, busy: false, programs: { left: [], right: [] }, data: null };
+const state = { runs: [], shown: null, busy: false, programs: { left: [], right: [] }, data: null, exactHand: { left: null, right: null } };
 const edit = { left: { regions: [], result: null }, right: { regions: [], result: null } };
 
 // ── the page
@@ -63,7 +75,12 @@ function armCard(side) {
     el('div', { id: id('PlotFile'), class: 'lite-opt-plot' }),
     el('div', { class: 'lite-opt-plot-title', text: 'IMU: the base’s rotation rates and rocking' }),
     el('div', { id: id('PlotImu'), class: 'lite-opt-plot' }),
-    el('div', { class: 'lite-opt-plot-title', text: 'Force: the contact force on the hand (the sensor’s offsets and the hand’s weight taken out)' }),
+    el('div', { class: 'lite-opt-plot-title lite-opt-title-row' },
+      el('span', { text: 'Force: the contact force on the hand (the sensor’s offsets and the hand’s weight taken out)' }),
+      el('button', { class: 'lite-opt-info', type: 'button', text: 'ⓘ', title: 'What the force plot shows',
+        'aria-label': 'What the force plot shows', 'aria-expanded': 'false', 'aria-controls': id('ForceInfo'),
+        onclick: (e) => { const box = $(id('ForceInfo')); box.hidden = !box.hidden; e.currentTarget.setAttribute('aria-expanded', String(!box.hidden)); } })),
+    forceInfo(id('ForceInfo')),
     el('div', { id: id('PlotForce'), class: 'lite-opt-plot' }),
     el('div', { id: id('Edit'), class: 'lite-opt-edit', hidden: true },
       el('h4', { text: 'Edit the .txt' }),
@@ -78,11 +95,49 @@ function armCard(side) {
         el('div', { id: id('ResultText'), class: 'lite-status' }),
         el('div', { class: 'lite-opt-plot-title', text: 'Updated .txt (solid) and the original (dotted), each on its own time' }),
         el('div', { id: id('PlotEdit'), class: 'lite-opt-plot' }),
+        el('div', { class: 'lite-opt-actions lite-opt-stage' },
+          el('label', { for: id('UpPole'), class: 'mini-note', text: 'Pole height (mm, 0 to 315)' }),
+          el('input', { id: id('UpPole'), type: 'number', min: '0', max: '315', step: '1', class: 'lite-opt-slot' }),
+          el('label', { for: id('UpHand'), class: 'mini-note', text: 'Hand pose' }),
+          el('select', { id: id('UpHand') })),
+        el('div', { class: 'mini-note', text: 'The pole height and hand pose this file runs with. They are saved with the program '
+          + 'on Upload, and Lite stages them before each run of it (RUN BOTH below, Run Stored).' }),
         el('div', { class: 'lite-opt-actions' },
           el('button', { class: 'btn', type: 'button', text: '⇩ Save to PC', onclick: () => saveToPc(side) }),
           el('label', { for: id('UpSlot'), class: 'mini-note', text: 'Program ID' }),
           el('input', { id: id('UpSlot'), type: 'number', min: '1', max: '100', step: '1', class: 'lite-opt-slot' }),
           el('button', { class: 'btn green', type: 'button', text: '⇧ Upload to controller', onclick: () => uploadEdited(side) })))));
+}
+
+// The force plot's legend, explained under its ⓘ (the user, 10 Dec), with the only force figures Lite has.
+function forceInfo(boxId) {
+  const item = (swatch, name, text) => el('li', {}, el('span', { class: `lite-opt-swatch ${swatch}` }), el('b', { text: name }), ` ${text}`);
+  return el('div', { id: boxId, class: 'lite-opt-infobox', hidden: true },
+    el('h5', { text: 'Legend' }),
+    el('ul', {},
+      item('violet', 'total force', 'how hard the hand presses on something, in any direction. The sensor’s offsets and the hand’s own weight (7 to 9.5 N) are taken out, so a hand touching nothing reads about 0.'),
+      item('red', 'Fx', 'the force along the sensor’s X, as on RealMan’s External Force Data page but from 0: a push on the palm makes it rise, on the back of the hand fall.'),
+      item('green', 'Fy', 'along the sensor’s Y: a push from the thumb side makes it rise, from the little-finger side fall.'),
+      item('blue', 'Fz', 'along the sensor’s Z: a push on the fingertips (towards the wrist) makes it fall.'),
+      item('orange-dash', `${FORCE_FIRM_N} N firm push`, 'about a firm push by hand (the tests below).'),
+      item('red-dash', `${FORCE_WARN_N} N`, 'firmer than any of the firm pushes by hand.'),
+      item('dotted', 'from the hand’s motion', 'the part of the reading that comes from the hand speeding up or slowing down, not from touching. Already taken out. Hidden at first: click it in the legend.')),
+    el('p', { class: 'mini-note', text: `The ${FORCE_FIRM_N} N and ${FORCE_WARN_N} N lines are for the total force. They are marks to check against, not limits: nothing warns or stops when the force crosses them.` }),
+    el('h5', { text: 'Pushes by hand on the still hand (10 Dec)' }),
+    el('table', { class: 'lite-opt-rtable' },
+      el('thead', {}, el('tr', {}, ...['Push from', 'Moves', 'Change', 'Total'].map(c => el('th', { text: c })))),
+      el('tbody', {}, ...HAND_PUSHES.map(r => el('tr', {}, ...r.map(c => el('td', { text: c })))))),
+    el('p', { class: 'mini-note', text: 'Read on RealMan’s page as the change from rest: the rest values themselves drift several newtons within minutes.' }),
+    el('h5', { text: 'Reading the numbers' }),
+    el('ul', {},
+      el('li', { text: 'Under about 2 N: the noise while the arm moves, not contact.' }),
+      el('li', { text: 'A firm push by hand: 23 to 38 N, about 30 N.' }),
+      el('li', { text: '27 Nov, RIGHT arm: up to 40 N late in Program 61, up to 95 N in Program 63.' }),
+      el('li', { text: '72 to 80 N: the load during the lifts (23 Oct). 120 N: Lite’s stream cut, which reads the raw sensor, not this force.' }),
+      el('li', { text: 'The size in newtons has not been checked yet with a known weight on the hand: compare runs with each other and with the pushes above.' })),
+    el('h5', { text: 'Force for cleaning each toilet region' }),
+    el('p', { text: 'No recommended cleaning force per region has been set in Lite yet. It is to be agreed for each region '
+      + '(bowl, rim, seat, lid, floor…) and can then be shown here.' }));
 }
 
 function sourceShown(side) {
@@ -107,8 +162,36 @@ function buildView() {
         el('button', { class: 'btn light', type: 'button', text: '↻', title: 'Refresh the runs', onclick: () => refreshRuns() }),
         el('button', { id: 'liteOptRun', class: 'btn green', type: 'button', text: '▶ RUN', onclick: () => runBoth() }))),
     el('div', { id: 'liteOptStatus', class: 'lite-status', text: 'Choose a program for each arm, then RUN. Both arms start together.' }),
-    el('div', { class: 'lite-opt-grid' }, ARMS.map(armCard)));
+    el('div', { class: 'lite-opt-grid' }, ARMS.map(armCard)),
+    runCard());
   logs.after(sec);
+}
+
+// RUN BOTH under the edited files (the user, 10 Dec): a stored program for each arm, both started together, each with
+// the pole and hand saved with it staged first (api_optimize.post_run → Run Stored, robot_standin.run_stored).
+function runCard() {
+  return el('div', { class: 'card lite-opt-runup', id: 'liteOptRunUp' },
+    el('h3', { text: 'Run the uploaded programs' }),
+    el('div', { class: 'mini-note', text: 'Choose a program for each arm, then RUN BOTH. Both arms start together, each with the '
+      + 'pole height and hand pose saved with its program, staged before it moves. The run is recorded and plotted above.' }),
+    el('div', { class: 'lite-opt-grid' }, ARMS.map(side => el('div', { class: 'field' },
+      el('label', { for: `liteOptPick${S(side)}`, text: `${S(side)} arm` }),
+      el('select', { id: `liteOptPick${S(side)}`, onchange: () => pickShown(side) },
+        el('option', { value: '', text: 'Refresh to list the programs' })),
+      el('div', { id: `liteOptPick${S(side)}Stage`, class: 'mini-note' })))),
+    el('div', { class: 'lite-opt-actions' },
+      el('button', { class: 'btn light', type: 'button', text: '↻ Refresh', onclick: () => ARMS.forEach(s => refreshPrograms(s)) }),
+      el('button', { id: 'liteOptRunBoth', class: 'btn green', type: 'button', text: '▶ RUN BOTH', onclick: () => runPicked() })),
+    el('div', { id: 'liteOptRunUpStatus', class: 'lite-status', text: 'Choose a program for each arm, then RUN BOTH.' }));
+}
+
+function pickShown(side) {
+  const v = $(`liteOptPick${S(side)}`).value, box = $(`liteOptPick${S(side)}Stage`);
+  const p = state.programs[side].find(x => String(x.id) === v);
+  box.classList.toggle('lite-opt-warn', !!(p && !p.stage));
+  box.textContent = !v ? 'This arm does not run.'
+    : p && p.stage ? `Staged before it runs: ${p.stage.text}.`
+      : 'Lite does not know the pole and hand this program runs with: you are asked for them at RUN BOTH.';
 }
 
 function addNav() {
@@ -130,12 +213,18 @@ async function refreshPrograms(side, quiet = false) {
     sel.replaceChildren(el('option', { value: '', text: d.programs.length ? 'Choose a program…' : 'No programs stored yet' }),
       ...d.programs.map(p => el('option', { value: String(p.id), text: `${p.id} · ${p.name || '(no name)'}` })));
     if (was && d.programs.some(p => String(p.id) === was)) sel.value = was;
+    const pick = $(`liteOptPick${S(side)}`), had = pick.value;
+    pick.replaceChildren(el('option', { value: '', text: 'Do not run this arm' }),
+      ...d.programs.map(p => el('option', { value: String(p.id),
+        text: `${p.id} · ${p.name || '(no name)'}${p.stage ? '' : '  (pole and hand not known)'}` })));
+    if (had && d.programs.some(p => String(p.id) === had)) pick.value = had;
+    pickShown(side);
   } catch (err) { if (!quiet) tell(err); }
 }
 
 // ── RUN
 
-const status = (t) => { const s = $('liteOptStatus'); if (s) s.textContent = t; };
+const status = (t) => { for (const k of ['liteOptStatus', 'liteOptRunUpStatus']) { const s = $(k); if (s) s.textContent = t; } };
 const readText = (file) => file.text();
 
 async function planOf(side) {
@@ -168,16 +257,32 @@ async function uploadFirst(p) {
   return { program: p.slot, file_name: p.file_name, file_content: p.file_content };
 }
 
-async function runBoth() {
+const runBoth = () => runWith(async () => {
+  const plans = (await Promise.all(ARMS.map(planOf))).filter(Boolean);
+  if (!plans.length) throw new Error('Tick Run this arm for the LEFT arm, the RIGHT arm or both.');
+  const sides = {};
+  for (const p of plans) sides[p.side] = p.upload ? await uploadFirst(p) : { program: p.program, file_name: p.file_name, file_content: p.file_content };
+  return sides;
+});
+
+// RUN BOTH: the programs chosen under the edited files (their own pole and hand staged by the run itself).
+const runPicked = () => runWith(async () => {
+  const sides = {};
+  for (const side of ARMS) {
+    const v = $(`liteOptPick${S(side)}`).value;
+    if (v) sides[side] = { program: v };
+  }
+  if (!Object.keys(sides).length) throw new Error('Choose a program for the LEFT arm, the RIGHT arm or both (↻ Refresh lists them).');
+  return sides;
+});
+
+async function runWith(pick) {
   if (state.busy) return;
   state.busy = true;
-  const btn = $('liteOptRun');
-  btn.disabled = true;
+  const btns = ['liteOptRun', 'liteOptRunBoth'].map($).filter(Boolean);
+  for (const b of btns) b.disabled = true;
   try {
-    const plans = (await Promise.all(ARMS.map(planOf))).filter(Boolean);
-    if (!plans.length) throw new Error('Tick Run this arm for the LEFT arm, the RIGHT arm or both.');
-    const sides = {};
-    for (const p of plans) sides[p.side] = p.upload ? await uploadFirst(p) : { program: p.program, file_name: p.file_name, file_content: p.file_content };
+    const sides = await pick();
     const body = { sides, pid: ctx.pid };
     const what = 'Running ' + Object.keys(sides).map(s => `${S(s)} program ${sides[s].program}`).join(' and ');
     let job = null;
@@ -210,7 +315,7 @@ async function runBoth() {
     tell(err);
   } finally {
     state.busy = false;
-    btn.disabled = false;
+    for (const b of btns) b.disabled = false;
   }
 }
 
@@ -342,11 +447,17 @@ async function drawArm(side, d) {
     });
   }
 
+  const mark = (n, colour, name) => ({ x: [f.t[0], f.t[f.t.length - 1]], y: [n, n], name, mode: 'lines', hoverinfo: 'skip',
+    line: { color: colour, width: 1.6, dash: 'dash' } });
   const fo = f ? [
-    { x: f.t, y: f.size, name: 'contact force', mode: 'lines', line: { color: pal.violet, width: 1.6 } },
-    { x: f.t, y: f.x, name: 'x', mode: 'lines', line: { color: pal.blue, width: 0.8 }, visible: 'legendonly' },
-    { x: f.t, y: f.y, name: 'y', mode: 'lines', line: { color: pal.orange, width: 0.8 }, visible: 'legendonly' },
-    { x: f.t, y: f.z, name: 'z', mode: 'lines', line: { color: pal.green, width: 0.8 }, visible: 'legendonly' },
+    { x: f.t, y: f.size, name: 'total force', mode: 'lines', line: { color: pal.violet, width: 2 } },
+    ...(f.fx ? [                                         // the sensor's own axes, coloured as RealMan's page colours them
+      { x: f.t, y: f.fx, name: 'Fx', mode: 'lines', line: { color: pal.red, width: 1 } },
+      { x: f.t, y: f.fy, name: 'Fy', mode: 'lines', line: { color: pal.green, width: 1 } },
+      { x: f.t, y: f.fz, name: 'Fz', mode: 'lines', line: { color: pal.blue, width: 1 } },
+    ] : []),
+    mark(FORCE_FIRM_N, pal.orange, `${FORCE_FIRM_N} N firm push`),
+    mark(FORCE_WARN_N, pal.red, `${FORCE_WARN_N} N`),
     { x: f.t, y: f.inertia, name: 'from the hand’s motion', mode: 'lines', line: { color: pal.ink, width: 0.8, dash: 'dot' }, visible: 'legendonly' },
   ] : [];
   await plot(divs[2], fo, fo.length ? layout(pal, 'N', range) : 'No force: the wrist sensor’s feed was not recorded for this arm.');
@@ -354,6 +465,7 @@ async function drawArm(side, d) {
   id('Edit').hidden = !(a.file && a.file.placed && i);
   id('Result').hidden = true;
   id('UpSlot').value = m && m.program_id ? String(m.program_id) : '';
+  stageFields(side, m && m.stage);
   regionsShown(side);
 }
 
@@ -430,7 +542,7 @@ function saveToPc(side) {
   const a = el('a', { href: URL.createObjectURL(new Blob([e.content], { type: 'text/plain' })), download: e.name });
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-  window.toast(`${e.name} saved to the PC's Downloads.`, 'success');
+  window.toast(`${e.name} saved to the PC's Downloads.`, 'good');
 }
 
 async function uploadEdited(side) {
@@ -438,21 +550,47 @@ async function uploadEdited(side) {
   if (!e) return;
   const slot = Number($(`liteOpt${S(side)}UpSlot`).value);
   if (!(Number.isInteger(slot) && slot >= 1 && slot <= 100)) { window.toast('The program ID is 1 to 100.', 'warn'); return; }
-  const st = state.data && state.data.meta && state.data.meta.sides && state.data.meta.sides[side] && state.data.meta.sides[side].stage;
-  let stage = st && st.pole_mm != null && st.hand ? { pole_mm: st.pole_mm, hand: st.hand } : null;
-  if (!stage) {
-    stage = await stageDialog({ title: `${S(side)}: ${e.name}`, arm: side, body: 'What pole height and hand pose does it run with?' });
-    if (!stage) return;
-  }
+  const stage = stageOf(side);
+  if (!stage) return;
   try {
     const up = await robotCall(`/api/robots/${side}/programs/upload`, { program_id: slot, name: e.name, content: e.content,
       pole_mm: stage.pole_mm, hand: stage.hand }, { what: `Uploading ${e.name}`, replacing: `program ${slot}` });
-    if (up.unchanged) { window.toast(`Program ${slot} already holds ${e.name}.`, 'success'); return; }
+    if (up.unchanged) { window.toast(`Program ${slot} already holds ${e.name}.`, 'good'); return; }
     const j = await watchJob(up, (v) => status(`${S(side)}: ${jobLine(v)}`));
-    if (j.state === 'done') { status(`${S(side)}: ${e.name} uploaded as program ${slot}.`); window.toast(`${e.name} uploaded to ${S(side)} program ${slot}.`, 'success'); refreshPrograms(side, true); }
+    if (j.state === 'done') {
+      status(`${S(side)}: ${e.name} uploaded as program ${slot}, with pole ${stage.pole_mm} mm and hand ${handText(stage.hand)} saved with it.`);
+      window.toast(`${e.name} uploaded to ${S(side)} program ${slot}.`, 'good');
+      await refreshPrograms(side, true);
+      const pick = $(`liteOptPick${S(side)}`);
+      if (pick && [...pick.options].some(o => o.value === String(slot))) { pick.value = String(slot); pickShown(side); }
+    }
     else { status(`${S(side)}: ${j.error || 'the upload did not finish'}`); window.toast(j.error || 'The upload did not finish.', 'error'); }
   } catch (err) { tell(err); }
 }
+
+// The pole and hand fields before the upload: prefilled with the ones the run was staged with; the operator's to change.
+function stageFields(side, st) {
+  const pole = $(`liteOpt${S(side)}UpPole`), hand = $(`liteOpt${S(side)}UpHand`);
+  if (!pole || !hand) return;
+  const h = st && Array.isArray(st.hand) ? st.hand : null;
+  const exact = h && !handPreset(h) ? h : null;
+  state.exactHand[side] = exact;
+  hand.replaceChildren(el('option', { value: '', text: 'Choose…' }),
+    exact ? el('option', { value: 'SETUP', text: `As the run had it (${exact.map(c => (c == null ? 'held' : c)).join(', ')})` }) : null,
+    ...HAND_CHOICES.map(([v, n]) => el('option', { value: v, text: n })));
+  hand.value = exact ? 'SETUP' : (h && handPreset(h)) || '';
+  pole.value = st && st.pole_mm != null ? String(st.pole_mm) : '';
+}
+
+function stageOf(side) {
+  const pole = $(`liteOpt${S(side)}UpPole`), hand = $(`liteOpt${S(side)}UpHand`);
+  const p = Number(pole.value);
+  if (pole.value === '' || !(p >= 0 && p <= 315)) { window.toast(`${S(side)}: enter the pole height, 0 to 315 mm.  What to do: type the pole height this file runs with, above Upload to controller.`, 'warn'); pole.focus(); return null; }
+  if (!hand.value) { window.toast(`${S(side)}: choose the hand pose.  What to do: pick the hand pose this file runs with, above Upload to controller.`, 'warn'); hand.focus(); return null; }
+  return { pole_mm: p, hand: hand.value === 'SETUP' ? state.exactHand[side] : hand.value };
+}
+
+const handText = (h) => (Array.isArray(h) ? h.map(c => (c == null ? 'held' : c)).join(', ') : h);
 
 // ── install
 

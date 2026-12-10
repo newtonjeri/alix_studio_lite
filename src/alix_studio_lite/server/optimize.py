@@ -41,7 +41,7 @@ FIT_FRAMES = 2500             #: the force fit takes every k-th frame, at most t
                               #: contact force within 0.18 N of the fit on every frame, 23-32 s down to 7 s an arm)
 START_DEG = 2.0               #: the arm "at" the file's first line: every joint together within this (staged there)
 FOLLOW_DEG = 3.0              #: a frame "follows" the file within this of its matched line
-DATA_VERSION = 2              #: data.json made by an older Lite is made again
+DATA_VERSION = 3              #: data.json made by an older Lite is made again
 _DATA_LOCK = threading.Lock()
 
 
@@ -117,7 +117,8 @@ def contact_force(feed: dict, pole_mm: float) -> dict:
     idx = np.arange(0, len(raw), k)
     f = wf.fit(raw[idx], u[idx], slow[idx])
     c = wf.contact(raw, u, fr["R7"], f)
-    return dict(force=c["force"], inertia=f["mass_kg"] * acc, fit=f, still=wf.still_mask(feed["t"], feed["q"]))
+    return dict(force=c["force"], sensor=c["sensor"][:, :3], inertia=f["mass_kg"] * acc, fit=f,
+                still=wf.still_mask(feed["t"], feed["q"]))
 
 
 def _arm_data(folder: Path, meta: dict, side: str, t_zero: float, notes: list[str]) -> dict:
@@ -148,7 +149,9 @@ def _arm_data(folder: Path, meta: dict, side: str, t_zero: float, notes: list[st
             res = contact_force(feed, float(pole) if pole is not None else 150.0)
             f = res["force"]
             size = np.linalg.norm(f, axis=1)
+            fs = res["sensor"]                                           # the sensor's own axes: RealMan's Fx, Fy, Fz
             out["force"] = dict(thin(t, {"size": size, "x": f[:, 0], "y": f[:, 1], "z": f[:, 2],
+                                         "fx": fs[:, 0], "fy": fs[:, 1], "fz": fs[:, 2],
                                          "inertia": np.linalg.norm(res["inertia"], axis=1)}),
                                 peak_n=round(float(np.nanmax(size)), 1), p95_n=round(float(np.nanpercentile(size, 95)), 1),
                                 hand_weight_n=round(float(res["fit"]["weight_n"]), 2),

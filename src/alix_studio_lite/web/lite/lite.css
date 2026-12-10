@@ -1059,3 +1059,26 @@ html[data-theme="dark"] .queue-status.lite-prerecorded { border-color: var(--lit
 .lite-opt-num { width: 84px; }
 .lite-opt-slot { width: 80px; }
 .lite-opt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+/* the force plot's ⓘ: its legend explained (optimize.js forceInfo) */
+.lite-opt-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.lite-opt-info { min-height: 0; width: 26px; height: 26px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--bg);
+  color: var(--blue); font-size: 15px; line-height: 1; cursor: pointer; flex: none; }
+.lite-opt-info:hover, .lite-opt-info[aria-expanded="true"] { background: var(--blue2); border-color: var(--blue); }
+.lite-opt-infobox { margin: 6px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); font-size: 13px; }
+.lite-opt-infobox[hidden] { display: none; }
+.lite-opt-infobox h5 { margin: 6px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.lite-opt-infobox h5:first-child { margin-top: 0; }
+.lite-opt-infobox ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; }
+.lite-opt-infobox p { margin: 0; }
+.lite-opt-swatch { display: inline-block; width: 18px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 6px; }
+.lite-opt-swatch.violet { border-color: var(--violet); } .lite-opt-swatch.red { border-color: var(--red); }
+.lite-opt-swatch.blue { border-color: var(--blue); } .lite-opt-swatch.dotted { border-top: 2px dotted var(--muted); }
+.lite-opt-swatch.green { border-color: var(--green); }
+.lite-opt-swatch.orange-dash { border-top: 2px dashed var(--orange); } .lite-opt-swatch.red-dash { border-top: 2px dashed var(--red); }
+.lite-opt-infobox .lite-opt-rtable { margin: 2px 0 4px; }
+/* Optimization: the pole and hand before Upload, and RUN BOTH under the edited files (the user, 10 Dec) */
+.lite-opt-stage select { min-width: 220px; }
+.lite-opt-runup { margin-top: 14px; }
+.lite-opt-runup .lite-opt-grid { margin-top: 8px; }
+.lite-opt-runup select { width: 100%; }
+.lite-opt-warn { color: var(--orange); }
