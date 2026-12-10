@@ -15,6 +15,12 @@
   Last Project and Open / Manage's Open say "Opening…" and are disabled while it loads, and a second click waits for
   the first (Lite and Easy pages).
 
+### Added
+- **IMU circle in the top bar (10 Dec),** after L, R and CAM: green when the IMU (the N100's CP210x USB chip) is found
+  and ready, or recording with a run; yellow when it is plugged in but cannot be used (no serial port, no permission,
+  more than one chip like it); red when it is not plugged in. Its title says why. The port is never opened for it, so
+  it cannot disturb a recording; a port held by another program still shows only when a run tries to record.
+
 ## v2.30.0 — 2 Dec 2026
 
 ### Added

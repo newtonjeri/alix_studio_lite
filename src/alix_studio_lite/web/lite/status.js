@@ -101,10 +101,13 @@ function showSpeed(sp) {
 // The arm indicators, top right (the owner, 17 Oct): one circle per arm, green a good connection, yellow a
 // weak one, red none (a cable out, the controller off or not answering); the server grades each link
 // (robot_link.ArmLink.quality) and says why in the circle's title. After them the wrist camera's (the owner,
-// 21 Oct): green connected (a D435 plugged in, or open and its frames coming), red not (camera_d435.status).
+// 21 Oct): green connected (a D435 plugged in, or open and its frames coming), red not (camera_d435.status). Last
+// the IMU's (UI 2.31, 10 Dec): green ready or recording, yellow plugged in but not usable, red not plugged in
+// (imu_record.status).
 const LEVEL = { good: 'Good connection', weak: 'Weak connection', none: 'No connection' };
 const CAMERA = { good: 'Connected', none: 'Not connected' };
-function armDots(arms, offline, camera) {
+const IMU = { good: 'Connected', weak: 'Plugged in, not usable', none: 'Not connected' };
+function armDots(arms, offline, camera, imu) {
   let box = document.getElementById('liteArmDots');
   if (!box) {
     const stop = document.querySelector('.topbar .emstop');
@@ -122,7 +125,18 @@ function armDots(arms, offline, camera) {
     cam.id = 'liteCamDot';
     cam.append(el('i', 'lite-arm-dot-led', ''), el('b', '', 'CAM'));
     box.append(cam);
+    const imuDot = el('span', 'lite-arm-dot lite-imu-dot', '');
+    imuDot.id = 'liteImuDot';
+    imuDot.append(el('i', 'lite-arm-dot-led', ''), el('b', '', 'IMU'));
+    box.append(imuDot);
     stop.before(box);
+  }
+  const imuDot = document.getElementById('liteImuDot');
+  if (imuDot) {
+    const u = offline ? { level: 'none', text: 'the Lite server is not answering' } : imu || { level: 'none', text: 'not looked at yet' };
+    imuDot.dataset.level = u.level;
+    imuDot.title = `IMU: ${IMU[u.level] || u.level} (${u.text})`;
+    imuDot.setAttribute('aria-label', imuDot.title);
   }
   const cam = document.getElementById('liteCamDot');
   if (cam) {
@@ -149,7 +163,7 @@ async function poll() {
     document.dispatchEvent(new CustomEvent('lite:status', { detail: st }));      // alerts.js, and anyone else
     const p = pillText(st);
     show(p.state, p.head, p.text, st.mode_text);
-    armDots(st.arms, false, st.camera);
+    armDots(st.arms, false, st.camera, st.imu);
   } catch (err) {
     last = null;
     if (err.code === 'offline') { show('offline', 'NO SERVER', 'restart ALIX Studio Lite'); armDots(null, true); }
