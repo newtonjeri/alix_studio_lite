@@ -1,5 +1,15 @@
 # ASL UI changelog
 
+## v2.31.0 — 8 Dec 2026
+
+### Fixed
+- **No more lag on the login and project screens after a start with the real arms.** The wrist camera's lid and seat
+  checks (perception) were loaded in the background as the page opened and held Lite's server for about 25 s: the login
+  answered late and the project opened only when they were ready (8 Dec: 26.3 s, the project at 13:02:20). They are now
+  loaded before Lite's window opens; the terminal says "Preparing the wrist camera's lid and seat checks..." and then
+  how long it took. The window opens about 15-30 s after the start, then every screen answers at once. A start
+  without the real arms (stand-in) is unchanged.
+
 ## v2.30.0 — 2 Dec 2026
 
 ### Added

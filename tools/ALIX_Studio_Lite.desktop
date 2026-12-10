@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=ALIX Studio Lite
+Comment=Start ALIX Studio Lite with the real RealMan arms
+Exec=bash /home/alai-labs-dell/Documents/Alix_Studi_lite_ui_update/tools/start_lite_desktop.sh
+Path=/home/alai-labs-dell/Documents/Alix_Studi_lite_ui_update
+Icon=/home/alai-labs-dell/Documents/Alix_Studi_lite_ui_update/src/alix_studio_lite/web/lite/butterfli_logo.png
+Terminal=true
+Categories=Development;
+StartupNotify=true

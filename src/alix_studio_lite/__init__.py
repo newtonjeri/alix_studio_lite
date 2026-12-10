@@ -7,7 +7,7 @@ runner in ``vendor/control_app`` and Lite's assets in ``assets``. Call
 :func:`alix_studio_lite.vendor_paths.activate` before importing any vendored module.
 """
 
-__version__ = "2.30.0"           # UI 2.30 (ASL NG, 1 Dec 2026): shown in the top bar (web/lite/ng.js)
+__version__ = "2.31.0"           # UI 2.31 (ASL NG, 8 Dec 2026): shown in the top bar (web/lite/ng.js)
 
 
 def code_id() -> str:

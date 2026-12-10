@@ -1,0 +1,129 @@
+/* The only colour values in web/lite/; everything else uses the page's variables.
+   0. ALIX's brand blues, as ALIX Studio defines them (its design tokens, design/_tokens.css):
+      the brand mark's facets and seams (brand.js), lighter facets and darker seams in the dark theme.
+   1. The 3D view's colours: ALIX's viewport palette, as in Legacy Lite (the canvas stays dark in
+      both themes); a region's hand path in the arm cards, in light tints of V19's LEFT blue and
+      RIGHT orange, which read on the dark canvas.
+   2. The dark theme's extra surfaces and text tints (dark.css, lite.css): V19's own dark values
+      (its inputs, check rows and sidebar #0f172a, its light buttons #1e293b, its input edges
+      #475569, its nav text #cbd5e1), light tints of V19's accents for text on dark tints, and
+      dark edges of each hue for V19's pastel borders.
+   3. The trajectory HTML's plot image (Tune's "Download processed plot PNG"): its JOINT_COLORS on
+      white with Plotly's own ink and grid, the same in both themes. */
+:root {
+  --png-j1:#1f77b4; --png-j2:#ff7f0e; --png-j3:#2ca02c; --png-j4:#d62728; --png-j5:#9467bd; --png-j6:#8c564b;
+  --png-j7:#e377c2; --png-bg:#ffffff; --png-ink:#444444; --png-grid:#eeeeee;
+  --lite-scrim:rgba(15,23,42,.62);   /* Arm Drag Mode's lock over the page (recovery.js), both themes */
+  --lite-weak:#EAB308;               /* an arm indicator's weak connection (yellow; the owner, 17 Oct), both themes */
+}
+:root {
+  --lite-brand:#2F96EE; --lite-brand-strong:#1B7FD4; --lite-brand-seam:#12558F;
+  --lite-viewport-bg:#1B2733; --vp-text:#C9D1D9;
+  --vp-grid:#56677A; --vp-grid-minor:#2E3B48; --vp-wall:#8FA3B8; --vp-wall-edge:#9FB4C8;
+  --vp-porcelain:#E9EDF2; --vp-seat:#D8DDE3; --vp-sky:#FFFFFF; --vp-ground:#334455;
+  --vp-path-left:#60A5FA; --vp-path-right:#FB923C;
+  --vp-collision:#FF4D4D;                     /* a link in collision (ALIX Studio's DAC_HIT_COLOR) */
+  --vp-board-dark:#111111; --vp-board-light:#FFFFFF; --vp-board-ring:#2563EB;   /* the calibration board on the lid */
+  --vp-cube-face:#1B2430; --vp-cube-edge:#2F81F7; --vp-cube-text:#E6EDF3; --vp-cube-ground:#222A33;   /* the view cube, as ALIX Studio's */
+}
+html[data-theme="dark"] { --lite-viewport-bg:#0D1117; }
+html[data-theme="dark"] {
+  --lite-brand-strong:#57A9F0; --lite-brand-seam:#0B3E6B;
+  --lite-d-sunken:#0f172a; --lite-d-raised:#1e293b; --lite-d-edge:#475569; --lite-d-ink2:#cbd5e1;
+  --lite-d-glass:rgba(15,23,42,.94); --lite-d-violet2:#241a45;
+  --lite-d-blue:#93c5fd; --lite-d-cyan:#67e8f9; --lite-d-violet:#c4b5fd; --lite-d-green:#86efac;
+  --lite-d-orange:#fdba74; --lite-d-red:#fca5a5;
+  --lite-d-blue-edge:#1e40af; --lite-d-cyan-edge:#155e75; --lite-d-violet-edge:#5b21b6;
+  --lite-d-green-edge:#166534; --lite-d-orange-edge:#9a3412; --lite-d-red-edge:#991b1b;
+}
+
+/* 4. ASL NG (UI 2.0, 1 Dec 2026): the new-generation theme's palette. html.ng is set by ng.js; these replace the
+      page's own variables (light and dark) and add the theme's surfaces, glows and accents (theme.css uses them). */
+html.ng {
+  --bg:#DCE4F3; --card:rgba(250,251,255,.42); --panel:rgba(244,247,253,.66); --ink:#101A2B; --muted:#4F5C73; --line:rgba(120,140,175,.28);
+  --blue:#2F7CF6; --blue2:#DCE8FC; --cyan:#0EA5C6; --green:#12A170; --green2:#E8F8F1;
+  --orange:#F08A24; --orange2:#FFF4E8; --red:#E5484D; --red2:#FFEFEF; --violet:#7C5CFF;
+  --shadow:0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.06); --radius:14px;
+  --ng-accent:#2F7CF6; --ng-accent-2:#16B6E8; --ng-accent-ink:#FFFFFF;
+  --ng-glass:rgba(240,244,252,.58); --ng-topbar-shadow:0 1px 0 rgba(16,24,40,.04), 0 6px 18px rgba(16,24,40,.05);
+  --ng-glow:rgba(64,132,255,.50); --ng-glow-2:rgba(18,196,206,.42); --ng-glow-3:rgba(150,110,255,.40); --ng-glow-4:rgba(255,150,100,.40);
+  --ng-modal-bg:#F2F5FB; --ng-card-blur:10px; --ng-row:rgba(255,255,255,.30);
+  --ng-sidebar:rgba(236,241,250,.45); --ng-nav-hover:rgba(255,255,255,.55); --ng-nav-active:rgba(214,228,253,.92); --ng-nav-active-ink:#1A56DB;
+  --ng-btn-soft:rgba(220,228,241,.85); --ng-btn-soft-ink:#243145; --ng-btn-soft-hover:rgba(205,216,234,.95);
+  --ng-input-bg:#F9FAFC; --ng-input-edge:#C9D2DE; --ng-ring:rgba(47,124,246,.30);
+  --ng-modal-shadow:0 24px 64px rgba(15,23,42,.22); --ng-scrim:rgba(15,23,42,.45);
+  --ng-stop:#E5484D; --ng-stop-2:#C9252B; --ng-stop-glow:rgba(229,72,77,.35);
+  --ng-standin:#B42318; --ng-standin-bg:#FEE4E2; --ng-standin-edge:#FDA29B;
+  --ng-version-bg:#DCE8FC; --ng-version-ink:#1A56DB; --ng-version-edge:#C7D9FF;
+  --ng-scroll:#C5CEDB; --ng-scroll-hover:#A9B4C4;
+  --ng-good:#12A170; --ng-warn:#D97706; --ng-bad:#E5484D; --ng-btn-sheen:rgba(255,255,255,.18);
+}
+html.ng[data-theme="dark"] {
+  --bg:#0F1726; --card:#172135; --panel:#1B263C; --ink:#E6ECF5; --muted:#93A1B8; --line:#2A3752;
+  --blue:#4C8DFF; --blue2:#17295A; --cyan:#22C3E6; --green:#22C493; --green2:#0D2A22;
+  --orange:#FF9F43; --orange2:#2E1E0F; --red:#FF5C63; --red2:#33161A; --violet:#9B87FF;
+  --shadow:0 1px 0 rgba(255,255,255,.03) inset, 0 10px 30px rgba(0,0,0,.35);
+  --lite-d-sunken:#131C2D; --lite-d-raised:#1F2B42; --lite-d-edge:#3A4865; --lite-d-ink2:#C3CCDA;
+  --lite-d-glass:rgba(15,23,38,.9);
+  --ng-accent:#4C8DFF; --ng-accent-2:#22C3E6; --ng-accent-ink:#FFFFFF;
+  --ng-glass:rgba(17,26,42,.82); --ng-topbar-shadow:0 1px 0 rgba(255,255,255,.04), 0 8px 24px rgba(0,0,0,.35);
+  --ng-glow:rgba(76,141,255,.16); --ng-glow-2:rgba(34,195,230,.10); --ng-glow-3:rgba(124,92,255,.12); --ng-glow-4:rgba(255,140,90,.07);
+  --ng-modal-bg:#172135; --ng-card-blur:0px; --ng-row:var(--card);
+  --ng-sidebar:#121B2C; --ng-nav-hover:#1C273C; --ng-nav-active:#1D3462; --ng-nav-active-ink:#9CC0FF;
+  --ng-btn-soft:#212D45; --ng-btn-soft-ink:#D6DEEA; --ng-btn-soft-hover:#2A3854;
+  --ng-input-bg:#131C2D; --ng-input-edge:#34425E; --ng-ring:rgba(76,141,255,.40);
+  --ng-modal-shadow:0 28px 72px rgba(0,0,0,.55); --ng-scrim:rgba(3,6,12,.62);
+  --ng-stop:#FF5C63; --ng-stop-2:#D92D35; --ng-stop-glow:rgba(255,92,99,.35);
+  --ng-standin:#FFB4AE; --ng-standin-bg:#3B1518; --ng-standin-edge:#7A2A2F;
+  --ng-version-bg:#132447; --ng-version-ink:#9CC0FF; --ng-version-edge:#24407A;
+  --ng-scroll:#34425E; --ng-scroll-hover:#465676;
+  --ng-good:#22C493; --ng-warn:#F5A524; --ng-bad:#FF5C63; --ng-btn-sheen:rgba(255,255,255,.10);
+}
+
+/* 5. macOS (the only look since UI 2.6) (UI 2.5, 2 Dec 2026): macOS Sonoma's window greys, its blue accent (selected sidebar rows filled
+      with it), light push buttons with a fine edge and shadow, half-pixel separators, smaller radii than iOS. No plain
+      white. html.ng[data-ng-skin="macos"] is set by ng.js (the top bar's Theme menu, D). */
+html.ng[data-ng-skin="macos"] {
+  --bg:#E8E8EC; --card:#F5F5F7; --panel:#EFEFF2; --ink:#1D1D1F; --muted:#6E6E73; --line:rgba(0,0,0,.11);
+  --blue:#007AFF; --blue2:#E1EDFF; --cyan:#32ADE6; --green:#28CD41; --green2:#E2F7E6;
+  --orange:#FF9500; --orange2:#FFF0DB; --red:#FF3B30; --red2:#FFE6E4; --violet:#AF52DE;
+  --shadow:0 0 0 .5px rgba(0,0,0,.06), 0 1px 3px rgba(0,0,0,.08); --radius:10px;
+  --ng-accent:#2F8CFB; --ng-accent-2:#0A6FE8; --ng-btn-end:#0A6FE8; --ng-accent-ink:#FFFFFF;
+  --ng-glass:rgba(236,236,240,.92); --ng-topbar-shadow:0 .5px 0 rgba(0,0,0,.14);
+  --ng-glow:transparent; --ng-glow-2:transparent; --ng-glow-3:transparent; --ng-glow-4:transparent;
+  --ng-modal-bg:#F2F2F5; --ng-card-blur:0px; --ng-row:#F9F9FB;
+  --ng-sidebar:rgba(226,226,232,.86); --ng-nav-hover:rgba(0,0,0,.06); --ng-nav-active:#2F8CFB; --ng-nav-active-ink:#FFFFFF;
+  --ng-nav-active-icon:rgba(255,255,255,.24);
+  --ng-btn-soft:#FAFAFC; --ng-btn-soft-ink:#1D1D1F; --ng-btn-soft-hover:#F0F0F3;
+  --ng-mac-btn-shadow:0 0 0 .5px rgba(0,0,0,.14), 0 .5px 1.5px rgba(0,0,0,.18);
+  --ng-input-bg:#FAFAFC; --ng-input-edge:rgba(0,0,0,.16); --ng-ring:rgba(0,122,255,.40);
+  --ng-modal-shadow:0 0 0 .5px rgba(0,0,0,.18), 0 22px 60px rgba(0,0,0,.26); --ng-scrim:rgba(0,0,0,.25);
+  --ng-stop:#FF3B30; --ng-stop-2:#E0281E; --ng-stop-glow:rgba(255,59,48,.28);
+  --ng-standin:#D70015; --ng-standin-bg:#FFE6E4; --ng-standin-edge:#FFB0AA;
+  --ng-version-bg:#E1EDFF; --ng-version-ink:#0A6FE8; --ng-version-edge:#B9D5FF;
+  --ng-scroll:rgba(0,0,0,.25); --ng-scroll-hover:rgba(0,0,0,.40);
+  --ng-good:#28CD41; --ng-warn:#FF9500; --ng-bad:#FF3B30; --ng-btn-sheen:rgba(255,255,255,.22);
+}
+html.ng[data-ng-skin="macos"][data-theme="dark"] {
+  --bg:#1E1E1E; --card:#2B2B2D; --panel:#323234; --ink:#F5F5F7; --muted:#98989D; --line:rgba(255,255,255,.11);
+  --blue:#0A84FF; --blue2:#0D2B4F; --cyan:#64D2FF; --green:#32D74B; --green2:#123019;
+  --orange:#FF9F0A; --orange2:#3A2A0C; --red:#FF453A; --red2:#3A1513; --violet:#BF5AF2;
+  --shadow:0 0 0 .5px rgba(0,0,0,.6), 0 1px 3px rgba(0,0,0,.35); --radius:10px;
+  --lite-d-sunken:#252527; --lite-d-raised:#38383A; --lite-d-edge:#48484A; --lite-d-ink2:#E5E5EA;
+  --lite-d-glass:rgba(30,30,30,.94);
+  --ng-accent:#0A84FF; --ng-accent-2:#0060DF; --ng-btn-end:#0070EB; --ng-accent-ink:#FFFFFF;
+  --ng-glass:rgba(42,42,44,.94); --ng-topbar-shadow:0 .5px 0 rgba(0,0,0,.65);
+  --ng-glow:transparent; --ng-glow-2:transparent; --ng-glow-3:transparent; --ng-glow-4:transparent;
+  --ng-modal-bg:#2B2B2D; --ng-card-blur:0px; --ng-row:#262628;
+  --ng-sidebar:rgba(38,38,40,.92); --ng-nav-hover:rgba(255,255,255,.07); --ng-nav-active:#0A84FF; --ng-nav-active-ink:#FFFFFF;
+  --ng-nav-active-icon:rgba(255,255,255,.24);
+  --ng-btn-soft:#4A4A4C; --ng-btn-soft-ink:#F5F5F7; --ng-btn-soft-hover:#555557;
+  --ng-mac-btn-shadow:0 0 0 .5px rgba(0,0,0,.5), 0 .5px 1.5px rgba(0,0,0,.4);
+  --ng-input-bg:#1F1F21; --ng-input-edge:rgba(255,255,255,.16); --ng-ring:rgba(10,132,255,.50);
+  --ng-modal-shadow:0 0 0 .5px rgba(0,0,0,.7), 0 22px 60px rgba(0,0,0,.6); --ng-scrim:rgba(0,0,0,.45);
+  --ng-stop:#FF453A; --ng-stop-2:#E0281E; --ng-stop-glow:rgba(255,69,58,.32);
+  --ng-standin:#FF8A80; --ng-standin-bg:#3A1513; --ng-standin-edge:#7A2A24;
+  --ng-version-bg:#0D2B4F; --ng-version-ink:#64B5FF; --ng-version-edge:#1D4A80;
+  --ng-scroll:rgba(255,255,255,.25); --ng-scroll-hover:rgba(255,255,255,.40);
+  --ng-good:#32D74B; --ng-warn:#FF9F0A; --ng-bad:#FF453A; --ng-btn-sheen:rgba(255,255,255,.14);
+}

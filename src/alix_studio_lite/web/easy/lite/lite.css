@@ -1,0 +1,1016 @@
+/* ALIX Studio Lite additions to the designer's page. Colours come from the page's own
+   variables (:root in web/index.html), so light and dark themes both apply; the 3D view's
+   palette is in tokens.css. */
+@import url("tokens.css");
+@import url("dark.css");          /* the page's own dark theme, completed (tools/make_dark_css.py) */
+
+.topbar .mode-pill[data-lite] { transition: background .2s, color .2s, border-color .2s; }
+/* the speed slider beside the mode pill: MoveJ / MoveL, both arms (status.js) */
+.topbar .lite-speed { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--card); color: var(--ink); white-space: nowrap; cursor: default; }
+.topbar .lite-speed-head { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.topbar .lite-speed input { width: 110px; accent-color: var(--blue); }
+.topbar .lite-speed-val { min-width: 42px; text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 1280px) { .topbar .lite-speed-head { display: none; } .topbar .lite-speed input { width: 80px; } }
+.topbar .mode-pill[data-lite="visual"] { background: var(--blue2); border-color: var(--blue); color: var(--blue); }
+.topbar .mode-pill[data-lite="visual"] .dot { background: var(--blue); }
+.topbar .mode-pill[data-lite="hwsim"] { background: var(--orange2); border-color: var(--orange); color: var(--orange); }
+.topbar .mode-pill[data-lite="hwsim"] .dot { background: var(--orange); }
+.topbar .mode-pill[data-lite="real"],
+.topbar .mode-pill[data-lite="estop"] { background: var(--red2); border-color: var(--red); color: var(--red); }
+.topbar .mode-pill[data-lite="real"] .dot,
+.topbar .mode-pill[data-lite="estop"] .dot { background: var(--red); }
+.topbar .mode-pill[data-lite="offline"] .dot { background: var(--muted); }
+
+.rc-backend-state[data-lite="visual"] .dot,
+.rc-backend-state[data-lite="hwsim"] .dot { background: var(--green); }
+
+/* The top bar fits the window at any width (the owner, 16 Oct: everything, STOP included, visible
+   without scrolling sideways). layout.js measures it and gives way one level at a time (lite-fit-1
+   to lite-fit-6), so whatever the bar holds, STOP BOTH and the status stay on the screen. */
+.topbar { min-width: 0; }
+.topbar > * { flex-shrink: 0; }                    /* nothing is squeezed: too wide shows, and the bar gives way */
+.topbar .emstop, .topbar .mode-pill { white-space: nowrap; }
+.topbar .current-project-chip { flex-shrink: 1; min-width: 96px; overflow: hidden; }
+.topbar.lite-fit-1 { gap: 10px; padding: 0 14px; }
+.topbar.lite-fit-1 .brand { min-width: 0; }
+.topbar.lite-fit-1 .brand small, .topbar.lite-fit-1 .mode-pill .lite-label,
+.topbar.lite-fit-1 .robot-control-toggle .lite-long { display: none; }
+.topbar.lite-fit-2 .journey-toggle .journey-label, .topbar.lite-fit-2 .project-save-btn .lite-label,
+.topbar.lite-fit-2 .project-manager-btn .lite-label, .topbar.lite-fit-2 .top-tour-btn .lite-label,
+.topbar.lite-fit-2 .top-lock-btn .lite-label { display: none; }
+.topbar.lite-fit-2 .current-project-chip { min-width: 150px; max-width: 190px; }
+.topbar.lite-fit-2 .journey-toggle { min-width: 0; }
+.topbar.lite-fit-3 .lite-speed-head { display: none; }
+.topbar.lite-fit-3 .lite-speed input { width: 80px; }
+.topbar.lite-fit-4 .brand > div:not(.logo) { display: none; }
+.topbar.lite-fit-5 .robot-control-toggle .lite-label { display: none; }
+.topbar.lite-fit-5 .current-project-chip { min-width: 110px; max-width: 140px; }
+.topbar.lite-fit-6 { gap: 6px; padding: 0 8px; }
+.topbar.lite-fit-6 .lite-speed input { width: 56px; }
+.topbar.lite-fit-6 .project-save-status { display: none; }
+/* The content column keeps to the screen: a wide table (Activity Logs: 1,780 px) scrolls in its own
+   box instead of widening the whole page past the window. */
+.shell > .main { min-width: 0; }
+
+/* Status pill: it opens Robot & mode */
+.topbar .mode-pill { cursor: pointer; }
+.topbar .mode-pill:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* Arm cards: steps outside Release 1, and each step's status */
+.choice.lite-later { opacity: .55; cursor: not-allowed; }
+.choice.lite-later .choice-state { color: var(--muted); }
+.lite-step-status { font-size: 13px; color: var(--muted); margin: 2px 0 4px; }
+
+/* Drag & Teach: an existing recording is offered first (D31) */
+.lite-existing { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 16px; margin: 10px 0 14px; border: 1px solid var(--green); border-radius: 12px; background: var(--green2); }
+.lite-existing-copy { font-size: 15px; line-height: 1.5; }
+.lite-existing-copy span:last-child { color: var(--muted); }
+
+/* Save & Review: the region's recordings */
+.lite-recordings { margin: 14px 0; }
+.lite-recordings-head { margin-bottom: 8px; }
+.lite-recordings .checkrow { margin-bottom: 6px; }
+
+/* Tune + Simulation: undo/redo of the region's settings */
+.lite-history { display: flex; gap: 8px; margin-left: auto; }
+.lite-chip-x { border: 0; background: none; min-height: 0 !important; padding: 0 2px; color: var(--muted); cursor: pointer; }
+
+/* the result of tuning, with the limits */
+.lite-results { margin: 14px 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.lite-results-head { display: flex; align-items: center; gap: 8px; font-size: 15px; margin-bottom: 10px; }
+.lite-ok { color: var(--green); }
+.lite-bad { color: var(--red); }
+.lite-warn { color: var(--orange); }
+.lite-room-totals { display: grid; gap: 4px; margin: 8px 0 2px; font-size: 12.5px; color: var(--muted); }
+.lite-room-total.warn { color: var(--ink); }
+.lite-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 10px; }
+.lite-results-grid > div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
+.lite-results-grid span { font-size: 12px; color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+.lite-results-grid b { font-size: 20px; font-variant-numeric: tabular-nums; }
+.lite-results-grid small { font-size: 12px; color: var(--muted); }
+.lite-limits { display: flex; flex-wrap: wrap; gap: 6px; }
+.lite-limit { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 5px 10px; border: 1px solid var(--line); }
+.lite-limit.ok { background: var(--green2); color: var(--green); border-color: var(--green); }
+.lite-limit.bad { background: var(--red2); color: var(--red); border-color: var(--red); }
+.lite-limit.warn { background: var(--orange2); color: var(--orange); border-color: var(--orange); }
+.lite-limit.na { color: var(--muted); }
+.lite-hints { margin: 6px 0 0; padding-left: 18px; font-size: 14px; }
+
+/* the 3D view in the simulation pane and the review preview */
+.lite-3d { position: relative; }
+.lite-3d > .lite-3d-canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; z-index: 1; display: block; }
+.lite-3d .simulation-reference-image { display: none; }      /* never V19's picture, whatever the 3D's state */
+.simulation-placeholder.lite-3d { background: var(--lite-viewport-bg); }
+.lite-3d-msg { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; padding: 24px; text-align: center;
+  color: var(--vp-text); font-weight: 700; line-height: 1.5; }
+/* ALIX Studio's notice when the browser gives no WebGL (editor.css .webgl-fail), in the 3D panes and pictures */
+.lite-3d-msg.webgl-fail { display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; overflow: auto; font-weight: 400; }
+.webgl-fail strong { color: var(--lite-d-orange); font-size: 18px; }
+.webgl-fail span { max-width: 560px; font-size: 13px; line-height: 1.5; }
+.webgl-fail code { color: var(--lite-d-blue); font-family: "JetBrains Mono", ui-monospace, monospace; }
+/* in the simulation pane, between its caption (top) and its playback controls (bottom); it scrolls there */
+.simulation-placeholder.lite-3d > .lite-3d-msg.webgl-fail { inset: 62px 0 208px; padding: 4px 20px; gap: 6px; justify-content: safe center; }
+.simulation-placeholder.lite-3d > .lite-3d-msg.webgl-fail strong { font-size: 16px; }
+.simulation-placeholder.lite-3d > .lite-3d-msg.webgl-fail span { font-size: 12px; line-height: 1.45; }
+.simulation-placeholder.lite-3d[data-lite3d="ready"] { border-style: solid; }
+.simulation-placeholder.lite-3d .simulation-caption { z-index: 3; }
+/* Save & Review keeps its file and its way on: the playback part (Move to Recorded Start, Playback,
+   Record Again and the preview area) is removed (the owner, 14 Oct). */
+#stage-review .active-trajectory-bar + .cta-row, #stage-review .playback-preview { display: none !important; }
+
+#visualRefCounter { white-space: nowrap; flex-shrink: 0; }
+
+/* Robot & mode */
+.lite-mode-choice { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.lite-mode-btn { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; text-align: left; padding: 12px;
+  border: 2px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); }
+.lite-mode-btn b { font-size: 15px; }
+.lite-mode-btn small { font-size: 12px; color: var(--muted); line-height: 1.4; }
+.lite-mode-btn.active { border-color: var(--blue); background: var(--blue2); }
+.lite-mode-btn[data-mode="real"].active { border-color: var(--red); background: var(--red2); }
+.lite-mode-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.lite-arm-rows { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.lite-arm-row { display: grid; grid-template-columns: 1.1fr 1fr 1.3fr auto; gap: 10px; align-items: center;
+  padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.lite-arm-state { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+.lite-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); display: inline-block; }
+.lite-dot.on { background: var(--green); }
+/* STOP BOTH on top of everything while an overlay covers the top bar's (safety.js) */
+.lite-stop-fixed { display: none; position: fixed; left: 16px; bottom: 16px; z-index: 2147483000; }
+/* a view of an earlier start of Lite (status.js): over everything but STOP BOTH */
+.lite-stale { position: fixed; inset: 0; z-index: 2147482500; display: grid; place-items: center; padding: 24px; background: var(--lite-scrim); }
+.lite-stale-card { max-width: 560px; padding: 24px; border-radius: 18px; background: var(--card); color: var(--ink); box-shadow: 0 24px 60px var(--lite-scrim); }
+.lite-stale-card h2 { margin: 0 0 8px; font-size: 22px; }
+.lite-stale-card p { margin: 0 0 16px; font-size: 16px; line-height: 1.5; }
+body:has(.lite-stale) .lite-stop-fixed { display: block; }
+body:has(.modal.show, .project-manager-screen.show) .lite-stop-fixed,
+body.simulation-expanded .lite-stop-fixed, body:has(.lite-vp-max) .lite-stop-fixed { display: block; }   /* a maximized 3D view covers the bar */
+body:has(.operator-login-screen:not(.hidden)) .lite-stop-fixed { display: none; }   /* never on the log-in screen (owner, 14 Oct) */
+.lite-estop { font-size: 13px; font-weight: 800; border-radius: 999px; padding: 5px 10px; border: 1px solid var(--line); color: var(--muted); }
+.lite-estop.CLEAR { color: var(--green); border-color: var(--green); background: var(--green2); }
+.lite-estop.ENGAGED, .lite-estop.UNKNOWN, .lite-estop.NOT_CONFIGURED { color: var(--red); border-color: var(--red); background: var(--red2); }
+.lite-estop.RECOVERING { color: var(--orange); border-color: var(--orange); background: var(--orange2); }
+@media (max-width: 900px) { .lite-mode-choice, .lite-arm-row { grid-template-columns: 1fr; } }
+
+/* confirmations, the fixture of a project, the kept version */
+.lite-confirm { z-index: 20000; }
+.lite-confirm-list { margin: 8px 0 0; padding-left: 20px; font-size: 15px; line-height: 1.6; }
+.lite-fixture-badge { margin: 4px 0; }
+.lite-version { margin-top: 10px; }
+
+/* Trajectory Viewer */
+.lite-viewer { z-index: 19000; padding: 2vh 2vw; }
+.lite-viewer-card { width: min(1560px, 96vw); height: 94vh; max-height: 94vh; display: flex; flex-direction: column; overflow: hidden; }
+.lite-viewer-card > .section-head { margin-bottom: 10px; }
+.lite-viewer-card h3 { margin: 4px 0 2px; font-size: 22px; }
+.lite-inline-field { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; }
+.lite-inline-field select { min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); }
+.lite-viewer-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); gap: 14px; }
+.lite-viewer-side { min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+.lite-viewer-files { flex: 1; min-height: 0; overflow: auto; padding-right: 4px; }
+.lite-file-group { border: 1px solid var(--line); border-radius: 12px; padding: 10px; margin-bottom: 10px; background: var(--card); }
+.lite-file-group h4, .lite-file-group summary { margin: 0 0 8px; font-size: 14px; cursor: pointer; }
+.lite-file-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: center;
+  padding: 8px; border-radius: 10px; border: 1px solid transparent; }
+.lite-file-row + .lite-file-row { border-top: 1px solid var(--line); border-radius: 0; }
+.lite-file-row.on { background: var(--blue2); border-color: var(--blue); border-radius: 10px; }
+.lite-file-name { min-width: 0; display: flex; flex-direction: column; }
+.lite-file-name b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lite-file-name small { font-size: 12px; color: var(--muted); }
+.lite-file-actions { display: flex; gap: 6px; }
+.lite-file-actions .btn, .lite-arm-pick .btn { min-height: 38px !important; padding: 6px 10px; font-size: 13px; }
+.lite-arm-pick { display: flex; align-items: center; gap: 4px; }
+.lite-arm-pick small { font-size: 11px; color: var(--orange); font-weight: 800; }
+.lite-viewer-main { min-height: 0; display: flex; flex-direction: column; gap: 10px; overflow: auto; }
+.lite-viewer-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.lite-slot { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 12px; min-height: 48px; }
+.lite-slot b { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
+.lite-slot .btn { min-height: 36px !important; padding: 4px 10px; }
+.lite-viewer-3d { flex: 1 0 320px; min-height: 320px; border-radius: 14px; overflow: hidden; background: var(--lite-viewport-bg); }
+.lite-viewer-transport { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lite-viewer-transport select { min-height: 48px; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); }
+.lite-viewer-transport .lite-rev3d-track { flex: 1; min-width: 160px; margin-top: 0; }
+.lite-viewer-time { font-variant-numeric: tabular-nums; font-weight: 800; min-width: 130px; text-align: right; }
+.lite-viewer-plot-wrap { position: relative; height: 220px; flex: 0 0 220px; border: 1px solid var(--line); border-radius: 12px; }
+.lite-viewer-plot { position: absolute; inset: 0; }
+.lite-viewer-plot .plot-container, .lite-viewer-plot .svg-container { height: 100% !important; }
+.lite-viewer-playhead { position: absolute; width: 2px; background: var(--ink); pointer-events: none; display: none; }
+.lite-viewer-checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 10px; }
+.lite-viewer-check { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+.lite-viewer-check small { color: var(--muted); }
+.lite-viewer-link { margin-top: 10px; }
+@media (max-width: 1100px) {
+  .lite-viewer-body { grid-template-columns: 1fr; overflow: auto; }
+  .lite-viewer-files { max-height: 260px; }
+}
+
+/* gates and stages */
+.lite-gates { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.lite-setup-note { margin-top: 10px; }
+.lite-custom-apply { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.lite-stage-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 10px; }
+.lite-stage-form select, .lite-stage-form input { min-height: 46px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--card); color: var(--ink); width: 100%; }
+.lite-recordings .checkrow .btn { margin-top: 6px; min-height: 40px !important; }
+.lite-recordings .lite-ok, .lite-recordings .lite-bad { font-weight: 700; }
+.lite-file-stage { font-size: 12px; font-weight: 700; }
+.lite-file-stage.ok { color: var(--green); }
+.lite-file-stage.bad { color: var(--red); }
+/* the Trajectory Viewer's programs on the controllers: a search, then the rows */
+.lite-prog-tools { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+.lite-prog-tools .lite-prog-search { flex: 1; min-width: 0; }
+.lite-prog-tools .btn { min-height: 42px !important; padding: 6px 10px; font-size: 13px; white-space: nowrap; }
+.lite-prog-group > summary small { font-weight: 400; color: var(--muted); }
+.lite-file-name small.lite-warn { color: var(--orange); }
+body:has(.lite-viewer.show) #toast { z-index: 19600; }              /* what Lite says stays in view over the Viewer */
+.lite-slot-file { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.lite-slot-file small { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lite-viewer-check .lite-gates { margin: 8px 0 6px; }
+.lite-arm-readback { grid-column: 1 / -1; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.lite-fault-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+/* a file that still needs its arm or its stage: the name on its own line, the choices under it */
+.lite-file-row.todo { grid-template-columns: auto minmax(0, 1fr); }
+.lite-file-row.todo .lite-file-name { grid-column: 1 / -1; order: -1; }
+.lite-file-row.todo .lite-file-actions { justify-content: flex-end; }
+
+/* Lite's additions in the dark theme: accents as text on their own dark tints need the light tint */
+html[data-theme="dark"] .topbar .mode-pill[data-lite="visual"] { color: var(--lite-d-blue); }
+html[data-theme="dark"] .topbar .mode-pill[data-lite="hwsim"] { color: var(--lite-d-orange); }
+html[data-theme="dark"] .topbar .mode-pill[data-lite="real"],
+html[data-theme="dark"] .topbar .mode-pill[data-lite="estop"] { color: var(--lite-d-red); }
+html[data-theme="dark"] .lite-limit.ok, html[data-theme="dark"] .lite-ok, html[data-theme="dark"] .lite-file-stage.ok { color: var(--lite-d-green); }
+html[data-theme="dark"] .lite-limit.bad, html[data-theme="dark"] .lite-bad, html[data-theme="dark"] .lite-file-stage.bad { color: var(--lite-d-red); }
+html[data-theme="dark"] .lite-file-name small.lite-warn { color: var(--lite-d-orange); }
+html[data-theme="dark"] .lite-limit.warn { color: var(--lite-d-orange); }
+html[data-theme="dark"] .lite-status.ok, html[data-theme="dark"] .lite-badge.fast, html[data-theme="dark"] .lite-pipe-done { color: var(--lite-d-green); }
+html[data-theme="dark"] .lite-status.warn, html[data-theme="dark"] .lite-badge.slow, html[data-theme="dark"] .lite-warn { color: var(--lite-d-orange); }
+html[data-theme="dark"] .lite-status.err { color: var(--lite-d-red); }
+
+/* ALIX's brand mark in place of the page's "AX" tiles (brand.js), bare as ALIX Studio shows it */
+.lite-brand { background: none !important; box-shadow: none !important; padding: 0; }
+.lite-brand .lite-brand-mark { width: 100%; height: 100%; display: block; }
+.topbar .brand .logo.lite-brand { width: 38px; height: 38px; }
+.login-brand-mark.lite-brand { width: 60px; height: 60px; }
+
+/* the live, read-only feedback of a linked arm (robot_link.py) */
+.lite-arm-live { grid-column: 1 / -1; display: grid; gap: 2px; padding: 6px 10px; border-radius: 10px;
+  background: var(--bg); border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.lite-arm-live small { font-size: 12px; color: var(--muted); }
+.lite-ip { width: 150px; margin-left: 6px; min-height: 34px; padding: 4px 8px; border: 1px solid var(--line);
+  border-radius: 8px; background: var(--card); color: var(--ink); }
+
+/* hardware errors and failures, bottom right, until closed (alerts.js); above the page's toast */
+.lite-alerts { position: fixed; right: 22px; bottom: 84px; z-index: 2147482000; display: flex; flex-direction: column;
+  gap: 8px; width: min(380px, calc(100vw - 44px)); max-height: calc(100vh - 160px); overflow: auto; }
+.lite-alerts[hidden] { display: none; }
+.lite-alert { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-left: 5px solid var(--orange);
+  border-radius: 12px; padding: 10px 12px; box-shadow: var(--shadow); display: grid; gap: 4px; font-size: 13px; }
+.lite-alert.error { border-left-color: var(--red); }
+.lite-alert-head { display: flex; align-items: center; gap: 8px; }
+.lite-alert-head b { color: var(--red); flex: 1; }
+.lite-alert.warn .lite-alert-head b { color: var(--orange); }
+.lite-alert-head small, .lite-alert-hint { color: var(--muted); }
+.lite-alert-x { border: 0; background: none; color: var(--muted); font-size: 15px; cursor: pointer; padding: 2px 6px; }
+.lite-alerts-all { align-self: flex-end; min-height: 32px; padding: 4px 12px; }
+
+/* the trajectory scrubber in the simulation pane's controls (sim.js) */
+.lite-sim-scrub { width: min(240px, 30vw); accent-color: var(--blue); }
+.lite-sim-scrub:disabled { opacity: 0.4; }
+
+/* notifications stay 15 s (notify.js); a click closes one. Each is coloured by what it says (the owner, 20 Oct):
+   green a success or a good status, orange a warning, red an error; the alerts the same */
+#toast { cursor: pointer; }
+#toast.lite-good { background: var(--green); color: white; }
+#toast.lite-warn { background: var(--orange); color: white; }
+#toast.lite-error { background: var(--red); color: white; }
+.lite-alert.good { border-left-color: var(--green); }
+.lite-alert.good .lite-alert-head b { color: var(--green); }
+.lite-arms-all { justify-content: flex-end; margin: 10px 0 0; }
+
+/* Tune + Simulation as the Trajectory V2 processor (tune.js): its six-step pipeline on V32's Tune
+   stage. Each card belongs to the steps in its data-lite-steps; the step on screen is the stage's
+   data-lite-step. */
+#stage-optimize[data-lite-step="1"] [data-lite-steps]:not([data-lite-steps~="1"]),
+#stage-optimize[data-lite-step="2"] [data-lite-steps]:not([data-lite-steps~="2"]),
+#stage-optimize[data-lite-step="3"] [data-lite-steps]:not([data-lite-steps~="3"]),
+#stage-optimize[data-lite-step="4"] [data-lite-steps]:not([data-lite-steps~="4"]),
+#stage-optimize[data-lite-step="5"] [data-lite-steps]:not([data-lite-steps~="5"]),
+#stage-optimize[data-lite-step="6"] [data-lite-steps]:not([data-lite-steps~="6"]) { display: none !important; }
+.lite-pipe { margin: 14px 0; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); }
+.lite-pipe-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.lite-pipe-head strong { font-size: 15px; }
+.lite-pipe-head span { font-size: 12px; color: var(--muted); }
+.lite-pipe-track { display: grid; grid-template-columns: repeat(6, minmax(110px, 1fr)); gap: 8px; overflow-x: auto; }
+.lite-pipe-node { display: flex; align-items: center; gap: 9px; padding: 10px 11px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--card); color: var(--muted); cursor: pointer; text-align: left; font: inherit; }
+.lite-pipe-node:hover:not(.locked) { border-color: var(--blue); }
+.lite-pipe-node .step-num { flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--line); font-size: 12px; font-weight: 800; color: var(--ink); }
+.lite-pipe-node .step-copy { min-width: 0; }
+.lite-pipe-node .step-title { display: block; font-size: 12px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+.lite-pipe-node .step-sub { display: block; font-size: 10px; margin-top: 2px; color: var(--muted); white-space: nowrap; }
+.lite-pipe-node.active { border-color: var(--blue); background: var(--blue2); }
+.lite-pipe-node.active .step-num { background: var(--blue); color: var(--card); }
+.lite-pipe-node.done { border-color: var(--green); background: var(--green2); }
+.lite-pipe-node.done .step-num { background: var(--green); color: var(--card); }
+.lite-pipe-node.locked { opacity: 0.48; cursor: not-allowed; }
+.lite-pipe-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding-top: 12px;
+  border-top: 1px solid var(--line); }
+.lite-pipe-nav .mini-note { flex: 1; text-align: center; }
+.lite-pipe-nav button[hidden], .lite-pipe-done[hidden] { display: none; }
+.lite-pipe-done { font-weight: 800; color: var(--green); }
+.lite-step-card { margin: 14px 0; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.lite-step-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.lite-step-title h3 { margin: 0; font-size: 17px; }
+.lite-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 12px; }
+.lite-metrics:empty { display: none; }
+.lite-metric { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--bg); }
+.lite-metric .k { font-size: 12px; color: var(--muted); }
+.lite-metric .v { font-size: 18px; font-weight: 800; margin-top: 3px; overflow-wrap: anywhere; }
+.lite-hint { margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: var(--blue2); border: 1px solid var(--line); color: var(--blue); font-size: 13px; }
+.lite-note { margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: var(--orange2); border: 1px solid var(--line); color: var(--ink); font-size: 12px; }
+#liteSetup details { margin-top: 12px; }
+.lite-table-scroll { overflow-x: auto; margin-top: 10px; }
+.lite-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.lite-table th, .lite-table td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: middle; }
+.lite-table th { background: var(--bg); color: var(--muted); }
+.lite-table td input[type="number"] { width: 84px; }
+.lite-table .lite-reason { color: var(--muted); min-width: 260px; }
+/* the trajectory HTML's own pieces (tune.js): its section titles, rows of fields, status lines, processing
+   stages, badges, playback bar; the 3D beside its plots */
+.lite-section-title { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.lite-section-title h3 { margin: 0; font-size: 18px; }
+.lite-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-end; margin-top: 12px; }
+.lite-row .field { margin: 0; min-width: 150px; }
+.lite-row .lite-grow { flex: 1; min-width: 260px; }
+.lite-source-name { padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); font-weight: 700; overflow-wrap: anywhere; }
+.lite-status { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); color: var(--ink);
+  font-size: 13px; white-space: pre-wrap; }
+.lite-status:empty { display: none; }
+.lite-status.ok { background: var(--green2); border-color: var(--green); color: var(--green); }
+.lite-status.warn { background: var(--orange2); border-color: var(--orange); color: var(--orange); }
+.lite-status.err { background: var(--red2); border-color: var(--red); color: var(--red); }
+.lite-stages-head { margin-top: 16px; font-size: 13px; font-weight: 800; color: var(--ink); }
+.lite-stage-options { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px; padding: 12px; border: 1px solid var(--line);
+  border-radius: 10px; background: var(--bg); }
+.lite-stage-option { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--card); font-weight: 700; cursor: pointer; user-select: none; }
+.lite-stage-option input { width: 18px; height: 18px; cursor: pointer; }
+.lite-stage-option small { color: var(--muted); font-weight: 500; }
+.lite-mode { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.lite-mode-option { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--bg); cursor: pointer; }
+.lite-mode-option:has(input:checked) { border-color: var(--blue); background: var(--blue2); }
+.lite-mode-option input { margin-top: 3px; width: 18px; height: 18px; }
+.lite-mode-option span { display: flex; flex-direction: column; gap: 2px; }
+.lite-mode-option small { color: var(--muted); font-size: 12px; }
+#liteManualSetup[hidden], #liteToppraSetup[hidden] { display: none; }
+.lite-badge { display: inline-block; padding: 3px 8px; border-radius: 999px; background: var(--bg); color: var(--ink); font-size: 11px;
+  font-weight: 800; white-space: nowrap; }
+.lite-badge.fast { background: var(--green2); color: var(--green); }
+.lite-badge.slow { background: var(--orange2); color: var(--orange); }
+.lite-badge.keep { background: var(--blue2); color: var(--blue); }
+.lite-playback { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; padding: 12px; margin-top: 12px; border: 1px solid var(--line);
+  border-radius: 10px; background: var(--bg); }
+.lite-timeline { min-width: 260px; flex: 1; display: grid; gap: 4px; }
+.lite-timeline label { font-size: 12px; font-weight: 700; color: var(--ink); }
+.lite-timeline input[type="range"] { width: 100%; }
+.lite-readout { min-width: 190px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card);
+  font-variant-numeric: tabular-nums; }
+.lite-view-grid { display: grid; grid-template-columns: min(50vw, 100%) minmax(0, 1fr); gap: 12px; margin-top: 12px; align-items: start; }
+@media (max-width: 1100px) { .lite-view-grid { grid-template-columns: minmax(0, 1fr); } }
+.lite-view-3d > #simulationPane { margin: 0; }
+.lite-plot-host { position: relative; height: 600px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+.lite-plot-host.small { height: 300px; }
+.lite-plot-box { position: absolute; inset: 0; }
+.lite-compare-stack { display: grid; gap: 10px; }
+.lite-keep { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.lite-keep .field { margin: 0; }
+.lite-keep .mini-note { flex-basis: 100%; }
+/* one control set in Tune: the HTML's playback bar moves the 3D, so its own buttons and scrubber stay hidden */
+#stage-optimize .sim-controls-overlay .btn:not(#simExpandBtn), #stage-optimize #liteSimScrub { display: none; }
+
+/* the upload's progress bar (realtest.js) */
+.lite-progress { position: relative; height: 18px; margin-top: 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); overflow: hidden; }
+.lite-progress[hidden] { display: none; }
+.lite-progress-fill { height: 100%; width: 0; background: var(--green); }
+.lite-progress.failed .lite-progress-fill { background: var(--red); }
+.lite-progress-text { position: absolute; inset: 0; display: grid; place-items: center; font-size: 11px; font-weight: 800; color: var(--ink); }
+
+/* Advanced: the controller's programs and global points as lists (advanced.js) */
+.lite-rc-list { max-height: 240px; overflow: auto; margin-top: 8px; border: 1px solid var(--line); border-radius: 10px; }
+.lite-rc-list:empty { display: none; }
+.lite-rc-table td, .lite-rc-table th { padding: 6px 8px; font-size: 12px; }
+.lite-rc-table tbody tr { cursor: pointer; }
+.lite-rc-table tbody tr:hover, .lite-rc-table tbody tr:focus { background: var(--blue2); outline: none; }
+
+/* the start-pose lists as the controller's global points (prepare.js) */
+.lite-point-motion[hidden] { display: none; }
+.lite-point-motion { flex: 0 0 auto; max-width: 96px; }
+
+/* The searchable lists (picker.js; the owner, 16 Oct: the global points dropdown was hard to use): a field
+   that opens a list with its own search, the page's own select hidden behind it. */
+.lite-picker-native { display: none !important; }
+.lite-picker-btn { flex: 1 1 220px; min-width: 0; min-height: 44px; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink);
+  font: inherit; text-align: left; cursor: pointer; }
+.lite-picker-btn::after { content: ''; flex: none; margin-top: 5px; border: 5px solid transparent; border-top-color: var(--muted); }
+.lite-picker-btn:hover, .lite-picker-btn[aria-expanded="true"] { border-color: var(--blue); }
+.lite-picker-btn:disabled { opacity: .55; cursor: not-allowed; }
+.lite-picker-value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lite-picker-panel { position: fixed; z-index: 21000; display: flex; flex-direction: column; gap: 6px; padding: 10px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); box-shadow: 0 18px 40px -14px var(--lite-scrim); }
+.lite-picker-search { min-height: 42px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; }
+.lite-picker-count { font-size: 12px; color: var(--muted); }
+.lite-picker-list { display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; }
+.lite-picker-group { position: sticky; top: 0; z-index: 1; padding: 6px 8px; background: var(--card); color: var(--muted);
+  font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.lite-picker-row { display: flex; flex-direction: column; gap: 2px; padding: 9px 10px; border-radius: 8px; cursor: pointer; }
+.lite-picker-row b { font-weight: 600; overflow-wrap: anywhere; }
+.lite-picker-row small { color: var(--muted); font-size: 12px; }
+.lite-picker-row.current b::after { content: '  (chosen now)'; color: var(--muted); font-weight: 400; font-size: 12px; }
+.lite-picker-row.active { background: var(--blue2); outline: 1px solid var(--blue); }
+.lite-picker-none { padding: 10px; color: var(--muted); font-size: 13px; }
+.lite-picker-row.disabled { cursor: not-allowed; opacity: .6; }
+.lite-picker-row .lite-picker-note { color: var(--orange); }
+/* a list of files (S1's, S2's programs): each file an entry of its own, set apart (the owner, 21 Oct) */
+.lite-picker-files .lite-picker-list { gap: 6px; }
+.lite-picker-files .lite-picker-row { border: 1px solid var(--line); border-left: 4px solid var(--blue); background: var(--bg); padding: 10px 12px; }
+.lite-picker-files .lite-picker-row b { font-size: 14px; }
+.lite-picker-files .lite-picker-row.disabled { border-left-color: var(--line); }
+.lite-picker-files .lite-picker-row.active { background: var(--blue2); border-color: var(--blue); }
+.lite-picker-files .lite-picker-group { margin-top: 6px; }
+/* S1's steps, set apart as the teaching flow's (s1.js): the step bar, then a card per step */
+.lite-s1-pipeline { margin: 12px 0 4px; }
+.lite-s1-step { margin-top: 12px; padding: 14px 16px; }
+.lite-s1-step > .section-head { margin-bottom: 10px; }
+.lite-s1-step > .section-head h2 { font-size: 18px; }
+.lite-s1-step > .section-head .badge { flex: none; }
+
+/* Prepare's transition trajectories (V32): the Program ID beside the run buttons, the 3D window */
+.transition-run-actions .lite-transition-program { width: 130px; min-height: 44px; }
+.lite-transition-card { width: min(980px, calc(100vw - 32px)); max-width: none; }
+.lite-transition-3d { position: relative; height: min(58vh, 520px); margin: 10px 0; border: 1px solid var(--line); background: var(--lite-viewport-bg);
+  border-radius: 14px; overflow: hidden; }
+
+/* Prepare: the room and the UGV placement (V32 feedback v2), and the measuring guide */
+.lite-room-card { margin-bottom: 12px; }
+.lite-room-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.lite-standoff-row { display: grid; grid-template-columns: minmax(180px, 260px) 1fr; gap: 12px; align-items: end; margin-bottom: 10px; }
+.lite-standoff-row .field { margin: 0; }
+.lite-guide-btn { white-space: nowrap; }
+.ugv-position-head { gap: 10px; }
+@media (max-width: 1100px) { .lite-room-grid { grid-template-columns: 1fr 1fr; } .lite-standoff-row { grid-template-columns: 1fr; } }
+.lite-guide-card { width: min(980px, calc(100vw - 32px)); max-width: none; }
+.lite-guide-body { display: grid; grid-template-columns: minmax(260px, 380px) 1fr; gap: 18px; align-items: start; margin: 8px 0 12px; }
+@media (max-width: 820px) { .lite-guide-body { grid-template-columns: 1fr; } }
+.lite-guide-figure svg { width: 100%; height: auto; display: block; }
+.lite-guide-steps { margin: 0; padding-left: 22px; display: grid; gap: 8px; line-height: 1.45; }
+.lite-guide-moves { list-style: none; margin-left: -22px; }
+.lite-guide-wall { fill: none; stroke: var(--ink); stroke-width: 6; }
+.lite-guide-front { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 8 6; }
+.lite-guide-commode { fill: var(--orange2); stroke: var(--orange); stroke-width: 2; }
+.lite-guide-ugv { fill: var(--blue2); stroke: var(--blue); stroke-width: 2; }
+.lite-guide-dim { stroke: var(--red); stroke-width: 1.6; }
+.lite-guide-standoff { stroke: var(--green); stroke-width: 2.2; }
+.lite-guide-arrowhead { fill: var(--red); }
+.lite-guide-axis { stroke: var(--blue); stroke-width: 2; }
+.lite-guide-label { fill: var(--ink); font-size: 12px; font-weight: 700; }
+.lite-guide-axis-label { fill: var(--blue); font-size: 12px; font-weight: 800; }
+.lite-guide-num { fill: var(--red); font-size: 15px; font-weight: 900; }
+.lite-real-start { margin: 6px 0 8px; }
+/* Real Test: the file this section sends (the owner, 15 Oct) */
+.lite-real-file { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 4px 0 10px; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+.lite-real-file span { font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.lite-real-file b { font-size: 16px; color: var(--ink); overflow-wrap: anywhere; }
+.lite-real-file small { color: var(--muted); }
+.lite-upload-file { margin: 4px 0 8px; font-weight: 700; overflow-wrap: anywhere; }
+.lite-real-start select { min-width: 0; flex: 1; }
+
+/* Tune: the moment on a plot, laid over it (moved without redrawing the plot); Compare's two plots;
+   the optimised time beside Analyze */
+.lite-plot-cursor { position: absolute; width: 0; border-left: 2px solid var(--red); pointer-events: none; z-index: 2; }
+.lite-plot-cursor[hidden] { display: none; }
+.lite-target-field { margin: 0; min-width: 150px; max-width: 180px; }
+.lite-target-field input { width: 100%; }
+.lite-pose-tools { margin: 10px 0 4px; display: grid; gap: 6px; }
+#view-setup .section-head #liteRefreshPoints { margin-left: auto; align-self: center; }
+/* the Different Start Pose window's J1-J7 stay inside it (the page's row ran past its right edge) */
+#poseModal .pose-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+#poseModal .pose-grid input { width: 100%; min-width: 0; }
+
+/* Compare: what the simulation plays (the owner, 16 Oct); a click on a plot is that moment */
+.lite-cmp3d { align-items: center; gap: 10px; margin-top: 8px; }
+.lite-cmp3d-head { font-size: 13px; font-weight: 800; color: var(--ink); }
+.lite-viewer-plot { cursor: pointer; }
+
+/* The project summary's Approved Setup: the pole first, then the hand, start pose, UGV and room */
+.lite-approved-setup > div:not(:first-child) { font-weight: 600; }
+.lite-approved-setup > .mini-note { font-weight: 400; }
+
+/* Save & Review: the recording in 3D, its collision check and Trim (review3d.js; the owner, 16 Oct) */
+.lite-rev3d { margin: 14px 0; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.lite-rev3d[hidden] { display: none; }
+.lite-rev3d .lite-section-title { align-items: center; }
+.lite-rev3d-grid { display: grid; grid-template-columns: min(50vw, 100%) minmax(0, 1fr); gap: 14px; align-items: start; }
+.lite-rev3d-host { position: relative; min-height: 420px; border-radius: 12px; overflow: hidden; background: var(--lite-viewport-bg); }
+.lite-rev3d-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.lite-rev3d-player, .lite-rev3d-block { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--bg); }
+.lite-rev3d-player .lite-row { margin-top: 0; align-items: center; }
+.lite-rev3d-time { margin-left: auto; font-variant-numeric: tabular-nums; }
+/* Every view's timeline is one bar (the owner, 16 Oct: "combine the progress bar and the collision bar into
+   one"): the bar itself, the collision marks on it (view3d.js) and S2's checkpoints, the thumb riding over them;
+   a click anywhere on it is that moment. The marks start and end where the thumb's centre does. */
+.lite-rev3d-track { position: relative; margin-top: 10px; }
+.lite-rev3d-track::before, .lite-rev3d-track > .lite-vtools-marks, .lite-rev3d-track > .lite-rev3d-marks {
+  content: ''; position: absolute; left: 9px; right: 9px; top: 50%; height: 10px; margin: 0; transform: translateY(-50%); border-radius: 5px; }
+.lite-rev3d-track::before { background: var(--line); }
+.lite-rev3d-track > .lite-vtools-marks, .lite-rev3d-track > .lite-rev3d-marks { background: transparent; pointer-events: none; }
+.lite-rev3d-track > input[type="range"] { position: relative; z-index: 1; display: block; width: 100%; height: 26px; margin: 0;
+  -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
+.lite-rev3d-track > input[type="range"]::-webkit-slider-runnable-track { height: 10px; background: transparent; }
+.lite-rev3d-track > input[type="range"]::-moz-range-track { height: 10px; background: transparent; }
+.lite-rev3d-track > input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -4px;
+  border-radius: 50%; background: var(--blue); border: 2px solid var(--card); box-shadow: 0 0 0 1px var(--blue); }
+.lite-rev3d-track > input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--blue);
+  border: 2px solid var(--card); }
+.lite-rev3d-track > input[type="range"]:disabled { cursor: default; }
+.lite-rev3d-track > input[type="range"]:disabled::-webkit-slider-thumb { background: var(--muted); box-shadow: none; }
+.lite-rev3d-marks { position: relative; height: 6px; margin-top: 2px; border-radius: 3px; background: var(--line); }
+.lite-rev3d-mark { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: var(--red); }
+.lite-rev3d-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.lite-rev3d-head h4 { margin: 0; }
+.lite-rev3d-events { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.lite-rev3d-event { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.lite-dual-range { position: relative; height: 28px; margin-top: 8px; }
+.lite-dual-range input[type="range"] { position: absolute; inset: 0; width: 100%; pointer-events: none; background: none; }
+.lite-dual-range input[type="range"]::-webkit-slider-thumb { pointer-events: auto; }
+.lite-dual-range input[type="range"]::-moz-range-thumb { pointer-events: auto; }
+@media (max-width: 1100px) { .lite-rev3d-grid { grid-template-columns: 1fr; } }
+
+/* Every 3D view's tools (view3d.js), under the view: the commode's state, Check collisions, Prev / Next,
+   what was found, and the links in collision at the moment shown; red marks under the view's timeline. */
+.lite-rev3d-main { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.lite-vtools { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; padding: 10px 12px; border: 1px solid var(--line);
+  border-radius: 12px; background: var(--bg); }
+.lite-rev3d-main > .lite-vtools { margin: 0; }
+.lite-vtools-row { margin-top: 0; align-items: center; flex-wrap: wrap; gap: 8px; }
+.lite-vtools-field { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+.lite-vtools-field select { min-height: 36px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
+.lite-vtools .btn { padding: 7px 11px; }
+.lite-vtools-state { font-size: 13px; color: var(--muted); }
+.lite-vtools-state.ok { color: var(--green); }
+.lite-vtools-state.warn { color: var(--orange); }
+.lite-vtools-state.err { color: var(--red); }
+.lite-vtools-now { min-height: 1.3em; font-size: 13px; font-weight: 600; color: var(--red); }
+.lite-vtools-mark { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: var(--red); }
+.lite-vtools-mark.warn { background: var(--orange); }             /* a code the control program counts a warning (4105) */
+html[data-theme="dark"] .lite-vtools-state.ok { color: var(--lite-d-green); }
+html[data-theme="dark"] .lite-vtools-state.warn { color: var(--lite-d-orange); }
+html[data-theme="dark"] .lite-vtools-state.err, html[data-theme="dark"] .lite-vtools-now { color: var(--lite-d-red); }
+
+/* The view cube (three_scene.js), as ALIX Studio's: in the top-right corner of every 3D view, Home View
+   under it; gone while the view says why nothing plays. */
+.lite-cube { position: absolute; top: var(--cube-gap, 10px); right: var(--cube-gap, 10px); z-index: 3; display: flex; flex-direction: column;
+  gap: calc(var(--cube, 120px) * .05); width: var(--cube, 120px); }
+.lite-cube[hidden], .lite-3d:has(> .lite-3d-msg) > .lite-cube { display: none; }
+.lite-cube-hit { width: var(--cube, 120px); height: var(--cube, 120px); cursor: grab; touch-action: none; }
+.lite-cube-hit.dragging { cursor: grabbing; }
+.lite-cube-home { padding: calc(var(--cube, 120px) * .045) 0; font-size: calc(var(--cube, 120px) * .1); font-weight: 600; color: var(--vp-cube-text);
+  background: var(--vp-cube-face); border: 1px solid var(--vp-cube-edge); border-radius: calc(var(--cube, 120px) * .07); cursor: pointer; }
+.lite-cube-home:hover, .lite-cube-home:focus-visible { filter: brightness(1.3); }
+.lite-transition-track { margin: 0 0 6px; }
+
+/* Every 3D viewport (vp.js; the owner, 16 Oct): a square half the screen wide, maximized to 90 % of the screen;
+   the title top-left, the time bottom-right, maximize bottom-left, the cube top-right; all sized with it. */
+.lite-vp { position: relative; width: min(50vw, 100%); max-width: 100%; aspect-ratio: 1 / 1; height: auto !important; min-height: 0 !important;
+  container-type: inline-size; overflow: hidden; border-radius: 12px; background: var(--lite-viewport-bg); }
+.lite-vp.lite-vp-max { position: fixed !important; left: 5vw; top: 5vh; width: 90vw !important; height: 90vh !important; aspect-ratio: auto;
+  max-width: none; margin: 0; z-index: 19500; box-shadow: 0 30px 80px -24px var(--lite-scrim); }
+.lite-vp-scrim { position: fixed; inset: 0; z-index: 19499; background: var(--lite-scrim); }
+body:has(.lite-vp-max) #toast { z-index: 19600; }                       /* what Lite says stays in view over a maximized 3D */
+.lite-vp-hole { max-width: 100%; }
+.lite-vp > .lite-vp-title { position: absolute !important; left: 2.2cqw !important; top: 2.2cqw !important; right: auto !important; bottom: auto !important;
+  z-index: 3; max-width: 58%; padding: .55em .8em !important; border-radius: .7em !important; text-align: left; pointer-events: none;
+  font-size: clamp(10px, 1.75cqw, 16px) !important; line-height: 1.3; color: var(--vp-cube-text) !important;
+  background: var(--vp-cube-face) !important; border: 1px solid var(--vp-cube-edge) !important; box-shadow: none !important; }
+.lite-vp > .lite-vp-title[hidden] { display: none !important; }
+.lite-vp > .lite-vp-title strong { display: block; font-size: 1em; color: inherit !important; }
+.lite-vp > .lite-vp-title span { display: block; margin-top: .2em; font-size: .85em; color: inherit !important; opacity: .78; }
+.lite-vp > .lite-vp-time { position: absolute; right: 2.2cqw; bottom: 2.2cqw; z-index: 3; padding: .35em .7em; border-radius: .6em; pointer-events: none;
+  font-size: clamp(11px, 1.9cqw, 18px); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--vp-cube-text);
+  background: var(--vp-cube-face); border: 1px solid var(--vp-cube-edge); }
+.lite-vp > .lite-vp-time[hidden] { display: none; }
+.lite-vp > .lite-vp-maxbtn { position: absolute; left: 2.2cqw; bottom: 2.2cqw; z-index: 3; width: clamp(30px, 6.5cqw, 54px); height: clamp(30px, 6.5cqw, 54px);
+  display: grid; place-items: center; padding: 0; border-radius: clamp(7px, 1.2cqw, 12px); color: var(--vp-cube-text); background: var(--vp-cube-face);
+  border: 1px solid var(--vp-cube-edge); cursor: pointer; }
+.lite-vp > .lite-vp-maxbtn svg { width: 56%; height: 56%; }
+.lite-vp > .lite-vp-maxbtn:hover, .lite-vp > .lite-vp-maxbtn:focus-visible { filter: brightness(1.3); }
+.lite-vp > .sim-controls-overlay { display: none !important; }          /* Tune: V32's timer chip and Expand 90 %: the frame's own instead */
+.lite-3d:has(> .lite-3d-msg) > .lite-vp-time { display: none; }
+.lite-rev3d-host.lite-vp, .lite-s1-sim-grid .lite-rev3d-host.lite-vp, .lite-s2-simgrid .lite-rev3d-host.lite-vp { min-height: 0; }
+/* in a window, the square is no taller than the window has room for: all of it, its maximize button too, in view */
+.lite-viewer-3d.lite-vp { flex: 0 0 auto; width: min(50vw, 100%, calc(94vh - 200px)); }
+.lite-transition-3d.lite-vp { margin: 10px 0; width: min(50vw, 100%, calc(94vh - 180px)); }
+.lite-transition-card { max-height: 94vh; overflow: auto; }
+.lite-region-phase { max-width: 520px; margin-top: 10px; }
+.lite-region-phase[hidden] { display: none; }
+
+/* Arm Drag Mode and Normal Mode beside STOP BOTH, and the lock over the page while an arm is in it
+   (recovery.js; the owner, 16 Oct): only Normal Mode and STOP BOTH stay above it */
+.topbar .lite-drag-btn, .topbar .lite-normal-btn { white-space: nowrap; border-radius: 11px; padding: 10px 12px; font-weight: 800;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.topbar .lite-drag-btn.lite-active { background: var(--orange2); border-color: var(--orange); color: var(--orange); }
+.topbar .lite-normal-btn:not(:disabled) { background: var(--green2); border-color: var(--green); color: var(--green); }
+.topbar .lite-normal-btn:disabled { opacity: .45; cursor: not-allowed; }
+.topbar.lite-fit-3 .lite-drag-btn .lite-long, .topbar.lite-fit-3 .lite-normal-btn .lite-long { display: none; }
+
+/* Data Management (datamgmt.js): the top bar's button ("Data" when the bar is narrow), and its window:
+   each arm's controller as RealMan's own web page lists it (tabs, sortable columns, a search, pages) */
+.topbar .lite-data-btn { white-space: nowrap; border-radius: 11px; padding: 10px 12px; font-weight: 800; cursor: pointer;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.topbar .lite-data-btn:hover { background: var(--soft); }
+.topbar.lite-fit-2 .lite-data-btn .lite-long { display: none; }
+.lite-dm-card { width: min(1320px, 96vw); }
+.lite-dm-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 10px; }
+.lite-dm-bar .lite-status { margin-top: 0; }
+.lite-dm-arms { display: inline-flex; gap: 6px; }
+.lite-dm-tabsrow { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.lite-dm-tabsrow .lite-tabs { margin: 0; flex: 1; }
+.lite-dm-search { min-width: 220px; min-height: 40px; margin-bottom: 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--card); color: var(--ink); font: inherit; }
+.lite-dm-tablebox { flex: 1; min-height: 160px; overflow: auto; margin-top: 10px; border: 1px solid var(--line); border-radius: 10px; }
+.lite-dm-table { margin: 0; }
+.lite-dm-table thead th { position: sticky; top: 0; z-index: 1; background: var(--card); white-space: nowrap; }
+/* the delete column (Data Management, S1's merged files): the bin shows on the row the pointer is on, or that has the focus */
+.lite-del-cell { width: 44px; padding-left: 4px !important; padding-right: 4px !important; text-align: center; }
+.lite-del { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid transparent;
+  border-radius: 8px; background: transparent; color: var(--red); cursor: pointer; opacity: 0; transition: opacity .12s; }
+.lite-del-row:hover .lite-del, .lite-del-row:focus-within .lite-del, .lite-del:focus-visible { opacity: 1; }
+.lite-del:hover, .lite-del:focus-visible { background: var(--red2); border-color: var(--red); }
+@media (hover: none) { .lite-del { opacity: .7; } }                /* a touch screen has no hover: the bin stays in sight */
+html[data-theme="dark"] .lite-del { color: var(--lite-d-red); }
+html[data-theme="dark"] .lite-del:hover, html[data-theme="dark"] .lite-del:focus-visible { background: var(--card); border-color: var(--lite-d-red); }
+.lite-dm-sort { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.lite-dm-sort::after { content: ''; border-left: 4px solid transparent; border-right: 4px solid transparent; border-bottom: 5px solid var(--muted); opacity: .45; }
+.lite-dm-sort.asc::after { border-bottom-color: var(--blue); opacity: 1; }
+.lite-dm-sort.desc::after { border-bottom: 0; border-top: 5px solid var(--blue); opacity: 1; }
+.lite-dm-name b { overflow-wrap: anywhere; }
+.lite-dm-name small { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; }
+.lite-dm-badge { margin-left: 6px; padding: 1px 6px; border-radius: 6px; background: var(--blue2); color: var(--blue); font-size: 11px; font-weight: 700; }
+.lite-dm-num { font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lite-dm-empty { padding: 18px; color: var(--muted); line-height: 1.5; }
+.lite-dm-none { text-align: center; color: var(--muted); }
+.lite-dm-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; }
+.lite-dm-pager:empty { display: none; }
+.lite-dm-pager select, .lite-dm-goto input { min-height: 36px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
+.lite-dm-goto input { width: 72px; margin-left: 4px; }
+.lite-dm-page { min-width: 40px; padding: 6px 10px; }
+.lite-dm-page.active { border-color: var(--blue); color: var(--blue); }
+.lite-dm-gap { color: var(--muted); }
+.lite-drag-menu { position: fixed; z-index: 80; width: 290px; display: flex; flex-direction: column; gap: 6px; padding: 10px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--card); box-shadow: var(--shadow); }
+.lite-drag-menu-head { font-size: 12px; font-weight: 800; color: var(--muted); }
+.lite-drag-menu .btn { text-align: left; }
+.lite-drag-lock { position: fixed; inset: 0; z-index: 45; display: grid; place-items: center; padding: 90px 16px 16px; background: var(--lite-scrim); }
+body.lite-drag-locked .topbar { z-index: 50; }
+body.lite-drag-locked .topbar > *:not(.emstop):not(#liteNormalBtn) { opacity: .35; }
+body.lite-drag-locked .topbar #liteNormalBtn, body.lite-drag-locked .topbar .emstop { position: relative; z-index: 60; box-shadow: 0 0 0 3px var(--card); }
+.lite-drag-lock-card { width: min(560px, 100%); max-height: calc(100vh - 120px); overflow: auto; padding: 20px; border-radius: 16px;
+  border: 2px solid var(--orange); background: var(--card); box-shadow: var(--shadow); }
+.lite-drag-lock-card h3 { margin: 0 0 6px; }
+.lite-drag-lock-arm { margin-top: 12px; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); }
+.lite-drag-lock-arm.drag { border-color: var(--orange); }
+.lite-drag-lock-arm.held { border-color: var(--red); }
+.lite-drag-lock-arm p { margin: 6px 0; font-size: 13px; }
+
+/* Drag & Teach: the arm's drag sensitivity (teach.js; the owner, 16 Oct) */
+.lite-sensitivity { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 12px 0; padding: 12px 14px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+.lite-sensitivity input[type="range"] { flex: 1 1 220px; accent-color: var(--blue); }
+.lite-sens-val { min-width: 48px; text-align: right; font-variant-numeric: tabular-nums; }
+.lite-sensitivity .mini-note { flex-basis: 100%; }
+
+/* Merge + Sequence: tabs S1 and S2 in place of the page's sections (fullseq.js; the owner, 16 Oct) */
+#view-sequence > [hidden] { display: none !important; }   /* the page's own sections, gone (its CSS shows them otherwise) */
+.lite-seq .section-head { margin-bottom: 12px; }
+.lite-tabs { display: flex; gap: 8px; margin: 0 0 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.lite-tab { border: 1px solid var(--line); border-bottom: 0; background: var(--bg); color: var(--muted); border-radius: 12px 12px 0 0;
+  padding: 10px 18px; font-weight: 700; margin-bottom: -1px; }
+.lite-tab b { color: var(--blue); margin-right: 4px; }
+.lite-tab.active { background: var(--card); color: var(--ink); border-color: var(--line); box-shadow: 0 -2px 0 var(--blue) inset; }
+.lite-seq-panel[hidden] { display: none; }
+.lite-seq h4 { margin: 14px 0 6px; font-size: 13px; }
+.lite-grow { flex: 1 1 200px; min-width: 0; }
+.lite-off td { opacity: .55; }
+.lite-off td:first-child { opacity: 1; }
+.lite-picked { background: var(--blue2); }
+.lite-picked td { opacity: 1; }
+
+/* S1, Merge & Upload (s1.js) */
+.lite-s1-hint { margin-bottom: 12px; }
+.lite-s1-arms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.lite-s1-arm { margin: 0; min-width: 0; }
+.lite-s1-head { display: flex; gap: 10px; align-items: center; }
+.lite-s1-pickrow { margin-top: 0; align-items: flex-end; }
+.lite-s1-pickrow select { min-height: 44px; }
+.lite-s1-loadrow { margin-top: 6px; }
+.lite-s1-loadrow .btn { padding: 6px 10px; min-height: 34px; }
+.lite-s1-merges { max-height: 260px; overflow: auto; }
+.lite-s1-why { font-size: 12px; margin-top: 2px; }
+.lite-s1-onctl { font-size: 12px; font-weight: 700; margin-top: 2px; }
+.lite-s1-merges td:nth-child(3) { white-space: nowrap; }
+#liteS2Speedup { min-height: 40px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); }
+.lite-s1-order { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+.lite-s1-order li { display: flex; gap: 8px; align-items: center; justify-content: space-between; font-size: 13px; }
+.lite-s1-order .lite-s1-empty { list-style: none; margin-left: -22px; }
+.lite-s1-order-tools { display: flex; gap: 4px; }
+.lite-s1-order-tools .btn { padding: 4px 10px; min-height: 30px; }
+.lite-s1-tools { display: grid; gap: 8px; margin-top: 10px; }
+.lite-s1-tools[hidden] { display: none; }
+.lite-s1-tools .field { margin: 0; }
+.lite-s1-tools input[type="number"] { width: 110px; }
+.lite-s1-sim { margin-top: 14px; }
+.lite-s1-sim-grid, .lite-s2-simgrid { display: grid; grid-template-columns: min(50vw, 100%) minmax(0, 1fr); gap: 14px; align-items: start; }
+.lite-s1-sim-grid .lite-rev3d-host, .lite-s2-simgrid .lite-rev3d-host { min-height: 420px; }
+.lite-s1-sim-grid input[type="range"], .lite-s2-simgrid input[type="range"] { width: 100%; }
+
+/* S2, Sequence: V53's Page 02 in the page's style (s2.js) */
+.lite-s2-header { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; margin-bottom: 10px; }
+.lite-s2-header h3 { margin: 4px 0; }
+.lite-s2-exec, .lite-s2-control { margin: 0 0 12px; display: grid; gap: 10px; }
+.lite-s2-modes { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.lite-s2-record { margin-top: 10px; width: fit-content; }
+.lite-s2-record[hidden] { display: none; }
+.lite-s2-modes > b { min-width: 120px; font-size: 13px; }
+.lite-s2-mode.active { background: var(--blue); color: var(--card); border-color: var(--blue); }
+.lite-s2-pick { flex: 1 1 280px; max-width: 560px; }
+.lite-s2-pick[hidden] { display: none; }
+.lite-s2-kicker { font-size: 12px; font-weight: 800; letter-spacing: .06em; color: var(--blue); margin: 4px 0; }
+.lite-s2-check { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; font-weight: 700; }
+.lite-s2-checks { display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 6px 0; }
+.field .lite-s2-checks .lite-s2-check { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-weight: 600; cursor: pointer; }
+.field .lite-s2-checks input[type=checkbox] { width: 18px; height: 18px; min-height: 0; padding: 0; margin: 0; flex: none; cursor: pointer; }
+.lite-s2-speed { font-size: 13px; font-weight: 700; }
+.lite-s2-statustext { font-size: 13px; color: var(--muted); }
+.lite-s2-runtime { font-variant-numeric: tabular-nums; color: var(--green); }
+.lite-s2-live { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+.lite-s2-livearm { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 10px 14px; font-weight: 800; font-size: 13px; }
+.lite-s2-arms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.lite-s2-arm { margin: 0; min-width: 0; display: grid; gap: 8px; align-content: start; }
+.lite-s2-armhead { font-size: 13px; color: var(--blue); }
+.lite-s2-arm.right .lite-s2-armhead { color: var(--orange); }
+.lite-s2-subtabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.lite-s2-subtab { border: 1px solid var(--line); background: var(--bg); color: var(--muted); border-radius: 10px; padding: 7px 12px; font-size: 12px; font-weight: 800; }
+.lite-s2-subtab.active { background: var(--card); color: var(--blue); border-color: var(--blue); }
+.lite-s2-add { border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: grid; gap: 6px; }
+.lite-s2-add[hidden] { display: none; }
+.lite-s2-add .field { margin: 0; }
+.lite-s2-add input[type="number"] { width: 82px; }
+.lite-s2-hand input[type="number"] { width: 66px; }
+.lite-s2-table { max-height: 330px; overflow: auto; }
+.lite-s2-table tr { cursor: pointer; }
+.lite-s2-table tr:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+.lite-s2-now { box-shadow: inset 4px 0 0 var(--green); }
+.lite-s2-now td { font-weight: 800; }
+.lite-s2-tools .btn { padding: 6px 12px; min-height: 34px; }
+.lite-s2-runbar .btn { min-height: 42px; }
+.lite-s2-sim { margin-top: 14px; }
+.lite-s2-sim[hidden] { display: none; }
+.lite-s2-stages { display: grid; gap: 4px; }
+.lite-s2-stage { text-align: left; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; padding: 6px 8px; font-size: 12px; }
+.lite-s2-stage.active { border-color: var(--blue); background: var(--blue2); font-weight: 800; }
+.lite-s2-findings { display: grid; gap: 6px; }
+.lite-s2-findlist { margin: 0; padding-left: 18px; font-size: 12px; display: grid; gap: 4px; }
+.lite-s2-checkmark { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--violet); }
+.lite-tune-merge { margin-bottom: 14px; padding: 14px 16px; display: flex; gap: 12px; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); }
+.lite-tune-merge h2 { margin: 2px 0 4px; font-size: 20px; }
+.lite-tune-merge[hidden] { display: none; }
+/* a merge in Tune (tune.js mergeBanner): none of the region loop's marks */
+body.lite-merge-tune #view-teach > .section-head, body.lite-merge-tune #approvedEditBanner,
+body.lite-merge-tune #taskBoard .task-workspace-full > .card:has(> .robot-head), body.lite-merge-tune #pipeline,
+body.lite-merge-tune #liteSourceOther { display: none !important; }
+@media (max-width: 1100px) {
+  .lite-s1-arms, .lite-s2-arms, .lite-s2-live, .lite-s1-sim-grid, .lite-s2-simgrid { grid-template-columns: minmax(0, 1fr); }
+}
+html[data-theme="dark"] .lite-tab b, html[data-theme="dark"] .lite-s2-kicker, html[data-theme="dark"] .lite-s2-armhead,
+html[data-theme="dark"] .lite-s2-subtab.active { color: var(--lite-d-blue); }
+html[data-theme="dark"] .lite-s2-arm.right .lite-s2-armhead { color: var(--lite-d-orange); }
+html[data-theme="dark"] .lite-s2-runtime { color: var(--lite-d-green); }
+html[data-theme="dark"] .lite-s2-mode.active { background: var(--lite-d-blue); color: var(--lite-d-sunken); border-color: var(--lite-d-blue); }
+.lite-s2-table thead th, .lite-s1-merges thead th { position: sticky; top: 0; z-index: 1; }
+.lite-confirm .modal-card > p { white-space: pre-line; }   /* a question's lines as written (S2: V53's checkpoint) */
+
+/* Real Test's four steps (the owner, 17 Oct): Upload, Move to start, Test run on Hardware sim, Run on real; and the run below them */
+#stage-real .lite-real-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 12px; }
+@media (max-width: 1200px) { #stage-real .lite-real-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { #stage-real .lite-real-steps { grid-template-columns: 1fr; } }
+#stage-real .lite-real-view { margin-top: 12px; }
+#stage-real #liteRealRunBtn:disabled { opacity: .5; cursor: not-allowed; }
+/* S2: a step whose program or global point its controller no longer holds (the owner, 17 Oct) */
+.lite-s2-table tr.lite-s2-gone td { color: var(--red); background: var(--red2); }
+
+/* The arm indicators beside STOP BOTH (status.js; the owner, 17 Oct): green good, yellow weak, red none */
+.topbar .lite-arm-dots { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.topbar .lite-arm-dot { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; color: var(--muted); cursor: help; }
+.topbar .lite-arm-dot-led { width: 14px; height: 14px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 2px var(--card); outline: 1px solid var(--line); }
+.topbar .lite-arm-dot[data-level="good"] .lite-arm-dot-led { background: var(--green); }
+.topbar .lite-arm-dot[data-level="weak"] .lite-arm-dot-led { background: var(--lite-weak); }
+.topbar .lite-arm-dot[data-level="none"] .lite-arm-dot-led { background: var(--red); }
+
+/* Advanced Robot Controls' Simulation view (advanced.js): the arm moves in 3D in Visual sim */
+#robotControlModal .lite-rc-sim { margin: 12px 0; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+#robotControlModal .lite-rc-sim-host { height: 340px; }
+#robotControlModal .lite-rc-sim input[type="range"] { width: 100%; margin-top: 8px; }
+.lite-cal-card { width: min(1500px, 96vw); }
+.lite-cal-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; flex: 1; min-height: 0; }
+.lite-cal-left, .lite-cal-right { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+.lite-cal-steps { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 14px; color: var(--ink); }
+.lite-cal-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
+.lite-cal-row .field { margin: 0; display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.lite-cal-row input { width: 120px; }
+.lite-cal-tablebox { flex: 1; min-height: 0; overflow: auto; border: 1px solid var(--line); border-radius: 12px; }
+.lite-cal-views { width: 100%; border-collapse: collapse; font-size: 13px; }
+.lite-cal-views th, .lite-cal-views td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); }
+.lite-cal-views th { position: sticky; top: 0; background: var(--card); }
+.lite-cal-views tr.next td { font-weight: 600; }
+.lite-cal-host { flex: 1; min-height: 320px; }
+.lite-cal-right input[type="range"] { width: 100%; }
+.lite-cal-result { display: grid; gap: 4px; font-size: 14px; }
+.lite-cal-result .good { color: var(--green); font-weight: 600; }
+.lite-cal-result .warn { color: var(--orange); font-weight: 600; }
+@media (max-width: 900px) { .lite-cal-grid { grid-template-columns: 1fr; } }
+/* Connection (connection.js): each arm's details, its devices asked one by one, and what the controller reports */
+.lite-conn-card-outer { width: min(1300px, 96vw); max-height: 92vh; overflow: auto; }
+.lite-conn-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; overflow: auto; min-height: 0; }
+.lite-conn-card { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.lite-conn-head { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink); }
+.lite-conn-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.lite-conn-fields .field { margin: 0; display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.lite-conn-fields input, .lite-conn-fields select { width: 100%; min-width: 0; }
+.lite-conn-note { margin: 0; font-size: 13px; color: var(--ink); }
+.lite-conn-follow { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; color: var(--ink); }
+.lite-conn-follow input { margin-top: 2px; }
+.lite-conn-note.warn { color: var(--orange); font-weight: 600; }
+.lite-conn-tablebox { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+.lite-conn-devices { width: 100%; border-collapse: collapse; font-size: 13px; }
+.lite-conn-devices th, .lite-conn-devices td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.lite-conn-devices th { background: var(--card); color: var(--muted); font-weight: 600; }
+.lite-conn-state { font-weight: 600; white-space: nowrap; }
+.lite-conn-state.ok { color: var(--green); }
+.lite-conn-state.warn { color: var(--orange); }
+.lite-conn-state.fail { color: var(--red); }
+.lite-conn-read { display: grid; gap: 3px; font-size: 13px; color: var(--ink); }
+.lite-conn-foot { grid-column: 1 / -1; }
+.lite-arm-devices { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 13px; color: var(--ink); }
+.lite-arm-devices .fail { color: var(--red); font-weight: 600; }
+@media (max-width: 900px) { .lite-conn-grid { grid-template-columns: 1fr; } }
+
+/* ── Responsive: no horizontal scrollbar at any width (the owner, 17 Oct: "the GUI should adapt to any screen
+   size, especially the width. There should be no horizontal scrollbars at any width ... standardize this
+   across the whole application ... maintain the current arrangement"). Measured from 800 to 2560 px wide:
+   the top bar needed 1,192 px (layout.js: two more levels, the last one wrapping it onto two rows), the
+   Project Summary 1,940 px (the designer's V23 minimum), the Activity Logs 1,780 px, S1's merge list and
+   Tune's steps a little more than they had. The tables now take the width they have and wrap their text,
+   the Summary's region pictures scale with the screen, and the sidebar narrows on smaller screens; the
+   arrangement stays as it is. */
+.topbar.lite-fit-7 { gap: 4px; padding: 0 6px; }
+.topbar.lite-fit-7 .lite-drag-btn, .topbar.lite-fit-7 .lite-normal-btn { padding: 8px; }
+.topbar.lite-fit-7 .mode-pill { padding-left: 8px; padding-right: 8px; }
+.topbar.lite-fit-7 .lite-speed { padding: 4px 8px; gap: 4px; }
+.topbar.lite-fit-7 .lite-speed input { width: 44px; }
+.topbar.lite-fit-7 .current-project-chip { min-width: 80px; max-width: 110px; }
+.topbar.lite-fit-7 .emstop { padding-left: 10px; padding-right: 10px; }
+.topbar.lite-fit-8 { flex-wrap: wrap; height: auto; min-height: 72px; row-gap: 6px; padding-top: 6px; padding-bottom: 6px; }
+.topbar.lite-fit-8 .emstop { margin-left: auto; }             /* STOP BOTH stays at the right end */
+.shell { grid-template-columns: 300px minmax(0, 1fr); min-height: calc(100vh - var(--lite-topbar-h, 72px)); }
+.sidebar { top: var(--lite-topbar-h, 72px); height: calc(100vh - var(--lite-topbar-h, 72px)); }
+@media (max-width: 1440px) { .shell { grid-template-columns: 260px minmax(0, 1fr); } }
+@media (max-width: 1200px) { .shell { grid-template-columns: 220px minmax(0, 1fr); } .main { padding-left: 16px; padding-right: 16px; } }
+@media (max-width: 760px) { .shell { grid-template-columns: minmax(0, 1fr); } }
+.visual-summary-table, .summary-table, .audit-table, .engineer-table, .sequence-table { min-width: 0 !important; width: 100%; }
+.visual-summary-table th:nth-child(3), .visual-summary-table th:nth-child(7) { min-width: 0 !important; }
+/* Words wrap whole: a column is at least its longest word, so nothing breaks inside a word ("O p e n") while the
+   table has room. A long token with no space in it (a path, a session id, a file name, the details' JSON) breaks
+   inside, and only there; below 760 px any cell may (the last resort, further down). */
+.summary-table td, .audit-table td, .engineer-table td { overflow-wrap: break-word; }
+.audit-table td:nth-child(2), .audit-table .audit-event-cell, .audit-table .audit-detail-cell { overflow-wrap: anywhere; word-break: normal; }
+.summary-table th, .audit-table th { overflow-wrap: normal; word-break: normal; }
+.summary-region-thumb { width: clamp(72px, 10vw, 205px) !important; height: auto !important; aspect-ratio: 205 / 142; }
+.approved-setup { min-width: 0 !important; }
+.audit-time-cell, .audit-project-cell, .audit-task-cell, .audit-page-cell { min-width: 0 !important; white-space: normal !important; }
+.audit-table .audit-event-cell { min-width: 0; }
+@media (max-width: 1100px) {                        /* the Summary's twelve columns: pictures, badges and buttons a size smaller */
+  .summary-region-thumb { width: clamp(48px, 7vw, 205px) !important; }
+  .summary-table .badge { font-size: 10px; padding: 4px 7px; }
+  .summary-table .btn { padding: 7px 10px; font-size: 12px; }
+  .summary-table .arm-task-status { min-width: 0; }
+}
+@media (max-width: 1440px) { .summary-table th, .summary-table td, .audit-table th, .audit-table td { padding: 8px 6px; font-size: 12px; } }
+.lite-s1-merges table { width: 100%; }
+.lite-s1-merges td:nth-child(3) { white-space: normal; }
+.lite-s1-merges td:nth-child(2) { overflow-wrap: anywhere; }      /* the merge's file name */
+.lite-pipe-track { grid-template-columns: repeat(6, minmax(0, 1fr)); overflow-x: visible; }
+.lite-pipe-track > * { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 960px) {
+  .summary-table th, .summary-table td, .audit-table th, .audit-table td { padding: 6px 4px; font-size: 11px; }
+}
+@media (max-width: 860px) {
+  .summary-region-thumb { width: clamp(44px, 6vw, 205px) !important; }
+  .summary-table th, .summary-table td { font-size: 10px; }
+  .summary-table .badge { padding: 3px 5px; }
+}
+/* Charts and grids shrink with the window (ctx.js fitPlot): a grid's cell no longer holds a chart drawn wider */
+.lite-view-grid > *, .lite-rev3d-grid > *, .lite-s1-sim-grid > *, .lite-s2-simgrid > * { min-width: 0; }
+.lite-plot-box { overflow: hidden; }          /* no max-width: Plotly sizes a hidden chart from it */
+#liteSuggestions { width: 100%; }
+.lite-table td.lite-reason { overflow-wrap: anywhere; }            /* "acceleration/deceleration" */
+@media (max-width: 1200px) { .lite-table .lite-reason { min-width: 0; } }
+@media (max-width: 960px) {                         /* Analyze's ten columns in a 584 px card (700 px window) */
+  .lite-table th, .lite-table td { padding: 6px 4px; font-size: 12px; }
+  .lite-table .lite-badge { white-space: normal; }
+  .lite-table td input[type="number"] { width: 64px; }
+}
+/* The last resort, under 780 px: a cell's text may break inside a word, a header's below 640 px; buttons and
+   badges stay whole */
+@media (max-width: 780px) {
+  .summary-table td, .audit-table td, .engineer-table td, .lite-table td { overflow-wrap: anywhere; }
+  .summary-table td .btn, .summary-table td .badge, .lite-table td .lite-badge { overflow-wrap: normal; }
+  .summary-table .btn { padding: 5px 6px; font-size: 11px; }
+  .summary-table th, .summary-table td { padding: 5px 3px; }
+}
+@media (max-width: 640px) { .summary-table th, .audit-table th, .lite-table th { overflow-wrap: anywhere; } }
+/* A lid or seat task: ALIX's plan, pre-recorded, never taught (tasks.js; the owner, 18 Oct) */
+.queue-status.lite-prerecorded { background: var(--card); border-color: var(--violet); color: var(--violet); }
+.queue-status.lite-inprogress { background: var(--orange2); border-color: var(--orange); color: var(--orange); }   /* left partway (progress.js) */
+html[data-theme="dark"] .queue-status.lite-inprogress { background: var(--card); border-color: var(--lite-d-orange); color: var(--lite-d-orange); }
+html[data-theme="dark"] .queue-status.lite-prerecorded { border-color: var(--lite-d-violet-edge); color: var(--lite-d-violet); }
+.lite-mech-notice { margin-top: 12px; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+#view-teach.lite-prerecorded #pipeline, #view-teach.lite-prerecorded .stage { display: none !important; }
+.lite-s2-camera-img { display: block; max-width: 100%; margin-top: 8px; border-radius: 8px; border: 1px solid var(--line); }
+/* The teaching screen's arm cards: the previous and the next task beside the current picture (neighbours.js; the
+   owner, 19 Oct). The current picture stays the page's own element, in the middle and larger; the side panels show
+   that arm's step of the task before and after with its pole height and hand pose. The first task has an empty left,
+   the last an empty right (the space is kept, so the current picture does not move). */
+.lite-trio { display: flex; align-items: flex-start; gap: 12px; margin: 12px 0 0; min-width: 0; }
+.lite-trio .lite-mid { flex: 2 1 0; min-width: 0; }         /* the middle twice a side, at every width */
+#view-teach .lite-trio .choice-region-thumb { margin: 0; }
+#view-teach .task-board:not(.post-record) .choice.lite-has-trio .choice-region-thumb {
+  height: 184px !important; max-height: 184px !important; min-height: 184px !important; }
+.lite-side { flex: 1 1 0; max-width: 230px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.lite-side.lite-empty { visibility: hidden; }
+.lite-side-tag { font-size: 10px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); line-height: 1.3; }
+.lite-side-pic { height: 104px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); overflow: hidden; }
+.lite-side-pic img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.lite-side.lite-no-pic .lite-side-pic img { display: none; }
+.lite-side-name { font-size: 12px; font-weight: 700; line-height: 1.25; color: var(--ink);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.lite-side-meta { font-size: 11px; line-height: 1.35; color: var(--muted); }
+.task-board.post-record .lite-trio, .task-board.post-record .lite-mid { display: block; }   /* the compact cards: as the page has them */
+.task-board.post-record .lite-side { display: none; }
+/* the trajectories' own times added, after the last row of the sequence and of the merge (the owner, 20 Oct) */
+.lite-s2-total td { font-weight: 700; border-top: 2px solid var(--line); }
+.lite-s1-order .lite-s1-total { list-style: none; margin-left: -22px; border-top: 1px solid var(--line); padding-top: 6px; }
+
+/* Open / Manage Projects (manage.js): the Project Manager's view of every project, in place of its cards and library */
+.project-manager-shell.lite-pm-on > :not(.project-manager-head):not(#liteManage) { display: none !important; }
+#liteManage[hidden] { display: none; }
+.lite-pm { margin-top: 14px; border: 1px solid var(--line); border-radius: 16px; padding: 15px; background: var(--card); color: var(--ink); }
+.lite-pm-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.lite-pm-title { display: flex; align-items: center; gap: 12px; }
+.lite-pm-title h3 { margin: 0; }
+.lite-pm-title .mini-note { margin: 2px 0 0; overflow-wrap: anywhere; }
+.lite-pm-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lite-pm-tools input[type="search"] { min-width: 240px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--card); color: var(--ink); font: inherit; }
+.lite-pm-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.lite-pm-seg button { border: 0; border-right: 1px solid var(--line); background: transparent; color: var(--muted); padding: 8px 12px; font-weight: 700; cursor: pointer; }
+.lite-pm-seg button:last-child { border-right: 0; }
+.lite-pm-seg button.active { background: var(--blue2); color: var(--blue); }
+.lite-pm-body { display: grid; grid-template-columns: minmax(260px, 380px) minmax(0, 1fr); gap: 14px; align-items: start; }
+@media (max-width: 900px) { .lite-pm-body { grid-template-columns: minmax(0, 1fr); } }
+.lite-pm-list { display: flex; flex-direction: column; gap: 6px; max-height: 66vh; overflow: auto; padding-right: 2px; }
+.lite-pm-row { display: flex; flex-direction: column; gap: 3px; text-align: left; border: 1px solid var(--line); border-radius: 12px;
+  padding: 10px 12px; background: var(--card); color: var(--ink); cursor: pointer; font: inherit; }
+.lite-pm-row:hover { border-color: var(--blue); }
+.lite-pm-row.sel { border-color: var(--blue); background: var(--blue2); }
+.lite-pm-row.archived { opacity: .75; }
+.lite-pm-name { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; overflow-wrap: anywhere; }
+.lite-pm-meta { color: var(--muted); font-size: 12.5px; }
+.lite-pm-detail { border: 1px solid var(--line); border-radius: 12px; padding: 14px; min-height: 220px; max-height: 66vh; overflow: auto; }
+.lite-pm-dhead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lite-pm-dhead h3 { margin: 0; overflow-wrap: anywhere; }
+.lite-pm-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+.lite-pm-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 14px; margin: 0 0 12px; }
+.lite-pm-facts dt { color: var(--muted); font-weight: 700; }
+.lite-pm-facts dd { margin: 0; overflow-wrap: anywhere; }
+.lite-pm-tasks { width: 100%; border-collapse: collapse; font-size: 13px; }
+.lite-pm-tasks th, .lite-pm-tasks td { border-top: 1px solid var(--line); padding: 6px; text-align: left; vertical-align: top; }
+.lite-pm-tasks th { color: var(--muted); font-size: 12px; }
+.lite-pm-tasks .sub { color: var(--muted); font-size: 12px; }
+
