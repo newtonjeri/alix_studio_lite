@@ -1,0 +1,95 @@
+14:21:44.901 [RIGHT] camera · fixture calibration: {'seat': {'seat_ring': 0.0086}, 'lid': {'toplid': 0.0092}} (/home/alai-labs-dell/alix_studio_lite/vendor/alix/core/python/alix_perception_core/src/alix_perception_core/config/fixtures/commode_c_calibration.yaml)
+14:21:45.192 [RIGHT] camera · regions routed by the fixture meshes: 16 regions from /home/alai-labs-dell/alix_studio_lite/vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/models, fixture at [1.005, 0.0, 0.42] in base_link
+14:21:45.193 [RIGHT] camera · perception core: local backend, models_synthetic_real_v10.yaml, 21 regions, fixture at [1.005, 0.0, 0.42] in base_link
+14:22:01.043 [RIGHT] camera · perception warmed up in 23.6 s: its core built, the colour model loaded
+14:22:15.705 [activity] - page: NAVIGATION · Open screen
+14:22:15.706 [activity] - page: SYSTEM · ASL frontend initialized
+14:22:17.069 [activity] - POST /api/auth/login
+14:22:18.429 [activity] operator:3f2b6a page: AUTH · Operator login
+14:22:18.431 [activity] operator:3f2b6a page: NAVIGATION · Open screen
+14:22:18.433 [activity] operator:3f2b6a page: NAVIGATION · Open screen
+14:22:44.298 [activity] operator:3f2b6a page: SYSTEM · Browser closing
+14:22:48.936 [activity] - page: NAVIGATION · Open screen
+14:22:48.937 [activity] - page: SYSTEM · ASL frontend initialized
+14:22:50.164 [activity] - POST /api/auth/login
+14:22:51.001 [activity] operator:5151dd page: AUTH · Operator login
+14:22:51.002 [activity] operator:5151dd page: NAVIGATION · Open screen
+14:22:51.003 [activity] operator:5151dd page: NAVIGATION · Open screen
+14:23:10.377 [activity] operator:5151dd page: SYSTEM · Browser closing
+14:23:15.556 [activity] - page: NAVIGATION · Open screen
+14:23:15.557 [activity] - page: SYSTEM · ASL frontend initialized
+14:53:38.980 [activity] - page: SYSTEM · Browser closing
+14:54:15.817 [RIGHT] camera · fixture calibration: {'seat': {'seat_ring': 0.0086}, 'lid': {'toplid': 0.0092}} (/home/alai-labs-dell/alix_studio_lite/vendor/alix/core/python/alix_perception_core/src/alix_perception_core/config/fixtures/commode_c_calibration.yaml)
+14:54:16.022 [RIGHT] camera · regions routed by the fixture meshes: 16 regions from /home/alai-labs-dell/alix_studio_lite/vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/models, fixture at [1.005, 0.0, 0.42] in base_link
+14:54:16.023 [RIGHT] camera · perception core: local backend, models_synthetic_real_v10.yaml, 21 regions, fixture at [1.005, 0.0, 0.42] in base_link
+14:54:22.414 [RIGHT] camera · perception warmed up in 11.9 s: its core built, the colour model loaded
+14:54:30.190 [activity] - page: NAVIGATION · Open screen
+14:54:30.192 [activity] - page: SYSTEM · ASL frontend initialized
+14:57:39.844 [activity] - POST /api/auth/login
+14:57:40.685 [activity] operator:04ab97 page: AUTH · Operator login
+14:57:40.686 [activity] operator:04ab97 page: NAVIGATION · Open screen
+14:57:40.687 [activity] operator:04ab97 page: NAVIGATION · Open screen
+15:01:11.511 [activity] - page: NAVIGATION · Open screen
+15:01:11.512 [activity] - page: SYSTEM · ASL frontend initialized
+15:01:12.373 [activity] - POST /api/auth/login
+15:01:13.224 [activity] operator:fedb37 page: AUTH · Operator login
+15:01:13.230 [activity] operator:fedb37 page: NAVIGATION · Open screen
+15:01:13.231 [activity] operator:fedb37 page: NAVIGATION · Open screen
+15:01:26.061 [activity] operator:fedb37 page: NAVIGATION · Task loaded
+15:01:26.079 [activity] operator:fedb37 page: SETUP · Arm selected
+15:01:26.105 [activity] operator:fedb37 page: NAVIGATION · Teaching stage changed
+15:01:26.124 [activity] operator:fedb37 page: SETUP · Arm selected
+15:01:26.154 [activity] operator:fedb37 page: NAVIGATION · Open screen
+15:01:26.491 [activity] operator:fedb37 page: SYSTEM · Browser closing
+15:01:28.377 [activity] operator:04ab97 page: SYSTEM · Browser closing
+15:01:30.896 [activity] operator:fedb37 POST /api/projects/alix_mvbvk1fk_zti6s/merge-sources/right
+15:01:31.276 [activity] operator:fedb37 POST /api/projects/alix_mvbvk1fk_zti6s/merge-sources/left
+16:48:56.083 [RIGHT] camera · fixture calibration: {'seat': {'seat_ring': 0.0086}, 'lid': {'toplid': 0.0092}} (/home/alai-labs-dell/alix_studio_lite/vendor/alix/core/python/alix_perception_core/src/alix_perception_core/config/fixtures/commode_c_calibration.yaml)
+16:48:56.321 [RIGHT] camera · regions routed by the fixture meshes: 16 regions from /home/alai-labs-dell/alix_studio_lite/vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/models, fixture at [1.005, 0.0, 0.42] in base_link
+16:48:56.322 [RIGHT] camera · perception core: local backend, models_synthetic_real_v10.yaml, 21 regions, fixture at [1.005, 0.0, 0.42] in base_link
+16:49:05.797 [RIGHT] camera · perception warmed up in 16.1 s: its core built, the colour model loaded
+16:49:17.298 [activity] - page: NAVIGATION · Open screen
+16:49:17.300 [activity] - page: SYSTEM · ASL frontend initialized
+16:49:20.947 [activity] - POST /api/auth/login
+16:49:21.921 [activity] operator:a344b3 page: AUTH · Operator login
+16:49:21.922 [activity] operator:a344b3 page: NAVIGATION · Open screen
+16:49:21.923 [activity] operator:a344b3 page: NAVIGATION · Open screen
+16:49:28.694 [activity] operator:a344b3 page: NAVIGATION · Task loaded
+16:49:28.703 [activity] operator:a344b3 page: SETUP · Arm selected
+16:49:28.718 [activity] operator:a344b3 page: NAVIGATION · Teaching stage changed
+16:49:28.722 [activity] operator:a344b3 page: SETUP · Arm selected
+16:49:28.754 [activity] operator:a344b3 page: NAVIGATION · Open screen
+16:49:30.730 [LEFT] read global speed ret=0 · not reported
+16:49:30.731 [RIGHT] read global speed ret=0 · not reported
+16:49:30.738 [activity] - LEFT global speed not reported by the controller: taken as 50 %; the speed slider is at 60 %
+16:49:30.751 [activity] - RIGHT global speed not reported by the controller: taken as 50 %; the speed slider is at 60 %
+16:49:30.790 [LEFT] restore global speed {"pct": 60} ret=0
+16:49:30.817 [activity] - LEFT global speed set to 60 % (the teach pendant shows it)
+16:49:30.818 [RIGHT] restore global speed {"pct": 60} ret=0
+16:49:30.835 [LEFT] read drag sensitivity ret=0 · 100 %
+16:49:30.837 [activity] - RIGHT global speed set to 60 % (the teach pendant shows it)
+16:49:30.884 [RIGHT] read drag sensitivity ret=0 · 100 %
+16:49:31.201 [RIGHT] device check · controller: answers at 192.168.1.103:8080 (model RM_75, 7 joints, controller generation 3, run mode REAL); estop: IO3 in the E-stop mode (5), level 1: released; pole: answers: 200 mm; hand: answers on the end's RS485 (Modbus ID 1, 115200 baud): 1000, 1000, 1000, 1000, 7, 964; feed: recorded on UDP port 8090 of this computer (192.168.1.112)
+16:49:31.202 [activity] operator:a344b3 POST /api/robots/right/connect
+16:49:31.300 [LEFT] device check · controller: answers at 192.168.1.10:8080 (model RM_75, 7 joints, controller generation 3, run mode REAL); estop: IO3 in the E-stop mode (5), level 1: released; pole: answers: 50 mm; hand: answers on the end's RS485 (Modbus ID 1, 115200 baud): 1000, 1000, 999, 998, 0, 961; feed: recorded on UDP port 8089 of this computer (192.168.1.112)
+16:49:31.304 [RIGHT] program list · 33 programs
+16:49:31.308 [activity] operator:a344b3 POST /api/robots/left/connect
+16:49:31.357 [RIGHT] global points · 6 point(s)
+16:49:31.500 [LEFT] program list · 35 programs
+16:49:31.687 [LEFT] program list · 35 programs
+16:49:31.768 [LEFT] global points · 4 point(s)
+16:49:31.843 [LEFT] global points · 4 point(s)
+16:49:32.445 [LEFT] rm_get_arm_power_state [] ret=0 (0.004 s)
+16:49:32.665 [RIGHT] rm_get_arm_power_state [] ret=0 (0.009 s)
+16:49:36.539 [activity] operator:a344b3 POST /api/robots/mode -> REFUSED: Switching to the real robot needs your confirmation.
+16:49:38.972 [LEFT] run mode REAL
+16:49:39.045 [RIGHT] run mode REAL
+16:49:39.122 [activity] operator:a344b3 POST /api/robots/mode
+16:50:01.601 [RIGHT] program list · 33 programs
+16:50:01.697 [RIGHT] global points · 6 point(s)
+16:50:04.456 [LEFT] program list · 35 programs
+16:50:04.566 [LEFT] global points · 4 point(s)
+16:50:06.908 [activity] operator:a344b3 page: SYSTEM · 3D device
+16:50:17.322 [activity] operator:a344b3 page: SYSTEM · Page slow
+16:50:50.109 [LEFT] restore global speed {"pct": 60} ret=0
+16:50:50.133 [RIGHT] restore global speed {"pct": 60} ret=0
