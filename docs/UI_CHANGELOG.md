@@ -1,5 +1,23 @@
 # ASL UI changelog
 
+## v2.32.0 — 10 Dec 2026
+
+### Added
+- **06 Optimization: run a program on each arm and compare its file, the IMU and the contact force.** A new page
+  after Activity Logs. Choose a stored program for each arm, or upload a .txt from this computer into a program ID,
+  then RUN: both arms start together, each with its pole and hand staged first (Hardware sim or Real robot). Each
+  arm's feed is recorded every 20 ms and the IMU beside it (real arms only), all on one clock. Per arm (LEFT on the
+  left half, RIGHT on the right), three plots that zoom together: the file's joints with the joints the arm reached,
+  the IMU's rotation rates and rocking, and the contact force on the hand (the sensor's offsets and the hand's weight
+  fitted per run and taken out). Above them: the peak contact force, the fitted hand weight, how closely the arm
+  followed the file, and the IMU's peak rocking. Each run is kept in the day's log folder under `optimize/` and can be
+  opened again from **Runs**. Not yet run at the lab.
+
+### Fixed
+- **A run's plots were blank when another run was chosen, or when a run had just finished:** only the first run shown
+  drew. Checked on the lab's 10 Dec 13:32:56 recording (Program 21, both arms, with the IMU): all six plots draw each
+  time, and the three plots of an arm still zoom together.
+
 ## v2.31.0 — 8 Dec 2026
 
 ### Fixed
