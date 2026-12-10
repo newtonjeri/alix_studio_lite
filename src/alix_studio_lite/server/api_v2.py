@@ -182,6 +182,16 @@ def import_project(app, q, body, m):
 
 # ── robots
 
+def _imu_status() -> dict:
+    """imu_record.status(), never in the way of the rest of the status (the arms, the E-stop)."""
+    try:
+        from . import imu_record
+
+        return imu_record.status()
+    except Exception as exc:                                             # noqa: BLE001 - a circle, not a run
+        return {"level": "none", "text": f"its state could not be read ({exc})"}
+
+
 @route("GET", "/api/robots/status")
 def robots_status(app, q, body, m):
     from . import mechanism
@@ -189,6 +199,7 @@ def robots_status(app, q, body, m):
     session(app)
     return {"mode": app.ui["mode"], "mode_text": MODE_TEXT[app.ui["mode"]], "arms": app.robot.view(),
             "camera": mechanism.kit(app.robot).camera.status(),          # the wrist camera's circle in the top bar
+            "imu": _imu_status(),                                        # the IMU's circle beside it
             "backend": app.robot.backend, "label": app.robot.label, "motion_block": app.robot.motion_block(),
             "motion_block_kind": app.robot.motion_block_kind(),          # the top bar: E-STOP, or a device named
             "jobs": [j.view() for j in app.jobs.running()], "speed": app.robot.speed_view(),

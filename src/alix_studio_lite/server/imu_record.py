@@ -128,6 +128,29 @@ def missing() -> str | None:
     return None
 
 
+def status() -> dict:
+    """The IMU's circle in the top bar (UI 2.31, 10 Dec): ``{level, text}``, good (green) found and ready or recording,
+    weak (yellow) plugged in but not usable (no serial port, no permission, more than one like it), none (red) not
+    plugged in. Read from /sys and /dev only, the port never opened, so the page's poll (every 1.5 s) cannot disturb a
+    recording or a capture in a terminal; a port another program holds shows only when a run tries to record."""
+    import os
+
+    with _LOCK:
+        if _ACTIVE is not None:
+            return {"level": "good", "text": f"recording with the run, {_ACTIVE.label}"}
+    n = n100()
+    try:
+        path = n.find_port("auto")
+    except SystemExit as exc:
+        reason = plain(str(exc))
+        return {"level": "none" if reason.startswith("no IMU") else "weak", "text": reason}
+    except OSError as exc:
+        return {"level": "weak", "text": f"its port could not be looked at ({exc})"}
+    if not os.access(path, os.R_OK | os.W_OK):
+        return {"level": "weak", "text": plain(f"No permission to open {path}.")}
+    return {"level": "good", "text": f"ready at {path}"}
+
+
 def start(day_dir: Path, label: str, log) -> Recording | None:
     """Record the IMU into ``day_dir``/imu/<HHMMSS>_<label>/ until ``stop()``; None (and a note in ``log``) when no
     IMU can be read. ``log(text, level)`` is the run's log."""
