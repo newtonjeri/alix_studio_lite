@@ -1,0 +1,13 @@
+19:50:23  ── step 1 of 1: RIGHT hand to Grip, pole to 200 mm
+19:50:23  $ stage_hand_pole.py --side right --ip 192.168.1.103 --pole 200 --hand GRIP
+19:50:23  RIGHT arm (192.168.1.103): pole to 200 mm, hand to Grip [0, 0, 0, 0, 150, 1000]
+19:50:23  current c api version:  1.1.6
+19:50:23     hand: end-port modbus mode on (baud 115200, device 1)
+19:50:23     hand: SPEED_SET 1000 on all six channels
+19:50:23     hand: ANGLE_SET [0, 0, 0, 0, 150, 1000] (from [997, 1000, 1000, 1000, 10, 987]; law 0.49 s)
+19:50:24     pole: 200 mm -> 200 mm at 100 % (rm_set_lift_height non-blocking + getter wait, expect 1.50 s, timeout 4.5 s)
+19:50:24     pole: at 200 mm after 0.06 s (verified_by=no_op, moved 0 mm through 1 distinct readings)
+19:50:24  pole: ARRIVED at 200 mm (asked 200 mm)
+19:50:24  hand: SETTLED (stopped short, e.g. on a tool) at [28, 88, 70, 67, 137, 987] (asked Grip [0, 0, 0, 0, 150, 1000])
+19:50:24  READY: hand and pole in place
+19:50:25  DONE

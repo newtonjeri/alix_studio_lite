@@ -1,0 +1,255 @@
+{
+ "emulated": false,
+ "side": "right",
+ "controller_data": {
+  "right": {
+   "programs": 30,
+   "restorable": 6,
+   "not_read": [],
+   "unread_later": [],
+   "notes": [],
+   "not_restorable": [
+    "1 1_R_DWPUSHIN_2X.txt",
+    "11 11_R_DWPUSHIN_2X.txt",
+    "21 21_R_P1_pl200_cp_imu_v1p1.txt",
+    "22 22_R_P2_pl200_gp_XY_V2p1.txt",
+    "23 23_R_P2_pl200_cp_XY_V2p1.txt",
+    "24 24_1_R_P2_pl50_cp_XY_V2p1.txt",
+    "25 25_R_P3_pl50_gp_XY_V2p1.txt",
+    "71 71_R_P1_pl200_cp_42p8s_20pct.txt",
+    "72 72_R_P2_pl200_gp_10p4s_new_R.txt",
+    "73 73_R_P2_pl200_cp_7p4s_30pct_.txt",
+    "74 74_1_R_P2_pl50_cp_8p3s_new_R.txt",
+    "75 75_R_P3_pl50_gp_31p9s_new_R0.txt",
+    "81 81_R_P1_pl200_cp_34p2s_20pct.txt",
+    "82 82_R_P2_pl200_gp_8p1s_new_R0.txt",
+    "83 83_R_P2_pl200_cp_5p5s_30pct_.txt",
+    "84 84_1_R_P2_pl50_cp_7p2s_new_R.txt",
+    "85 85_R_P3_pl50_gp_27p0s_new_R0.txt",
+    "91 91_R_P1_pl200_cp_34p2s_20pct.txt",
+    "92 92_R_P2_pl200_gp_8p1s_new_R0.txt",
+    "93 93_R_P2_pl200_cp_6p0s_30pct_.txt",
+    "94 94_1_R_P2_pl50_cp_7p2s_new_R.txt",
+    "95 95_R_P3_pl50_gp_27p7s_new_R0.txt",
+    "99 99_R_glove_0812_2125_opt.txt",
+    "100 100_offf_t2_x+25.75_y+7.5_yaw+5."
+   ],
+   "io_default": 0,
+   "points": 6,
+   "checks": 7,
+   "last_check": "after deleting the bench's files",
+   "changes": []
+  }
+ },
+ "idle_fit": {
+  "fixed_s": 0.243,
+  "kb_s": 44.7,
+  "n": 9
+ },
+ "idle_sizes": [
+  {
+   "lines": 1000,
+   "kb": 54.8,
+   "n": 3,
+   "send_s": 1.449,
+   "kb_s": 37.8,
+   "list_before_s": 0.101,
+   "verify_s": 0.17
+  },
+  {
+   "lines": 4000,
+   "kb": 218.8,
+   "n": 3,
+   "send_s": 5.157,
+   "kb_s": 42.4,
+   "list_before_s": 0.16,
+   "verify_s": 0.31
+  },
+  {
+   "lines": 11000,
+   "kb": 601.6,
+   "n": 3,
+   "send_s": 13.69,
+   "kb_s": 43.9,
+   "list_before_s": 0.174,
+   "verify_s": 0.234
+  }
+ ],
+ "parallel": {
+  "right": {
+   "n": 2,
+   "stored": 0,
+   "speedup": 1.76,
+   "all_sending_s": 13.471,
+   "span_s": 15.527,
+   "kb_s_together": 77.5,
+   "vs_idle": [
+    0.98,
+    1.13
+   ]
+  }
+ },
+ "both_controllers": null,
+ "during": {
+  "n": 1,
+  "stored": 0,
+  "whole_send_in_run": 1,
+  "refused": [
+   {
+    "slot": 97,
+    "ret": 0,
+    "err_line": -1,
+    "why": "program list after the send: the controller's program list could not be read (page 1, ret=-2)"
+   }
+  ],
+  "vs_idle": [
+   1.0
+  ],
+  "send_s": [
+   13.654
+  ]
+ },
+ "batch": {
+  "n": 2,
+  "stored": 1,
+  "whole_send_in_run": 2,
+  "refused": [
+   {
+    "slot": 97,
+    "ret": 0,
+    "err_line": -1,
+    "why": "program list after the send: the controller's program list could not be read (page 1, ret=-2)"
+   }
+  ],
+  "vs_idle": [
+   1.0,
+   1.0
+  ],
+  "send_s": [
+   13.757,
+   13.681
+  ]
+ },
+ "runs": {
+  "baseline": {
+   "play_s": 58.879,
+   "complete": true,
+   "paused": false,
+   "ms_per_line": 4.907,
+   "arm_reports": [],
+   "vs_baseline_s": null
+  },
+  "during": {
+   "play_s": 63.421,
+   "complete": true,
+   "paused": false,
+   "ms_per_line": 5.285,
+   "arm_reports": [],
+   "vs_baseline_s": 4.542
+  },
+  "batch": {
+   "play_s": 68.686,
+   "complete": true,
+   "paused": false,
+   "ms_per_line": 5.724,
+   "arm_reports": [],
+   "vs_baseline_s": 9.807
+  }
+ },
+ "library_lock": {
+  "sends": 13,
+  "longest_write_s": 13.379,
+  "longest_read_s": 0.161,
+  "longest_send_s": 15.527,
+  "each": [
+   {
+    "test": "idle",
+    "send_s": 1.449,
+    "read": 0.114,
+    "write": 1.213
+   },
+   {
+    "test": "idle",
+    "send_s": 5.157,
+    "read": 0.119,
+    "write": 4.828
+   },
+   {
+    "test": "idle",
+    "send_s": 13.69,
+    "write": 13.332,
+    "read": 0.13
+   },
+   {
+    "test": "idle",
+    "send_s": 1.448,
+    "read": 0.021,
+    "write": 1.33
+   },
+   {
+    "test": "idle",
+    "send_s": 5.223,
+    "read": 0.161,
+    "write": 4.84
+   },
+   {
+    "test": "idle",
+    "send_s": 13.758,
+    "read": 0.152,
+    "write": 13.379
+   },
+   {
+    "test": "idle",
+    "send_s": 1.459,
+    "write": 1.215,
+    "read": 0.028
+   },
+   {
+    "test": "idle",
+    "send_s": 5.11,
+    "read": 0.055,
+    "write": 4.84
+   },
+   {
+    "test": "idle",
+    "send_s": 13.654,
+    "write": 13.24,
+    "read": 0.143
+   },
+   {
+    "test": "during",
+    "send_s": 13.654,
+    "read": 0.16,
+    "write": 13.225
+   },
+   {
+    "test": "batch",
+    "send_s": 13.757,
+    "read": 0.139,
+    "write": 13.322
+   },
+   {
+    "test": "batch",
+    "send_s": 13.681,
+    "read": 0.151,
+    "write": 13.294
+   },
+   {
+    "test": "parallel",
+    "send_s": 15.527,
+    "read": 0.114,
+    "write": 13.288
+   }
+  ]
+ },
+ "watcher": {
+  "longest_during_sends_s": 1.6
+ },
+ "deletes": {
+  "n": 3,
+  "deleted": 3,
+  "median_s": 0.239,
+  "why": []
+ },
+ "skipped": []
+}

@@ -6,7 +6,7 @@
    "move": "movej",
    "speed": 30,
    "wait_s": 0.0,
-   "uid": "f81f333d"
+   "uid": "8e3c2dd8"
   },
   {
    "type": "global",
@@ -14,12 +14,12 @@
    "move": "movej",
    "speed": 50,
    "wait_s": 0.0,
-   "uid": "3a433bd6"
+   "uid": "55d21edf"
   },
   {
    "type": "pole",
    "mm": 50.0,
-   "uid": "9ec3f857"
+   "uid": "3718a7a6"
   },
   {
    "type": "hand",
@@ -31,71 +31,144 @@
     0,
     1000
    ],
-   "uid": "d6a148a9"
+   "uid": "d716e5ff"
   },
   {
    "type": "meet",
-   "uid": "dd55f813"
+   "uid": "61e345f6"
   },
   {
    "type": "program",
-   "id": 61,
-   "name": "61_61_L_P1_pole50_cleaningpose_3",
+   "id": 21,
+   "name": "21_21_L_P1_pl50_cp_imu_v1p1.txt",
    "speed": 100,
    "transit_speed": 30,
    "together": true,
-   "uid": "37c2f2b4"
+   "uid": "8bd82ed8"
   },
   {
    "type": "wait",
    "seconds": 5.0,
-   "uid": "133e8c83"
-  },
-  {
-   "type": "program",
-   "id": 62,
-   "name": "62_62_L_P2_pole200_cleaningpose_",
-   "speed": 100,
-   "transit_speed": 30,
-   "together": true,
-   "uid": "72e3b6b1"
-  },
-  {
-   "type": "program",
-   "id": 63,
-   "name": "63_63_L_P2_pole200_grip_10.5s_25",
-   "speed": 100,
-   "transit_speed": 30,
-   "uid": "6f25c4b2"
-  },
-  {
-   "type": "wait",
-   "seconds": 5.0,
-   "uid": "9fa94f85"
+   "uid": "f0f9ca3c"
   },
   {
    "type": "wait_for",
    "target": {
-    "uid": "3ebd1262"
+    "uid": "038f6d1d"
    },
-   "uid": "243d023e"
+   "uid": "9be372f6"
+  },
+  {
+   "type": "pole",
+   "mm": 200.0,
+   "uid": "46e675fc"
+  },
+  {
+   "type": "hand",
+   "values": [
+    1000,
+    1000,
+    1000,
+    1000,
+    0,
+    1000
+   ],
+   "uid": "4ab29f65"
   },
   {
    "type": "program",
-   "id": 64,
-   "name": "64_64_L_P3_pole200_cleaningpose_",
+   "id": 22,
+   "name": "22_L_P2_pl200_cp_XY_V2p1.txt",
    "speed": 100,
    "transit_speed": 30,
-   "together": true,
-   "uid": "9250f625"
+   "uid": "c9120e17"
+  },
+  {
+   "type": "pole",
+   "mm": 200.0,
+   "uid": "3e623c5f"
+  },
+  {
+   "type": "hand",
+   "values": [
+    0,
+    0,
+    0,
+    0,
+    150,
+    1000
+   ],
+   "uid": "6daf9452"
   },
   {
    "type": "program",
-   "id": 65,
-   "name": "65_65_L_P3_pole200_grip_80.8s_sm",
+   "id": 23,
+   "name": "23_23_L_P2_pl200_gp_XY_V2p1.txt",
    "speed": 100,
    "transit_speed": 30,
-   "uid": "0f35669d"
+   "uid": "0ec8487d"
+  },
+  {
+   "type": "wait",
+   "seconds": 5.0,
+   "uid": "226f344e"
+  },
+  {
+   "type": "wait_for",
+   "target": {
+    "uid": "47a3bab3"
+   },
+   "uid": "3251db97"
+  },
+  {
+   "type": "pole",
+   "mm": 200.0,
+   "uid": "388b87de"
+  },
+  {
+   "type": "hand",
+   "values": [
+    1000,
+    1000,
+    1000,
+    1000,
+    0,
+    1000
+   ],
+   "uid": "e8f48026"
+  },
+  {
+   "type": "program",
+   "id": 24,
+   "name": "24_L_P3_pl200_cp_XY_V1p1.txt",
+   "speed": 100,
+   "transit_speed": 30,
+   "uid": "233130a9"
+  },
+  {
+   "type": "pole",
+   "mm": 200.0,
+   "uid": "3ec2e255"
+  },
+  {
+   "type": "hand",
+   "values": [
+    0,
+    0,
+    0,
+    0,
+    150,
+    1000
+   ],
+   "uid": "858eaf59"
+  },
+  {
+   "type": "program",
+   "id": 25,
+   "name": "25_25_L_P3_pl200_gp_XY_V1p1.txt",
+   "speed": 100,
+   "transit_speed": 30,
+   "uid": "e14bf374"
   },
   {
    "type": "global",
@@ -103,7 +176,7 @@
    "move": "movej",
    "speed": 100,
    "wait_s": 0.0,
-   "uid": "63d33e31"
+   "uid": "e56e7883"
   },
   {
    "type": "global",
@@ -111,12 +184,12 @@
    "move": "movej",
    "speed": 30,
    "wait_s": 0.0,
-   "uid": "b1518c89"
+   "uid": "d664740e"
   },
   {
    "type": "pole",
    "mm": 10.0,
-   "uid": "2f378f61"
+   "uid": "f6d60dfb"
   },
   {
    "type": "hand",
@@ -128,7 +201,7 @@
     1000,
     1000
    ],
-   "uid": "e48c1ee3"
+   "uid": "7c0dafe8"
   }
  ],
  "right": [
@@ -138,7 +211,7 @@
    "move": "movej",
    "speed": 30,
    "wait_s": 0.0,
-   "uid": "1820d343"
+   "uid": "470dd3ed"
   },
   {
    "type": "global",
@@ -146,12 +219,12 @@
    "move": "movej",
    "speed": 50,
    "wait_s": 0.0,
-   "uid": "3a9a8b3f"
+   "uid": "475c5045"
   },
   {
    "type": "pole",
-   "mm": 218.0,
-   "uid": "04d62339"
+   "mm": 200.0,
+   "uid": "e9e4c3c6"
   },
   {
    "type": "hand",
@@ -163,69 +236,145 @@
     0,
     1000
    ],
-   "uid": "c61ecafb"
+   "uid": "3f82449f"
   },
   {
    "type": "meet",
-   "uid": "b2dea94e"
+   "uid": "65562053"
   },
   {
    "type": "program",
-   "id": 61,
-   "name": "61_61_R_P1_pole200_cleaningpose_",
+   "id": 21,
+   "name": "21_21_R_P1_pl200_cp_imu_v1p1.txt",
    "speed": 100,
    "transit_speed": 30,
    "together": true,
-   "uid": "a00a26cd"
+   "uid": "0d05c3da"
   },
   {
    "type": "wait",
    "seconds": 5.0,
-   "uid": "8f4b0069"
+   "uid": "038f6d1d"
+  },
+  {
+   "type": "pole",
+   "mm": 200.0,
+   "uid": "e3c52eda"
+  },
+  {
+   "type": "hand",
+   "values": [
+    0,
+    0,
+    0,
+    0,
+    150,
+    1000
+   ],
+   "uid": "cd89097a"
+  },
+  {
+   "type": "wait",
+   "seconds": 3.0,
+   "uid": "4366477d"
   },
   {
    "type": "program",
-   "id": 62,
-   "name": "62_62_R_P2_pole200_grip_9.5s_25p",
+   "id": 22,
+   "name": "22_R_P2_pl200_gp_XY_V2p1.txt",
    "speed": 100,
    "transit_speed": 30,
-   "together": true,
-   "uid": "b9878a72"
+   "uid": "dafa32e0"
+  },
+  {
+   "type": "pole",
+   "mm": 200.0,
+   "uid": "5ca91081"
+  },
+  {
+   "type": "hand",
+   "values": [
+    1000,
+    1000,
+    1000,
+    1000,
+    0,
+    1000
+   ],
+   "uid": "05e00ea6"
   },
   {
    "type": "program",
-   "id": 63,
-   "name": "63_63_R_P2_pole200_cleaningpose_",
+   "id": 23,
+   "name": "23_23_R_P2_pl200_cp_XY_V2p1.txt",
    "speed": 100,
    "transit_speed": 30,
-   "uid": "da9885e6"
+   "uid": "63ab0ff4"
+  },
+  {
+   "type": "pole",
+   "mm": 50.0,
+   "uid": "3c905b9d"
+  },
+  {
+   "type": "hand",
+   "values": [
+    1000,
+    1000,
+    1000,
+    1000,
+    0,
+    1000
+   ],
+   "uid": "540fbee5"
   },
   {
    "type": "program",
-   "id": 64,
-   "name": "64_64_1_R_P2_pole50_cleaningpose",
+   "id": 24,
+   "name": "24_24_1_R_P2_pl50_cp_XY_V2p1.txt",
    "speed": 100,
    "transit_speed": 30,
-   "uid": "51b4a249"
+   "uid": "7637b372"
   },
   {
    "type": "wait",
    "seconds": 5.0,
-   "uid": "3ebd1262"
+   "uid": "47a3bab3"
+  },
+  {
+   "type": "pole",
+   "mm": 50.0,
+   "uid": "72e1c64e"
+  },
+  {
+   "type": "hand",
+   "values": [
+    0,
+    0,
+    0,
+    0,
+    150,
+    1000
+   ],
+   "uid": "b803fecd"
+  },
+  {
+   "type": "wait",
+   "seconds": 3.0,
+   "uid": "87e50461"
   },
   {
    "type": "program",
-   "id": 65,
-   "name": "65_65_R_P3_pole50_grip_28.1s_new",
+   "id": 25,
+   "name": "25_R_P3_pl50_gp_XY_V2p1.txt",
    "speed": 100,
    "transit_speed": 30,
-   "together": true,
-   "uid": "b200cf61"
+   "uid": "20114ff5"
   },
   {
    "type": "pole",
    "mm": 150.0,
-   "uid": "103f6fd1"
+   "uid": "9811789f"
   },
   {
    "type": "global",
@@ -233,7 +382,7 @@
    "move": "movej",
    "speed": 20,
    "wait_s": 0.0,
-   "uid": "97ae6ea1"
+   "uid": "0d1e552c"
   },
   {
    "type": "global",
@@ -241,12 +390,12 @@
    "move": "movej",
    "speed": 30,
    "wait_s": 0.0,
-   "uid": "70e64579"
+   "uid": "bbceb3bb"
   },
   {
    "type": "pole",
    "mm": 10.0,
-   "uid": "abeef212"
+   "uid": "dbbbb376"
   },
   {
    "type": "hand",
@@ -258,8 +407,8 @@
     1000,
     1000
    ],
-   "uid": "dd3809f3"
+   "uid": "453ac573"
   }
  ],
- "updated": "2026-11-24 17:45:31"
+ "updated": "2026-11-30 21:48:44"
 }

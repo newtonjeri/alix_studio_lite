@@ -1,0 +1,23 @@
+{
+  "check_id": "20261130_212127_102_inspect",
+  "stage": "inspect",
+  "expect": "seat_closed",
+  "decided": true,
+  "state": "seat_lifted",
+  "confidence": 1.0,
+  "message": "2 frames (seat_lifted, seat_lifted; 0 yes, 2 no, 0 no vote): parts (depth): the seat open at 110 deg (margin +0.85); lid 110 deg, seat 110 deg, the commode -5 mm from its scene place; the colour model closed at 0.42, under 0.65: the depth alone",
+  "frames": [
+    {
+      "record": "20261130_212127_790_gap_check_seat_closed_seat_lifted.json",
+      "success": true,
+      "state": "seat_lifted",
+      "confidence": 1.0
+    },
+    {
+      "record": "20261130_212127_998_gap_check_seat_closed_seat_lifted.json",
+      "success": true,
+      "state": "seat_lifted",
+      "confidence": 1.0
+    }
+  ]
+}

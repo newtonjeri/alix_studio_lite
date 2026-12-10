@@ -1,0 +1,23 @@
+{
+  "check_id": "20261130_212023_555_verify_lid_open",
+  "stage": "verify_lid_open",
+  "expect": "lid_open",
+  "decided": true,
+  "state": "lid_open",
+  "confidence": 1.0,
+  "message": "2 frames (lid_open, lid_open; 2 yes, 0 no, 0 no vote): contours (depth): the lid cannot be judged (the central plane stands at 71 deg to the floor with no bowl in view: a wall, not the lid); the fit: the lid open at 105 deg (margin +1.31); lid 105 deg, seat 0 deg, the commode -5 mm from its scene place; the colour agrees: lid_open at 0.90",
+  "frames": [
+    {
+      "record": "20261130_212026_358_gap_check_lid_open_lid_open.json",
+      "success": true,
+      "state": "lid_open",
+      "confidence": 1.0
+    },
+    {
+      "record": "20261130_212028_327_gap_check_lid_open_lid_open.json",
+      "success": true,
+      "state": "lid_open",
+      "confidence": 1.0
+    }
+  ]
+}

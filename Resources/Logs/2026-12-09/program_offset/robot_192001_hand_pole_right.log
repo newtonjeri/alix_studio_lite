@@ -1,0 +1,13 @@
+19:20:01  ── step 1 of 1: RIGHT hand to Cleaning pose, pole to 200 mm
+19:20:01  $ stage_hand_pole.py --side right --ip 192.168.1.103 --pole 200 --hand CLEANING
+19:20:02  RIGHT arm (192.168.1.103): pole to 200 mm, hand to Cleaning pose [1000, 1000, 1000, 1000, 0, 1000]
+19:20:02  current c api version:  1.1.6
+19:20:02     hand: end-port modbus mode on (baud 115200, device 1)
+19:20:02     hand: SPEED_SET 1000 on all six channels
+19:20:02     hand: ANGLE_SET [1000, 1000, 1000, 1000, 0, 1000] (from [996, 1000, 999, 1000, 994, 973]; law 0.49 s)
+19:20:02     pole: 183 mm -> 200 mm at 100 % (rm_set_lift_height non-blocking + getter wait, expect 1.68 s, timeout 5.0 s)
+19:20:03     pole: at 198 mm after 0.98 s (verified_by=getter, moved 15 mm through 12 distinct readings)
+19:20:03  pole: ARRIVED at 198 mm (asked 200 mm)
+19:20:03  hand: SETTLED (stopped short, e.g. on a tool) at [996, 1000, 1000, 1000, 37, 987] (asked Cleaning pose [1000, 1000, 1000, 1000, 0, 1000])
+19:20:03  READY: hand and pole in place
+19:20:03  DONE

@@ -1,0 +1,142 @@
+{
+ "side": "right",
+ "pole_mm": 200.0,
+ "lines": 6783,
+ "seconds": 33.915,
+ "ik_frame": "Arm_Tip (the vendor's) in R_base_link: the URDF's R_Link7 moved 2.8 mm back along its tool axis",
+ "offset": {
+  "dx_mm": 0.0,
+  "dy_mm": -20.0,
+  "yaw_deg": 0.0
+ },
+ "words": "UGV 20 mm right -> the hand path moves 20 mm left",
+ "path_move": {
+  "dx_mm": 0.0,
+  "dy_mm": 20.0,
+  "turn_deg": -0.0
+ },
+ "verdict": "CANNOT",
+ "reasons": [
+  "16 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 22.63 s"
+ ],
+ "lines_unsolved": 16,
+ "first_unsolved": {
+  "line": 4527,
+  "t_s": 22.63,
+  "why": "past reach (the arm straight: J4 at 0)"
+ },
+ "hand_error_mm": 0.0149,
+ "hand_error_deg": 0.0018,
+ "joint_change_deg": [
+  44.99,
+  65.99,
+  62.02,
+  154.38,
+  35.93,
+  85.23,
+  32.5
+ ],
+ "elbow_move_mm": 279.7,
+ "first_line_change_deg": 2.96,
+ "last_line_change_deg": 2.69,
+ "taught": {
+  "speed": {
+   "share": 0.794,
+   "joint": 2
+  },
+  "acceleration": {
+   "share": 3.088,
+   "joint": 6
+  },
+  "joint_limit": {
+   "share": 2.121,
+   "joint": 4
+  },
+  "jerk": {
+   "share": 0.281,
+   "joint": 4
+  },
+  "joint_margin_deg": {
+   "min": 8.08,
+   "joint": 4
+  },
+  "step_deg": 0.833,
+  "singular_margin_deg": {
+   "min": 0.0,
+   "at_s": 31.555,
+   "type": "type 2 (J4 at 0: the arm straight)"
+  }
+ },
+ "moved": {
+  "speed": {
+   "share": 2.665,
+   "joint": 1
+  },
+  "acceleration": {
+   "share": 14.66,
+   "joint": 5
+  },
+  "joint_limit": {
+   "share": 2.755,
+   "joint": 4
+  },
+  "jerk": {
+   "share": 4.41,
+   "joint": 4
+  },
+  "joint_margin_deg": {
+   "min": 6.32,
+   "joint": 4
+  },
+  "step_deg": 2.335,
+  "singular_margin_deg": {
+   "min": 0.62,
+   "at_s": 22.625,
+   "type": "type 2 (J4 at 0: the arm straight)"
+  }
+ },
+ "touches": [
+  {
+   "from_s": 0.77,
+   "to_s": 1.32,
+   "taught_mm": [
+    395.8,
+    -89.9,
+    767.4
+   ],
+   "moved_mm": [
+    395.8,
+    -69.9,
+    767.4
+   ],
+   "change_mm": [
+    -0.0,
+    20.0,
+    -0.0
+   ]
+  },
+  {
+   "from_s": 33.62,
+   "to_s": 33.91,
+   "taught_mm": [
+    508.9,
+    -127.2,
+    738.4
+   ],
+   "moved_mm": [
+    508.9,
+    -107.2,
+    738.4
+   ],
+   "change_mm": [
+    0.0,
+    20.0,
+    0.0
+   ]
+  }
+ ],
+ "input": "25_R_P3_pl50_gp_XY_V2.1.txt",
+ "output": "25_R_P3_pl50_gp_XY_V2.1_x+0_y-20_yaw+0.txt",
+ "folder": "/home/alai-labs-dell/alix_studio_lite/Resources/Logs/2026-12-09/program_offset/200754_25_R_P3_pl50_gp_XY_V2.1",
+ "made": "2026-12-09 20:07:54"
+}

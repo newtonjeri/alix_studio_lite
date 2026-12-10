@@ -1,0 +1,8 @@
+19:14:25  $ rm_upload.py --run 100 --side right --ip 192.168.1.103 --run-speed 20 --restore-speed 50 --timeout 900
+19:14:26  current c api version:  1.1.6
+19:14:26  run slot 100 (100_offL3_x+3.75_y+0_yaw+0.9506.) on 192.168.1.103; transit speed 20 %
+19:14:26    the controller first moves the arm, in its own joint move, to the program's first point — keep that path clear
+19:14:29    running (2.9 s)
+19:15:40    global speed restored to 50 % (ret=0)
+19:15:40    RUN COMPLETE: 74.3 s, no error
+19:15:40  DONE

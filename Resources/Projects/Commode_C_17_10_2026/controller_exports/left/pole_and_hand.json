@@ -1,7 +1,75 @@
 {
  "arm": "left",
- "updated": "2026-11-27 18:27:30",
+ "updated": "2026-11-30 21:05:55",
  "programs": [
+  {
+   "slot": 21,
+   "name": "21_L_P1_pl50_cp_imu_v1p1.txt",
+   "bytes": 411047,
+   "pole_mm": 50.0,
+   "hand": [
+    1000,
+    1000,
+    1000,
+    1000,
+    0,
+    1000
+   ],
+   "text": "pole 50 mm, hand cleaning pose",
+   "by": "stated",
+   "kept": "2026-11-29 19:56:43"
+  },
+  {
+   "slot": 22,
+   "name": "22_L_P2_pl200_cp_XY_V2p1.txt",
+   "bytes": 194484,
+   "pole_mm": 200.0,
+   "hand": [
+    1000,
+    1000,
+    1000,
+    1000,
+    0,
+    1000
+   ],
+   "text": "pole 200 mm, hand cleaning pose",
+   "by": "stated",
+   "kept": "2026-11-29 19:56:53"
+  },
+  {
+   "slot": 23,
+   "name": "23_L_P2_pl200_gp_XY_V2p1.txt",
+   "bytes": 96702,
+   "pole_mm": 200.0,
+   "hand": [
+    0,
+    0,
+    0,
+    0,
+    150,
+    1000
+   ],
+   "text": "pole 200 mm, hand grip",
+   "by": "stated",
+   "kept": "2026-11-29 19:57:07"
+  },
+  {
+   "slot": 24,
+   "name": "24_L_P3_pl200_cp_XY_V1p1.txt",
+   "bytes": 197092,
+   "pole_mm": 200.0,
+   "hand": [
+    1000,
+    1000,
+    1000,
+    1000,
+    0,
+    1000
+   ],
+   "text": "pole 200 mm, hand cleaning pose",
+   "by": "stated",
+   "kept": "2026-11-29 19:57:16"
+  },
   {
    "slot": 61,
    "name": "61_L_P1_pole50_cleaningpose_48.2",

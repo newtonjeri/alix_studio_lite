@@ -5,39 +5,67 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Program Offset Test</title>
 <style>
+/* Light: "cool light", a soft blue-grey with off-white cards, nothing pure white (the user, 4 Dec 2026: too bright) */
 :root {
-  --bg: #f4f5f7; --card: #ffffff; --ink: #1d2430; --muted: #5c6675; --line: #d9dde3; --accent: #2b6cb0;
-  --taught: #9aa1ab; --moved: #2b6cb0; --ok: #1f7a3d; --ok-bg: #e5f4ea; --warn: #8a5a00; --warn-bg: #fdf1d8;
-  --bad: #a32020; --bad-bg: #fbe4e4; --field: #f9fafb; --grid: #e7eaee;
+  color-scheme: light;
+  --bg: #e4e9ef; --card: #f1f4f8; --ink: #1f2a37; --muted: #5a6878; --line: #d0d8e2; --accent: #2f6db0;
+  --taught: #94a0ae; --moved: #2f6db0; --ok: #1d7448; --ok-bg: #d9ecdf; --warn: #885800; --warn-bg: #f3e6cc;
+  --bad: #a3302c; --bad-bg: #f2dcdb; --field: #e8edf3; --grid: #dbe2ea; --danger: #c0392b; --tint: rgba(47, 109, 176, .10);
+  --sheet: #f1e6ec; --sheet-grid: #d4b0bd; --sheet-edge: #b38898; --sheet-axis: #66788c; --sheet-dot: #c0304a; --sheet-text: #3d4b5c;
+  --radius: 12px; --field-radius: 8px; --card-edge: #d6dde6;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #14171c; --card: #1d2128; --ink: #e6e9ee; --muted: #9aa3af; --line: #30363f; --accent: #63a4ff;
-    --taught: #7d8592; --moved: #63a4ff; --ok: #6fd28f; --ok-bg: #173323; --warn: #f0c060; --warn-bg: #3a2f14;
-    --bad: #ff8a8a; --bad-bg: #3c1c1c; --field: #23282f; --grid: #2a2f37;
-  }
-}
+:root[data-theme="light"] header { background: #edf1f6; }
+:root[data-theme="light"] .card { box-shadow: 0 1px 2px rgba(31, 42, 55, .05); }
+:root[data-theme="light"] button.secondary, :root[data-theme="light"] button.icon { background: var(--tint); }
+:root[data-theme="light"] .seg { background: #dde3ea; border-color: transparent; }
+:root[data-theme="light"] .seg button.on { background: #f6f8fb; }
+:root[data-theme="light"] .sheet { background: #ebeff4; }
+:root[data-theme="light"] .sheet select, :root[data-theme="light"] .sheet input { background: #f4f6f9; }
+/* Dark: Apple's iOS dark appearance (system colours, grouped backgrounds, separators, 13-14 px corners) */
 :root[data-theme="dark"] {
-  --bg: #14171c; --card: #1d2128; --ink: #e6e9ee; --muted: #9aa3af; --line: #30363f; --accent: #63a4ff;
-  --taught: #7d8592; --moved: #63a4ff; --ok: #6fd28f; --ok-bg: #173323; --warn: #f0c060; --warn-bg: #3a2f14;
-  --bad: #ff8a8a; --bad-bg: #3c1c1c; --field: #23282f; --grid: #2a2f37;
+  color-scheme: dark;
+  --bg: #000000; --card: #1c1c1e; --ink: #ffffff; --muted: #98989f; --line: #38383a; --accent: #0a84ff;
+  --taught: #8e8e93; --moved: #0a84ff; --ok: #30d158; --ok-bg: rgba(48, 209, 88, .16); --warn: #ff9f0a; --warn-bg: rgba(255, 159, 10, .16);
+  --bad: #ff453a; --bad-bg: rgba(255, 69, 58, .16); --field: #2c2c2e; --grid: #2c2c2e; --danger: #ff453a; --tint: rgba(10, 132, 255, .16);
+  --sheet: #2c2c2e; --sheet-grid: rgba(255, 55, 95, .28); --sheet-edge: rgba(255, 55, 95, .6); --sheet-axis: #8e8e93; --sheet-dot: #ff375f; --sheet-text: #98989f;
+  --radius: 14px; --field-radius: 10px; --card-edge: transparent;
 }
+:root[data-theme="dark"] body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+:root[data-theme="dark"] header { position: sticky; top: 0; z-index: 5; background: rgba(28, 28, 30, .78); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: .5px solid var(--line); }
+:root[data-theme="dark"] .card { border-color: transparent; }
+:root[data-theme="dark"] input[type=number], :root[data-theme="dark"] select, :root[data-theme="dark"] input.text, :root[data-theme="dark"] input[type=password] { border-color: transparent; }
+:root[data-theme="dark"] button { border-radius: 10px; }
+:root[data-theme="dark"] button.secondary { background: var(--tint); border-color: transparent; }
+:root[data-theme="dark"] button.icon { background: var(--tint); border-color: transparent; color: var(--accent); }
+:root[data-theme="dark"] .sheet, :root[data-theme="dark"] .big > div, :root[data-theme="dark"] .sentence, :root[data-theme="dark"] .formula pre { background: var(--field); border-color: transparent; }
+:root[data-theme="dark"] .sheet select, :root[data-theme="dark"] .sheet input { background: #3a3a3c; }
+:root[data-theme="dark"] .modal { background: rgba(0, 0, 0, .6); }
+:root[data-theme="dark"] .modal .card { background: #2c2c2e; }
+:root[data-theme="dark"] .modal .card .formula pre, :root[data-theme="dark"] .modal .formula pre { background: #3a3a3c; }
+:root[data-theme="dark"] input[type=radio] { accent-color: var(--accent); }
+/* the Auto / Light / Dark switch, an iOS segmented control */
+.seg { display: inline-flex; padding: 2px; border-radius: 9px; background: var(--field); border: 1px solid var(--line); flex: none; }
+.seg button { width: auto; margin: 0; padding: 4px 12px; border-radius: 7px; background: transparent; color: var(--ink); font-size: 12.5px; font-weight: 500; }
+.seg button.on { background: var(--card); box-shadow: 0 1px 3px rgba(0, 0, 0, .25); font-weight: 600; }
+:root[data-theme="dark"] .seg { border-color: transparent; background: #2c2c2e; }
+:root[data-theme="dark"] .seg button.on { background: #636366; }
+.headrow { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 header { padding: 14px 20px; border-bottom: 1px solid var(--line); background: var(--card); }
 header h1 { margin: 0; font-size: 17px; font-weight: 650; }
 header p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
-main { display: grid; grid-template-columns: 340px 1fr; gap: 16px; padding: 16px 20px; max-width: 1400px; margin: 0 auto; }
-@media (max-width: 900px) { main { grid-template-columns: 1fr; padding: 12px 16px; } }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+main { display: grid; grid-template-columns: 470px 1fr; gap: 16px; padding: 16px 20px; max-width: 1400px; margin: 0 auto; }
+@media (max-width: 1000px) { main { grid-template-columns: 1fr; padding: 12px 16px; } }
+.card { background: var(--card); border: 1px solid var(--card-edge); border-radius: var(--radius); padding: 14px 16px; }
 .card h2 { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
 label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
-input[type=number], select { width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--field); color: var(--ink); font: inherit; }
+input[type=number], select { width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: var(--field-radius); background: var(--field); color: var(--ink); font: inherit; }
 input[type=file] { width: 100%; font: inherit; color: var(--muted); }
 .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 main > *, .row3 > div, .left > * { min-width: 0; }
 input, select { min-width: 0; }
-.offrow { display: grid; grid-template-columns: 82px 1fr 60px 24px; gap: 6px; align-items: center; margin-top: 6px; }
+.offrow { display: grid; grid-template-columns: 104px 1fr 120px 30px; gap: 6px; align-items: center; margin-top: 6px; }
 .offlabel { font-size: 12px; color: var(--muted); }
 .unit { font-size: 12px; color: var(--muted); }
 .sentence b { font-weight: 650; }
@@ -67,10 +95,10 @@ svg text { fill: var(--muted); font-size: 11px; }
 .legend i { display: inline-block; width: 14px; height: 3px; margin-right: 5px; vertical-align: middle; border-radius: 2px; }
 .empty { color: var(--muted); padding: 40px 0; text-align: center; }
 .left { display: grid; gap: 16px; align-content: start; }
-input[type=password], input.text { width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--field); color: var(--ink); font: inherit; }
+input[type=password], input.text { width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: var(--field-radius); background: var(--field); color: var(--ink); font: inherit; }
 .btnrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
 .btnrow button { margin-top: 0; }
-button.stop { background: #c62828; font-size: 15px; letter-spacing: .04em; padding: 11px 12px; margin-top: 12px; }
+button.stop { background: var(--danger); font-size: 15px; letter-spacing: .04em; padding: 11px 12px; margin-top: 12px; }
 button.stop:disabled { opacity: 1; }
 .pill { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; background: var(--field); border: 1px solid var(--line); }
 .pill.real { background: var(--bad-bg); color: var(--bad); border-color: transparent; }
@@ -79,59 +107,139 @@ button.stop:disabled { opacity: 1; }
 .facts { font-size: 12px; color: var(--muted); margin: 8px 0 0; line-height: 1.6; }
 .facts b { color: var(--ink); font-weight: 600; }
 #sendLog { margin: 8px 0 0; max-height: 160px; overflow: auto; font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace; color: var(--muted); white-space: pre-wrap; }
-#sendLog .error { color: var(--bad); } #sendLog .ok { color: var(--ok); }
+#sendLog .error { color: var(--bad); } #sendLog .ok { color: var(--ok); } #sendLog .stepline { color: var(--accent); font-weight: 700; margin-top: 4px; }
 .modal { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; z-index: 10; }
 .modal .card { max-width: 440px; width: calc(100% - 32px); }
 .modal ul { margin: 8px 0 0 18px; padding: 0; font-size: 13px; }
-.modal .btnrow button.danger { background: #c62828; }
+.modal .btnrow button.danger { background: var(--danger); }
+.step { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 12px; margin-right: 6px; vertical-align: 1px; }
+h2.withicon { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+button.icon { width: 34px; height: 30px; margin: 0; padding: 0; border-radius: 7px; background: var(--field); color: var(--accent); border: 1px solid var(--accent); font: italic 700 14px Georgia, serif; }
+button.icon:hover { background: var(--accent); color: #fff; }
+.mode { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 4px; }
+.mode label { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; color: var(--ink); cursor: pointer; }
+.cross { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: ". front ." "left ugv right" ". rear ."; gap: 8px; margin-top: 10px; }
+.slot-front { grid-area: front; } .slot-rear { grid-area: rear; } .slot-left { grid-area: left; } .slot-right { grid-area: right; }
+.slot-ugv { grid-area: ugv; display: flex; align-items: center; justify-content: center; }
+.slot-ugv svg { width: 100%; max-width: 130px; }
+.sheet { border: 1px solid var(--line); border-radius: 8px; padding: 6px; background: var(--card); }
+.sheet .sname { font-weight: 650; font-size: 12.5px; text-align: center; }
+.sheet svg { display: block; width: 100%; max-width: 104px; margin: 2px auto; }
+.read { display: grid; grid-template-columns: 12px 40px minmax(0, 1fr); gap: 4px; align-items: center; margin-top: 4px; font-size: 12px; color: var(--muted); font-weight: 650; }
+.read select { padding: 5px 2px; text-align: center; } .read input { padding: 5px 6px; }
+.big { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.big > div { background: var(--field); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.big .v { font-size: 21px; font-weight: 700; } .big .l { font-size: 12px; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.actions button { margin: 0; padding: 6px 10px; font-size: 13px; }
+details { margin-top: 10px; } summary { cursor: pointer; color: var(--accent); font-size: 13px; }
+.modal .card.formula { max-width: 640px; max-height: calc(100vh - 40px); overflow: auto; }
+.formula h3 { font-size: 13.5px; margin: 14px 0 4px; } .formula p { margin: 4px 0; font-size: 13px; }
+.formula pre { margin: 6px 0; padding: 8px 10px; background: var(--field); border: 1px solid var(--line); border-radius: 6px; font: 12.5px/1.6 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; }
+input:disabled, select:disabled { opacity: .8; color: var(--ink); background: var(--bg); }
 </style>
+<script>
+// Theme: Auto follows Ubuntu's light/dark setting; Light and Dark stay as chosen (kept in this browser).
+(function () {
+  const media = matchMedia("(prefers-color-scheme: dark)");
+  const pick = () => { try { return localStorage.getItem("po-theme") || "auto"; } catch (_) { return "auto"; } };
+  window.applyTheme = () => {
+    const t = pick();
+    document.documentElement.dataset.theme = t === "auto" ? (media.matches ? "dark" : "light") : t;
+    document.querySelectorAll(".seg button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  };
+  window.setTheme = t => { try { localStorage.setItem("po-theme", t); } catch (_) {} applyTheme(); if (window.onThemeChange) window.onThemeChange(); };
+  media.addEventListener("change", () => { applyTheme(); if (window.onThemeChange) window.onThemeChange(); });
+  applyTheme();
+})();
+</script>
 </head>
 <body>
 <header>
+<div class="headrow"><div>
   <h1>Program Offset Test</h1>
-  <p>Move a recorded Program for the UGV's offset: every 5 ms line by FK, the offset, then IK of the vendor's Arm_Tip nearest the taught arm. Moving sends nothing to a robot; Upload and Run send the moved file to the arm's controller.</p>
+  <p>1 choose the Program · 2 read the graph sheets where the UGV stopped · 3 move the Program for that stop · 4 upload and run it. Steps 1 to 3 send nothing to a robot.</p>
+</div>
+  <div class="seg" role="radiogroup" aria-label="Theme"><button type="button" data-t="auto">Auto</button><button type="button" data-t="light">Light</button><button type="button" data-t="dark">Dark</button></div>
+</div>
 </header>
 <main>
   <div class="left">
   <section class="card">
-    <h2>Program and offset</h2>
-    <label for="file">Program file (.txt)</label>
+    <h2><span class="step">1</span> The Program</h2>
+    <label for="file">Program file (.txt), recorded at the target position</label>
     <input id="file" type="file" accept=".txt,text/plain">
     <p class="hint" id="fileinfo">No file chosen.</p>
-
-    <div class="row3" style="grid-template-columns: 1fr 1fr;">
+    <div class="row3">
       <div><label for="side">Arm</label>
         <select id="side"><option value="right" selected>Right</option><option value="left">Left</option></select></div>
-      <div><label for="pole">Pole height (mm)</label><input id="pole" type="number" value="150" step="1" min="0" max="300"></div>
+      <div><label for="pole">Pole height (mm)</label><input id="pole" type="number" value="150" step="1" min="0" max="315"></div>
+      <div><label for="hand">Hand pose</label>
+        <select id="hand"><option value="" selected>Choose...</option><option value="CLEANING">Cleaning pose</option><option value="GRIP">Grip</option><option value="OPEN">All open</option></select></div>
+    </div>
+    <p class="hint">Where the hand and the pole are when the Program starts. Before every run, step 4 moves them there first.</p>
+  </section>
+
+  <section class="card">
+    <h2 class="withicon"><span><span class="step">2</span> Where did the UGV stop?</span>
+      <button type="button" class="icon" id="formulaBtn" title="Show the formula" aria-label="Show the formula">ƒx</button></h2>
+    <div class="mode" role="radiogroup" aria-label="How the offset is given">
+      <label><input type="radio" name="mode" value="sheets" checked> Read the 4 graph sheets</label>
+      <label><input type="radio" name="mode" value="hand"> Type it in by hand</label>
     </div>
 
-    <h2 style="margin:16px 0 2px">Where did the UGV stop?</h2>
-    <p class="hint" style="margin:0 0 8px">Compared with the target position, where the Program was recorded.</p>
+    <div id="sheetsBox">
+      <p class="hint" style="margin:8px 0 0">On each sheet, read where the stick's tip is now, from the sheet's centre (the target). Every sheet: <b>+X forward, +Y right</b>, seen standing behind the UGV. Choose + or −, then the mm (0 to 50).</p>
+      <div class="cross">
+        <div class="slot-front" id="sheet0"></div>
+        <div class="slot-left" id="sheet3"></div>
+        <div class="slot-ugv"><svg id="ugvpic" viewBox="0 0 120 120" aria-label="The UGV now (blue) against the target (dashed)"></svg></div>
+        <div class="slot-right" id="sheet2"></div>
+        <div class="slot-rear" id="sheet1"></div>
+      </div>
+      <div id="measureOut"></div>
+      <div class="actions">
+        <button type="button" class="secondary" id="saveTest">Save test</button>
+        <button type="button" class="secondary" id="resetSheets">Reset readings</button>
+        <button type="button" class="secondary" id="exampleSheets">Load example</button>
+      </div>
+      <details id="historyBox">
+        <summary>Test history (<span id="histCount">0</span>)</summary>
+        <div id="stats" class="hint"></div>
+        <div style="overflow:auto"><table><thead><tr><th>Test</th><th>Turn (°)*</th><th>X (mm)</th><th>Y (mm)</th><th>Error (mm)</th></tr></thead><tbody id="history"></tbody></table></div>
+        <div class="actions"><button type="button" class="secondary" id="exportCsv">Export CSV</button><button type="button" class="secondary" id="clearHist">Clear history</button></div>
+        <p class="hint">* + is clockwise, − is anticlockwise, as on the sheets. Kept in this browser only: export a CSV to keep it.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="step">3</span> Move the Program</h2>
+    <p class="hint" style="margin:0 0 6px" id="offsetSource">The offset below comes from the graph sheets (step 2).</p>
     <div class="offrow">
       <span class="offlabel">Forward / back</span>
       <select id="dirX" aria-label="Forward or back"><option value="-1" selected>Back</option><option value="1">Forward</option></select>
-      <input id="magX" type="number" min="0" step="1" value="20" aria-label="Forward or back, mm"><span class="unit">mm</span>
+      <input id="magX" type="number" min="0" step="any" value="0" aria-label="Forward or back, mm"><span class="unit">mm</span>
     </div>
     <div class="offrow">
       <span class="offlabel">Left / right</span>
       <select id="dirY" aria-label="Left or right"><option value="-1" selected>Right</option><option value="1">Left</option></select>
-      <input id="magY" type="number" min="0" step="1" value="20" aria-label="Left or right, mm"><span class="unit">mm</span>
+      <input id="magY" type="number" min="0" step="any" value="0" aria-label="Left or right, mm"><span class="unit">mm</span>
     </div>
     <div class="offrow">
       <span class="offlabel">Turned</span>
       <select id="dirYaw" aria-label="Clockwise or anticlockwise"><option value="-1" selected>Clockwise</option><option value="1">Anticlockwise</option></select>
-      <input id="magYaw" type="number" min="0" step="0.1" value="0" aria-label="Turn, degrees"><span class="unit">deg</span>
+      <input id="magYaw" type="number" min="0" step="any" value="0" aria-label="Turn, degrees"><span class="unit">deg</span>
     </div>
-    <p class="hint" style="margin:4px 0 0">Seen from above, with the robot's front at the top. Enter 0 for none.</p>
     <svg id="offpic" viewBox="0 0 300 190" class="plot" aria-label="The target and where the UGV stopped, seen from above" style="max-width:300px;margin-top:6px"></svg>
-    <input type="hidden" id="x" value="-20"><input type="hidden" id="y" value="-20"><input type="hidden" id="yaw" value="0">
+    <input type="hidden" id="x" value="0"><input type="hidden" id="y" value="0"><input type="hidden" id="yaw" value="0">
     <div class="sentence" id="sentence"></div>
     <button id="go" disabled>Move the Program</button>
     <div id="status"></div>
   </section>
 
   <section class="card" id="robot">
-    <h2>Upload and run (testing)</h2>
+    <h2><span class="step">4</span> Upload and run (testing)</h2>
     <button id="stop" class="stop" style="margin:0 0 10px" title="Ctrl+C to the run: the arm slow-stops. The red E-stop is the real stop.">STOP</button>
     <p class="facts" id="sendWhat">Move a Program first: the moved file is what is sent.</p>
     <div class="row3" style="grid-template-columns: 0.8fr 0.8fr 1.4fr;">
@@ -143,8 +251,11 @@ button.stop:disabled { opacity: 1; }
       <button id="upload" disabled>Upload</button>
       <button id="uprun" disabled>Upload + Run</button>
     </div>
-    <button id="runonly" class="secondary" style="width:100%;margin-top:8px">Run the program in this slot</button>
-    <p class="hint">Straight to the controller with the control program's rm_upload.py, no Lite. Set the pole and the hand yourself first: they are not staged here. Close Lite and the pendant's program first.</p>
+    <div class="btnrow">
+      <button id="stageonly" class="secondary" style="width:100%">Move hand &amp; pole now</button>
+      <button id="runonly" class="secondary" style="width:100%">Run the program in this slot</button>
+    </div>
+    <p class="hint"><b>Upload + Run</b>: upload, then the hand and the pole move to the step 1 values (together), then the program runs. Each step only starts when the one before it went well. <b>Run the program in this slot</b> also moves the hand and the pole first.<br>Straight to the controller, no Lite: close Lite and the pendant's program first.</p>
     <div id="sendStatus" class="facts"></div>
     <div id="sendLog"></div>
   </section>
@@ -205,7 +316,7 @@ function refresh() {
   const dx = num("x"), dy = num("y"), yaw = num("yaw");
   $("sentence").innerHTML = words(dx, dy, yaw);
   drawOffset(dx, dy, yaw);
-  $("go").disabled = !fileText;
+  $("go").disabled = !fileText || !!window.offsetBlocked;   // offsetBlocked: step 2's readings are not valid
 }
 ["dirX", "magX", "dirY", "magY", "dirYaw", "magYaw"].forEach(id => { $(id).addEventListener("input", refresh); $(id).addEventListener("change", refresh); });
 $("file").addEventListener("change", async e => {
@@ -217,6 +328,188 @@ $("file").addEventListener("change", async e => {
   refresh();
 });
 refresh();
+
+// ── Step 2: the four graph sheets (the ALIX repeatability test, index.html v6: its formulas unchanged)
+// Each sheet: +X forward, +Y right, seen from behind the UGV; the stick tips are SPACING mm apart (front-rear, left-right).
+const SPACING = 450;
+const SHEETS = ["Front", "Rear", "Right", "Left"];           // the order of the readings: fx fy bx by rx ry lx ly
+const EXAMPLE = [2, -12, 2, 26, 25, 5, -15, 10];
+let records = [];
+try { records = JSON.parse(localStorage.getItem("alix-tests-v6") || "[]"); } catch (_) {}
+
+SHEETS.forEach((n, i) => {
+  $(`sheet${i}`).innerHTML = `<div class="sheet">
+    <div class="sname">${n}</div>
+    <svg viewBox="-8 -2 136 124" aria-hidden="true"><defs><pattern id="g${i}" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" style="stroke:var(--sheet-grid)" stroke-width=".6"/></pattern></defs>
+      <rect x="10" y="10" width="100" height="100" style="fill:var(--sheet);stroke:var(--sheet-edge)"/><rect x="10" y="10" width="100" height="100" fill="url(#g${i})"/>
+      <path d="M60 10V110 M10 60H110" style="stroke:var(--sheet-axis)"/><circle id="dot${i}" cx="60" cy="60" r="3.5" style="fill:var(--sheet-dot)"/>
+      <g style="font-size:9px;fill:var(--sheet-text)" text-anchor="middle"><text x="60" y="8">+X</text><text x="60" y="119">−X</text><text x="5" y="63">−Y</text><text x="115" y="63">+Y</text></g></svg>
+    ${["X", "Y"].map((axis, j) => `<div class="read"><span>${axis}</span>
+      <select id="s${2 * i + j}" aria-label="${n} ${axis} sign"><option value="1">+</option><option value="-1">−</option></select>
+      <input id="v${2 * i + j}" type="number" inputmode="decimal" min="0" max="50" step="any" value="0" aria-label="${n} ${axis}, mm"></div>`).join("")}
+  </div>`;
+});
+
+function calc() {
+  const a = [];
+  for (let i = 0; i < 8; i++) {
+    const v = $("v" + i).value;
+    if (v === "" || !Number.isFinite(+v) || +v < 0 || +v > 50) return null;
+    a.push(+v * +$("s" + i).value);
+  }
+  const [fx, fy, bx, by, rx, ry, lx, ly] = a;
+  const deg = Math.atan2(fy - by + lx - rx, 2 * SPACING + fx - bx + ry - ly) * 180 / Math.PI;   // + clockwise
+  const x = (fx + bx + rx + lx) / 4, y = (fy + by + ry + ly) / 4;                                 // + forward, + right
+  const f = Math.atan2(fy - by, SPACING + fx - bx) * 180 / Math.PI;                                // front-rear pair
+  const r = Math.atan2(lx - rx, SPACING + ry - ly) * 180 / Math.PI;                                // left-right pair
+  return { a, deg, x, y, error: Math.hypot(x, y), f, r };
+}
+const f3 = (v, n = 3) => (Math.abs(v) < 0.5 * Math.pow(10, -n) ? 0 : v).toFixed(n);
+const mode = () => document.querySelector('input[name="mode"]:checked').value;
+
+function measure() {
+  const q = calc();
+  for (let i = 0; i < 4; i++) {                                 // the red dot on each sheet, 1 px a mm
+    const x = +$("v" + 2 * i).value * +$("s" + 2 * i).value || 0, y = +$("v" + (2 * i + 1)).value * +$("s" + (2 * i + 1)).value || 0;
+    $("dot" + i).setAttribute("cx", 60 + Math.max(-50, Math.min(50, y)));
+    $("dot" + i).setAttribute("cy", 60 - Math.max(-50, Math.min(50, x)));
+  }
+  drawUgv(q);
+  if (!q) {
+    $("measureOut").innerHTML = `<div class="verdict CANNOT" style="margin-top:10px">Each reading is 0 to 50 mm: check the boxes.</div>`;
+    window.offsetBlocked = mode() === "sheets";
+    $("go").disabled = true;
+    return null;
+  }
+  const turn = q.deg > 0 ? "clockwise" : q.deg < 0 ? "anticlockwise" : "no turn";
+  const diff = Math.abs(q.f - q.r), opposite = q.f * q.r < 0;
+  $("measureOut").innerHTML = `
+    <div class="big">
+      <div><div class="l">Turned</div><div class="v">${f3(Math.abs(q.deg), 4)}°</div><div class="l">${turn}</div></div>
+      <div><div class="l">Forward / back</div><div class="v">${f3(Math.abs(q.x), 2)}</div><div class="l">mm ${q.x > 0 ? "forward" : q.x < 0 ? "back" : ""}</div></div>
+      <div><div class="l">Left / right</div><div class="v">${f3(Math.abs(q.y), 2)}</div><div class="l">mm ${q.y > 0 ? "right" : q.y < 0 ? "left" : ""}</div></div>
+    </div>
+    <p class="hint">Total position error ${f3(q.error)} mm. Front–rear sticks say ${f3(q.f, 4)}°, left–right sticks say ${f3(q.r, 4)}°: they differ by <b>${f3(diff, 4)}°</b>.</p>
+    ${opposite ? '<div class="verdict CANNOT" style="margin-top:8px">The two pairs turn opposite ways: a sheet was probably read wrong. Recheck the readings.</div>' : ""}`;
+  window.offsetBlocked = false;
+  if (mode() === "sheets") applyToOffset(q);
+  return q;
+}
+
+// The measured stop -> step 3's choices: X forward, Y right, the turn clockwise (all + on the sheets)
+function applyToOffset(q) {
+  const set = (dir, mag, v, digits) => { $(dir).value = v < 0 ? "-1" : "1"; $(mag).value = (+Math.abs(v).toFixed(digits)).toString(); };
+  set("dirX", "magX", q.x, 2);                                   // dirX: 1 forward, -1 back
+  set("dirY", "magY", -q.y, 2);                                  // dirY: 1 left, -1 right
+  set("dirYaw", "magYaw", -q.deg, 4);                            // dirYaw: 1 anticlockwise, -1 clockwise
+  refresh();
+}
+
+function drawUgv(q) {                                            // the middle of the cross: the target and the fitted UGV
+  const k = q ? Math.min(1.5, 14 / Math.max(Math.abs(q.x), Math.abs(q.y), 0.001)) : 0;
+  const ang = q && q.deg ? Math.sign(q.deg) * Math.min(20, Math.max(5, Math.abs(q.deg) * 4)) : 0;   // svg rotate: + is clockwise
+  const body = cls => `<rect x="30" y="30" width="60" height="60" rx="4" class="${cls}"/><path d="M60 52V36 M54 42L60 36L66 42" class="${cls}-a"/>`;
+  $("ugvpic").innerHTML = `<style>.t{fill:none;stroke:var(--muted);stroke-dasharray:4 3}.t-a{fill:none;stroke:var(--muted)}
+      .u{fill:var(--accent);fill-opacity:.12;stroke:var(--accent);stroke-width:1.6}.u-a{fill:none;stroke:var(--accent);stroke-width:2}</style>
+    ${body("t")}${q ? `<g transform="translate(${q.y * k} ${-q.x * k}) rotate(${ang} 60 60)">${body("u")}</g>` : ""}
+    <text x="60" y="78" text-anchor="middle" style="font-size:10px;fill:var(--accent);font-weight:700">UGV</text>
+    <text x="60" y="114" text-anchor="middle" style="font-size:8px">enlarged · you stand here ↓</text>`;
+}
+
+function setSheets(a) { a.forEach((v, i) => { $("s" + i).value = v < 0 ? "-1" : "1"; $("v" + i).value = Math.abs(v); }); measure(); }
+$("resetSheets").addEventListener("click", () => setSheets(Array(8).fill(0)));
+$("exampleSheets").addEventListener("click", () => setSheets(EXAMPLE));
+["sheet0", "sheet1", "sheet2", "sheet3"].forEach(id => { $(id).addEventListener("input", measure); $(id).addEventListener("change", measure); });
+
+function setMode() {
+  const sheets = mode() === "sheets";
+  $("sheetsBox").hidden = !sheets;
+  ["dirX", "magX", "dirY", "magY", "dirYaw", "magYaw"].forEach(id => { $(id).disabled = sheets; });
+  $("offsetSource").textContent = sheets ? "Filled in from the graph sheets (step 2). To type it in yourself, choose \"Type it in by hand\" in step 2."
+                                         : "Typed in by hand: what the UGV did, compared with the target position.";
+  if (sheets) measure(); else { window.offsetBlocked = false; refresh(); }
+}
+document.querySelectorAll('input[name="mode"]').forEach(r => r.addEventListener("change", setMode));
+
+// Test history, as index.html kept it
+function persist() { try { localStorage.setItem("alix-tests-v6", JSON.stringify(records)); } catch (_) { alert("This browser cannot keep the history: export a CSV before closing."); } }
+function renderHistory() {
+  $("histCount").textContent = records.length;
+  $("history").innerHTML = records.map((q, i) => `<tr><td>${i + 1}</td><td>${q.deg.toFixed(4)}</td><td>${q.x.toFixed(3)}</td><td>${q.y.toFixed(3)}</td><td>${q.error.toFixed(3)}</td></tr>`).join("");
+  $("stats").textContent = records.length ? `${records.length} tests · mean turn ${(records.reduce((s, q) => s + Math.abs(q.deg), 0) / records.length).toFixed(4)}° · largest turn ${Math.max(...records.map(q => Math.abs(q.deg))).toFixed(4)}°` : "No saved tests yet.";
+}
+$("saveTest").addEventListener("click", () => {
+  const q = calc();
+  if (!q) return alert("Check the readings: each is 0 to 50 mm.");
+  records.push({ ...q, time: new Date().toISOString() }); persist(); renderHistory();
+  $("historyBox").open = true;
+});
+$("clearHist").addEventListener("click", async () => {
+  if (await ask({ title: "Clear all saved tests?", body: "Export a CSV first if you want to keep them.", ok: "Clear them" })) { records = []; persist(); renderHistory(); }
+});
+$("exportCsv").addEventListener("click", () => {
+  const rows = [["Test", "Time", "Front X", "Front Y", "Rear X", "Rear Y", "Right X", "Right Y", "Left X", "Left Y", "Yaw signed deg (CW positive)", "X mm", "Y mm", "Position error mm", "Front rear yaw", "Left right yaw"],
+    ...records.map((q, i) => [i + 1, q.time, ...q.a, q.deg, q.x, q.y, q.error, q.f, q.r])];
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([rows.map(r => r.join(",")).join("\n")], { type: "text/csv" }));
+  a.download = "ALIX_test_results.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+
+// The ƒx button: every formula, with the numbers on the page now
+$("formulaBtn").addEventListener("click", () => {
+  const q = calc() || { a: Array(8).fill(0), deg: 0, x: 0, y: 0, error: 0, f: 0, r: 0 };
+  const [fx, fy, bx, by, rx, ry, lx, ly] = q.a;
+  const n = v => (v < 0 ? `(${v})` : `${v}`);
+  const dx = num("x"), dy = num("y"), yaw = num("yaw"), t = yaw * Math.PI / 180;
+  const tx = -(Math.cos(t) * dx + Math.sin(t) * dy), ty = -(-Math.sin(t) * dx + Math.cos(t) * dy);
+  const box = document.createElement("div");
+  box.className = "modal";
+  box.innerHTML = `<div class="card formula" role="dialog" aria-modal="true" aria-label="The offset formula">
+    <h2>How the offset is worked out</h2>
+    <h3>1. The readings</h3>
+    <p>Each stick tip's place on its sheet, in mm. On every sheet <b>+X is forward</b> and <b>+Y is right</b>. The tips are <b>${SPACING} mm</b> apart, front to rear and left to right.</p>
+    <pre>Front  fx = ${fx}   fy = ${fy}
+Rear   bx = ${bx}   by = ${by}
+Right  rx = ${rx}   ry = ${ry}
+Left   lx = ${lx}   ly = ${ly}</pre>
+    <h3>2. How much it turned (+ = clockwise)</h3>
+    <pre>turn = atan2( (fy − by) + (lx − rx),  ${2 * SPACING} + (fx − bx) + (ry − ly) )
+     = atan2( ${n(fy)} − ${n(by)} + ${n(lx)} − ${n(rx)},  ${2 * SPACING} + ${n(fx)} − ${n(bx)} + ${n(ry)} − ${n(ly)} )
+     = atan2( ${f3(fy - by + lx - rx, 2)}, ${f3(2 * SPACING + fx - bx + ry - ly, 2)} )  =  <b>${f3(q.deg, 4)}°</b></pre>
+    <p>When it turns clockwise, the front tip goes right, the rear tip goes left, the left tip goes forward and the right tip goes back: so (fy − by) and (lx − rx) both grow. ${2 * SPACING} = ${SPACING} + ${SPACING}: the two pairs together.</p>
+    <h3>3. Check: each pair alone</h3>
+    <pre>front–rear = atan2( fy − by,  ${SPACING} + fx − bx ) = <b>${f3(q.f, 4)}°</b>
+left–right = atan2( lx − rx,  ${SPACING} + ry − ly ) = <b>${f3(q.r, 4)}°</b>
+difference = <b>${f3(Math.abs(q.f - q.r), 4)}°</b></pre>
+    <p>A solid box turns the same everywhere, so both pairs should agree. Opposite signs mean a sheet was read wrong.</p>
+    <h3>4. How far it moved</h3>
+    <pre>X = (fx + bx + rx + lx) / 4 = <b>${f3(q.x)} mm</b>   (+ forward)
+Y = (fy + by + ry + ly) / 4 = <b>${f3(q.y)} mm</b>   (+ right)
+position error = √(X² + Y²) = <b>${f3(q.error)} mm</b></pre>
+    <p>The turn moves the four tips in opposite pairs, so it cancels out in the average: what is left is the centre's move.</p>
+    <h3>5. To the arm's path (step 3)</h3>
+    <p>The UGV's stop is put in the page's own frame (x forward, y <b>left</b>, turn <b>anticlockwise</b> +):</p>
+    <pre>dx = X = ${f3(dx, 2)} mm     dy = −Y = ${f3(dy, 2)} mm     θ = −turn = ${f3(yaw, 4)}°</pre>
+    <p>The commode stays put, so the arm's path goes the other way, about the robot's centre:</p>
+    <pre>path forward = −( cos θ · dx + sin θ · dy ) = <b>${f3(tx, 2)} mm</b>
+path left    = −( −sin θ · dx + cos θ · dy ) = <b>${f3(ty, 2)} mm</b>
+path turn    = −θ = <b>${f3(-yaw, 4)}°</b>  (+ anticlockwise)</pre>
+    <p>Then every 5 ms line of the Program: forward kinematics to the hand's place, this move and turn, then inverse kinematics back to the joints nearest the recorded ones.</p>
+    <p class="hint">Assumes the tips are ${SPACING} mm apart, square and level, and the box centre is the robot's centre. It finds the turn on the floor only, not a tilt (pitch or roll).</p>
+    <div class="btnrow" style="grid-template-columns:1fr"><button type="button">Close</button></div></div>`;
+  const done = () => { box.remove(); document.removeEventListener("keydown", key, true); };
+  const key = e => { if (e.key === "Escape") { e.preventDefault(); done(); } };
+  box.querySelector("button").onclick = done;
+  box.addEventListener("click", e => { if (e.target === box) done(); });
+  document.addEventListener("keydown", key, true);
+  document.body.appendChild(box); box.querySelector("button").focus();
+});
+
+setMode();
+renderHistory();
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => setTheme(b.dataset.t)));
+applyTheme();
+window.onThemeChange = () => { refresh(); measure(); if (lastOut) render(lastOut); };
 
 $("go").addEventListener("click", async () => {
   $("go").disabled = true;
@@ -239,7 +532,9 @@ $("go").addEventListener("click", async () => {
 
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
 
+let lastOut = null;                                    // the result on screen, redrawn when the theme changes
 function render(out) {
+  lastOut = out;
   const rep = out.report, t = rep.taught, m = rep.moved;
   setLast({ name: out.output_name, text: out.output_text, verdict: rep.verdict, side: rep.side, pole_mm: rep.pole_mm,
             lines: rep.lines, seconds: rep.seconds, words: rep.words });
@@ -320,6 +615,7 @@ function render(out) {
 
 // ── Upload and run: this page's server runs rm_upload.py on the moved file, straight to the controller
 const ARM_IPS = { left: "192.168.1.10", right: "192.168.1.103" };
+const HAND_NAMES = { CLEANING: "Cleaning pose", GRIP: "Grip", OPEN: "All open" };
 let last = null, job = null, seen = 0, ipTouched = false;
 
 function setLast(r) { last = r; updateSend(); }
@@ -352,7 +648,7 @@ function ask({ title, body, list = [], ok = "Continue" }) {
 
 function logLine(text) {
   const d = document.createElement("div");
-  d.className = /^\s*(\*\*|!!)/.test(text) ? "error" : /VERIFIED|RUN COMPLETE|^DONE/.test(text) ? "ok" : "";
+  d.className = /^\s*(\*\*|!!)/.test(text) ? "error" : /VERIFIED|RUN COMPLETE|^DONE|^READY/.test(text) ? "ok" : /^── step/.test(text) ? "stepline" : "";
   d.textContent = text;
   $("sendLog").appendChild(d); $("sendLog").scrollTop = $("sendLog").scrollHeight;
 }
@@ -364,19 +660,30 @@ function updateSend() {
   if (!ipTouched) $("ip").value = ARM_IPS[side()];
   const canSend = !!last && last.verdict !== "CANNOT" && !running();
   $("upload").disabled = $("uprun").disabled = !canSend;
-  $("runonly").disabled = running();
+  $("runonly").disabled = $("stageonly").disabled = running();
   if (!last) {
     $("sendWhat").textContent = "Move a Program first: the moved file is what is sent.";
   } else {
     const v = { FOLLOWS: '<span class="pill ok">FOLLOWS</span>', RETIME: '<span class="pill hwsim">RETIME</span>',
                 CANNOT: '<span class="pill real">CANNOT</span>' }[last.verdict];
-    $("sendWhat").innerHTML = `Sends <b>${esc(last.name)}</b> ${v}<br>${last.side === "right" ? "RIGHT" : "LEFT"} arm, pole <b>${last.pole_mm} mm</b>, ${last.lines.toLocaleString()} lines (${last.seconds} s)` +
+    const hv = $("hand").value;
+    $("sendWhat").innerHTML = `Sends <b>${esc(last.name)}</b> ${v}<br>${last.side === "right" ? "RIGHT" : "LEFT"} arm, ${last.lines.toLocaleString()} lines (${last.seconds} s)` +
+      `<br>Starts with: pole <b>${last.pole_mm} mm</b>, hand <b>${hv ? HAND_NAMES[hv] : '<span style="color:var(--bad)">choose the hand pose in step 1</span>'}</b>` +
+      (Math.abs(num("pole") - last.pole_mm) > 0.5 ? `<br><span style="color:var(--warn)">Step 1 now says pole ${num("pole")} mm, but this file was moved for ${last.pole_mm} mm: Move the Program again to use the new height.</span>` : "") +
       (last.verdict === "CANNOT" ? '<br><span style="color:var(--bad)">This result cannot be sent: the arm cannot follow it.</span>' : "");
   }
 }
 $("ip").addEventListener("input", () => { ipTouched = true; });
+$("hand").addEventListener("change", updateSend);
+$("pole").addEventListener("input", updateSend);
 $("side").addEventListener("change", () => { if (!last) updateSend(); });
 
+function stageSettings(pole) {                         // the hand pose and the pole height a run starts with
+  const hand = $("hand").value, p = pole ?? num("pole");
+  if (!hand) throw new Error("Choose the hand pose in step 1 (Cleaning pose, Grip or All open): it moves there before the run.");
+  if (!(p >= 0 && p <= 315)) throw new Error("The pole height in step 1 is 0 to 315 mm.");
+  return { hand, pole_mm: p, handName: HAND_NAMES[hand] };
+}
 function settings() {
   const slot = $("slot").value.trim(), speed = $("speed").value.trim(), ip = $("ip").value.trim();
   if (!/^\d+$/.test(slot) || +slot < 1 || +slot > 100) throw new Error("Enter a Program ID from 1 to 100.");
@@ -384,10 +691,10 @@ function settings() {
   return { side: side(), slot: +slot, run_speed: +speed, ip };
 }
 
+const STAGE_CHECK = (s, g) => `First the pole moves to ${g.pole_mm} mm and the ${s.side.toUpperCase()} hand to ${g.handName} (together).`;
 const RUN_CHECKS = s => [
-  `The ${s.side.toUpperCase()} arm moves: first from where it stands to the program's first point at ${s.run_speed} %, then the program at its own timing.`,
-  last ? `The pole is at ${last.pole_mm} mm and the hand is set: neither is moved here.` : "The pole and the hand are where this program needs them: neither is moved here.",
-  "The work area around the arm is clear of people.",
+  `Then the ${s.side.toUpperCase()} arm moves: from where it stands to the program's first point at ${s.run_speed} %, then the program at its own timing.`,
+  "The work area around the arm, the hand and the pole is clear of people.",
   "The red E-stop is within reach.",
 ];
 
@@ -397,7 +704,7 @@ async function follow() {                              // the job's printed line
     job = d.job;
     if (job) {
       job.lines.forEach(logLine); seen = job.next;
-      $("sendStatus").textContent = job.running ? `${job.title}: running (${job.elapsed_s} s)` :
+      $("sendStatus").textContent = job.running ? `${job.title}: ${job.step || "running"} (${job.elapsed_s} s)` :
         `${job.title}: ${job.rc === 0 ? "done" : job.stopped ? "stopped" : "failed (see the lines below)"}`;
     }
     updateSend();
@@ -424,25 +731,35 @@ async function send(go) {
   const s = settings();
   if (!last) throw new Error("Move a Program first.");
   if (last.verdict === "CANNOT") throw new Error("This result cannot be sent: the arm cannot follow it.");
+  const g = go ? stageSettings(last.pole_mm) : null;
   const list = [`Program ${s.slot} on the ${s.side.toUpperCase()} controller (${s.ip}) is written; whatever it holds now is replaced.`];
   if (last.verdict === "RETIME") list.push("RETIME: the path follows, but this file's timing breaks the arm's limits as it is.");
-  if (go) list.push(...RUN_CHECKS(s));
-  if (!await ask({ title: go ? "Upload and run: the arm will move" : `Upload to program ${s.slot}`, list,
+  if (go) list.push(STAGE_CHECK(s, g), ...RUN_CHECKS(s));
+  if (!await ask({ title: go ? "Upload and run: the arm, hand and pole will move" : `Upload to program ${s.slot}`, list,
                    ok: go ? "Upload and run" : "Upload" })) {
     $("sendStatus").textContent = "Cancelled: nothing was sent."; return;
   }
-  await start("/api/robot/send", { ...s, name: last.name, run: go });
+  await start("/api/robot/send", { ...s, name: last.name, run: go, ...(g ? { hand: g.hand, pole_mm: g.pole_mm } : {}) });
 }
 
 $("upload").addEventListener("click", () => guarded(() => send(false)));
 $("uprun").addEventListener("click", () => guarded(() => send(true)));
 $("runonly").addEventListener("click", () => guarded(async () => {
-  const s = settings();
-  if (!await ask({ title: `Run program ${s.slot}: the arm will move`, list: [
+  const s = settings(), g = stageSettings();
+  if (!await ask({ title: `Run program ${s.slot}: the arm, hand and pole will move`, list: [
       `What program ${s.slot} on the ${s.side.toUpperCase()} controller (${s.ip}) holds runs, whatever it is.`,
-      ...RUN_CHECKS(s).slice(0, 1), "The pole and the hand are where that program needs them: neither is moved here.", ...RUN_CHECKS(s).slice(2)],
+      STAGE_CHECK(s, g), ...RUN_CHECKS(s)],
       ok: "Run it" })) { $("sendStatus").textContent = "Cancelled: nothing was sent."; return; }
-  await start("/api/robot/run", s);
+  await start("/api/robot/run", { ...s, hand: g.hand, pole_mm: g.pole_mm });
+}));
+$("stageonly").addEventListener("click", () => guarded(async () => {
+  const sd = side(), ip = $("ip").value.trim(), g = stageSettings();
+  if (!await ask({ title: "Move the hand and the pole", list: [
+      `The pole moves to ${g.pole_mm} mm and the ${sd.toUpperCase()} hand to ${g.handName} (together). The arm does not move.`,
+      "The area around the hand and the pole is clear of people."], ok: "Move them" })) {
+    $("sendStatus").textContent = "Cancelled: nothing moved."; return;
+  }
+  await start("/api/robot/stage", { side: sd, ip, hand: g.hand, pole_mm: g.pole_mm });
 }));
 
 $("stop").addEventListener("click", async () => {

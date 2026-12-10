@@ -1,0 +1,193 @@
+{
+ "side": "right",
+ "pole_mm": 150.0,
+ "lines": 14511,
+ "seconds": 72.555,
+ "ik_frame": "Arm_Tip (the vendor's) in R_base_link: the URDF's R_Link7 moved 2.8 mm back along its tool axis",
+ "offset": {
+  "dx_mm": 4.75,
+  "dy_mm": -3.5,
+  "yaw_deg": 7.115
+ },
+ "words": "UGV 4.75 mm forward, 3.5 mm right, 7.115 deg counter-clockwise -> the hand path moves 4.28 mm back, 4.06 mm left and turns 7.115 deg clockwise about the robot's centre",
+ "path_move": {
+  "dx_mm": -4.28,
+  "dy_mm": 4.061,
+  "turn_deg": -7.115
+ },
+ "verdict": "FOLLOWS",
+ "reasons": [],
+ "lines_unsolved": 0,
+ "first_unsolved": null,
+ "hand_error_mm": 0.0098,
+ "hand_error_deg": 0.0019,
+ "joint_change_deg": [
+  8.46,
+  4.35,
+  11.22,
+  10.87,
+  6.57,
+  3.89,
+  3.08
+ ],
+ "elbow_move_mm": 38.3,
+ "first_line_change_deg": 6.41,
+ "last_line_change_deg": 6.57,
+ "taught": {
+  "speed": {
+   "share": 0.271,
+   "joint": 3
+  },
+  "acceleration": {
+   "share": 1.645,
+   "joint": 3
+  },
+  "joint_limit": {
+   "share": 0.079,
+   "joint": 2
+  },
+  "jerk": {
+   "share": 1.226,
+   "joint": 3
+  },
+  "joint_margin_deg": {
+   "min": 22.06,
+   "joint": 6
+  },
+  "step_deg": 0.505,
+  "singular_margin_deg": {
+   "min": 66.78,
+   "at_s": 25.525,
+   "type": "type 2 (J4 at 0: the arm straight)"
+  }
+ },
+ "moved": {
+  "speed": {
+   "share": 0.259,
+   "joint": 3
+  },
+  "acceleration": {
+   "share": 1.58,
+   "joint": 3
+  },
+  "joint_limit": {
+   "share": 0.074,
+   "joint": 2
+  },
+  "jerk": {
+   "share": 1.174,
+   "joint": 3
+  },
+  "joint_margin_deg": {
+   "min": 21.87,
+   "joint": 6
+  },
+  "step_deg": 0.491,
+  "singular_margin_deg": {
+   "min": 70.73,
+   "at_s": 17.92,
+   "type": "type 1 (J2 and J6 at 0)"
+  }
+ },
+ "touches": [
+  {
+   "from_s": 0.0,
+   "to_s": 3.12,
+   "taught_mm": [
+    536.4,
+    -127.7,
+    737.5
+   ],
+   "moved_mm": [
+    512.1,
+    -189.1,
+    737.5
+   ],
+   "change_mm": [
+    -24.2,
+    -61.4,
+    -0.0
+   ]
+  },
+  {
+   "from_s": 6.51,
+   "to_s": 23.18,
+   "taught_mm": [
+    668.6,
+    -145.4,
+    601.1
+   ],
+   "moved_mm": [
+    641.2,
+    -223.0,
+    601.1
+   ],
+   "change_mm": [
+    -27.4,
+    -77.6,
+    -0.0
+   ]
+  },
+  {
+   "from_s": 30.11,
+   "to_s": 50.75,
+   "taught_mm": [
+    660.9,
+    136.3,
+    599.7
+   ],
+   "moved_mm": [
+    668.4,
+    57.4,
+    599.7
+   ],
+   "change_mm": [
+    7.5,
+    -78.8,
+    0.0
+   ]
+  },
+  {
+   "from_s": 54.62,
+   "to_s": 65.15,
+   "taught_mm": [
+    516.0,
+    6.0,
+    601.0
+   ],
+   "moved_mm": [
+    508.5,
+    -53.9,
+    601.0
+   ],
+   "change_mm": [
+    -7.5,
+    -59.9,
+    -0.0
+   ]
+  },
+  {
+   "from_s": 66.59,
+   "to_s": 72.55,
+   "taught_mm": [
+    511.7,
+    -77.7,
+    739.5
+   ],
+   "moved_mm": [
+    493.9,
+    -136.4,
+    739.5
+   ],
+   "change_mm": [
+    -17.8,
+    -58.7,
+    0.0
+   ]
+  }
+ ],
+ "input": "offL3.txt",
+ "output": "offL3_x+4.75_y-3.5_yaw+7.115.txt",
+ "folder": "/home/alai-labs-dell/alix_studio_lite/Resources/Logs/2026-11-29/program_offset/193306_offL3",
+ "made": "2026-11-29 19:33:06"
+}

@@ -1,0 +1,178 @@
+{
+  "format": "alix_studio_lite_sequence_v1",
+  "side": "left",
+  "steps": [
+    {
+      "type": "global",
+      "name": "REST_POSE",
+      "move": "movej",
+      "speed": 100,
+      "wait_s": 0.0,
+      "uid": "f81f333d"
+    },
+    {
+      "type": "inspect",
+      "pose": "",
+      "note": "Start: the commode's state before anything moves, from Open the lid's own look (inspection pose 4); the right arm goes back to its start pose after it (lid and seat down expected; lid open -> Close th",
+      "uid": "110f9060"
+    },
+    {
+      "type": "global",
+      "name": "L_HME_POS",
+      "move": "movej",
+      "speed": 100,
+      "wait_s": 0.0,
+      "uid": "3a433bd6"
+    },
+    {
+      "type": "pole",
+      "mm": 50.0,
+      "uid": "9ec3f857"
+    },
+    {
+      "type": "hand",
+      "values": [
+        1000,
+        1000,
+        1000,
+        1000,
+        0,
+        1000
+      ],
+      "uid": "d6a148a9"
+    },
+    {
+      "type": "meet",
+      "uid": "dd55f813"
+    },
+    {
+      "type": "program",
+      "id": 21,
+      "name": "21_L_P1_pl50_cp_imu_v1p1.txt",
+      "speed": 100,
+      "transit_speed": 100,
+      "together": true,
+      "pole_mm": 50.0,
+      "hand": [
+        1000,
+        1000,
+        1000,
+        1000,
+        0,
+        1000
+      ],
+      "uid": "37c2f2b4"
+    },
+    {
+      "type": "inspect",
+      "pose": "",
+      "note": "Before lid_open: its own inspection pose; the reading decides it",
+      "uid": "7d74f783"
+    },
+    {
+      "type": "mechanism",
+      "task": "lid_open",
+      "uid": "f1bc8eba"
+    },
+    {
+      "type": "program",
+      "id": 22,
+      "name": "22_L_P2_pl200_cp_XY_V2p1.txt",
+      "speed": 100,
+      "transit_speed": 100,
+      "uid": "280ccfa5",
+      "pole_mm": 200.0,
+      "hand": [
+        1000,
+        1000,
+        1000,
+        1000,
+        0,
+        1000
+      ]
+    },
+    {
+      "type": "program",
+      "id": 23,
+      "name": "23_L_P2_pl200_gp_XY_V2p1.txt",
+      "speed": 100,
+      "transit_speed": 100,
+      "pole_mm": 200.0,
+      "hand": [
+        0,
+        0,
+        0,
+        0,
+        150,
+        1000
+      ],
+      "uid": "6f25c4b2"
+    },
+    {
+      "type": "inspect",
+      "pose": "",
+      "note": "Before seat_open: its own inspection pose; the reading decides it",
+      "uid": "d6207b1c"
+    },
+    {
+      "type": "mechanism",
+      "task": "seat_open",
+      "uid": "48b5a790"
+    },
+    {
+      "type": "program",
+      "id": 24,
+      "name": "24_L_P3_pl200_cp_XY_V1p1.txt",
+      "speed": 100,
+      "transit_speed": 100,
+      "uid": "5a44a13e",
+      "pole_mm": 200.0,
+      "hand": [
+        1000,
+        1000,
+        1000,
+        1000,
+        0,
+        1000
+      ]
+    },
+    {
+      "type": "program",
+      "id": 25,
+      "name": "25_L_P3_pl200_gp_XY_V2p1.txt",
+      "speed": 100,
+      "transit_speed": 100,
+      "pole_mm": 200.0,
+      "hand": [
+        0,
+        0,
+        0,
+        0,
+        150,
+        1000
+      ],
+      "uid": "0f35669d"
+    },
+    {
+      "type": "global",
+      "name": "L_HME_POS",
+      "move": "movej",
+      "speed": 100,
+      "wait_s": 0.0,
+      "uid": "63d33e31"
+    },
+    {
+      "type": "global",
+      "name": "REST_POSE",
+      "move": "movej",
+      "speed": 100,
+      "wait_s": 0.0,
+      "uid": "b1518c89"
+    },
+    {
+      "type": "pole",
+      "mm": 10.0,
+      "uid": "2f378f61"
+    }
+  ]
+}

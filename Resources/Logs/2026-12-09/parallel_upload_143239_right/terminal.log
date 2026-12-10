@@ -1,0 +1,36 @@
+before: 30 programs; slots written: [97, 98, 99, 100]
+  slot 97 now: None
+  slot 98 now: None
+  slot 99 now: ['99_R_glove_0812_2125_opt.txt', 203542, 1]
+  slot 100 now: ['100_offf_t2_x+25.75_y+7.5_yaw+5.', 378895, 1]
+stored slot 100: ok=True 611664 B in 13.653 s (43.8 KB/s) 
+3 upload processes connected and waiting
+run slot 100 (100_100.txt) on 192.168.1.103; transit speed 20 %
+  the controller first moves the arm to the program's first point: up to 91099.5 deg on J6 — keep that path clear
+[rm_get_program_run_state] get_program_run_state revice error
+  running (2.2 s)
+  >> uploads to [99, 98, 97] started 2.0 s into the run
+[rm_get_program_run_state] get_program_run_state revice error
+[rm_get_current_arm_state] get_current_arm_state revice error
+[rm_get_program_run_state] get_program_run_state revice error
+[rm_get_current_arm_state] get_current_arm_state revice error
+[rm_get_current_arm_state] get_current_arm_state revice error
+[rm_get_program_run_state] get_program_run_state revice error
+[rm_get_program_run_state] get_program_run_state revice error
+[rm_get_current_arm_state] get_current_arm_state revice error
+[rm_get_program_run_state] get_program_run_state revice error
+[rm_get_program_run_state] get_program_run_state revice error
+[rm_get_current_arm_state] get_current_arm_state revice error
+[rm_get_current_arm_state] get_current_arm_state revice error
+[rm_get_program_run_state] get_program_run_state revice error
+  global speed restored to 50 % (ret=0)
+  RUN COMPLETE: 19.7 s, no error
+
+run slot 100: rc=0 play 16.014 s, paused=False, arm errors=none
+  slot 97: ret=-2 err_line=0 send 15.472 s (38.6 KB/s) NOT wholly within the run; read-back None after 1 tr(y/ies) -> NOT VERIFIED 
+  slot 98: ret=0 err_line=-1 send 13.811 s (43.2 KB/s) NOT wholly within the run; read-back ('98_98.txt', 611664, 1) after 1 tr(y/ies) -> STORED, size matches 
+  slot 99: ret=-2 err_line=0 send 15.692 s (38.1 KB/s) NOT wholly within the run; read-back ('99_R_glove_0812_2125_opt.txt', 203542, 1) after 1 tr(y/ies) -> NOT VERIFIED 
+  final list: 97: None, 98: ['98_98.txt', 611664, 1], 99: ['99_R_glove_0812_2125_opt.txt', 203542, 1], 100: ['100_100.txt', 611664, 1]
+  other client during the uploads: {'readings': 43, 'failed': 3, 'longest_run_read_s': 1.591, 'longest_arm_read_s': 1.592, 'longest_gap_s': 3.276}
+  other programs / IO default / global points changed: none
+results: /home/alai-labs-dell/alix_studio_lite/Resources/Logs/2026-12-09/parallel_upload_143239_right

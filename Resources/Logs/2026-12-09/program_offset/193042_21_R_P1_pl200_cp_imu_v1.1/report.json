@@ -1,0 +1,103 @@
+{
+ "side": "right",
+ "pole_mm": 200.0,
+ "lines": 7791,
+ "seconds": 38.955,
+ "ik_frame": "Arm_Tip (the vendor's) in R_base_link: the URDF's R_Link7 moved 2.8 mm back along its tool axis",
+ "offset": {
+  "dx_mm": 0.0,
+  "dy_mm": -20.0,
+  "yaw_deg": 0.0
+ },
+ "words": "UGV 20 mm right -> the hand path moves 20 mm left",
+ "path_move": {
+  "dx_mm": 0.0,
+  "dy_mm": 20.0,
+  "turn_deg": -0.0
+ },
+ "verdict": "CANNOT",
+ "reasons": [
+  "776 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 1.66 s, a joint at its limit from 16.99 s, no solution near the taught arm from 18.73 s"
+ ],
+ "lines_unsolved": 776,
+ "first_unsolved": {
+  "line": 333,
+  "t_s": 1.66,
+  "why": "past reach (the arm straight: J4 at 0)"
+ },
+ "hand_error_mm": 0.0476,
+ "hand_error_deg": 0.0045,
+ "joint_change_deg": [
+  173.63,
+  86.34,
+  160.75,
+  171.19,
+  99.19,
+  90.36,
+  91.91
+ ],
+ "elbow_move_mm": 323.3,
+ "first_line_change_deg": 2.82,
+ "last_line_change_deg": 2.9,
+ "taught": {
+  "speed": {
+   "share": 0.781,
+   "joint": 4
+  },
+  "acceleration": {
+   "share": 3.133,
+   "joint": 6
+  },
+  "joint_limit": {
+   "share": 0.788,
+   "joint": 4
+  },
+  "jerk": {
+   "share": 0.367,
+   "joint": 6
+  },
+  "joint_margin_deg": {
+   "min": 11.84,
+   "joint": 6
+  },
+  "step_deg": 0.853,
+  "singular_margin_deg": {
+   "min": 0.01,
+   "at_s": 18.405,
+   "type": "type 2 (J4 at 0: the arm straight)"
+  }
+ },
+ "moved": {
+  "speed": {
+   "share": 36.591,
+   "joint": 5
+  },
+  "acceleration": {
+   "share": 702.514,
+   "joint": 5
+  },
+  "joint_limit": {
+   "share": 63.295,
+   "joint": 5
+  },
+  "jerk": {
+   "share": 565.537,
+   "joint": 5
+  },
+  "joint_margin_deg": {
+   "min": 0.0,
+   "joint": 3
+  },
+  "step_deg": 196.86,
+  "singular_margin_deg": {
+   "min": 0.02,
+   "at_s": 24.05,
+   "type": "type 2 (J4 at 0: the arm straight)"
+  }
+ },
+ "touches": [],
+ "input": "21_R_P1_pl200_cp_imu_v1.1.txt",
+ "output": "21_R_P1_pl200_cp_imu_v1.1_x+0_y-20_yaw+0.txt",
+ "folder": "/home/alai-labs-dell/alix_studio_lite/Resources/Logs/2026-12-09/program_offset/193042_21_R_P1_pl200_cp_imu_v1.1",
+ "made": "2026-12-09 19:30:42"
+}

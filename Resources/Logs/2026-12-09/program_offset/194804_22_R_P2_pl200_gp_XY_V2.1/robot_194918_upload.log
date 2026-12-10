@@ -1,0 +1,8 @@
+19:49:18  ── step 1 of 1: upload 22_R_P2_pl200_gp_XY_V2.1_x+0_y-20_yaw+0.txt to RIGHT program 92
+19:49:18  $ rm_upload.py /home/alai-labs-dell/alix_studio_lite/Resources/Logs/2026-12-09/program_offset/194804_22_R_P2_pl200_gp_XY_V2.1/22_R_P2_pl200_gp_XY_V2.1_x+0_y-20_yaw+0.txt 92 --side right --ip 192.168.1.103 --yes
+19:49:19  current c api version:  1.1.6
+19:49:19  upload 22_R_P2_pl200_gp_XY_V2.1_x+0_y-20_yaw+0.txt: 1884 points, 101.1 KB -> slot 92 on 192.168.1.103
+19:49:19    slot 92 now: 92_R_P2_pl200_gp_8p1s_new_R0.txt (85.5 KB) — it will be REPLACED
+19:49:21    sent: ret=0 err_line=-1
+19:49:22    VERIFIED: slot 92 holds '92_22_R_P2_pl200_gp_XY_V2.1_x+0_', 103537 bytes (sent 103537)
+19:49:22  DONE
