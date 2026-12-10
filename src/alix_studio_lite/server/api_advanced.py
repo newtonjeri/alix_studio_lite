@@ -150,6 +150,36 @@ def post_upload_file(app, q, body, m):
     return job.view()
 
 
+@route("POST", r"/api/library/(u_[0-9a-f]{12})/send")
+def post_send_library_file(app, q, body, m):
+    """UI 2.13 (the user, 2 Dec: "Upload .txt files never asks for the program ID to upload it into the controller"): one
+    of Your files sent to its arm's controller as program ``program_id`` (``{program_id, replace}``), with the pole and
+    hand stated for it recorded as its own, exactly as Advanced's Upload Only (post_upload_file) sends a .txt."""
+    from . import staging
+    from ..motion import track
+
+    session(app)
+    require_robot_mode(app)
+    meta = app.library.require_ready(m.group(1))
+    side = meta["arm"]
+    try:
+        pid = int(body.get("program_id"))
+    except (TypeError, ValueError):
+        raise UserError("Enter a Program ID from 1 to 100.") from None
+    if not 1 <= pid <= 100:
+        raise UserError("Program numbers are 1 to 100.")
+    name, md = _track_of(meta["name"], Path(meta["path"]).read_bytes())
+    path = Path(app.data_dir) / "advanced" / side / f"{time.strftime('%Y%m%d_%H%M%S')}_{name}"
+    track.write_md(path, md)
+    st = meta.get("stage") or {}
+    stated = staging.make_stage(st.get("pole_mm"), st.get("hand"), "as stated for the file in the Trajectory Viewer")
+    job = app.robot.upload(side, pid, path, Path(name).stem[:28], track.sha256_file(path), bool(body.get("replace")),
+                           f"Upload {name} to {side.upper()} program {pid}", stage=stated.as_dict())
+    if job is None:
+        return {"unchanged": True, "program_id": pid, "side": side}
+    return dict(job.view(), side=side)
+
+
 @route("POST", R + r"/simulate-move")
 def post_simulate_move(app, q, body, m):
     """Visual sim's arm move as the 3D shows it, nothing sent: ``{point}`` a global point of the arm's

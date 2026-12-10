@@ -431,10 +431,20 @@ def main(argv=None) -> int:
     except OSError:
         return _port_taken(a.port, root, url, a.no_browser)
 
-    if a.robot == "realman":                         # the wrist camera's perception loaded now, not at the first check
-        from . import mechanism
+    if a.robot == "realman":                         # the wrist camera's perception loaded now, not at the first check,
+        import time as _time                          # and BEFORE the window opens (UI 2.31, 8 Dec): loaded beside the
+        from . import mechanism                       # page it held the server ~25 s (login and the projects lagged)
 
-        threading.Thread(target=mechanism.warm_up, args=(app.robot,), name="lite-perception-warm", daemon=True).start()
+        print("Preparing the wrist camera's lid and seat checks (about 15-30 s); Lite's window opens when they are "
+              "ready...", flush=True)
+        t_warm = _time.monotonic()
+        try:
+            warm = mechanism.warm_up(app.robot)
+        except KeyboardInterrupt:
+            _close(app, srv)
+            return 130
+        print(f"Wrist camera checks: {'ready' if warm == 'ok' else warm} ({_time.monotonic() - t_warm:.0f} s)",
+              flush=True)
 
     def _terminate(signum, frame):        # a service manager's stop behaves like Ctrl+C
         raise KeyboardInterrupt
@@ -446,7 +456,8 @@ def main(argv=None) -> int:
         threading.Timer(0.6, lambda: _open_browser(url)).start()
         print("Opening Lite in its own Chrome window..." if _chrome() else "Opening a browser tab...", flush=True)
     print(f"ALIX Studio Lite running at {root}  (Ctrl+C to stop)", flush=True)
-    print(f"Legacy Lite:  {root}legacy/", flush=True)
+    from .. import __version__ as _ui_version
+    print(f"UI version:  {_ui_version}", flush=True)
     print(f"Data folder:  {a.data}", flush=True)
     print(f"Projects:  {app.store.root}", flush=True)
     for p in app.adopted:

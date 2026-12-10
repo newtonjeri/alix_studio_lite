@@ -23,6 +23,7 @@ import { REAL_CHECKS, confirmDialog, ctx, el, fmtT, jobLine, robotCall, tell, wa
 import { borrow, home3d, Player } from './seq3d.js';
 import { scene } from './sim.js';
 import { feedMs, speedPct } from './status.js';
+import { liteMode } from './status.js';
 import { saveBlobAs } from './tune.js';
 import { checkJob, spansOf, Tools } from './view3d.js';
 import { choose } from './picker.js';
@@ -107,6 +108,31 @@ function gateProblem(side, i) {
   return '';
 }
 
+// UI 2.24 (the user, 2 Dec: "show the pole and hand values in the arms' sequence tables, for view only"): the pole and
+// the hand each row leaves the arm with: a Pole or Hand row sets them; a Program stages its own first (as its run does:
+// its pole and hand where they are known, the sources' `stage`); a lid or seat task puts back what was before it. Bold:
+// set by this row; grey: carried on from an earlier one; "?" a Program whose pole and hand are not known.
+const HAND_NAMES = [[[1000, 1000, 1000, 1000, 0, 1000], 'Cleaning Pose'], [[0, 0, 0, 0, 150, 1000], 'Grip'],
+  [[1000, 1000, 1000, 1000, 1000, 1000], 'Open']];
+const handText = (h) => {
+  if (!h) return '–';
+  const hit = HAND_NAMES.find(([v]) => v.every((x, i) => Number(h[i]) === x));
+  return hit ? hit[1] : h.map((v) => (v == null ? '·' : v)).join(',');
+};
+function poleHand(side, list) {
+  let pole = null, hand = null;
+  return list.map((st) => {
+    let setP = false, setH = false, unknown = false;
+    if (st.type === 'pole') { pole = Number(st.mm); setP = true; }
+    else if (st.type === 'hand') { hand = st.values; setH = true; }
+    else if (st.type === 'program') {
+      const g = (S.sources[side]?.programs || []).find((p) => p.id === st.id)?.stage;
+      if (g) { pole = Number(g.pole_mm); hand = g.hand; setP = setH = true; } else unknown = true;
+    }
+    return { pole, hand, setP, setH, unknown };
+  });
+}
+
 function row(step) {
   const k = step.type;
   if (k === 'program') {
@@ -155,7 +181,10 @@ function armPanel(side) {
     onclick: () => subtab(side, id) });
   const num = (id, value, attrs = {}) => el('input', { id: `liteS2_${side}_${id}`, type: 'number', value: String(value), ...attrs });
   return el('div', { class: `card lite-s2-arm ${side}` },
-    el('div', { class: 'lite-s2-armhead' }, el('b', { text: `${ARM(side)} ARM // SEQUENCE` })),
+    el('div', { class: 'lite-s2-armhead' }, el('b', { text: `${ARM(side)} ARM // SEQUENCE` }),
+      el('span', { id: `liteS2FileName_${side}`, class: 'lite-s2-filename' }),
+      el('span', { class: 'lite-grow' }),
+      btn('— MINIMIZE', () => { collapsed[side] = !collapsed[side]; paintArm(side); }, 'btn light lite-s2-fold', { id: `liteS2Fold_${side}` })),
     el('div', { class: 'lite-s2-subtabs', role: 'tablist' }, tab('program', 'PROGRAM'), tab('global', 'GLOBAL POINT'), tab('aux', 'HAND / POLE / WAIT'),
       tab('gate', 'MEET / WAIT FOR'), tab('lid', 'LID / SEAT')),
     el('div', { id: `liteS2Add_${side}_program`, class: 'lite-s2-add' },
@@ -180,7 +209,14 @@ function armPanel(side) {
           el('select', { id: `liteS2_${side}_move` }, el('option', { value: 'movej', text: 'MoveJ' }), el('option', { value: 'movel', text: 'MoveL' }))),
         el('div', { class: 'field' }, el('label', { for: `liteS2_${side}_gspeed`, text: 'Speed' }), num('gspeed', 20, { min: '1', max: '100', step: '1' })),
         el('div', { class: 'field' }, el('label', { for: `liteS2_${side}_gwait`, text: 'Wait' }), num('gwait', 0, { min: '0', max: '3600', step: '0.1' })),
-        btn('+ ADD GLOBAL', () => addGlobal(side), 'btn'))),
+        btn('+ ADD GLOBAL', () => addGlobal(side), 'btn')),
+      // UI 2.30 (the user, 2 Dec: "an option to set the speed in the sequence tab, both arms, for the Global Points only")
+      el('div', { class: 'lite-row lite-s2-gspeed-all' },
+        el('div', { class: 'field' }, el('label', { for: `liteS2_${side}_gspeedAll`, text: 'Global Points speed %' }),
+          num('gspeedAll', 20, { min: '1', max: '100', step: '1' })),
+        btn('SELECTED ROW', () => setGlobalSpeed(side, 'row'), 'btn light'),
+        btn(`ALL ${ARM(side)} GLOBAL POINTS`, () => setGlobalSpeed(side, 'arm'), 'btn light'),
+        btn('ALL GLOBAL POINTS, BOTH ARMS', () => setGlobalSpeed(side, 'both'), 'btn'))),
     el('div', { id: `liteS2Add_${side}_aux`, class: 'lite-s2-add', hidden: true },
       el('div', { class: 'lite-row' },
         el('div', { class: 'field' }, el('label', { for: `liteS2_${side}_pole`, text: 'Pole mm' }), num('pole', 0, { min: '0', max: '315', step: '1' })),
@@ -233,13 +269,16 @@ function armPanel(side) {
         btn('FIND STAINS', () => cameraStains(side), 'btn light')),
       el('div', { id: `liteS2Camera_${side}`, class: 'lite-s2-camera' })),
     el('div', { class: 'lite-table-scroll lite-s2-table' }, el('table', { class: 'lite-table' },
-      el('thead', {}, el('tr', {}, ['#', 'TYPE', 'TARGET', 'OPTIONS'].map(h => el('th', { text: h })))),
+      el('thead', {}, el('tr', {}, ['#', 'TYPE', 'TARGET', 'OPTIONS', 'POLE (MM)', 'HAND'].map(h => el('th', { text: h })))),
       el('tbody', { id: `liteS2Rows_${side}` }))),
     el('div', { class: 'lite-row lite-s2-tools' },
       btn('UP', () => moveSel(side, -1)), btn('DOWN', () => moveSel(side, 1)), btn('DUPLICATE', () => duplicate(side)),
       btn('REMOVE', () => remove(side)), btn('CLEAR', () => clear(side)),
+      btn('↶ UNDO', () => undoRedo(side, true), 'btn light', { id: `liteS2Undo_${side}` }),
+      btn('↷ REDO', () => undoRedo(side, false), 'btn light', { id: `liteS2Redo_${side}` }),
       el('span', { class: 'lite-grow' }),
-      btn('SAVE', () => saveFile(side), 'btn'), btn('LOAD', () => $(`liteS2File_${side}`).click(), 'btn outline'),
+      btn('SAVE', () => saveFile(side), 'btn'), btn('SAVE AS', () => saveFileAs(side), 'btn outline'),
+      btn('LOAD', () => openFile(side), 'btn outline'),
       el('input', { id: `liteS2File_${side}`, type: 'file', accept: '.json,application/json', hidden: true, onchange: (e) => loadFile(side, e) })),
     el('div', { class: 'lite-row lite-s2-runbar' },
       btn(`RUN ${ARM(side)} SEQUENCE`, () => run(side), 'btn green lite-grow', { id: `liteS2Run_${side}` }),
@@ -442,6 +481,10 @@ async function load() {
     const d = await get(base());
     S.steps.left = d.left;
     S.steps.right = d.right;
+    for (const side of ARMS) {
+      settle(side);
+      if (!files[side].name) { try { files[side].name = localStorage.getItem(fileKey(side)) || ''; } catch (_) { /* none */ } }
+    }
     if (d.sim && (!S.sim || S.sim.hash !== d.sim.hash)) setSim(d.sim, false);
     else if (d.sim && S.sim) S.sim.completed = d.sim.completed;
     if (d.running && (!S.job || S.job.id !== d.running.id)) follow(d.running);
@@ -495,6 +538,19 @@ async function refreshSources(said = false) {
   }
 }
 
+// UI 2.9 (the user, 2 Dec): Refresh Programs and Refresh Global Points run by themselves on landing on the Sequence
+// page and after a sequence file is loaded (after both arms' files, one read: autoRefresh waits AUTO_REFRESH_MS for
+// the other). Never while a sequence runs (its controllers are busy); the buttons still read again on demand.
+const AUTO_REFRESH_MS = 600;
+let autoRefreshTimer = null;
+function autoRefresh() {
+  clearTimeout(autoRefreshTimer);
+  autoRefreshTimer = setTimeout(() => {
+    if (S.job || !ctx.pid) return;
+    refreshSources(true).catch(() => {});
+  }, AUTO_REFRESH_MS);
+}
+
 // Whether the arm's controller list was read (live, or as last read): only then is a step judged missing.
 const known = (side) => !!(S.sources[side] && (S.sources[side].read || S.sources[side].standin));
 
@@ -512,6 +568,50 @@ function missing(side) {
 // Each arm's steps go to the server as they are edited, one save at a time; the server's reply (its checked
 // form) is taken only when nothing was edited since, so a slow reply never undoes a newer edit.
 const edits = { left: 0, right: 0 };
+// UI 2.27 (the user, 2 Dec, the Sequence tab): Undo / Redo per arm; Minimize / Expand per arm (expanded by default;
+// minimized: the first 5 rows, no scroll bar); a row added below the row the operator chose (at the end when none is
+// chosen); a new row highlighted for 30 s; the file a sequence was loaded from or saved to, named above its table;
+// SAVE writes that file again, SAVE AS asks for a name.
+const UNDO_MAX = 50, FRESH_MS = 30000, SHORT_ROWS = 5;
+const hist = { left: { undo: [], redo: [], last: '[]' }, right: { undo: [], redo: [], last: '[]' } };
+const fresh = { left: new Map(), right: new Map() };      // uid -> when its highlight ends
+const chosen = { left: false, right: false };              // the operator chose a row (clicked it): new rows go below it
+const collapsed = { left: false, right: false };
+const files = { left: { name: '', handle: null, dirty: false }, right: { name: '', handle: null, dirty: false } };
+const snap = (side) => JSON.stringify(S.steps[side]);
+function settle(side) { hist[side].last = snap(side); }      // the steps as they are now are the base of the next Undo
+function remember(side) {
+  const h = hist[side], now = snap(side);
+  if (now === h.last) return;
+  h.undo.push(h.last);
+  if (h.undo.length > UNDO_MAX) h.undo.shift();
+  h.redo = [];
+  h.last = now;
+  files[side].dirty = true;
+}
+function undoRedo(side, back) {
+  const h = hist[side], from = back ? h.undo : h.redo, to = back ? h.redo : h.undo;
+  if (!from.length) { window.toast(`${ARM(side)}: nothing to ${back ? 'undo' : 'redo'}.`, 'warn'); return; }
+  to.push(snap(side));
+  S.steps[side] = JSON.parse(from.pop());
+  h.last = snap(side);
+  S.sel[side] = S.steps[side].length ? Math.min(S.sel[side] ?? 0, S.steps[side].length - 1) : null;
+  files[side].dirty = true;
+  paintAll();
+  saveSteps(side, true);
+}
+function markFresh(side, uid) {
+  if (!uid) return;                                        // a row with no id of its own: not marked (nor every such row)
+  fresh[side].set(uid, Date.now() + FRESH_MS);
+  setTimeout(() => paintArm(side), FRESH_MS + 50);
+}
+// where a new row goes: below the row the operator chose, else at the end
+const placeAt = (side) => (chosen[side] && S.sel[side] != null ? S.sel[side] + 1 : S.steps[side].length);
+const fileKey = (side) => `liteS2File_${ctx.pid}_${side}`;
+function setFile(side, name, handle) {
+  Object.assign(files[side], { name: name || '', handle: handle || null, dirty: false });
+  try { if (name) localStorage.setItem(fileKey(side), name); } catch (_) { /* a convenience only */ }
+}
 const queue = { left: Promise.resolve(), right: Promise.resolve() };
 
 // The task chosen (Single task, Dual-arm task) after an edit: a row or a stage that no longer holds the Programs
@@ -530,7 +630,8 @@ function recheckPick() {
     : 'The steps changed: choose the dual-arm task again.', 'warn');
 }
 
-function saveSteps(side) {
+function saveSteps(side, quiet = false) {
+  if (!quiet) remember(side);
   edits[side] += 1;
   S.edited = true;                                           // not as simulated any more (the server says what changed)
   recheckPick();
@@ -541,7 +642,7 @@ function saveSteps(side) {
     queue[side] = queue[side].then(async () => {
       try {
         const d = await put(`${base()}/${side}`, { steps: S.steps[side] });
-        if (edits[side] === mine) S.steps[side] = d[side];
+        if (edits[side] === mine) { S.steps[side] = d[side]; settle(side); }
       } catch (err) {
         tell(err);
         try { if (edits[side] === mine) S.steps[side] = (await get(base()))[side]; } catch (_) { /* as it was */ }
@@ -574,8 +675,10 @@ async function saved() {
 const val = (side, id) => $(`liteS2_${side}_${id}`)?.value?.trim() ?? '';
 
 function append(side, step) {
-  S.steps[side].push({ ...step, uid: newUid() });
-  S.sel[side] = S.steps[side].length - 1;
+  const i = placeAt(side), uid = newUid();
+  S.steps[side].splice(i, 0, { ...step, uid });
+  S.sel[side] = i;
+  markFresh(side, uid);
   paintAll();
   saveSteps(side);
 }
@@ -583,9 +686,10 @@ function append(side, step) {
 // A Meet or a Wait-for row after the arm's chosen row (at its end when none is chosen): where it is placed matters
 // against the other arm's rows. Its row number, from 1.
 function insertGate(side, step) {
-  const i = S.sel[side] == null ? S.steps[side].length : S.sel[side] + 1;
-  S.steps[side].splice(i, 0, { ...step, uid: newUid() });
+  const i = S.sel[side] == null ? S.steps[side].length : S.sel[side] + 1, uid = newUid();
+  S.steps[side].splice(i, 0, { ...step, uid });
   S.sel[side] = i;
+  markFresh(side, uid);
   paintAll();
   saveSteps(side);
   return i + 1;
@@ -659,6 +763,27 @@ function addGlobal(side) {
   if (!(speed >= 1 && speed <= 100)) { window.toast('Speed must be 1-100%.', 'warn'); return; }
   if (!(wait >= 0 && wait <= 3600)) { window.toast('Wait must be 0-3600 seconds.', 'warn'); return; }
   append(side, { type: 'global', name, move: val(side, 'move') === 'movel' ? 'movel' : 'movej', speed, wait_s: wait });
+}
+
+// The MoveJ / MoveL speed of Global Point rows set at once (UI 2.30): the chosen row, every one of this arm, or every one
+// of both arms. Nothing else changes (Programs keep their stored timing, their Start % as it is). Undo brings it back.
+function setGlobalSpeed(side, scope) {
+  const speed = Math.trunc(Number(val(side, 'gspeedAll')));
+  if (!(speed >= 1 && speed <= 100)) { window.toast('Speed must be 1-100%.', 'warn'); return; }
+  const done = [];
+  for (const s of scope === 'both' ? ARMS : [side]) {
+    const rows = S.steps[s].map((st, i) => [st, i]).filter(([st, i]) => st.type === 'global' && (scope !== 'row' || i === S.sel[s]));
+    if (!rows.length) continue;
+    for (const [st] of rows) { st.speed = speed; markFresh(s, st.uid); }
+    done.push(`${ARM(s)} ${rows.length}`);
+    paintArm(s);
+    saveSteps(s);
+  }
+  if (!done.length) {
+    window.toast(scope === 'row' ? `${ARM(side)}: click a GLOBAL row first.` : 'No Global Point rows to change.', 'warn');
+    return;
+  }
+  window.toast(`Global Points at ${speed}%: ${done.join(', ')} row(s).`, 'good');
 }
 
 function addPole(side) {
@@ -768,23 +893,27 @@ function addMechanism(side) {
   if (!t) { window.toast('Choose a lid or seat task.', 'warn'); return; }
   for (const s of ARMS) {
     const keep = tickedChecks(side);
-    S.steps[s].push({ type: 'mechanism', task, uid: newUid(), ...(keep == null ? {} : { checks: keep }) });
-    S.sel[s] = S.steps[s].length - 1;
+    const at = placeAt(s), uid = newUid();
+    S.steps[s].splice(at, 0, { type: 'mechanism', task, uid, ...(keep == null ? {} : { checks: keep }) });
+    S.sel[s] = at;
+    markFresh(s, uid);
     paintArm(s);
     saveSteps(s);
   }
-  window.toast(`${t.title}: added at the end of both arms' lists (UP / DOWN place it in each).`, 'good');
+  window.toast(`${t.title}: added to both arms' lists, below the chosen row (else at the end).`, 'good');
 }
 
 function addInspect(side) {
   const pose = $(`liteS2_${side}_inspectPose`)?.value || '';
   for (const s of ARMS) {
-    S.steps[s].push({ type: 'inspect', pose, uid: newUid() });
-    S.sel[s] = S.steps[s].length - 1;
+    const at = placeAt(s), uid = newUid();
+    S.steps[s].splice(at, 0, { type: 'inspect', pose, uid });
+    S.sel[s] = at;
+    markFresh(s, uid);
     paintArm(s);
     saveSteps(s);
   }
-  window.toast(`INSPECT (${INSPECT_POSES[pose]}): added at the end of both arms' lists (UP / DOWN place it in each).`, 'good');
+  window.toast(`INSPECT (${INSPECT_POSES[pose]}): added to both arms' lists, below the chosen row (else at the end).`, 'good');
 }
 
 // A lid or seat task, or an INSPECT, is on both arms: the k-th of one arm's is the k-th of the other's.
@@ -810,6 +939,7 @@ function duplicate(side) {
   delete copy.together;                                        // its start together stays with the row it pairs (START TOGETHER)
   S.steps[side].splice(i + 1, 0, copy);
   S.sel[side] = i + 1;
+  markFresh(side, copy.uid);
   paintAll();
   saveSteps(side);
 }
@@ -855,37 +985,117 @@ async function clear(side) {
   if (!yes) return;
   S.steps[side] = [];
   S.sel[side] = null;
+  chosen[side] = false;
   paintAll();
   saveSteps(side);
 }
 
+async function sequenceBlob(side) {
+  return call('GET', `${base()}/${side}/download`, undefined, { raw: true });
+}
+
+// SAVE: the file the sequence was loaded from or last saved to, written again (when this browser can: Chrome keeps the
+// file's handle while the page is open); else as SAVE AS. The file states each Program's own pole and hand (16 Nov); the
+// server refuses a sequence with a Program it knows none for, and tell() says it.
 async function saveFile(side) {
   if (!S.steps[side].length) { window.toast(`${ARM(side)} sequence is empty.`, 'warn'); return; }
+  const f = files[side];
+  if (!f.handle) { await saveFileAs(side); return; }
   try {
-    const blob = await call('GET', `${base()}/${side}/download`, undefined, { raw: true });
-    const saved = await saveBlobAs(blob, `${side}_workflow_sequence.json`, [{ description: 'JSON sequence', accept: { 'application/json': ['.json'] } }]);
-    // the file states each Program's own pole and hand (the user, 16 Nov); the server refuses a sequence with a Program
-    // it knows none for (workflow.document_stated), and that refusal is said by tell() below
-    if (saved) window.toast(`${ARM(side)} sequence saved: ${saved.name}.`, 'good');
+    await saved();
+    const blob = await sequenceBlob(side);
+    if (f.handle.requestPermission && (await f.handle.requestPermission({ mode: 'readwrite' })) !== 'granted') {
+      window.toast(`${ARM(side)}: no permission to write ${f.name}. Use SAVE AS.`, 'warn');
+      return;
+    }
+    const w = await f.handle.createWritable();
+    await w.write(blob);
+    await w.close();
+    setFile(side, f.handle.name || f.name, f.handle);
+    paintArm(side);
+    window.toast(`${ARM(side)} sequence saved: ${f.name}.`, 'good');
   } catch (err) { tell(err); }
+}
+
+async function saveFileAs(side) {
+  if (!S.steps[side].length) { window.toast(`${ARM(side)} sequence is empty.`, 'warn'); return; }
+  const suggested = files[side].name || `${side}_workflow_sequence.json`;
+  const types = [{ description: 'JSON sequence', accept: { 'application/json': ['.json'] } }];
+  try {
+    await saved();
+    const blob = await sequenceBlob(side);
+    if (typeof window.showSaveFilePicker === 'function') {
+      let h;
+      try { h = await window.showSaveFilePicker({ suggestedName: suggested, types }); } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        h = null;
+      }
+      if (h) {
+        const w = await h.createWritable();
+        await w.write(blob);
+        await w.close();
+        setFile(side, h.name, h);
+        paintArm(side);
+        window.toast(`${ARM(side)} sequence saved as ${h.name}.`, 'good');
+        return;
+      }
+    }
+    const done = await saveBlobAs(blob, suggested, types);           // the browser's download
+    if (done) { setFile(side, done.name, null); paintArm(side); window.toast(`${ARM(side)} sequence saved: ${done.name}.`, 'good'); }
+  } catch (err) { tell(err); }
+}
+
+async function openFile(side) {
+  if (typeof window.showOpenFilePicker !== 'function') { $(`liteS2File_${side}`).click(); return; }
+  let h;
+  try {
+    [h] = await window.showOpenFilePicker({ types: [{ description: 'JSON sequence', accept: { 'application/json': ['.json'] } }] });
+  } catch (err) {
+    if (err && err.name === 'AbortError') return;
+    $(`liteS2File_${side}`).click();
+    return;
+  }
+  await loadText(side, await h.getFile(), h);
 }
 
 async function loadFile(side, e) {
   const f = e.target.files && e.target.files[0];
   e.target.value = '';
   if (!f) return;
+  await loadText(side, f, null);
+}
+
+async function loadText(side, f, handle) {
   try {
     const d = await post(`${base()}/${side}/load`, { document: await f.text() });
+    remember(side);                                          // the steps before the file: Undo brings them back
     S.steps[side] = d[side];
     S.sel[side] = S.steps[side].length ? 0 : null;
+    chosen[side] = false;
+    hist[side].last = snap(side);
+    setFile(side, f.name, handle);
     S.edited = true;                                         // not as simulated any more
     recheckPick();
     window.toast(`${ARM(side)}: ${S.steps[side].length} step(s) loaded from ${f.name}.`, 'good');
+    autoRefresh();                                           // UI 2.9: its programs and points checked on the controller
   } catch (err) { window.toast(`Could not load sequence: ${say(err)}`, 'error'); }
   paintAll();
 }
 
 // ── painting
+
+function paintArmHead(side) {
+  const f = files[side], name = $(`liteS2FileName_${side}`);
+  if (name) {
+    name.textContent = f.name ? `File: ${f.name}${f.dirty ? ' • edited' : ''}` : 'File: not saved yet';
+    name.title = f.handle ? 'SAVE writes this file again; SAVE AS asks for a name' : f.name ? 'SAVE asks where to save it (this browser cannot write the file directly)' : '';
+    name.classList.toggle('dirty', !!f.dirty);
+  }
+  const u = $(`liteS2Undo_${side}`), r = $(`liteS2Redo_${side}`), fold = $(`liteS2Fold_${side}`);
+  if (u) { u.disabled = !hist[side].undo.length; u.title = `Undo (${hist[side].undo.length})`; }
+  if (r) { r.disabled = !hist[side].redo.length; r.title = `Redo (${hist[side].redo.length})`; }
+  if (fold) fold.textContent = collapsed[side] ? '＋ EXPAND' : '— MINIMIZE';
+}
 
 function paintArm(side) {
   const body = $(`liteS2Rows_${side}`);
@@ -894,6 +1104,7 @@ function paintArm(side) {
   const now = S.rows[side];
   const pick = (i, focus) => {
     S.sel[side] = i;
+    chosen[side] = true;                                     // UI 2.27: new rows go below this one
     const st = list[i], sel = $(`liteS2_${side}_task`);
     if (st && st.type === 'mechanism' && sel && S.mechanisms[st.task]) {   // its task and its checks in the LID / SEAT tab
       sel.value = st.task;
@@ -903,11 +1114,17 @@ function paintArm(side) {
     if (focus) body.querySelector(`tr[data-i="${i}"]`)?.focus();          // the row keeps the keyboard's focus
   };
   const gone = new Set(missing(side).map(m => m.row));
+  const ph = poleHand(side, list);
+  paintArmHead(side);
+  const t0 = Date.now();
+  for (const [uid, until] of fresh[side]) if (until <= t0) fresh[side].delete(uid);
+  const short = collapsed[side] && list.length > SHORT_ROWS;
   body.replaceChildren(...list.map((step, i) => {
     const [type, target, options] = row({ ...step, _side: side, _i: i });
     const problem = gateProblem(side, i);
     const off = gone.has(i + 1) || !!problem;
-    const tr = el('tr', { class: `${S.sel[side] === i ? 'lite-picked' : ''}${now === i + 1 ? ' lite-s2-now' : ''}${off ? ' lite-s2-gone' : ''}`, tabindex: '0',
+    const tr = el('tr', { class: `${S.sel[side] === i ? 'lite-picked' : ''}${now === i + 1 ? ' lite-s2-now' : ''}${off ? ' lite-s2-gone' : ''}`
+      + `${fresh[side].has(step.uid) ? ' lite-s2-fresh' : ''}`, tabindex: '0', hidden: short && i >= SHORT_ROWS,
       title: problem || (off ? `Not on the ${ARM(side)} controller (as read ${S.sources[side].read || ''}): replace or remove this step.` : ''),
       'data-i': String(i), 'aria-selected': String(S.sel[side] === i),
       onclick: () => pick(i, false),
@@ -917,15 +1134,26 @@ function paintArm(side) {
         if (e.key === 'ArrowUp' && i > 0) { e.preventDefault(); pick(i - 1, true); }
       } },
     el('td', { text: String(i + 1) }), el('td', { text: type }), el('td', { text: target }),
-    el('td', { text: problem ? `${options} · cannot run as it is` : off ? `${options}${options ? ' · ' : ''}not on the controller` : options }));
+    el('td', { text: problem ? `${options} · cannot run as it is` : off ? `${options}${options ? ' · ' : ''}not on the controller` : options }),
+    // UI 2.25 (the user, 2 Dec: "only for the trajectory files, not every line"): a Program row's own pole and hand
+    ...(step.type !== 'program' ? [el('td'), el('td')] : [
+      el('td', { class: `lite-s2-ph set${ph[i].unknown ? ' unknown' : ''}`, text: ph[i].unknown ? '?' : `${ph[i].pole}`,
+        title: ph[i].unknown ? "This Program's pole and hand are not known (set them in the Trajectory Viewer)" : '' }),
+      el('td', { class: `lite-s2-ph set${ph[i].unknown ? ' unknown' : ''}`, text: ph[i].unknown ? '?' : handText(ph[i].hand),
+        title: !ph[i].unknown && ph[i].hand ? ph[i].hand.join(', ') : '' })]));
     return tr;
   }));
+  if (short) {
+    body.append(el('tr', { class: 'lite-s2-more' }, el('td', { colspan: '6' },
+      el('button', { class: 'btn light', type: 'button', text: `… ${list.length - SHORT_ROWS} more rows: EXPAND`,
+        onclick: () => { collapsed[side] = false; paintArm(side); } }))));
+  }
   if (list.length) {                     // after the last row: the trajectories' own times added (the owner, 20 Oct), no transitions
     const secsOf = (st) => st.type === 'program' ? (S.sources[side]?.programs || []).find(p => p.id === st.id)?.seconds
       : st.type === 'mechanism' ? (S.mechanisms[st.task] || {}).seconds : null;
     const withTime = list.filter(st => secsOf(st) != null);
     const unknown = list.filter(st => (st.type === 'program' || st.type === 'mechanism') && secsOf(st) == null).length;
-    body.append(el('tr', { class: 'lite-s2-total' }, el('td', { colspan: '4',
+    body.append(el('tr', { class: 'lite-s2-total' }, el('td', { colspan: '6',
       text: `Total ${fmtT(withTime.reduce((a, st) => a + Number(secsOf(st)), 0))} · ${withTime.length} trajector${withTime.length === 1 ? 'y' : 'ies'}, `
         + `their own times added, no transition time between them${unknown ? ` · ${unknown} with no known time` : ''}` })));
   }
@@ -1185,42 +1413,52 @@ async function simulate(w) {
   } catch (err) { S.status = `PAGE 02 // ${say(err)}`; tell(err); } finally { S.job = null; paintAll(); }
 }
 
+// UI 2.22 (the user, 2 Dec: "it asks several popups: just ask one confirmation, tick boxes and a Start button"): every
+// question of a run in one card. What the server says first (not simulated as it is now; the IMU not found while Record
+// feed is ticked) becomes a line to tick beside the two safety checks; Start is enabled once all are ticked.
 async function runReal(w) {
   const mode = w.mode;
   const body = { mode, pick: w.pick, record_feed: S.recordFeed };
-  let job;
-  try {
+  const title = S.scope === 'task' ? `Run the task: ${pickText()}` : S.scope === 'dual' ? `Run the dual-arm task: ${pickText()}`
+    : mode === 'both' ? 'Run Dual Sequences' : `Run ${ARM(mode)} Sequence`;
+  const extra = [];
+  let job = null, asked = false;
+  const ask = async (safety) => {
+    const yes = !extra.length ? await confirmDialog({ title, ok: 'Start on the robot', list: REAL_CHECKS })
+      : await confirmDialog({ title, ok: 'Start', danger: safety, list: [...(safety ? REAL_CHECKS : []), ...extra] });
+    if (!yes) window.toast('Cancelled: nothing was sent to the robot.', 'warn');
+    asked = true;
+    return yes;
+  };
+  for (let tries = 0; tries < 5 && !job; tries += 1) {
     try {
       job = await post(`${base()}/run`, body);
-    } catch (err) {
-      // not run in Simulation Mode as it is now (the owner, 17 Oct): it may run, once the operator says so,
-      // and the real-robot confirmation follows
-      let e = err;
-      if (e.code === 'unsimulated') {
-        const go = await confirmDialog({ title: 'Run it without simulating it first?', ok: 'Yes, run it on the real robot',
-          body: `${e.message} It has not been played in Simulation Mode, so its collision check has not been made. `
-            + 'Do you want to run it on the real hardware without simulating it first?' });
-        if (!go) { window.toast('Not run: nothing was sent to the robot. Simulation Mode plays it in 3D first.', 'warn'); return; }
-        body.unsimulated_ok = true;
-        try { job = await post(`${base()}/run`, body); e = null; } catch (e2) { e = e2; }
+    } catch (e) {
+      const fresh = (e.code === 'unsimulated' && !body.unsimulated_ok) || (e.code === 'imu' && !body.imu_absent_ok);
+      if (fresh) {
+        if (e.code === 'unsimulated') {
+          body.unsimulated_ok = true;
+          extra.push('Run it without simulating it first: it was not played in Simulation Mode as it is now, so its collision check was not made.');
+        } else {
+          body.imu_absent_ok = true;
+          extra.push(`Run without recording the IMU: ${e.message}`);
+        }
+        // a run that asks no confirmation of its own (Hardware sim) asks these here, once
+        const real = (await liteMode()) === 'real';
+        if ((!real || body.confirmed) && !(await ask(real))) return;     // (a later question, after Start, asked again)
+        continue;
       }
-      if (e) {                                               // then the IMU, when Record feed is ticked and none is found
-        const imu = await imuMissing(e, body, 'Run');
-        if (imu === 'stop') return;
-        if (!imu) throw e;
-        job = await post(`${base()}/run`, body);
+      if ((e.code === 'warnings' || e.code === 'confirm') && !body.confirmed) {
+        if (!(await ask(true))) return;
+        Object.assign(body, { confirmed: true, warnings_seen: S.sim && S.sim.hash });
+        continue;
       }
+      tell(e);
+      return;
     }
-  } catch (err) {
-    if (err.code !== 'warnings' && err.code !== 'confirm') { tell(err); return; }
-    // the card asks only the two safety checks (the owner, 23 Oct); what the simulation found is listed in its card
-    const title = S.scope === 'task' ? `Run the task: ${pickText()}` : S.scope === 'dual' ? `Run the dual-arm task: ${pickText()}`
-      : mode === 'both' ? 'Run Dual Sequences' : `Run ${ARM(mode)} Sequence`;
-    const yes = await confirmDialog({ title, ok: 'Start on the robot', list: REAL_CHECKS });
-    if (!yes) { window.toast('Cancelled: nothing was sent to the robot.', 'warn'); return; }
-    try { job = await post(`${base()}/run`, { ...body, confirmed: true, warnings_seen: S.sim && S.sim.hash }); } catch (e2) { tell(e2); return; }
   }
-  follow(job);
+  if (job) follow(job);
+  else if (!asked) window.toast('Not run: the server kept refusing it.', 'warn');
 }
 
 async function follow(job) {
@@ -1559,7 +1797,7 @@ export function openS2(host) {
   refreshAuto();
   if (!autoTimer) autoTimer = setInterval(() => { if (built && panel && panel.offsetParent !== null) refreshAuto(); }, 2500);
   if (!ctx.pid) { S.status = 'PAGE 02 // open a project first'; paintAll(); return; }
-  load().then(() => refreshSources(false)).then(async () => {
+  load().then(() => refreshSources(false)).then(() => autoRefresh()).then(async () => {
     if (S.sim) {                                            // the 3D back from wherever it was (S1, Tune, Review)
       view.three = null;
       view.shown = { left: null, right: null };

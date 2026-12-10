@@ -117,6 +117,7 @@ function card(side) {
       link.link && differs ? el('button', { class: 'btn', type: 'button', text: 'Connect again', onclick: () => act(() => reconnect(side)) }) : null,
       pushOn ? el('button', { class: 'btn orange', type: 'button', text: 'Turn the feed push off', onclick: () => act(() => pushOff(side, push)) }) : null),
     said[side] ? el('div', { class: 'lite-status', text: said[side] }) : null,
+    side === 'right' ? cameraRow(page.camera) : null,
     check || Object.values(link.devices || {}).some((x) => x?.ok === false)
       ? el('div', { class: 'lite-conn-tablebox' },
         el('table', { class: 'lite-conn-devices' },
@@ -125,6 +126,16 @@ function card(side) {
           el('tbody', {}, deviceRows(check, link.devices))))
       : el('p', { class: 'mini-note', text: link.link ? 'Press Test connection to ask each device.' : 'Connect the arm to check its devices.' }),
     reported(check?.read));
+}
+
+// UI 2.1 (the user, 1 Dec): the wrist camera on the RIGHT arm's card, as the top bar's CAM circle reads it.
+function cameraRow(c) {
+  const cam = c || { level: 'none', text: 'not looked at yet' };
+  const ok = cam.level === 'good';
+  return el('div', { class: 'lite-arm-camera' },
+    el('span', { class: `lite-dot ${ok ? 'on' : ''}` }),
+    el('span', { text: `Wrist camera (D435): ${ok ? 'Connected' : 'Not connected'}` }),
+    el('small', { text: ` · ${cam.text}` }));
 }
 
 function fill(side, v) {
@@ -195,6 +206,7 @@ async function act(fn) {
 
 async function render() {
   try { page = await get('/api/robots/connection'); } catch (err) { tell(err); return; }
+  try { page.camera = (await get('/api/robots/status')).camera; } catch (_) { page.camera = null; }   // UI 2.1: the wrist camera
   const body = $('liteConnBody');
   if (!body) return;
   const focus = document.activeElement?.id;

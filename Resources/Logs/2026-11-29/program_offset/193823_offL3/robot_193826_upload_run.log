@@ -1,0 +1,8 @@
+19:38:26  $ rm_upload.py /home/alai-labs-dell/alix_studio_lite/Resources/Logs/2026-11-29/program_offset/193823_offL3/offL3_x+12.25_y-3.5_yaw+0.2532.txt 100 --side right --ip 192.168.1.103 --run --run-speed 20 --restore-speed 50 --timeout 169
+19:38:26  current c api version:  1.1.6
+19:38:26  upload offL3_x+12.25_y-3.5_yaw+0.2532.txt: 14511 points, 798.7 KB -> slot 100 on 192.168.1.103
+19:38:26    slot 100 now: 100_offL3_x+12.25_y-3.5_yaw+5.21 (792.3 KB) — it will be REPLACED
+19:38:44    sent: ret=0 err_line=-1
+19:38:46  [rm_get_program_trajectory_list] get_program_trajectory_list revice error
+19:38:46  the controller's program list could not be read (page 1, ret=-2)
+19:38:46  ** ended with exit code 1

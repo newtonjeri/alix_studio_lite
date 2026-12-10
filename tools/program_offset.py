@@ -29,8 +29,11 @@ vendor/control_app/rm_upload.py, on the moved file, straight to the arm's contro
   at its own timing; the arm's error codes are watched; the global speed is put back to 50 % at the end;
 - STOP: Ctrl+C to the running tool, which slow-stops the arm (rm_set_arm_slow_stop). The red E-stop is the real stop.
 
-Not done here, unlike Lite: the pole and the hand are not staged (set them before a run), and nothing stops another
-program (Lite, the pendant) from driving the same controller at the same time: close those first.
+Before every run (9 Dec 2026) the hand and the pole go to where the program starts, with tools/stage_hand_pole.py
+(ALIX's own Pole and HandModbus, as Lite moves them): the pole the file was moved for (step 1's for a slot's run),
+the hand one of three poses (Cleaning pose, Grip, All open). Upload + Run: upload, hand and pole, run; each step
+only when the one before it ended well. Nothing stops another program (Lite, the pendant) from driving the same
+controller at the same time: close those first.
 Every upload and run is kept beside the moved file in its folder: robot_<HHMMSS>_<upload|run>.log.
 """
 from __future__ import annotations
@@ -61,6 +64,9 @@ RM_UPLOAD = ROOT / "vendor" / "control_app" / "rm_upload.py"
 RM_SDK = ROOT / "vendor" / "alix" / "external" / "butterfli-realman-alix" / "Python"
 ARM_IPS = {"left": "192.168.1.10", "right": "192.168.1.103"}      # rm_upload's and Lite's connection defaults
 RESTORE_PCT = 50                                                  # the global speed put back after a run (rm_upload's)
+STAGE = Path(__file__).resolve().parent / "stage_hand_pole.py"   # the hand and the pole before a run (9 Dec 2026)
+HAND_POSES = {"CLEANING": "Cleaning pose", "GRIP": "Grip", "OPEN": "All open"}   # stage_hand_pole.py's three poses
+POLE_MAX_MM = 315.0
 
 
 def _safe(name: str) -> str:
@@ -94,7 +100,7 @@ def run(text: str, name: str, side: str, pole_mm: float, x_mm: float, y_mm: floa
     report.update(input=f"{stem}.txt", output=out_name, folder=str(folder), made=time.strftime("%Y-%m-%d %H:%M:%S"))
     (folder / "report.json").write_text(json.dumps(report, indent=1))
     MOVED[out_name] = dict(path=folder / out_name, folder=folder, verdict=report["verdict"], side=side,
-                           lines=int(report["lines"]))
+                           lines=int(report["lines"]), pole_mm=float(pole_mm))
     return dict(report=report, picture=picture, output_name=out_name, output_text=out_text)
 
 
@@ -124,41 +130,31 @@ def summary(rep: dict) -> str:
 # ─────────────────────────────────────────────────────────────── the robot: rm_upload.py, one job at a time
 
 class RobotJob:
-    """One rm_upload.py call (upload, upload + run, or run), its printed lines kept for the page and in a log file."""
+    """One robot job: its steps (rm_upload.py for an upload or a run, stage_hand_pole.py for the hand and the pole)
+    one after another, each to its end; the first that fails, or STOP, ends the job. Every printed line is kept for
+    the page and in a log file."""
     _lock = threading.Lock()
     current: "RobotJob | None" = None
     _ids = 0
 
-    def __init__(self, title: str, args: list[str], log_path: Path | None):
+    def __init__(self, title: str, steps: list[tuple[str, list[str]]], log_path: Path | None):
         RobotJob._ids += 1
-        self.id, self.title, self.args, self.log_path = RobotJob._ids, title, args, log_path
+        self.id, self.title, self.steps, self.log_path = RobotJob._ids, title, steps, log_path
         self.lines: list[str] = []
         self.rc: int | None = None
         self.stopped = False
         self.started = time.time()
         self.proc: subprocess.Popen | None = None
+        self.step = ""
 
     @classmethod
-    def start(cls, title: str, args: list[str], log_path: Path | None) -> "RobotJob":
+    def start(cls, title: str, steps: list[tuple[str, list[str]]], log_path: Path | None) -> "RobotJob":
         with cls._lock:
             if cls.current is not None and cls.current.rc is None:
                 raise ValueError(f"{cls.current.title} is still going: wait for it, or press STOP.")
-            job = cls(title, args, log_path)
+            job = cls(title, steps, log_path)
             cls.current = job
-        cmd = [sys.executable, "-u", str(RM_UPLOAD), *args, "--yes"] + (["--sdk", str(RM_SDK)] if RM_SDK.is_dir() else [])
-        job.say(f"$ rm_upload.py {' '.join(args)}")
-        try:
-            # its own session: the terminal's Ctrl+C on this server is not sent to it (this server stops it on the
-            # way out instead); Ctrl+C made the default again in it, so STOP's SIGINT always reaches its handler even
-            # when this server was started where Ctrl+C is ignored (in the background, from a launcher)
-            job.proc = subprocess.Popen(cmd, cwd=str(ROOT), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                        stdin=subprocess.DEVNULL, text=True, bufsize=1, start_new_session=True,
-                                        preexec_fn=lambda: signal.signal(signal.SIGINT, signal.SIG_DFL))
-        except OSError as e:
-            job.say(f"** rm_upload.py could not be started: {e}")
-            job.rc = 1
-            return job
-        threading.Thread(target=job._read, daemon=True).start()
+        threading.Thread(target=job._run, daemon=True).start()
         return job
 
     def say(self, line: str) -> None:
@@ -172,30 +168,65 @@ class RobotJob:
             except OSError:
                 pass
 
-    def _read(self) -> None:
-        for line in self.proc.stdout:
-            self.say(line)
-        self.rc = self.proc.wait()
-        self.say("DONE" if self.rc == 0 else f"** ended with exit code {self.rc}" + (" (STOP)" if self.stopped else ""))
+    def _run(self) -> None:
+        rc = 0
+        for i, (label, cmd) in enumerate(self.steps, 1):
+            if self.stopped:
+                break
+            self.step = label
+            self.say(f"── step {i} of {len(self.steps)}: {label}")
+            shown = [a for a in cmd[3:] if a not in ("--sdk", str(RM_SDK))]
+            self.say(f"$ {Path(cmd[2]).name} {' '.join(shown)}")
+            try:
+                # its own session: the terminal's Ctrl+C on this server is not sent to it (this server stops it on
+                # the way out instead); Ctrl+C made the default again in it, so STOP's SIGINT always reaches its
+                # handler even when this server was started where Ctrl+C is ignored (in the background, a launcher)
+                self.proc = subprocess.Popen(cmd, cwd=str(ROOT), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                             stdin=subprocess.DEVNULL, text=True, bufsize=1, start_new_session=True,
+                                             preexec_fn=lambda: signal.signal(signal.SIGINT, signal.SIG_DFL))
+            except OSError as e:
+                self.say(f"** {label} could not be started: {e}")
+                rc = 1
+                break
+            for line in self.proc.stdout:
+                self.say(line)
+            rc = self.proc.wait()
+            if rc != 0:
+                self.say(f"** {label}: ended with exit code {rc}" + (" (STOP)" if self.stopped else "")
+                         + (": the steps after it were not done" if i < len(self.steps) else ""))
+                break
+        self.rc = rc if not (self.stopped and rc == 0) else 130
+        self.say("DONE" if self.rc == 0 else "** the job did not finish")
 
     def stop(self) -> bool:
-        """Ctrl+C to rm_upload.py: during a run it slow-stops the arm and puts the global speed back."""
-        if self.rc is not None or self.proc is None:
+        """Ctrl+C to the step running: a run slow-stops the arm; the hand and pole step stops the pole and freezes
+        the hand. The steps after it are not started."""
+        if self.rc is not None:
             return False
         self.stopped = True
-        self.say("** STOP pressed: Ctrl+C sent (the arm slow-stops)")
+        self.say("** STOP pressed: Ctrl+C sent (the arm slow-stops, the pole stops, the hand freezes)")
         try:
-            self.proc.send_signal(signal.SIGINT)
+            if self.proc is not None and self.proc.poll() is None:
+                self.proc.send_signal(signal.SIGINT)
         except OSError:
             return False
         return True
 
     def view(self, since: int = 0) -> dict:
         return dict(id=self.id, title=self.title, running=self.rc is None, rc=self.rc, stopped=self.stopped,
-                    lines=self.lines[since:], next=len(self.lines), elapsed_s=round(time.time() - self.started, 1))
+                    step=self.step, lines=self.lines[since:], next=len(self.lines),
+                    elapsed_s=round(time.time() - self.started, 1))
 
 
-def _robot_args(b: dict) -> tuple[str, str, int, int]:
+def _upload_cmd(*args: str) -> list[str]:
+    return [sys.executable, "-u", str(RM_UPLOAD), *args, "--yes"] + (["--sdk", str(RM_SDK)] if RM_SDK.is_dir() else [])
+
+
+def _stage_cmd(side: str, ip: str, pole_mm: float, hand: str) -> list[str]:
+    return [sys.executable, "-u", str(STAGE), "--side", side, "--ip", ip, "--pole", f"{pole_mm:g}", "--hand", hand]
+
+
+def _robot_args(b: dict, need_slot: bool = True) -> tuple[str, str, int, int]:
     """The side, the controller's address, the slot and the move-to-start speed, checked."""
     side = b.get("side")
     if side not in ("left", "right"):
@@ -205,6 +236,8 @@ def _robot_args(b: dict) -> tuple[str, str, int, int]:
         ipaddress.IPv4Address(ip)
     except ValueError:
         raise ValueError(f"{ip!r} is not an IPv4 address.") from None
+    if not need_slot:
+        return side, ip, 0, 0
     try:
         slot, speed = int(b.get("slot")), int(b.get("run_speed", 20))
     except (TypeError, ValueError):
@@ -216,8 +249,32 @@ def _robot_args(b: dict) -> tuple[str, str, int, int]:
     return side, ip, slot, speed
 
 
+def _stage_args(b: dict, pole_mm=None) -> tuple[float, str]:
+    """The pole height and the hand pose a run starts with, checked."""
+    hand = str(b.get("hand") or "").upper()
+    if hand not in HAND_POSES:
+        raise ValueError("Choose the hand pose the program starts with: Cleaning pose, Grip or All open.")
+    try:
+        pole = float(b.get("pole_mm") if pole_mm is None else pole_mm)
+    except (TypeError, ValueError):
+        raise ValueError("The pole height is a number of mm.") from None
+    if not 0.0 <= pole <= POLE_MAX_MM:
+        raise ValueError(f"The pole height is 0 to {POLE_MAX_MM:.0f} mm.")
+    return pole, hand
+
+
+def _run_args(side: str, ip: str, slot: int, speed: int, timeout_s: float) -> list[str]:
+    return ["--run", str(slot), "--side", side, "--ip", ip, "--run-speed", str(speed),
+            "--restore-speed", str(RESTORE_PCT), "--timeout", f"{timeout_s:.0f}"]
+
+
+def _stage_label(side: str, pole: float, hand: str) -> str:
+    return f"{side.upper()} hand to {HAND_POSES[hand]}, pole to {pole:g} mm"
+
+
 def robot_send(b: dict) -> RobotJob:
-    """Upload (``run``: and run) a moved file this server wrote, named by ``name``."""
+    """Upload a moved file this server wrote, named by ``name``; with ``run``: then the hand and the pole to where it
+    starts (the pole it was moved for, the hand asked), then run it."""
     side, ip, slot, speed = _robot_args(b)
     m = MOVED.get(str(b.get("name") or ""))
     if m is None:
@@ -227,25 +284,41 @@ def robot_send(b: dict) -> RobotJob:
     if m["side"] != side:
         raise ValueError(f"This file was moved for the {m['side'].upper()} arm.")
     go = bool(b.get("run"))
-    args = [str(m["path"]), str(slot), "--side", side, "--ip", ip]
+    steps = [(f"upload {m['path'].name} to {side.upper()} program {slot}",
+              _upload_cmd(str(m["path"]), str(slot), "--side", side, "--ip", ip))]
     if go:
+        pole, hand = _stage_args(b, m["pole_mm"])
         timeout = max(60.0, (m["lines"] - 1) * 0.005 * 1.5 + 60.0)
-        args += ["--run", "--run-speed", str(speed), "--restore-speed", str(RESTORE_PCT), "--timeout", f"{timeout:.0f}"]
+        steps += [(_stage_label(side, pole, hand), _stage_cmd(side, ip, pole, hand)),
+                  (f"run {side.upper()} program {slot}", _upload_cmd(*_run_args(side, ip, slot, speed, timeout)))]
     what = "upload_run" if go else "upload"
     return RobotJob.start(f"{'Upload + run' if go else 'Upload'} of {m['path'].name} to {side.upper()} program {slot}",
-                          args, m["folder"] / f"robot_{time.strftime('%H%M%S')}_{what}.log")
+                          steps, m["folder"] / f"robot_{time.strftime('%H%M%S')}_{what}.log")
 
 
-def robot_run(b: dict, out_root: str | None) -> RobotJob:
-    """Run what a slot holds."""
-    side, ip, slot, speed = _robot_args(b)
+def _log_folder(out_root: str | None) -> Path:
     root = Path(out_root) if out_root else ROOT / "Resources" / "Logs"
     folder = root / time.strftime("%Y-%m-%d") / "program_offset"
     folder.mkdir(parents=True, exist_ok=True)
-    args = ["--run", str(slot), "--side", side, "--ip", ip, "--run-speed", str(speed),
-            "--restore-speed", str(RESTORE_PCT), "--timeout", "900"]
-    return RobotJob.start(f"Run of {side.upper()} program {slot}", args,
-                          folder / f"robot_{time.strftime('%H%M%S')}_run_{side}_{slot}.log")
+    return folder
+
+
+def robot_run(b: dict, out_root: str | None) -> RobotJob:
+    """The hand and the pole to the heights asked, then run what a slot holds."""
+    side, ip, slot, speed = _robot_args(b)
+    pole, hand = _stage_args(b)
+    steps = [(_stage_label(side, pole, hand), _stage_cmd(side, ip, pole, hand)),
+             (f"run {side.upper()} program {slot}", _upload_cmd(*_run_args(side, ip, slot, speed, 900)))]
+    return RobotJob.start(f"Run of {side.upper()} program {slot}", steps,
+                          _log_folder(out_root) / f"robot_{time.strftime('%H%M%S')}_run_{side}_{slot}.log")
+
+
+def robot_stage(b: dict, out_root: str | None) -> RobotJob:
+    """The hand and the pole only (the page's Move hand & pole now)."""
+    side, ip, _, _ = _robot_args(b, need_slot=False)
+    pole, hand = _stage_args(b)
+    return RobotJob.start(f"{side.upper()} hand and pole", [(_stage_label(side, pole, hand), _stage_cmd(side, ip, pole, hand))],
+                          _log_folder(out_root) / f"robot_{time.strftime('%H%M%S')}_hand_pole_{side}.log")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -306,10 +379,11 @@ class Handler(BaseHTTPRequestHandler):
             ok = job.stop() if job else False
             return self._json(200, dict(stopped=ok, message="STOP: Ctrl+C sent to the run; the arm slow-stops." if ok
                                         else "Nothing is running from this page. Use the red E-stop if the arm moves."))
-        if self.path in ("/api/robot/send", "/api/robot/run"):
+        if self.path in ("/api/robot/send", "/api/robot/run", "/api/robot/stage"):
             try:
                 b = self._body()
-                job = robot_send(b) if self.path == "/api/robot/send" else robot_run(b, self.out_root)
+                job = (robot_send(b) if self.path == "/api/robot/send" else robot_run(b, self.out_root)
+                       if self.path == "/api/robot/run" else robot_stage(b, self.out_root))
             except (ValueError, TypeError) as e:
                 return self._json(400, dict(error=str(e)))
             return self._json(200, dict(job=job.view()))

@@ -1,4 +1,4 @@
-// ALIX Studio Lite's bridge for the designer's page (web/index.html, V19 Project Manager).
+// ALIX Studio Lite's bridge for the designer's page (web/index.html, V19 Project Manager). UI 2.0 (ASL NG): ng.js.
 //
 // The page is the designer's file, unchanged; it runs first and shows its log-in screen. This
 // module then replaces the page's template functions with versions that use the backend, one
@@ -16,10 +16,12 @@ import { installBrand } from './brand.js';
 import { installDataManagement } from './datamgmt.js';
 import { installFixes } from './fixes.js';
 import { installFolder } from './folder.js';
+import { installFree } from './free.js';
 import { installFullSeq } from './fullseq.js';
 import { installLayout } from './layout.js';
 import { installManage } from './manage.js';
 import { installNeighbours } from './neighbours.js';
+import { installNg } from './ng.js';
 import { installNotify } from './notify.js';
 import { installPlacement } from './placement.js';
 import { installPrepare } from './prepare.js';
@@ -33,6 +35,7 @@ import { installSafety } from './safety.js';
 import { installSim } from './sim.js';
 import { installStatus } from './status.js';
 import { installSummary } from './summary.js';
+import { installSummary2 } from './summary2.js';
 import { installTasks } from './tasks.js';
 import { installTeach } from './teach.js';
 import { installTeachView } from './teachview.js';
@@ -44,6 +47,7 @@ import { installVp } from './vp.js';
 
 installSafety();          // first: STOP must reach the robot before and without a log-in
 installLayout();          // ...and stay on the screen (the page's top bar needs 1,610 px)
+installNg();              // UI 2.0: the new-generation look, the version, the stand-in warning, the trimmed screens
 installRecovery();        // Arm Drag Mode / Normal Mode beside STOP BOTH (the owner, 16 Oct)
 installBrand();           // ALIX's brand mark, as ALIX Studio draws it
 installNotify();          // notifications stay 15 s (the owner, 14 Oct)
@@ -66,6 +70,8 @@ installVoice();           // the spoken timer: each second on its second, in a n
 installTeach();           // existing recordings first (D31), drag teach, Save & Review
 installTeachView();       // Drag & Teach: an uploaded file in 3D, to check it is the right one (the owner, 21 Oct)
 installProgress();        // any task opened at any time, the task left kept and resumed (the owner, 21 Oct)
+installSummary2();        // UI 2.18: the Project Summary rearranged: progress, filters, LEFT and RIGHT blocks
+installFree();            // UI 2.17: a complete task opens to view; only the pole, the hand and the UGV pose are mandatory
 installSim();             // the 3D robot in the simulation pane, on the 5 ms clock
 installTune();            // tuning with the optimiser, limits, target time (D24, D36)
 installRealTest();

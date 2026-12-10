@@ -332,7 +332,7 @@ def _program_row(app, side: str, p: dict, files: dict | None, *, verify: bool = 
         why = (f"Lite sent it without its pole and hand. {runs}" if runs else
                "Lite sent it without its pole and hand: " + ("set them on this row, or Run asks for them." if can else "Run asks for them."))
     row = dict(id=int(p["id"]), name=p.get("name"), lines=p.get("lines") if ours else None, seconds=p.get("seconds") if ours else None,
-               bytes=p.get("bytes"), sent=ours, stage=st.as_dict() if st else None, file_name=(f or {}).get("name"),
+               bytes=p.get("bytes"), sent=ours, sha256=p.get("sha256") if ours else None, stage=st.as_dict() if st else None, file_name=(f or {}).get("name"),
                uploaded=rec.get("uploaded") if ours else None, viewable=bool(ours and own and f), why=why,
                stage_by=(got["link"].get("by") if got["how"] == "link" else got["how"]) if got else None,
                stage_from=_stage_words(got) if got else None, can_state=bool(can))
@@ -381,6 +381,80 @@ def get_controller_programs(app, q, body, m):
                          note=c["note"], programs=[_program_row(app, side, p, files, units=units, named=named, links=links)[0]
                                                    for p in c["programs"]])
     return {"arms": out, "backend": app.robot.backend, "project": units is not None}
+
+
+@route("GET", "/api/library/programs/download")
+def download_programs(app, q, body, m):
+    """UI 2.14 (the user, 2 Dec: "under Data Management, can I download all or selected program files?"): the chosen
+    programs of both controllers as one .zip (``left=1,2``, ``right=5``; ``all`` for every one): LEFT/ and RIGHT/ with
+    each program's .txt where this computer has it (the file Lite sent; else its file found by its name: said in the
+    list), programs.csv with each program's pole and hand, and README.txt naming those that could not be included.
+    RealMan's API lists, runs and deletes a controller's programs but has no call that reads a program's points back,
+    so a program uploaded from elsewhere (the teach pendant, its web page, another computer) is in the zip only when a
+    file of its name is on this computer."""
+    import csv
+    import io
+    import time as _time
+    import zipfile
+
+    from . import content, program_links, workflow
+    from .app import RawResponse
+
+    session(app)
+    pid = (q.get("pid") or [None])[0]
+    every = str((q.get("all") or [""])[0]) in ("1", "true")
+    check = str((q.get("check") or [""])[0]) in ("1", "true")      # UI 2.16: only say what the .zip would hold
+    units = _units(app, pid)
+    rows, missing = [], []
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for side in ("left", "right"):
+            want = {int(x) for x in str((q.get(side) or [""])[0]).split(",") if x.strip().isdigit()}
+            if not every and not want:
+                continue
+            files = _files(app, side, pid)
+            c = content.content(app, side, files=files, units=units)
+            named = workflow.files_by_name(app, units, side)
+            links = program_links.load(units, side) if units is not None else {}
+            for p in c["programs"]:
+                n = int(p["id"])
+                if not every and n not in want:
+                    continue
+                row, f = _program_row(app, side, p, files, units=units, named=named, links=links)
+                how = f["where"] if f else None
+                if f is None:
+                    found = workflow.found_by_name(named, n, {}, dict(name=p.get("name"), sent=False, sha256=None))
+                    if found and found.get("path") and Path(found["path"]).is_file():
+                        f, how = dict(path=found["path"], name=found.get("name") or Path(found["path"]).name), \
+                            f"found by its name ({found.get('source', 'this computer')}): check it is the same program"
+                arc = None
+                if f is not None:
+                    arc = f"{side.upper()}/{n:03d}_{Path(f['name']).name}"
+                    z.write(f["path"], arc)
+                else:
+                    missing.append(f"{side.upper()} program {n} ({p.get('name') or ''})")
+                st = row.get("stage") or {}
+                rows.append([side.upper(), n, p.get("name") or "", st.get("pole_mm", "not known"), st.get("hand_text", "not known"),
+                             ",".join("held" if v is None else str(v) for v in (st.get("hand") or [])) or "not known",
+                             "Lite" if row.get("sent") else "not Lite (uploaded elsewhere)", arc or "not included",
+                             how or "no file of it on this computer: RealMan's API cannot read a program's points back"])
+        if not rows:
+            raise UserError("Choose the programs to download first.")
+        if check:
+            return {"total": len(rows), "included": sum(1 for r in rows if r[7] != "not included"), "missing": missing}
+        out = io.StringIO()
+        w = csv.writer(out)
+        w.writerow(["arm", "program_id", "name_on_controller", "pole_mm", "hand", "hand_values", "sent_by", "file_in_zip", "note"])
+        w.writerows(rows)
+        z.writestr("programs.csv", out.getvalue())
+        z.writestr("README.txt", "Programs of the ALIX controllers, downloaded by ALIX Studio Lite on "
+                   + _time.strftime("%Y-%m-%d %H:%M:%S") + ".\n\nprograms.csv: every chosen program with its pole and hand.\n"
+                   + "LEFT/ and RIGHT/: the .txt of each program this computer has (named <slot>_<file name>).\n\n"
+                   + ("Not included (no file of theirs on this computer; RealMan's API cannot read a program's points "
+                      "back from the controller):\n" + "\n".join(f"- {x}" for x in missing) + "\n" if missing
+                      else "Every chosen program is included.\n"))
+    name = f"alix_programs_{_time.strftime('%Y%m%d_%H%M%S')}.zip"
+    return RawResponse(buf.getvalue(), "application/zip", name)
 
 
 @route("POST", P)

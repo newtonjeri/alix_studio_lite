@@ -1,0 +1,31 @@
+left: idle, errors {'err_len': 1, 'err': ['0']}, 34 programs; slots 97-100 now: 97=empty, 98=empty, 99=99_L_glove_0812_2130_opt.txt, 100=100_J1-SLOW-23320ms.txt
+right: idle, errors {'err_len': 1, 'err': ['0']}, 31 programs; slots 97-100 now: 97=empty, 98=98_98.txt, 99=99_R_glove_0812_2125_opt.txt, 100=100_100.txt
+
+[baseline left alone] 1 upload(s) released together; wall 14.4 s
+  left  slot 100: ret=0 err_line=-1 send  13.70 s (43.6 KB/s)  read-back STORED, size matches
+  all sends: 13.70 s from first start to last end; 43.6 KB/s combined (sends with ret 0)
+
+[baseline right alone] 1 upload(s) released together; wall 14.3 s
+  right slot 100: ret=0 err_line=-1 send  13.61 s (43.9 KB/s)  read-back STORED, size matches
+  all sends: 13.61 s from first start to last end; 43.9 KB/s combined (sends with ret 0)
+
+[A: slot 100 on both arms at once] 2 upload(s) released together; wall 14.2 s
+  left  slot 100: ret=0 err_line=-1 send  13.48 s (44.3 KB/s)  read-back STORED, size matches
+  right slot 100: ret=0 err_line=-1 send  13.46 s (44.4 KB/s)  read-back STORED, size matches
+  all sends: 13.65 s from first start to last end; 87.5 KB/s combined (sends with ret 0)
+
+[B: slots 99, 98, 97 on both arms at once (6 uploads)] 6 upload(s) released together; wall 17.3 s
+  left  slot 97: ret=-2 err_line=0 send  15.80 s (37.8 KB/s)  read-back STORED, size matches
+  left  slot 98: ret=0 err_line=-1 send  13.63 s (43.8 KB/s)  read-back NOT VERIFIED
+  left  slot 99: ret=-2 err_line=0 send  15.42 s (38.7 KB/s)  read-back NOT VERIFIED
+  right slot 97: ret=-2 err_line=0 send  15.47 s (38.6 KB/s)  read-back NOT VERIFIED
+  right slot 98: ret=0 err_line=-1 send  13.64 s (43.8 KB/s)  read-back STORED, size matches
+  right slot 99: ret=-2 err_line=0 send  15.79 s (37.8 KB/s)  read-back STORED, size matches
+  all sends: 16.16 s from first start to last end; 73.9 KB/s combined (sends with ret 0)
+
+after:
+  left: slots 97-100 = 97: ['97_97.txt', 611664, 1], 98: None, 99: ['99_L_glove_0812_2130_opt.txt', 121385, 1], 100: ['100_100.txt', 611664, 1]
+  left: other programs changed: none; IO default same; global points same
+  right: slots 97-100 = 97: None, 98: ['98_98.txt', 611664, 1], 99: ['99_99.txt', 611664, 1], 100: ['100_100.txt', 611664, 1]
+  right: other programs changed: none; IO default same; global points same
+results: /home/alai-labs-dell/alix_studio_lite/Resources/Logs/2026-12-09/dual_upload_145613

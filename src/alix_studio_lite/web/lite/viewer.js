@@ -14,7 +14,7 @@
 
 import { runSlot } from './advanced.js';
 import { del, get, post, say } from './api.js';
-import { ctx, el, fitPlot, fmtS, stageDialog, step, tell } from './ctx.js';
+import { ctx, el, fitPlot, fmtS, jobLine, robotCall, stageDialog, step, tell, watchJob } from './ctx.js';
 import { ensure3D, release, say3d, scene } from './sim.js';
 import { liteMode } from './status.js';
 import { checkJob, spansOf, Tools } from './view3d.js';
@@ -82,24 +82,96 @@ function fileRow(f) {
       el('small', { text: [fmtS(f.seconds), `${Number(f.lines).toLocaleString()} rows`, f.task || f.folder || ''].filter(Boolean).join(' · ') }),
       stage),
     el('div', { class: 'lite-file-actions' },
-      f.ready ? el('button', { class: 'btn green', text: '▶ View', onclick: () => view(f) })
+      f.ready ? el('button', { class: 'btn green', text: '▶ View', onclick: () => viewBelow(f) })
         : own ? el('button', { class: 'btn orange', text: 'Pole & hand…', onclick: () => setStage(f) }) : null,
+      own && f.ready ? el('button', { class: 'btn', text: '⇪', title: 'Upload to its arm\'s controller (asks for the Program ID)',
+        'aria-label': `Upload ${f.name} to the controller`, onclick: () => sendFiles([f]) }) : null,
       own && f.ready ? el('button', { class: 'btn light', text: '✎', title: 'Change the pole height and hand pose',
         'aria-label': `Change the pole and hand of ${f.name}`, onclick: () => setStage(f) }) : null,
       own ? el('button', { class: 'btn light', text: '✕', 'aria-label': `Remove ${f.name}`, onclick: () => remove(f) }) : null));
 }
 
+// UI 2.14 (the user, 2 Dec: "show Your files as a table too, split into left and right, and show there the files
+// uploaded to the controller from elsewhere"): Your files as two tables (LEFT | RIGHT) with their pole and hand and
+// the slot that holds each on its controller; under each, the programs on that controller that Lite did not send (the
+// teach pendant, its web page, another computer). A file whose arm is not said yet stays above, with LEFT / RIGHT.
 function renderList() {
   const box2 = $('liteViewerFiles');
   if (!box2 || !lib) return;
-  const mine = el('div', { class: 'lite-file-group' }, el('h4', { text: `Your files (${lib.files.length})` }),
-    lib.files.length ? lib.files.map(fileRow)
-      : el('p', { class: 'mini-note', text: 'Upload taught .txt files above. They are kept on this computer for every project.' }));
+  const noArm = lib.files.filter((f) => !f.arm);
   const sets = lib.sets.map(s => el('details', { class: 'lite-file-group' },
     el('summary', {}, el('b', { text: s.name }), el('small', { text: ` · ${s.files.length} files` })),
     el('p', { class: 'mini-note', text: s.note }), s.files.map(fileRow)));
-  box2.replaceChildren(programsBox(), mine, ...sets);
+  box2.replaceChildren(
+    noArm.length ? el('div', { class: 'lite-file-group' }, el('h4', { text: `Choose the arm (${noArm.length})` }), noArm.map(fileRow)) : '',
+    el('div', { class: 'lite-prog-split lite-mine-split' }, ARMS.map((a) => el('div', { class: `lite-prog-arm ${a}` },
+      el('div', { class: 'lite-prog-arm-head' }, el('span', { class: ARM_BADGE[a], text: a.toUpperCase() }),
+        el('small', { id: `liteMineCount_${a}`, text: '' })),
+      el('div', { class: 'lite-prog-scroll' }, el('table', { class: 'lite-prog-table' },
+        el('thead', {}, el('tr', {}, ['Name', 'Time', 'Pole (mm)', 'Hand', 'On controller', ''].map((h) => el('th', { text: h })))),
+        el('tbody', { id: `liteMineRows_${a}` })))))),
+    ...sets);
+  const n = $('liteViewerFilesCount');
+  if (n) n.textContent = ` · ${lib.files.length} file${lib.files.length === 1 ? '' : 's'}`;
+  renderMine();
   renderPrograms();
+}
+
+function slotOf(f) {                                  // the program on its arm's controller that holds this very file
+  if (!progs || !f.arm || !f.sha256) return null;
+  return (progs.arms[f.arm]?.programs || []).find((p) => p.sha256 && p.sha256 === f.sha256) || null;
+}
+
+function mineRow(f) {
+  const st = f.stage, slot = slotOf(f);
+  const on = ARMS.some(a => slots[a] && slots[a].meta.id === f.id);
+  return el('tr', { class: `${on ? 'on' : ''}${st ? '' : ' unknown'}`, title: f.folder ? `${f.folder}/${f.name}` : f.name },
+    el('td', { class: 'name' }, el('b', { text: f.name }), el('small', { text: [`${Number(f.lines).toLocaleString()} rows`, f.folder || ''].filter(Boolean).join(' · ') })),
+    el('td', { class: 'num', text: fmtS(f.seconds) }),
+    el('td', { class: 'num pole', text: st && st.pole_mm != null ? `${Number(st.pole_mm)}` : '?' }),
+    el('td', { class: 'hand' }, st ? [el('b', { text: st.hand_text || '' }), el('small', { text: (st.hand || []).map((v) => (v == null ? 'held' : v)).join(', ') })]
+      : el('span', { class: 'lite-warn', text: 'not known' })),
+    el('td', {}, slot ? el('span', { class: 'lite-prog-src lite', text: `Program ${slot.id}` }) : el('small', { class: 'mini-note', text: 'not uploaded' })),
+    el('td', { class: 'acts' },
+      f.ready ? el('button', { class: 'btn green', text: 'View', 'aria-label': `View ${f.name}`, onclick: () => viewBelow(f) })
+        : el('button', { class: 'btn orange', text: 'Pole & hand…', onclick: () => setStage(f) }),
+      f.ready ? el('button', { class: 'btn', text: '⇪', title: 'Upload to its arm\'s controller (asks for the Program ID)',
+        'aria-label': `Upload ${f.name} to the controller`, onclick: () => sendFiles([f]) }) : null,
+      f.ready ? el('button', { class: 'btn light', text: '✎', title: 'Change the pole height and hand pose',
+        'aria-label': `Change the pole and hand of ${f.name}`, onclick: () => setStage(f) }) : null,
+      el('button', { class: 'btn light', text: '✕', 'aria-label': `Remove ${f.name}`, onclick: () => remove(f) })));
+}
+
+function renderMine() {
+  if (!lib || !$('liteMineRows_left')) return;
+  for (const a of ARMS) {
+    const mine = lib.files.filter((f) => f.arm === a);
+    const other = progs ? (progs.arms[a]?.programs || []).filter((p) => !p.sent) : [];
+    const c = $(`liteMineCount_${a}`);
+    if (c) c.textContent = `${mine.length} file${mine.length === 1 ? '' : 's'}${progs ? ` · ${other.length} uploaded elsewhere` : ''}`;
+    const rows = mine.length ? mine.map(mineRow)
+      : [el('tr', {}, el('td', { colspan: '6', class: 'mini-note', text: 'No files uploaded for this arm yet.' }))];
+    if (other.length) {
+      rows.push(el('tr', { class: 'lite-mine-sep' }, el('td', { colspan: '6' },
+        el('b', { text: 'On the controller, uploaded elsewhere' }),
+        el('small', { text: ' (teach pendant, its web page or another computer: Lite has no file of these)' }))));
+      for (const p of other) {
+        const st = p.stage;
+        rows.push(el('tr', { class: `lite-mine-ext${st ? '' : ' unknown'}`, title: p.why || '' },
+          el('td', { class: 'name' }, el('b', { text: p.name || `program ${p.id}` })),
+          el('td', { class: 'num', text: '–' }),
+          el('td', { class: 'num pole', text: st && st.pole_mm != null ? `${Number(st.pole_mm)}` : '?' }),
+          el('td', { class: 'hand' }, st ? [el('b', { text: st.hand_text || '' }), el('small', { text: (st.hand || []).join(', ') })]
+            : el('span', { class: 'lite-warn', text: 'not known' })),
+          el('td', {}, el('span', { class: 'lite-prog-src other', text: `Program ${p.id}` })),
+          el('td', { class: 'acts' },
+            p.can_state ? el('button', { class: 'btn light', text: st ? '✎' : 'Set', title: st ? 'Change its pole and hand' : 'Set its pole and hand',
+              onclick: () => stateProgram(a, p) }) : null,
+            el('button', { class: 'btn', text: running[a] ? 'Running' : 'Run', disabled: running[a], onclick: () => runProgram(a, p) }))));
+      }
+    }
+    $(`liteMineRows_${a}`).replaceChildren(...rows);
+  }
 }
 
 async function refreshList() {
@@ -125,63 +197,125 @@ async function refreshPrograms(again = false) {
   renderPrograms();
 }
 
-// The group, made once: its search field keeps what is typed while the rows change.
+// UI 2.12 (the user, 2 Dec: "add filters on the search ... one table, the left and right side split, with columns pole
+// and hand"): the programs on the controllers as two tables side by side (LEFT | RIGHT) with their pole and hand in
+// columns, and filters beside the search. Made once: the search and the filters keep their values while rows change.
+const filt = { stage: 'all', sent: 'all', pole: 'all', sort: 'id' };
+const STAGE_OPTS = [['all', 'Pole & hand: all'], ['known', 'Pole & hand known'], ['unknown', 'Pole & hand NOT known']];
+const SENT_OPTS = [['all', 'Sent by: anyone'], ['lite', 'Sent by Lite'], ['other', 'Not sent by Lite']];
+const SORT_OPTS = [['id', 'Sort: number'], ['name', 'Sort: name'], ['pole', 'Sort: pole'], ['time', 'Sort: run time']];
+const sel = (id, label, opts, key) => el('select', { id, class: 'lite-prog-filter', 'aria-label': label,
+  onchange: (e) => { filt[key] = e.target.value; renderPrograms(); } },
+  opts.map(([v, n]) => el('option', { value: v, text: n, selected: filt[key] === v })));
+
 function programsBox() {
   if (progBox) return progBox;
   progSearch = el('input', { type: 'search', id: 'liteViewerProgSearch', class: 'lite-picker-search lite-prog-search',
-    placeholder: 'Number, name, LEFT or RIGHT', 'aria-label': 'Search the programs on the controllers: a number, a name, LEFT or RIGHT',
+    placeholder: 'Search: number, name, file, hand…', 'aria-label': 'Search the programs on the controllers',
     autocomplete: 'off', oninput: () => renderPrograms() });
-  progBox = el('details', { class: 'lite-file-group lite-prog-group', open: true },
-    el('summary', {}, el('b', { text: 'On the controllers' }), el('small', { id: 'liteViewerProgCount', text: '' })),
+  progBox = el('section', { class: 'lite-file-group lite-prog-group lite-prog-tables' },
+    el('div', { class: 'lite-prog-head' },
+      el('h4', {}, 'On the controllers', el('small', { id: 'liteViewerProgCount', text: '' })),
+      el('button', { class: 'btn light', text: '↻ Read again', title: "Read the arms' controllers again", onclick: () => refreshPrograms(true) })),
     el('div', { class: 'lite-prog-tools' }, progSearch,
-      el('button', { class: 'btn light', text: 'Read again', title: "Read the arms' controllers again", onclick: () => refreshPrograms(true) })),
+      sel('liteProgStage', 'Filter by pole and hand known', STAGE_OPTS, 'stage'),
+      sel('liteProgSent', 'Filter by who sent the program', SENT_OPTS, 'sent'),
+      el('select', { id: 'liteProgPole', class: 'lite-prog-filter', 'aria-label': 'Filter by pole height',
+        onchange: (e) => { filt.pole = e.target.value; renderPrograms(); } }),
+      sel('liteProgSort', 'Sort the programs', SORT_OPTS, 'sort'),
+      el('button', { class: 'btn light', text: 'Clear filters', onclick: () => {
+        Object.assign(filt, { stage: 'all', sent: 'all', pole: 'all', sort: 'id' });
+        progSearch.value = '';
+        for (const [id, k] of [['liteProgStage', 'stage'], ['liteProgSent', 'sent'], ['liteProgSort', 'sort']]) $(id).value = filt[k];
+        renderPrograms();
+      } })),
     el('p', { id: 'liteViewerProgNote', class: 'mini-note' }),
-    el('div', { id: 'liteViewerProgRows' }));
+    el('div', { class: 'lite-prog-split' }, ARMS.map((a) => el('div', { class: `lite-prog-arm ${a}` },
+      el('div', { class: 'lite-prog-arm-head' }, el('span', { class: ARM_BADGE[a], text: a.toUpperCase() }),
+        el('small', { id: `liteProgArmCount_${a}`, text: '' })),
+      el('div', { class: 'lite-prog-scroll' }, el('table', { class: 'lite-prog-table' },
+        el('thead', {}, el('tr', {}, ['#', 'Name', 'Time', 'Pole (mm)', 'Hand', 'Sent by', ''].map((h) => el('th', { text: h })))),
+        el('tbody', { id: `liteProgRows_${a}` })))))));
   return progBox;
 }
 
+const poleOf = (p) => (p.stage && p.stage.pole_mm != null ? Number(p.stage.pole_mm) : null);
+
 function renderPrograms() {
-  const rows = $('liteViewerProgRows'), note = $('liteViewerProgNote'), count = $('liteViewerProgCount');
-  if (!rows) return;
-  if (!progs) { rows.replaceChildren(); return; }
-  const all = ARMS.flatMap(a => (progs.arms[a]?.programs || []).map(p => [a, p]));
+  const note = $('liteViewerProgNote'), count = $('liteViewerProgCount');
+  if (!$('liteProgRows_left')) return;
+  const all = progs ? ARMS.flatMap(a => (progs.arms[a]?.programs || []).map(p => [a, p])) : [];
+  // the pole filter offers the heights the programs have
+  const poleSel = $('liteProgPole');
+  if (poleSel) {
+    const poles = [...new Set(all.map(([, p]) => poleOf(p)).filter((v) => v != null))].sort((x, y) => x - y);
+    if (filt.pole !== 'all' && !poles.includes(Number(filt.pole))) filt.pole = 'all';
+    poleSel.replaceChildren(el('option', { value: 'all', text: 'Pole: any height' }),
+      ...poles.map((v) => el('option', { value: String(v), text: `Pole ${v} mm` })));
+    poleSel.value = filt.pole;
+  }
   const ws = words(progSearch?.value);
   const hit = all.filter(([a, p]) => {
-    const t = `${p.id} ${p.name || ''} ${a} ${p.file_name || ''} ${p.stage ? p.stage.text : ''}`.toLowerCase();
-    return ws.every(w => t.includes(w));
+    const t = `${p.id} ${p.name || ''} ${a} ${p.file_name || ''} ${p.stage ? `${p.stage.text} ${(p.stage.hand || []).join(',')}` : ''}`.toLowerCase();
+    if (!ws.every(w => t.includes(w))) return false;
+    if (filt.stage === 'known' && !p.stage) return false;
+    if (filt.stage === 'unknown' && p.stage) return false;
+    if (filt.sent === 'lite' && !p.sent) return false;
+    if (filt.sent === 'other' && p.sent) return false;
+    if (filt.pole !== 'all' && poleOf(p) !== Number(filt.pole)) return false;
+    return true;
   });
-  if (count) count.textContent = ` · ${ws.length ? `${hit.length} of ${all.length}` : all.length} program${all.length === 1 ? '' : 's'}`;
+  const key = { id: (p) => p.id, name: (p) => String(p.name || '').toLowerCase(), pole: (p) => poleOf(p) ?? 1e9, time: (p) => p.seconds ?? 1e9 }[filt.sort];
+  hit.sort(([, x], [, y]) => (key(x) < key(y) ? -1 : key(x) > key(y) ? 1 : x.id - y.id));
+  renderMine();
+  const filtered = ws.length || filt.stage !== 'all' || filt.sent !== 'all' || filt.pole !== 'all';
+  if (count) count.textContent = ` · ${filtered ? `${hit.length} of ${all.length}` : all.length} program${all.length === 1 ? '' : 's'}`;
   if (note) {
-    const read = progs.backend === 'stand-in' ? ['The stand-in robot: the programs Lite sent to it.'] : ARMS.map(a => {
+    const read = !progs ? [] : progs.backend === 'stand-in' ? ['The stand-in robot: the programs Lite sent to it.'] : ARMS.map(a => {
       const x = progs.arms[a];
       return `${a.toUpperCase()}: ${!x.connected ? 'not connected, so the programs Lite sent to it are listed'
         : x.note || (x.read ? `read at ${x.read.slice(11, 16)}` : 'not read yet')}.`;
     });
-    note.textContent = `${read.join(' ')} Run sends a program to its arm: its own pole and hand first, then the program from its slot.`;
+    note.textContent = `${read.join(' ')} Run: the program's own pole and hand first, then the program from its slot. `
+      + 'View replays it below (only programs Lite sent from this computer).';
   }
-  rows.replaceChildren(...(hit.length ? hit.map(([a, p]) => programRow(a, p))
-    : [el('p', { class: 'mini-note', text: all.length ? 'No program matches the search.' : 'No programs on the controllers.' })]));
+  for (const a of ARMS) {
+    const mine = hit.filter(([s]) => s === a);
+    const total = all.filter(([s]) => s === a).length;
+    const c = $(`liteProgArmCount_${a}`);
+    if (c) c.textContent = filtered ? `${mine.length} of ${total}` : `${total} program${total === 1 ? '' : 's'}`;
+    $(`liteProgRows_${a}`).replaceChildren(...(mine.length ? mine.map(([, p]) => programRow(a, p))
+      : [el('tr', {}, el('td', { colspan: '7', class: 'mini-note', text: !progs ? 'Not read yet.' : total ? 'No program matches.' : 'No programs on this controller.' }))]));
+  }
 }
 
 function programRow(side, p) {
   const f = programOf(side, p);
   const on = slots[side] && slots[side].meta.id === f.id;
-  const facts = [p.seconds != null ? fmtS(p.seconds) : null, p.lines ? `${Number(p.lines).toLocaleString()} rows` : null].filter(Boolean);
-  return el('div', { class: `lite-file-row lite-prog-row${on ? ' on' : ''}` },
-    el('span', { class: ARM_BADGE[side], text: side.toUpperCase() }),
-    el('div', { class: 'lite-file-name' }, el('b', { text: `${p.id} · ${p.name || ''}`,
-      title: `Program ${p.id} on the ${side.toUpperCase()} controller${p.file_name ? `: Lite's file ${p.file_name}` : ''}` }),
-      facts.length ? el('small', { text: facts.join(' · ') }) : null,
-      p.stage ? el('small', { class: 'lite-file-stage ok', text: `Its own: ${p.stage.text}` }) : null,
-      p.why ? el('small', { class: 'lite-file-stage lite-warn', text: p.why }) : null),
-    el('div', { class: 'lite-file-actions' },
-      p.can_state ? el('button', { class: 'btn', text: p.stage ? 'Change pole and hand' : 'Set pole and hand',
-        title: `Say the pole height and hand pose program ${p.id} was taught with: kept with the project, and set before it runs`,
+  const st = p.stage;
+  return el('tr', { class: `${on ? 'on' : ''}${st ? '' : ' unknown'}`,
+    title: `Program ${p.id} on the ${side.toUpperCase()} controller${p.file_name ? `: Lite's file ${p.file_name}` : ''}${p.why ? `\n${p.why}` : ''}` },
+    el('td', { class: 'num', text: String(p.id) }),
+    el('td', { class: 'name' }, el('b', { text: p.name || '' }), p.lines ? el('small', { text: `${Number(p.lines).toLocaleString()} rows` }) : null),
+    el('td', { class: 'num', text: p.seconds != null ? fmtS(p.seconds) : '–' }),
+    el('td', { class: 'num pole', text: st && st.pole_mm != null ? `${Number(st.pole_mm)}` : '?' }),
+    el('td', { class: 'hand' }, st ? [el('b', { text: st.hand_text || '' }), el('small', { text: (st.hand || []).join(', ') })]
+      : el('span', { class: 'lite-warn', text: 'not known' })),
+    el('td', {}, el('span', { class: `lite-prog-src ${p.sent ? 'lite' : 'other'}`, text: p.sent ? 'Lite' : 'Other',
+      title: p.why || (p.sent ? 'Sent by Lite from this computer: it can be viewed.' : '') })),
+    el('td', { class: 'acts' },
+      p.can_state ? el('button', { class: 'btn light', text: st ? '✎' : 'Set', title: st ? 'Change its pole and hand' : 'Set its pole and hand',
         'aria-label': `Set the pole and hand of program ${p.id} on the ${side} arm`, onclick: () => stateProgram(side, p) }) : null,
-      p.viewable ? el('button', { class: 'btn green', text: 'View', 'aria-label': `View program ${p.id} on the ${side} arm`, onclick: () => view(f) }) : null,
+      p.viewable ? el('button', { class: 'btn green', text: 'View', 'aria-label': `View program ${p.id} on the ${side} arm`, onclick: () => viewBelow(f) }) : null,
       el('button', { class: 'btn', text: running[side] ? 'Running' : 'Run', disabled: running[side],
         title: `Run program ${p.id} from its slot on the ${side.toUpperCase()} arm: its own pole and hand first`,
         'aria-label': `Run program ${p.id} on the ${side} arm`, onclick: () => runProgram(side, p) })));
+}
+
+// View from the tables: the replay is below them, so it is brought into sight
+async function viewBelow(f) {
+  $('liteViewerSlots')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  await view(f);
 }
 
 // A program nothing is known of (Lite did not send it from this computer, no file of its name is here; the user,
@@ -251,6 +385,94 @@ async function upload(fileList) {
   if (pending.length) await askStage(pending);
   const noArm = lib.files.filter(f => !f.arm).length;
   if (noArm) status(`${noArm} file${noArm === 1 ? '' : 's'} need${noArm === 1 ? 's' : ''} an arm: choose LEFT or RIGHT on ${noArm === 1 ? 'its' : 'their'} row.`, 'warn');
+  const ready = added.map(byId).filter(f => f && f.ready);         // UI 2.13: then the Program ID, to the controller
+  if (ready.length) await sendFiles(ready);
+}
+
+// ── UI 2.13 (the user, 2 Dec: "Upload .txt files and folder never ask for the program ID to upload it into the
+// controller, and never say whether the upload is done"): Your files sent to their arms' controllers, each as the
+// Program ID given here (proposed from the number its name starts with), its pole and hand recorded as its own; each
+// upload watched to its read-back and said, file by file, here and in the toast.
+const idFromName = (name) => { const m = /^\s*(\d{1,3})(?=[_\s.-])/.exec(name || ''); const n = m ? Number(m[1]) : NaN; return n >= 1 && n <= 100 ? n : ''; };
+
+function sendDialog(files, visual) {
+  return new Promise((resolve) => {
+    const rows = files.map((f) => {
+      const on = el('input', { type: 'checkbox', checked: true, 'aria-label': `Send ${f.name}` });
+      const id = el('input', { type: 'number', min: '1', max: '100', step: '1', value: String(idFromName(f.name)), class: 'lite-send-id',
+        'aria-label': `Program ID for ${f.name}`, placeholder: '1-100' });
+      return { f, on, id, tr: el('tr', {}, el('td', {}, on), el('td', {}, el('span', { class: ARM_BADGE[f.arm], text: f.arm.toUpperCase() })),
+        el('td', { class: 'name' }, el('b', { text: f.name }), el('small', { text: f.stage ? f.stage.text : '' })), el('td', {}, id)) };
+    });
+    const msg = el('div', { class: 'mini-note lite-send-msg' });
+    const later = el('button', { class: 'btn outline', text: 'Only keep in Your files' });
+    const go = el('button', { class: 'btn green', text: `⇪ Upload to the controller${files.length === 1 ? '' : 's'}`, disabled: visual });
+    const card = el('div', { class: 'modal-card accessible-modal lite-send-card', role: 'dialog', 'aria-modal': 'true' },
+      el('h3', { text: files.length === 1 ? `Upload ${files[0].name} to the controller?` : `Upload these ${files.length} files to the controllers?` }),
+      el('p', { text: 'Give each file the Program ID (slot 1 to 100) it is stored as on its arm\'s controller. Its pole and hand are '
+        + 'kept with it: every run from that slot sets them first. A slot that holds another program asks before it is replaced.' }),
+      visual ? el('div', { class: 'statusbar warn', text: 'Visual sim sends nothing to the robot. To upload, choose Hardware sim or Real robot in '
+        + 'Robot & mode (the status pill at the top), then use ⇪ on the file\'s row in Your files.' }) : null,
+      el('div', { class: 'lite-send-scroll' }, el('table', { class: 'lite-prog-table lite-send-table' },
+        el('thead', {}, el('tr', {}, ['Send', 'Arm', 'File · pole and hand', 'Program ID'].map((h) => el('th', { text: h })))),
+        el('tbody', {}, rows.map((r) => r.tr)))),
+      msg, el('div', { class: 'modal-actions' }, later, go));
+    const box = el('div', { class: 'modal show lite-confirm lite-send' }, card);
+    const done = (v) => { box.remove(); resolve(v); };
+    later.onclick = () => done(null);
+    go.onclick = () => {
+      const pick = rows.filter((r) => r.on.checked).map((r) => ({ f: r.f, id: Number(r.id.value) }));
+      if (!pick.length) { done(null); return; }
+      const bad = pick.find((x) => !Number.isInteger(x.id) || x.id < 1 || x.id > 100);
+      if (bad) { msg.textContent = `Enter a Program ID from 1 to 100 for ${bad.f.name}.`; return; }
+      const seen = new Set();
+      const dup = pick.find((x) => { const k = `${x.f.arm}:${x.id}`; if (seen.has(k)) return true; seen.add(k); return false; });
+      if (dup) { msg.textContent = `Two files go to ${dup.f.arm.toUpperCase()} program ${dup.id}: give each its own Program ID.`; return; }
+      done(pick);
+    };
+    document.body.append(box);
+    (rows.find((r) => !r.id.value)?.id || go).focus();
+  });
+}
+
+const sendLines = [];                                     // every upload of this session, said in the log
+async function sendFiles(files) {
+  const visual = (await liteMode()) === 'visual';
+  const pick = await sendDialog(files, visual);
+  if (!pick) { status(`Kept in Your files only: nothing was uploaded to the controller${files.length === 1 ? '' : 's'}.`); return; }
+  const log = $('liteViewerSendLog');
+  const lines = sendLines;
+  const say2 = () => {
+    while (lines.length > 30) lines.shift();
+    if (log) { log.hidden = false; log.replaceChildren(el('b', { text: 'Upload to the controllers (this session)' }),
+      ...lines.map((l) => el('div', { class: `lite-send-line ${l.cls}`, text: `${l.at}  ${l.text}` }))); }
+  };
+  let ok = 0, bad = 0;
+  for (const [i, { f, id }] of pick.entries()) {
+    const S = f.arm.toUpperCase(), what = `${f.name} → ${S} program ${id}`;
+    const line = { cls: 'run', at: new Date().toTimeString().slice(0, 8), text: `… ${what}: sending (${i + 1} of ${pick.length})` };
+    lines.push(line); say2();
+    status(`Uploading ${i + 1} of ${pick.length}: ${what}…`);
+    try {
+      const j = await robotCall(`/api/library/${f.id}/send`, { program_id: id }, { what: `Upload of ${f.name}`, replacing: `${S} program ${id}` });
+      if (j.unchanged) Object.assign(line, { cls: 'ok', text: `✓ ${what}: already there (the same file), nothing sent` });
+      else {
+        const d = await watchJob(j, (v) => { line.text = `… ${what}: ${jobLine(v)}`; say2(); });
+        if (d.state === 'done') Object.assign(line, { cls: 'ok', text: `✓ ${what}: uploaded and read back` });
+        else Object.assign(line, { cls: 'bad', text: `✕ ${what}: ${d.error || d.state}` });
+      }
+    } catch (err) {
+      Object.assign(line, { cls: 'bad', text: `✕ ${what}: ${say(err)}` });
+    }
+    if (line.cls === 'ok') ok += 1; else bad += 1;
+    say2();
+  }
+  const sum = `Upload to the controllers: ${ok} done${bad ? `, ${bad} NOT uploaded (see the list)` : ''}.`;
+  status(sum, bad ? 'warn' : 'ok');
+  if (!bad) window.toast(sum, 'good');
+  else if (ok) window.toast(sum, 'warn');
+  else window.toast(sum, 'error');
+  refreshPrograms(true);
 }
 
 // The pole height and hand pose files were taught with: the replay stages them first, as the robot does.
@@ -553,14 +775,19 @@ function build() {
             + 'Each plays on its own arm only. Only Run sends anything: a program, from its slot, with its own pole and hand.' })),
         el('div', { class: 'cta-row' },
           el('button', { class: 'btn light', text: '✕ Close', onclick: () => close() }))),
-      el('div', { class: 'lite-viewer-body' },
-        el('aside', { class: 'lite-viewer-side' },
+      el('div', { class: 'lite-viewer-body lite-viewer-v2' },
+        el('div', { class: 'lite-viewer-top' },
           el('div', { class: 'cta-row' },
-            el('button', { class: 'btn', text: '⇧ Upload .txt files', onclick: () => files.click() }),
-            el('button', { class: 'btn outline', text: '⇧ Upload a folder', onclick: () => folder.click() }), files, folder),
-          el('div', { id: 'liteViewerStatus', class: 'statusbar', text: 'A LEFT or RIGHT folder, or a name starting L_ or R_, sets the arm. You say the pole height and hand pose.' }),
+            el('button', { class: 'btn', text: '⇧ Upload .txt files', title: 'Add taught .txt files from this computer to "Your files", to replay them', onclick: () => files.click() }),
+            el('button', { class: 'btn outline', text: '⇧ Upload a folder', title: 'Add every .txt file of a folder (a LEFT or RIGHT folder sets the arm)', onclick: () => folder.click() }), files, folder),
+          el('div', { id: 'liteViewerStatus', class: 'statusbar', text: 'A LEFT or RIGHT folder, or a name starting L_ or R_, sets the arm. You say the pole height and hand pose, then the Program ID to upload it to the controller.' })),
+        el('div', { id: 'liteViewerSendLog', class: 'lite-send-log', hidden: true, role: 'status' }),
+        programsBox(),
+        el('details', { class: 'lite-file-group lite-viewer-myfiles', open: true },
+          el('summary', {}, el('b', { text: 'Your files (uploaded .txt)' }), el('small', { id: 'liteViewerFilesCount', text: '' })),
           el('div', { id: 'liteViewerFiles', class: 'lite-viewer-files' })),
         el('section', { class: 'lite-viewer-main' },
+          el('h4', { class: 'lite-viewer-sim-head', text: 'Replay (simulation)' }),
           el('div', { id: 'liteViewerSlots', class: 'lite-viewer-slots' }),
           el('div', { id: 'liteViewer3d', class: 'lite-viewer-3d lite-3d' }),
           el('div', { class: 'lite-viewer-transport' },
@@ -621,6 +848,9 @@ function close() {
   document.body.style.overflow = '';
   document.dispatchEvent(new CustomEvent('lite:viewer-closed'));
 }
+
+// UI 2.28: the controllers read again (a Connect, Data Management, S2): the programs list follows while the Viewer is open
+document.addEventListener('lite:controller', () => { if (box && box.classList.contains('show')) refreshPrograms().catch(() => {}); });
 
 export function installViewer() {
   const open = () => openViewer().catch(tell);

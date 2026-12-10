@@ -1,0 +1,75 @@
+/* ALIX Studio Lite EASY: the traffic light and larger, friendlier controls (only on /easy/index.html). */
+:root.easy {
+  --easy-green: #1f9d55;
+  --easy-green-bg: rgba(31, 157, 85, 0.12);
+  --easy-orange: #d97706;
+  --easy-orange-bg: rgba(217, 119, 6, 0.14);
+  --easy-red: #d93636;
+  --easy-red-bg: rgba(217, 54, 54, 0.14);
+}
+
+.easy-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  max-width: 480px;
+  padding: 6px 8px 6px 14px;
+  margin-right: 10px;
+  border-radius: 999px;
+  border: 2px solid var(--easy-orange);
+  background: var(--easy-orange-bg);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: inherit;
+}
+.easy-light-dot {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--easy-orange);
+  box-shadow: 0 0 0 4px var(--easy-orange-bg);
+}
+.easy-light-text { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.easy-light-fix {
+  flex: 0 0 auto;
+  min-height: 30px;
+  padding: 4px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--easy-orange);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+.easy-light-fix:disabled { opacity: 0.6; cursor: wait; }
+
+.easy-light[data-level="green"] { border-color: var(--easy-green); background: var(--easy-green-bg); }
+.easy-light[data-level="green"] .easy-light-dot { background: var(--easy-green); box-shadow: 0 0 0 4px var(--easy-green-bg); }
+.easy-light[data-level="red"] { border-color: var(--easy-red); background: var(--easy-red-bg); }
+.easy-light[data-level="red"] .easy-light-dot { background: var(--easy-red); box-shadow: 0 0 0 4px var(--easy-red-bg); animation: easy-pulse 1s infinite; }
+.easy-light[data-level="red"] .easy-light-fix { background: var(--easy-red); }
+.easy-light.live[data-level="green"] { border-color: var(--easy-red); }
+.easy-light.live[data-level="green"] .easy-light-text::before { content: "● "; color: var(--easy-red); }
+
+@keyframes easy-pulse { 50% { opacity: 0.35; } }
+
+/* the old mode pill stays (the light says the same in plain words): smaller */
+:root.easy .topbar .mode-pill { opacity: 0.75; font-size: 11px; }
+
+/* larger, easier targets */
+:root.easy button, :root.easy .btn { min-height: 34px; }
+:root.easy .navbtn { font-size: 14px; }
+:root.easy .emstop { min-height: 40px; font-size: 15px; padding-left: 18px; padding-right: 18px; }
+:root.easy #toast { font-size: 15px; line-height: 1.4; max-width: 560px; }
+
+/* the light says what these chips said (joints off, recover, stand-in): one message instead of three */
+:root.easy #ngJoints, :root.easy #ngRecover, :root.easy #ngStandin { display: none !important; }
+
+/* the light box dragged across Tune's plot to choose a region (tune.js dragSelect) */
+.lite-drag-sel { position: absolute; z-index: 3; pointer-events: none; background: rgba(47, 111, 224, 0.16);
+  border-left: 2px solid #2f6fe0; border-right: 2px solid #2f6fe0; }
+.lite-drag-sel[hidden] { display: none; }

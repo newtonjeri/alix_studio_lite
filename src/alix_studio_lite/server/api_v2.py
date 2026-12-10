@@ -243,6 +243,12 @@ def _who_now(app) -> str:
     return f"{role}:{hashlib.sha256(tok.encode()).hexdigest()[:6]}"
 
 
+# UI 2.20 (the user, 2 Dec: "the Activity Log is slow: show only the necessary things, don't record button clicks"): the
+# page's events that say nothing an audit needs; an error or a warning among them is still kept.
+AUDIT_NOISE = frozenset({"Button action", "Scrolled view", "Input updated", "Setting changed", "Session active",
+                         "Application hidden", "Application visible", "Field focused", "Mouse"})
+
+
 @route("POST", "/api/audit")
 def post_audit(app, q, body, m):
     """The page's own audit events (V32's auditLog: navigation, buttons, inputs, the 30 s heartbeat,
@@ -256,6 +262,8 @@ def post_audit(app, q, body, m):
     for r in rows[:200]:
         if not isinstance(r, dict):
             continue
+        if str(r.get("event") or "") in AUDIT_NOISE and str(r.get("result") or "").upper() not in ("ERROR", "WARNING"):
+            continue                                 # UI 2.20: a click, a scroll, a keystroke, the heartbeat: not kept
         row = {k: ("" if r.get(k) is None else str(r.get(k)))[:400] for k in AUDIT_FIELDS}
         row["category"] = (row["category"].upper() or "SYSTEM")[:20]
         row["result"] = (row["result"].upper() or "INFO")[:12]

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=ALIX Studio Lite Easy
+Comment=ALIX Studio Lite for operators: traffic light and plain words (real arms)
+Exec=bash /home/alai-labs-dell/Documents/Alix_Studi_lite_ui_update/tools/start_lite_easy_desktop.sh
+Path=/home/alai-labs-dell/Documents/Alix_Studi_lite_ui_update
+Icon=/home/alai-labs-dell/Documents/Alix_Studi_lite_ui_update/src/alix_studio_lite/web/easy/lite/butterfli_logo.png
+Terminal=true
+Categories=Development;
+StartupNotify=true

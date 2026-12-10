@@ -1,0 +1,24 @@
+left: idle, errors {'err_len': 1, 'err': ['0']}, 35 programs; slots 97-100 now: 97=97_97.txt, 98=empty, 99=99_L_glove_0812_2130_opt.txt, 100=100_100.txt
+right: idle, errors {'err_len': 1, 'err': ['0']}, 31 programs; slots 97-100 now: 97=empty, 98=98_98.txt, 99=99_99.txt, 100=100_100.txt
+[rm_get_program_trajectory_list] get_program_trajectory_list revice error
+[rm_get_program_trajectory_list] get_program_trajectory_list revice error
+[rm_get_program_trajectory_list] get_program_trajectory_list revice error
+[rm_get_program_trajectory_list] get_program_trajectory_list revice error
+[rm_get_program_trajectory_list] get_program_trajectory_list revice error
+[rm_get_program_trajectory_list] get_program_trajectory_list revice error
+
+[B2: slots 99, 98, 97 on both arms at once, a different file each] 6 upload(s) released together; wall 19.8 s
+  left  slot 97 (L97_10900, 607319 B): ret=-2 err_line=0 send  15.60 s (38.0 KB/s)  read-back NOT VERIFIED
+  left  slot 98 (L98_10800, 601790 B): ret=0 err_line=-1 send  13.16 s (44.7 KB/s)  read-back NOT VERIFIED
+  left  slot 99 (L99_10700, 596153 B): ret=-2 err_line=0 send  15.46 s (37.7 KB/s)  read-back STORED, size matches
+  right slot 97 (R97_10600, 590474 B): ret=-2 err_line=0 send  15.44 s (37.3 KB/s)  read-back STORED, size matches
+  right slot 98 (R98_10500, 584823 B): ret=-2 err_line=0 send  14.83 s (38.5 KB/s)  read-back NOT VERIFIED
+  right slot 99 (R99_10400, 579163 B): ret=0 err_line=-1 send  12.84 s (44.1 KB/s)  read-back NOT VERIFIED
+  all sends: 15.78 s from first start to last end; 73.1 KB/s combined (sends with ret 0)
+
+after:
+  left: slots 97-100 = 97: ['97_97.txt', 611664, 1], 98: None, 99: ['99_L99_10700.txt', 596153, 1], 100: ['100_100.txt', 611664, 1]
+  left: other programs changed: none; IO default same; global points same
+  right: slots 97-100 = 97: ['97_R97_10600.txt', 590474, 1], 98: ['98_98.txt', 611664, 1], 99: ['99_99.txt', 611664, 1], 100: ['100_100.txt', 611664, 1]
+  right: other programs changed: none; IO default same; global points same
+results: /home/alai-labs-dell/alix_studio_lite/Resources/Logs/2026-12-09/dual_upload_145956

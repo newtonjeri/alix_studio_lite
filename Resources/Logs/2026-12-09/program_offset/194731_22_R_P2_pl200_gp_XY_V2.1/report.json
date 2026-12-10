@@ -1,0 +1,97 @@
+{
+ "side": "right",
+ "pole_mm": 200.0,
+ "lines": 1884,
+ "seconds": 9.42,
+ "ik_frame": "Arm_Tip (the vendor's) in R_base_link: the URDF's R_Link7 moved 2.8 mm back along its tool axis",
+ "offset": {
+  "dx_mm": 0.0,
+  "dy_mm": -1.0,
+  "yaw_deg": 0.0
+ },
+ "words": "UGV 1 mm right -> the hand path moves 1 mm left",
+ "path_move": {
+  "dx_mm": 0.0,
+  "dy_mm": 1.0,
+  "turn_deg": -0.0
+ },
+ "verdict": "FOLLOWS",
+ "reasons": [],
+ "lines_unsolved": 0,
+ "first_unsolved": null,
+ "hand_error_mm": 0.0099,
+ "hand_error_deg": 0.0017,
+ "joint_change_deg": [
+  0.84,
+  0.04,
+  0.88,
+  0.09,
+  0.29,
+  0.07,
+  0.31
+ ],
+ "elbow_move_mm": 1.1,
+ "first_line_change_deg": 0.15,
+ "last_line_change_deg": 0.86,
+ "taught": {
+  "speed": {
+   "share": 0.935,
+   "joint": 6
+  },
+  "acceleration": {
+   "share": 1.639,
+   "joint": 4
+  },
+  "joint_limit": {
+   "share": 0.697,
+   "joint": 4
+  },
+  "jerk": {
+   "share": 0.199,
+   "joint": 4
+  },
+  "joint_margin_deg": {
+   "min": 16.37,
+   "joint": 4
+  },
+  "step_deg": 1.021,
+  "singular_margin_deg": {
+   "min": 15.19,
+   "at_s": 9.11,
+   "type": "type 1 (J2 and J6 at 0)"
+  }
+ },
+ "moved": {
+  "speed": {
+   "share": 0.935,
+   "joint": 6
+  },
+  "acceleration": {
+   "share": 1.638,
+   "joint": 4
+  },
+  "joint_limit": {
+   "share": 0.606,
+   "joint": 4
+  },
+  "jerk": {
+   "share": 0.201,
+   "joint": 4
+  },
+  "joint_margin_deg": {
+   "min": 16.3,
+   "joint": 4
+  },
+  "step_deg": 1.02,
+  "singular_margin_deg": {
+   "min": 15.19,
+   "at_s": 9.11,
+   "type": "type 1 (J2 and J6 at 0)"
+  }
+ },
+ "touches": [],
+ "input": "22_R_P2_pl200_gp_XY_V2.1.txt",
+ "output": "22_R_P2_pl200_gp_XY_V2.1_x+0_y-1_yaw+0.txt",
+ "folder": "/home/alai-labs-dell/alix_studio_lite/Resources/Logs/2026-12-09/program_offset/194731_22_R_P2_pl200_gp_XY_V2.1",
+ "made": "2026-12-09 19:47:31"
+}

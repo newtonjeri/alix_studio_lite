@@ -1,0 +1,8 @@
+19:19:42  ── step 1 of 1: upload 21_R_P1_pl200_cp_imu_v1.1_x+0_y+0_yaw+0.txt to RIGHT program 91
+19:19:42  $ rm_upload.py /home/alai-labs-dell/alix_studio_lite/Resources/Logs/2026-12-09/program_offset/191916_21_R_P1_pl200_cp_imu_v1.1/21_R_P1_pl200_cp_imu_v1.1_x+0_y+0_yaw+0.txt 91 --side right --ip 192.168.1.103 --yes
+19:19:42  current c api version:  1.1.6
+19:19:42  upload 21_R_P1_pl200_cp_imu_v1.1_x+0_y+0_yaw+0.txt: 7791 points, 437.9 KB -> slot 91 on 192.168.1.103
+19:19:42    slot 91 now: 91_R_P1_pl200_cp_34p2s_20pct.txt (384.9 KB) — it will be REPLACED
+19:19:52    sent: ret=0 err_line=-1
+19:19:53    VERIFIED: slot 91 holds '91_21_R_P1_pl200_cp_imu_v1.1_x+0', 448443 bytes (sent 448443)
+19:19:53  DONE

@@ -1078,6 +1078,65 @@ class RealArm:
         self._hw("clear errors", ok=bool(ok), text=out["text"])
         return dict(out, ok=bool(ok))
 
+    # ── the arm's power (UI 2.1: as the teach pendant's and the web GUI's power button; RealMan's rm_set_arm_power)
+    def power_state(self) -> dict:
+        """{readable, on}: the arm's power as its controller reports it (rm_get_arm_power_state; 1 on, 0 off)."""
+        with self.link.busy("reading the arm's power"):
+            out = self._call("rm_get_arm_power_state", self._sdk("rm_get_arm_power_state"))
+        ret, on = out if isinstance(out, tuple) else (out, None)
+        return dict(readable=ret == 0, on=bool(on) if ret == 0 else None)
+
+    def set_power(self, on: bool) -> dict:
+        """The arm's power switched on or off (rm_set_arm_power), then read back. Only the arm's joints: the controller
+        stays on and connected. Off: the joints' brakes hold the arm where it is."""
+        word = "on" if on else "off"
+        with self.link.busy(f"switching the arm's power {word}"):
+            ret = self._call("rm_set_arm_power", self._sdk("rm_set_arm_power"), 1 if on else 0)
+        if ret != 0:
+            raise UserError(f"The {self.SIDE} controller refused to switch the arm's power {word} "
+                            f"({return_text(ret, 'rm_set_arm_power')}).", "Try again, or use the teach pendant's power button.")
+        state = dict(readable=False, on=None)
+        for _ in range(10):                                 # the joints take a moment to power up or down
+            time.sleep(0.5)
+            try:
+                state = self.power_state()
+            except UserError:
+                continue
+            if state["readable"] and state["on"] == bool(on):
+                break
+        return dict(state, asked=bool(on))
+
+    # ── the joints' enable (UI 2.8: as the teach pendant's Joint Status Enable buttons; rm_set_joint_en_state)
+    def joints_state(self) -> dict:
+        """{readable, enabled, disabled, err, brake, faulted}: each joint as the controller reports it (from 1)."""
+        from .robot_link import _joint_enable
+
+        with self.link.busy("reading the joints' enable"):
+            st = _joint_enable(self.robot)
+        return dict(st, readable=True) if st else dict(readable=False, enabled=None, disabled=[], err=None, brake=None, faulted=[])
+
+    def enable_joints(self) -> dict:
+        """Every joint that is not enabled: its error cleared (rm_set_joint_clear_err), then enabled (rm_set_joint_en_state
+        1), as the pendant's Clear Error and Enable buttons do; read back. The joint holds where it is."""
+        from .robot_link import _joint_enable
+
+        done, refused = [], []
+        with self.link.busy("enabling the joints"):
+            st = _joint_enable(self.robot)
+            if not st:
+                raise UserError(f"The {self.SIDE} controller did not say which joints are enabled.", "Use the teach pendant's Joint Status.")
+            todo = sorted(set(st["disabled"]) | set(st["faulted"]))
+            for j in todo:
+                if j in st["faulted"]:
+                    self._call("rm_set_joint_clear_err", self._sdk("rm_set_joint_clear_err"), j)
+                if j in st["disabled"]:
+                    ret = self._call("rm_set_joint_en_state", self._sdk("rm_set_joint_en_state"), j, 1)
+                    (done if ret == 0 else refused).append(j)
+            time.sleep(0.5 if todo else 0)
+            after = _joint_enable(self.robot) or st
+        self._hw("enable joints", ok=not after["disabled"], text=f"asked {todo}, still disabled {after['disabled']}")
+        return dict(after, readable=True, asked=todo, refused=refused)
+
     def clear_warning(self, warn_only=frozenset({"4105"})) -> dict:
         """Before a move that waits for its arrival (S2: a Global Point, a lid or seat task): the arm's errors read
         (``dual_arm_common.error_state``) and a warning alone (``warn_only``: 4105, a joint over its speed limit, which a

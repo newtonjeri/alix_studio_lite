@@ -58,21 +58,32 @@ export const jobLine = (j) => (j.n ? `${j.stage} (${Math.round(100 * j.i / Math.
 // `escape`: what Escape answers (false: as Cancel; null: neither, e.g. stay where you are); `focus`: the
 // button focused first ('cancel' or 'ok'). No `body`: the title and the list alone (S2's run card).
 export function confirmDialog({ title, body, ok = 'Continue', danger = true, list = [], cancelText = 'Cancel', escape = false, focus = 'cancel' }) {
+  // UI 2.22 (the user, 2 Dec: "tick the boxes, then the start button"): a list is a checklist: each line a tick box, and
+  // the button that goes ahead is enabled once every box is ticked
   return new Promise((resolve) => {
     const cancel = el('button', { class: 'btn outline', text: cancelText });
-    const yes = el('button', { class: danger ? 'btn red' : 'btn green', text: ok });
+    const yes = el('button', { class: danger ? 'btn red' : 'btn green', text: ok, disabled: list.length > 0 });
+    const boxes = list.map((x) => el('input', { type: 'checkbox', class: 'lite-confirm-tick', 'aria-label': x }));
+    const left = el('small', { class: 'lite-confirm-left', text: list.length ? `Tick all ${list.length} to ${ok.toLowerCase()}.` : '' });
+    const tick = () => {
+      const n = boxes.filter((b) => b.checked).length;
+      yes.disabled = n < boxes.length;
+      left.textContent = n < boxes.length ? `${boxes.length - n} left to tick.` : 'All ticked.';
+    };
+    boxes.forEach((b) => b.addEventListener('change', tick));
     const card = el('div', { class: 'modal-card accessible-modal', role: 'alertdialog', 'aria-modal': 'true' },
       el('h3', { text: title }), body ? el('p', { text: body }) : null,
-      list.length ? el('ul', { class: 'lite-confirm-list' }, list.map(x => el('li', { text: x }))) : null,
-      el('div', { class: 'modal-actions' }, cancel, yes));
+      list.length ? el('div', { class: 'lite-confirm-list lite-confirm-checks' },
+        list.map((x, i) => el('label', { class: 'lite-confirm-check' }, boxes[i], el('span', { text: x })))) : null,
+      el('div', { class: 'modal-actions' }, list.length ? left : null, cancel, yes));
     const box = el('div', { class: 'modal show lite-confirm' }, card);
     const done = (v) => { box.remove(); document.removeEventListener('keydown', key, true); resolve(v); };
     const key = (e) => { if (e.key === 'Escape') { e.stopImmediatePropagation(); done(escape); } };   // this Escape is the question's alone
     cancel.onclick = () => done(false);
-    yes.onclick = () => done(true);
+    yes.onclick = () => { if (!yes.disabled) done(true); };
     document.addEventListener('keydown', key, true);
     document.body.append(box);
-    (focus === 'ok' ? yes : cancel).focus();
+    (list.length ? boxes[0] : focus === 'ok' ? yes : cancel).focus();
   });
 }
 

@@ -1,0 +1,21 @@
+19:20:07  ── step 1 of 2: RIGHT hand to Cleaning pose, pole to 200 mm
+19:20:07  $ stage_hand_pole.py --side right --ip 192.168.1.103 --pole 200 --hand CLEANING
+19:20:08  RIGHT arm (192.168.1.103): pole to 200 mm, hand to Cleaning pose [1000, 1000, 1000, 1000, 0, 1000]
+19:20:08  current c api version:  1.1.6
+19:20:08     hand: end-port modbus mode on (baud 115200, device 1)
+19:20:08     hand: SPEED_SET 1000 on all six channels
+19:20:08     hand: ANGLE_SET [1000, 1000, 1000, 1000, 0, 1000] (from [996, 1000, 1000, 1000, 37, 987]; law 0.13 s)
+19:20:08     pole: 200 mm -> 200 mm at 100 % (rm_set_lift_height non-blocking + getter wait, expect 1.50 s, timeout 4.5 s)
+19:20:09     pole: at 200 mm after 0.73 s (verified_by=no_op, moved 0 mm through 1 distinct readings)
+19:20:09  pole: ARRIVED at 200 mm (asked 200 mm)
+19:20:09  hand: ARRIVED at [996, 1000, 999, 1000, 10, 987] (asked Cleaning pose [1000, 1000, 1000, 1000, 0, 1000])
+19:20:09  READY: hand and pole in place
+19:20:09  ── step 2 of 2: run RIGHT program 91
+19:20:09  $ rm_upload.py --run 91 --side right --ip 192.168.1.103 --run-speed 20 --restore-speed 50 --timeout 900 --yes
+19:20:09  current c api version:  1.1.6
+19:20:10  run slot 91 (91_21_R_P1_pl200_cp_imu_v1.1_x+0) on 192.168.1.103; transit speed 20 %
+19:20:10    the controller first moves the arm, in its own joint move, to the program's first point — keep that path clear
+19:20:12    running (2.1 s)
+19:20:53    global speed restored to 50 % (ret=0)
+19:20:53    RUN COMPLETE: 43.4 s, no error
+19:20:53  DONE

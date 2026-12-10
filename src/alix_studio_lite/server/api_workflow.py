@@ -95,9 +95,23 @@ def get_workflow_sources(app, q, body, m):
     units, side = units_of(app, m.group(1)), m.group(2)
     c = content.content(app, side, refresh=str((q.get("refresh") or [""])[0]) in ("1", "true"),
                         files=workflow._project_files(units, side, every=True), units=units)
+    # UI 2.24 (the user, 2 Dec: "show the pole and hand values in the arms' sequence tables, for view only"): each program's
+    # own pole and hand, where they are known (api_library.program_stage: Lite's record, its file by its name, the project)
+    from . import api_library, program_links
+
+    named = workflow.files_by_name(app, units, side)
+    links = program_links.load(units, side) if units is not None else {}
+
+    def stage_of(p):
+        try:
+            got = api_library.program_stage(app, side, p, units, named=named, links=links)
+        except Exception:                                                # noqa: BLE001
+            return None
+        return got["stage"].as_dict() if got and got.get("stage") is not None else None
+
     return {"side": side, "read": c["read"], "live": c["live"], "standin": c["standin"], "note": c["note"],
             "programs": [dict(id=p["id"], name=p.get("name"), sent=p.get("sent"), file_name=p.get("file_name"), lines=p.get("lines"),
-                              seconds=p.get("seconds")) for p in c["programs"]],
+                              seconds=p.get("seconds"), stage=stage_of(p)) for p in c["programs"]],
             "points": sorted(p["name"] for p in c["points"]), "points_read": c["read"] if c["points"] or c["live"] else None}
 
 

@@ -1,0 +1,607 @@
+19:52:43.359 [RIGHT] camera · fixture calibration: {'seat': {'seat_ring': 0.0086}, 'lid': {'toplid': 0.0092}} (/home/alai-labs-dell/alix_studio_lite/vendor/alix/core/python/alix_perception_core/src/alix_perception_core/config/fixtures/commode_c_calibration.yaml)
+19:52:43.437 [RIGHT] camera · regions routed by the fixture meshes: 16 regions from /home/alai-labs-dell/alix_studio_lite/vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/models, fixture at [1.005, 0.0, 0.42] in base_link
+19:52:43.437 [RIGHT] camera · perception core: local backend, models_synthetic_real_v10.yaml, 21 regions, fixture at [1.005, 0.0, 0.42] in base_link
+19:52:44.773 [activity] - page: NAVIGATION · Open screen
+19:52:44.774 [activity] - page: SYSTEM · ASL frontend initialized
+19:52:47.078 [activity] - POST /api/auth/login
+19:52:47.102 [activity] operator:21c393 page: AUTH · Setting changed
+19:52:47.103 [activity] operator:21c393 page: UI · Button action
+19:52:47.382 [RIGHT] camera · perception warmed up in 6.1 s: its core built, the colour model loaded
+19:52:47.899 [activity] operator:21c393 page: AUTH · Operator login
+19:52:47.899 [activity] operator:21c393 page: NAVIGATION · Open screen
+19:53:17.901 [activity] operator:21c393 page: SYSTEM · Session active
+19:53:47.900 [activity] operator:21c393 page: SYSTEM · Session active
+19:54:17.901 [activity] operator:21c393 page: SYSTEM · Session active
+19:54:47.901 [activity] operator:21c393 page: SYSTEM · Session active
+19:55:17.933 [activity] operator:21c393 page: SYSTEM · Session active
+19:55:47.901 [activity] operator:21c393 page: SYSTEM · Session active
+19:55:49.051 [activity] operator:21c393 page: UI · Button action
+19:55:50.526 [activity] operator:21c393 page: NAVIGATION · Task loaded
+19:55:50.529 [activity] operator:21c393 page: SETUP · Arm selected
+19:55:50.536 [activity] operator:21c393 page: NAVIGATION · Teaching stage changed
+19:55:50.541 [activity] operator:21c393 page: SETUP · Arm selected
+19:55:50.546 [activity] operator:21c393 page: NAVIGATION · Open screen
+19:55:52.906 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:55:54.085 [LEFT] read global speed ret=0 · not reported
+19:55:54.095 [activity] - LEFT global speed not reported by the controller: taken as 50 %; the speed slider is at 60 %
+19:55:54.115 [LEFT] read drag sensitivity ret=0 · 100 %
+19:55:54.170 [activity] operator:21c393 page: UI · Button action
+19:55:54.423 [LEFT] device check · controller: answers at 192.168.1.10:8080 (model RM_75, 7 joints, controller generation 3, run mode REAL); estop: IO3 in the E-stop mode (5), level 1: released; pole: answers: 10 mm; hand: answers on the end's RS485 (Modbus ID 1, 115200 baud): 1000, 1000, 1000, 1000, 997, 989; feed: recorded on UDP port 8089 of this computer (192.168.1.112)
+19:55:54.432 [activity] operator:21c393 POST /api/robots/left/connect
+19:55:54.451 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:55:54.648 [LEFT] program list · 32 programs
+19:55:54.673 [LEFT] global points · 3 point(s)
+19:55:55.102 [RIGHT] read global speed ret=0 · not reported
+19:55:55.103 [activity] - RIGHT global speed not reported by the controller: taken as 50 %; the speed slider is at 60 %
+19:55:55.107 [RIGHT] read drag sensitivity ret=0 · 100 %
+19:55:55.352 [RIGHT] device check · controller: answers at 192.168.1.103:8080 (model RM_75, 7 joints, controller generation 3, run mode REAL); estop: IO3 in the E-stop mode (5), level 1: released; pole: answers: 150 mm; hand: answers on the end's RS485 (Modbus ID 1, 115200 baud): 1000, 1000, 1000, 1000, 995, 982; feed: recorded on UDP port 8090 of this computer (192.168.1.112)
+19:55:55.352 [activity] operator:21c393 POST /api/robots/right/connect
+19:55:55.516 [activity] operator:21c393 page: SYSTEM · 3D device
+19:55:55.531 [activity] operator:21c393 POST /api/projects/alix_mvbvk1fk_zti6s/workflow/frames
+19:55:55.667 [RIGHT] program list · 32 programs
+19:55:55.723 [activity] operator:21c393 POST /api/projects/alix_mvbvk1fk_zti6s/workflow/frames
+19:55:55.735 [RIGHT] global points · 2 point(s)
+19:55:56.197 [activity] operator:21c393 POST /api/projects/alix_mvbvk1fk_zti6s/workflow/frames
+19:55:56.237 [activity] operator:21c393 POST /api/projects/alix_mvbvk1fk_zti6s/workflow/frames
+19:55:56.376 [activity] operator:21c393 POST /api/projects/alix_mvbvk1fk_zti6s/workflow/frames
+19:55:56.818 [activity] operator:21c393 POST /api/projects/alix_mvbvk1fk_zti6s/workflow/frames
+19:56:04.544 [activity] operator:21c393 POST /api/robots/mode -> REFUSED: Switching to the real robot needs your confirmation.
+19:56:05.282 [LEFT] run mode REAL
+19:56:05.288 [activity] operator:21c393 page: ROBOT · Button action
+19:56:05.288 [activity] operator:21c393 page: ROBOT · Button action
+19:56:05.300 [RIGHT] run mode REAL
+19:56:05.300 [activity] operator:21c393 POST /api/robots/mode
+19:56:05.501 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:56:06.275 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:56:07.142 [activity] operator:21c393 page: UI · Button action
+19:56:07.356 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:56:10.333 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+19:56:10.333 [activity] operator:21c393 page: UI · Button action
+19:56:10.830 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:56:11.268 [LEFT] program list · 32 programs
+19:56:11.578 [activity] operator:21c393 page: UI · Button action
+19:56:11.736 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s/workflow/left
+19:56:11.795 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:56:12.462 [activity] operator:21c393 page: UI · Button action
+19:56:12.677 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:56:13.118 [RIGHT] program list · 32 programs
+19:56:13.326 [activity] operator:21c393 page: UI · Button action
+19:56:13.347 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s/workflow/right
+19:56:13.542 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:56:14.584 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+19:56:14.584 [activity] operator:21c393 page: UI · Button action
+19:56:15.493 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:56:16.969 [activity] operator:21c393 page: TRAJECTORY · Button action
+19:56:16.970 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+19:56:17.105 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:56:17.904 [activity] operator:21c393 page: SYSTEM · Session active
+19:56:22.291 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+19:56:28.749 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+19:56:33.516 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+19:56:36.816 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+19:56:38.202 [activity] operator:21c393 page: ROBOT · Button action
+19:56:38.417 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:56:40.132 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:56:40.929 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:56:41.603 [activity] operator:21c393 page: ROBOT · Input updated
+19:56:41.604 [activity] operator:21c393 page: ROBOT · Input updated
+19:56:41.604 [activity] operator:21c393 page: ROBOT · Setting changed
+19:56:41.948 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:56:43.339 [activity] operator:21c393 page: ROBOT · Setting changed
+19:56:43.339 [activity] operator:21c393 page: UI · Button action
+19:56:43.339 [activity] operator:21c393 page: ROBOT · Input updated
+19:56:43.487 [LEFT] program list · 32 programs
+19:56:43.513 [LEFT] global points · 3 point(s)
+19:56:44.018 [LEFT] program list · 32 programs
+19:56:44.032 [LEFT] global points · 3 point(s)
+19:56:44.190 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:56:44.424 [RIGHT] program list · 32 programs
+19:56:44.455 [RIGHT] global points · 2 point(s)
+19:56:44.559 [activity] operator:21c393 POST /api/library/programs/left/21
+19:56:47.332 [activity] operator:21c393 page: ROBOT · Button action
+19:56:47.332 [activity] operator:21c393 page: SYSTEM · Session active
+19:56:47.549 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:56:49.049 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+19:56:50.010 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:56:50.411 [activity] operator:21c393 page: ROBOT · Input updated
+19:56:50.411 [activity] operator:21c393 page: ROBOT · Input updated
+19:56:50.411 [activity] operator:21c393 page: ROBOT · Input updated
+19:56:51.268 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:56:51.404 [activity] operator:21c393 page: ROBOT · Setting changed
+19:56:52.750 [LEFT] program list · 32 programs
+19:56:52.768 [LEFT] global points · 3 point(s)
+19:56:52.807 [activity] operator:21c393 page: ROBOT · Setting changed
+19:56:52.807 [activity] operator:21c393 page: UI · Button action
+19:56:52.808 [activity] operator:21c393 page: ROBOT · Input updated
+19:56:53.229 [LEFT] program list · 32 programs
+19:56:53.242 [LEFT] global points · 3 point(s)
+19:56:53.570 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:56:53.574 [activity] operator:21c393 POST /api/library/programs/left/22
+19:56:57.132 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+19:56:58.260 [activity] operator:21c393 page: ROBOT · Button action
+19:56:58.476 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:56:59.745 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:57:00.140 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+19:57:02.201 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:57:02.659 [activity] operator:21c393 page: ROBOT · Input updated
+19:57:02.659 [activity] operator:21c393 page: ROBOT · Input updated
+19:57:02.659 [activity] operator:21c393 page: ROBOT · Input updated
+19:57:02.660 [activity] operator:21c393 page: ROBOT · Setting changed
+19:57:03.263 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:57:06.097 [activity] operator:21c393 page: ROBOT · Setting changed
+19:57:06.097 [activity] operator:21c393 page: ROBOT · Input updated
+19:57:06.313 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:57:06.930 [LEFT] program list · 32 programs
+19:57:06.943 [LEFT] global points · 3 point(s)
+19:57:07.495 [LEFT] program list · 32 programs
+19:57:07.510 [activity] operator:21c393 page: UI · Button action
+19:57:07.522 [LEFT] global points · 3 point(s)
+19:57:07.730 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:57:07.843 [activity] operator:21c393 POST /api/library/programs/left/23
+19:57:10.856 [activity] operator:21c393 page: ROBOT · Button action
+19:57:11.071 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:57:12.166 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+19:57:12.893 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:57:13.203 [activity] operator:21c393 page: ROBOT · Input updated
+19:57:13.204 [activity] operator:21c393 page: ROBOT · Input updated
+19:57:13.204 [activity] operator:21c393 page: ROBOT · Input updated
+19:57:14.059 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:57:14.195 [activity] operator:21c393 page: ROBOT · Setting changed
+19:57:16.296 [activity] operator:21c393 page: ROBOT · Setting changed
+19:57:16.297 [activity] operator:21c393 page: ROBOT · Input updated
+19:57:16.512 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:57:16.545 [LEFT] program list · 32 programs
+19:57:16.558 [LEFT] global points · 3 point(s)
+19:57:16.889 [LEFT] program list · 32 programs
+19:57:16.900 [LEFT] global points · 3 point(s)
+19:57:17.135 [activity] operator:21c393 page: UI · Button action
+19:57:17.135 [activity] operator:21c393 page: SYSTEM · Session active
+19:57:17.345 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:57:17.457 [RIGHT] program list · 32 programs
+19:57:17.473 [RIGHT] global points · 2 point(s)
+19:57:17.613 [activity] operator:21c393 POST /api/library/programs/left/24
+19:57:20.156 [activity] operator:21c393 page: ROBOT · Button action
+19:57:20.372 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:57:21.610 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:57:21.995 [activity] operator:21c393 page: ROBOT · Input updated
+19:57:21.996 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+19:57:21.996 [activity] operator:21c393 page: ROBOT · Input updated
+19:57:21.996 [activity] operator:21c393 page: ROBOT · Input updated
+19:57:22.990 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:57:23.125 [activity] operator:21c393 page: ROBOT · Setting changed
+19:57:24.486 [activity] operator:21c393 page: ROBOT · Setting changed
+19:57:24.486 [activity] operator:21c393 page: ROBOT · Input updated
+19:57:24.704 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:57:25.997 [LEFT] program list · 32 programs
+19:57:26.028 [LEFT] global points · 3 point(s)
+19:57:26.415 [LEFT] program list · 32 programs
+19:57:26.428 [activity] operator:21c393 page: UI · Button action
+19:57:26.440 [LEFT] global points · 3 point(s)
+19:57:26.698 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:57:26.893 [activity] operator:21c393 POST /api/library/programs/left/25
+19:57:30.600 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+19:57:33.883 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+19:57:36.891 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+19:57:40.099 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+19:57:43.272 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+19:57:46.866 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+19:57:47.900 [activity] operator:21c393 page: SYSTEM · Session active
+19:57:50.166 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+19:57:51.426 [activity] operator:21c393 page: ROBOT · Button action
+19:57:51.646 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:57:53.279 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:57:54.812 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:57:55.268 [activity] operator:21c393 page: ROBOT · Input updated
+19:57:55.268 [activity] operator:21c393 page: ROBOT · Input updated
+19:57:55.268 [activity] operator:21c393 page: ROBOT · Input updated
+19:57:55.268 [activity] operator:21c393 page: ROBOT · Setting changed
+19:57:55.719 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:57:57.133 [activity] operator:21c393 page: ROBOT · Setting changed
+19:57:57.133 [activity] operator:21c393 page: ROBOT · Input updated
+19:57:57.349 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:57:57.398 [RIGHT] program list · 32 programs
+19:57:57.409 [RIGHT] global points · 2 point(s)
+19:57:57.743 [LEFT] program list · 32 programs
+19:57:57.772 [LEFT] global points · 3 point(s)
+19:57:58.008 [activity] operator:21c393 page: UI · Button action
+19:57:58.220 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:57:58.364 [RIGHT] program list · 32 programs
+19:57:58.401 [RIGHT] global points · 2 point(s)
+19:57:58.539 [activity] operator:21c393 POST /api/library/programs/right/21
+19:58:03.666 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+19:58:03.666 [activity] operator:21c393 page: ROBOT · Button action
+19:58:04.639 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:58:05.703 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:58:08.169 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:58:08.611 [activity] operator:21c393 page: ROBOT · Input updated
+19:58:08.611 [activity] operator:21c393 page: ROBOT · Input updated
+19:58:08.611 [activity] operator:21c393 page: ROBOT · Input updated
+19:58:09.334 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:58:09.469 [activity] operator:21c393 page: ROBOT · Setting changed
+19:58:10.502 [activity] operator:21c393 page: ROBOT · Setting changed
+19:58:10.505 [activity] operator:21c393 page: ROBOT · Input updated
+19:58:10.507 [activity] operator:21c393 page: UI · Button action
+19:58:10.716 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:58:10.859 [RIGHT] program list · 32 programs
+19:58:10.874 [RIGHT] global points · 2 point(s)
+19:58:11.425 [RIGHT] program list · 32 programs
+19:58:11.439 [RIGHT] global points · 2 point(s)
+19:58:11.639 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:58:11.678 [activity] operator:21c393 POST /api/library/programs/right/22
+19:58:14.464 [activity] operator:21c393 page: ROBOT · Button action
+19:58:14.465 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+19:58:14.679 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:58:16.224 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:58:16.644 [activity] operator:21c393 page: ROBOT · Input updated
+19:58:16.645 [activity] operator:21c393 page: ROBOT · Input updated
+19:58:16.645 [activity] operator:21c393 page: ROBOT · Input updated
+19:58:16.645 [activity] operator:21c393 page: ROBOT · Setting changed
+19:58:17.198 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:58:17.900 [activity] operator:21c393 page: SYSTEM · Session active
+19:58:17.900 [activity] operator:21c393 page: ROBOT · Setting changed
+19:58:18.397 [RIGHT] program list · 32 programs
+19:58:18.411 [RIGHT] global points · 2 point(s)
+19:58:18.953 [RIGHT] program list · 32 programs
+19:58:18.980 [RIGHT] global points · 2 point(s)
+19:58:19.000 [activity] operator:21c393 page: UI · Button action
+19:58:19.002 [activity] operator:21c393 page: ROBOT · Input updated
+19:58:19.218 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:58:19.222 [activity] operator:21c393 POST /api/library/programs/right/23
+19:58:21.886 [activity] operator:21c393 page: ROBOT · Button action
+19:58:22.101 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:58:22.850 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+19:58:22.914 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:58:23.729 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:58:24.396 [activity] operator:21c393 page: ROBOT · Input updated
+19:58:24.396 [activity] operator:21c393 page: ROBOT · Input updated
+19:58:26.977 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:58:27.587 [activity] operator:21c393 page: ROBOT · Input updated
+19:58:27.587 [activity] operator:21c393 page: ROBOT · Input updated
+19:58:28.186 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:58:28.867 [activity] operator:21c393 page: ROBOT · Input updated
+19:58:28.867 [activity] operator:21c393 page: ROBOT · Input updated
+19:58:28.867 [activity] operator:21c393 page: ROBOT · Setting changed
+19:58:29.355 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:58:30.692 [activity] operator:21c393 page: ROBOT · Setting changed
+19:58:30.692 [activity] operator:21c393 page: UI · Button action
+19:58:30.693 [activity] operator:21c393 page: ROBOT · Input updated
+19:58:30.751 [RIGHT] program list · 32 programs
+19:58:30.764 [RIGHT] global points · 2 point(s)
+19:58:31.140 [LEFT] program list · 32 programs
+19:58:31.152 [LEFT] global points · 3 point(s)
+19:58:31.446 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:58:31.660 [RIGHT] program list · 32 programs
+19:58:31.675 [RIGHT] global points · 2 point(s)
+19:58:31.817 [activity] operator:21c393 POST /api/library/programs/right/24
+19:58:34.657 [activity] operator:21c393 page: ROBOT · Button action
+19:58:34.657 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+19:58:34.871 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:58:36.587 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:58:37.267 [activity] operator:21c393 page: ROBOT · Input updated
+19:58:37.267 [activity] operator:21c393 page: ROBOT · Input updated
+19:58:37.267 [activity] operator:21c393 page: ROBOT · Setting changed
+19:58:37.511 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:58:41.810 [activity] operator:21c393 page: ROBOT · Setting changed
+19:58:41.811 [activity] operator:21c393 page: ROBOT · Input updated
+19:58:42.027 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:58:43.699 [RIGHT] program list · 32 programs
+19:58:43.712 [RIGHT] global points · 2 point(s)
+19:58:44.298 [activity] operator:21c393 page: UI · Button action
+19:58:44.475 [RIGHT] program list · 32 programs
+19:58:44.490 [RIGHT] global points · 2 point(s)
+19:58:44.515 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:58:44.604 [activity] operator:21c393 POST /api/library/programs/right/25
+19:58:47.900 [activity] operator:21c393 page: SYSTEM · Session active
+19:58:48.867 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+19:58:51.885 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+19:58:54.901 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+19:58:58.017 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+19:59:00.576 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:59:01.024 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+19:59:01.024 [activity] operator:21c393 page: ROBOT · Input updated
+19:59:01.719 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+19:59:01.854 [activity] operator:21c393 page: ROBOT · Setting changed
+19:59:17.900 [activity] operator:21c393 page: SYSTEM · Session active
+19:59:47.901 [activity] operator:21c393 page: SYSTEM · Session active
+20:00:17.901 [activity] operator:21c393 page: SYSTEM · Session active
+20:00:35.689 [RIGHT] program list · 32 programs
+20:00:35.700 [LEFT] program list · 32 programs
+20:00:35.705 [RIGHT] global points · 2 point(s)
+20:00:35.713 [LEFT] global points · 3 point(s)
+20:00:36.030 [activity] operator:21c393 page: UI · Button action
+20:00:36.246 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:00:39.586 [activity] operator:21c393 page: UI · Button action
+20:00:39.587 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:00:39.807 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:00:47.901 [activity] operator:21c393 page: SYSTEM · Session active
+20:01:17.901 [activity] operator:21c393 page: SYSTEM · Session active
+20:01:47.901 [activity] operator:21c393 page: SYSTEM · Session active
+20:02:17.900 [activity] operator:21c393 page: SYSTEM · Session active
+20:02:47.900 [activity] operator:21c393 page: SYSTEM · Session active
+20:03:17.900 [activity] operator:21c393 page: SYSTEM · Session active
+20:03:47.900 [activity] operator:21c393 page: SYSTEM · Session active
+20:04:17.900 [activity] operator:21c393 page: SYSTEM · Session active
+20:04:47.901 [activity] operator:21c393 page: SYSTEM · Session active
+20:04:47.901 [activity] operator:21c393 page: UI · Button action
+20:04:48.818 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:05:17.901 [activity] operator:21c393 page: SYSTEM · Session active
+20:05:47.900 [activity] operator:21c393 page: SYSTEM · Session active
+20:06:17.900 [activity] operator:21c393 page: SYSTEM · Session active
+20:06:47.900 [activity] operator:21c393 page: SYSTEM · Session active
+20:07:17.900 [activity] operator:21c393 page: SYSTEM · Session active
+20:07:45.440 [RIGHT] ALERT WARN · No fresh reading from the controller: robot motion is blocked. (Check the controller's power and cable; Lite reconnects by itself when it answers.)
+20:07:47.900 [activity] operator:21c393 page: SYSTEM · Session active
+20:08:17.901 [activity] operator:21c393 page: SYSTEM · Session active
+20:08:37.289 [activity] operator:21c393 POST /api/projects/alix_mvbvk1fk_zti6s/workflow/left/load
+20:08:37.951 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:08:38.085 [activity] operator:21c393 page: SEQUENCE · Setting changed
+20:08:38.086 [activity] operator:21c393 page: UI · Input updated
+20:08:38.964 [RIGHT] ALERT ERROR · The RIGHT hand does not answer: no reply on the end's RS485 (Modbus ID 1, 115200 baud). Robot motion is blocked on both arms until it answers. (Open Connection and press Test connection: it says whether the end's power, its RS485 or the hand itself is the cause. Lite reads the hand again every few seconds and lets motion go once it answers.)
+20:08:43.587 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:08:44.250 [activity] operator:21c393 page: UI · Button action
+20:08:44.468 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:08:45.263 [activity] operator:21c393 page: UI · Button action
+20:08:45.479 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:08:47.900 [activity] operator:21c393 page: SYSTEM · Session active
+20:09:00.546 [activity] operator:21c393 POST /api/projects/alix_mvbvk1fk_zti6s/workflow/right/load
+20:09:01.207 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:09:01.342 [activity] operator:21c393 page: SEQUENCE · Setting changed
+20:09:01.343 [activity] operator:21c393 page: UI · Input updated
+20:09:07.369 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:09:08.440 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:09:09.861 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:09:12.535 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:09:14.337 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:09:15.923 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:09:17.900 [activity] operator:21c393 page: SYSTEM · Session active
+20:09:39.674 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:09:39.708 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:09:41.934 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:09:43.020 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:09:43.154 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s/workflow/right
+20:09:43.156 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s/workflow/left
+20:09:43.699 [activity] operator:21c393 page: UI · Button action
+20:09:43.917 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:09:44.355 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s/workflow/right
+20:09:44.358 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s/workflow/left
+20:09:44.901 [activity] operator:21c393 page: UI · Button action
+20:09:45.116 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:09:46.707 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:09:47.900 [activity] operator:21c393 page: SYSTEM · Session active
+20:09:53.074 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:09:56.807 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:09:59.815 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:10:17.900 [activity] operator:21c393 page: SYSTEM · Session active
+20:10:47.900 [activity] operator:21c393 page: SYSTEM · Session active
+20:11:17.900 [activity] operator:21c393 page: SYSTEM · Session active
+20:11:47.900 [activity] operator:21c393 page: SYSTEM · Session active
+20:12:17.900 [activity] operator:21c393 page: SYSTEM · Session active
+20:12:47.909 [activity] operator:21c393 page: SYSTEM · Session active
+20:13:15.597 [RIGHT] ALERT WARN · No fresh reading from the controller: robot motion is blocked. (Check the controller's power and cable; Lite reconnects by itself when it answers.)
+20:13:17.900 [activity] operator:21c393 page: SYSTEM · Session active
+20:13:21.100 [RIGHT] ALERT WARN · No fresh reading from the controller: robot motion is blocked. (Check the controller's power and cable; Lite reconnects by itself when it answers.)
+20:13:32.105 [RIGHT] ALERT WARN · No fresh reading from the controller: robot motion is blocked. (Check the controller's power and cable; Lite reconnects by itself when it answers.)
+20:13:47.901 [activity] operator:21c393 page: SYSTEM · Session active
+20:14:17.992 [activity] operator:21c393 page: SYSTEM · Session active
+20:14:27.927 [RIGHT] ALERT ERROR · The RIGHT hand does not answer: no reply on the end's RS485 (Modbus ID 1, 115200 baud). Robot motion is blocked on both arms until it answers. (Open Connection and press Test connection: it says whether the end's power, its RS485 or the hand itself is the cause. Lite reads the hand again every few seconds and lets motion go once it answers.)
+20:14:47.900 [activity] operator:21c393 page: SYSTEM · Session active
+20:15:15.344 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:15:16.450 [activity] operator:21c393 page: UI · Button action
+20:15:16.664 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:15:17.900 [activity] operator:21c393 page: SYSTEM · Session active
+20:15:20.144 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:15:23.222 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:15:26.329 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:15:29.267 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:15:32.332 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:15:41.349 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:15:44.677 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:15:47.901 [activity] operator:21c393 page: SYSTEM · Session active
+20:15:47.901 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:16:03.434 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:16:17.344 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:16:17.344 [activity] operator:21c393 page: SYSTEM · Session active
+20:16:27.644 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:16:34.161 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:16:38.650 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:16:43.650 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:16:47.900 [activity] operator:21c393 page: SYSTEM · Session active
+20:16:53.595 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:16:56.933 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:16:59.951 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:17:04.217 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:17:09.895 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:17:11.472 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:17:17.901 [activity] operator:21c393 page: SYSTEM · Session active
+20:17:17.901 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:17:21.275 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:17:25.261 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:17:28.517 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:17:28.517 [activity] operator:21c393 page: ROBOT · Button action
+20:17:28.598 [RIGHT] program list · 32 programs
+20:17:28.610 [RIGHT] global points · 2 point(s)
+20:17:28.798 [LEFT] program list · 32 programs
+20:17:28.822 [LEFT] global points · 3 point(s)
+20:17:28.827 [RIGHT] program list · 32 programs
+20:17:28.844 [RIGHT] global points · 2 point(s)
+20:17:29.121 [LEFT] program list · 32 programs
+20:17:29.141 [LEFT] global points · 3 point(s)
+20:17:29.430 [activity] operator:21c393 page: UI · Button action
+20:17:29.647 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:17:32.750 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:17:47.902 [activity] operator:21c393 page: SYSTEM · Session active
+20:18:17.901 [activity] operator:21c393 page: SYSTEM · Session active
+20:18:33.329 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:18:37.677 [activity] operator:21c393 page: UI · Button action
+20:18:37.891 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:18:38.954 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:18:41.504 [activity] operator:21c393 POST /api/projects/alix_mvbvk1fk_zti6s/workflow/left/load
+20:18:42.167 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:18:42.300 [activity] operator:21c393 page: SEQUENCE · Setting changed
+20:18:42.300 [activity] operator:21c393 page: UI · Input updated
+20:18:46.145 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:18:47.901 [activity] operator:21c393 page: SYSTEM · Session active
+20:18:47.901 [activity] operator:21c393 page: UI · Button action
+20:18:47.941 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:18:48.031 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s/workflow/left
+20:18:48.792 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:18:49.228 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:18:49.770 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s/workflow/right
+20:18:50.317 [activity] operator:21c393 page: UI · Button action
+20:18:50.531 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:18:51.061 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s/workflow/right
+20:18:51.608 [activity] operator:21c393 page: UI · Button action
+20:18:52.196 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s/workflow/left
+20:18:52.199 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s/workflow/right
+20:18:52.743 [activity] operator:21c393 page: UI · Button action
+20:18:52.958 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:18:53.961 [activity] operator:21c393 page: UI · Button action
+20:18:53.961 [activity] operator:21c393 page: UI · Button action
+20:18:54.176 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:18:54.486 [RIGHT] program list · 32 programs
+20:18:54.823 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s/workflow/right
+20:18:54.941 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:18:55.677 [activity] operator:21c393 page: UI · Button action
+20:18:55.678 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:18:55.891 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:18:57.189 [activity] operator:21c393 POST /api/projects/alix_mvbvk1fk_zti6s/workflow/right/load
+20:18:57.850 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:18:57.985 [activity] operator:21c393 page: SEQUENCE · Setting changed
+20:18:57.985 [activity] operator:21c393 page: UI · Input updated
+20:19:01.008 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:19:04.022 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:19:07.812 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:19:11.299 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:19:12.431 [activity] operator:21c393 page: UI · Button action
+20:19:12.648 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:19:13.125 [LEFT] program list · 32 programs
+20:19:13.411 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s/workflow/left
+20:19:13.423 [activity] operator:21c393 page: UI · Button action
+20:19:13.423 [activity] operator:21c393 page: UI · Button action
+20:19:14.210 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:19:14.367 [RIGHT] program list · 32 programs
+20:19:14.689 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s/workflow/right
+20:19:14.695 [activity] operator:21c393 page: UI · Button action
+20:19:14.908 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:19:15.807 [activity] operator:21c393 page: UI · Button action
+20:19:16.022 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:19:16.897 [activity] operator:21c393 POST /api/projects/alix_mvbvk1fk_zti6s/workflow/left/load
+20:19:17.557 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:19:17.693 [activity] operator:21c393 page: SEQUENCE · Setting changed
+20:19:17.693 [activity] operator:21c393 page: SYSTEM · Session active
+20:19:17.694 [activity] operator:21c393 page: UI · Input updated
+20:19:19.009 [activity] operator:21c393 page: UI · Button action
+20:19:19.225 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:19:19.654 [activity] operator:21c393 POST /api/projects/alix_mvbvk1fk_zti6s/workflow/right/load
+20:19:20.314 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:19:20.452 [activity] operator:21c393 page: SEQUENCE · Setting changed
+20:19:20.452 [activity] operator:21c393 page: UI · Input updated
+20:19:23.053 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:19:24.128 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:19:24.201 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:19:24.683 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s/workflow/right
+20:19:24.685 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s/workflow/left
+20:19:25.229 [activity] operator:21c393 page: UI · Button action
+20:19:25.444 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:19:25.664 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s/workflow/right
+20:19:25.666 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s/workflow/left
+20:19:26.209 [activity] operator:21c393 page: UI · Button action
+20:19:26.424 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:19:28.245 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:19:31.766 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:19:35.428 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:19:39.545 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:19:42.998 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:19:46.281 [LEFT] program list · 32 programs
+20:19:46.750 [activity] operator:21c393 page: UI · Button action
+20:19:46.962 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:19:47.901 [activity] operator:21c393 page: SYSTEM · Session active
+20:20:17.900 [activity] operator:21c393 page: SYSTEM · Session active
+20:20:39.342 [RIGHT] program list · 32 programs
+20:20:39.842 [activity] operator:21c393 page: UI · Button action
+20:20:40.116 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:20:47.900 [activity] operator:21c393 page: SYSTEM · Session active
+20:20:49.646 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:20:53.269 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:20:56.580 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:20:59.729 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:21:02.738 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:21:16.463 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:21:17.900 [activity] operator:21c393 page: SYSTEM · Session active
+20:21:20.713 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:21:24.779 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:21:47.742 [activity] operator:21c393 page: UI · Button action
+20:21:47.742 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:21:47.742 [activity] operator:21c393 page: SYSTEM · Session active
+20:21:47.743 [activity] operator:21c393 page: UI · Button action
+20:21:47.956 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:21:48.468 [LEFT] program list · 32 programs
+20:21:48.674 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s/workflow/left
+20:21:48.736 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:21:49.410 [activity] operator:21c393 page: UI · Button action
+20:21:49.625 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:21:50.008 [RIGHT] program list · 32 programs
+20:21:50.210 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s/workflow/right
+20:21:50.348 [activity] operator:21c393 page: UI · Button action
+20:21:50.561 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:21:51.552 [activity] operator:21c393 page: UI · Button action
+20:21:51.553 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:21:51.689 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:21:56.666 [activity] operator:21c393 POST /api/projects/alix_mvbvk1fk_zti6s/workflow/left/load
+20:21:57.323 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:21:57.458 [activity] operator:21c393 page: SEQUENCE · Setting changed
+20:21:57.458 [activity] operator:21c393 page: UI · Input updated
+20:21:59.028 [activity] operator:21c393 page: UI · Button action
+20:21:59.248 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:22:01.085 [activity] operator:21c393 POST /api/projects/alix_mvbvk1fk_zti6s/workflow/right/load
+20:22:01.747 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:22:01.882 [activity] operator:21c393 page: SEQUENCE · Setting changed
+20:22:01.882 [activity] operator:21c393 page: UI · Input updated
+20:22:05.627 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:22:05.803 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:22:06.384 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s/workflow/right
+20:22:06.384 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s/workflow/left
+20:22:06.928 [activity] operator:21c393 page: UI · Button action
+20:22:07.142 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:22:07.589 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s/workflow/right
+20:22:07.591 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s/workflow/left
+20:22:08.134 [activity] operator:21c393 page: UI · Button action
+20:22:08.348 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:22:09.936 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:22:13.117 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:22:16.913 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:22:17.900 [activity] operator:21c393 page: SYSTEM · Session active
+20:22:20.880 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:22:24.797 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:22:26.744 [LEFT] program list · 32 programs
+20:22:27.238 [activity] operator:21c393 page: UI · Button action
+20:22:27.239 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:22:27.457 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:22:47.900 [activity] operator:21c393 page: SYSTEM · Session active
+20:22:57.810 [RIGHT] program list · 32 programs
+20:22:58.421 [activity] operator:21c393 page: UI · Button action
+20:22:58.636 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
+20:23:17.900 [activity] operator:21c393 page: SYSTEM · Session active
+20:23:23.170 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:23:26.563 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:23:30.030 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:23:33.937 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:23:38.464 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:23:41.468 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:23:47.901 [activity] operator:21c393 page: SYSTEM · Session active
+20:23:51.981 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:23:54.988 [activity] operator:21c393 page: NAVIGATION · Scrolled view
+20:24:17.900 [activity] operator:21c393 page: SYSTEM · Session active
+20:24:47.900 [activity] operator:21c393 page: SYSTEM · Session active
+20:25:17.901 [activity] operator:21c393 page: SYSTEM · Session active
+20:25:47.900 [activity] operator:21c393 page: SYSTEM · Session active
+20:26:17.901 [activity] operator:21c393 page: SYSTEM · Session active
+20:26:35.059 [activity] operator:21c393 page: SYSTEM · Application hidden
+20:26:39.984 [activity] operator:21c393 page: SYSTEM · Application visible
+20:26:47.901 [activity] operator:21c393 page: SYSTEM · Session active
+20:27:17.900 [activity] operator:21c393 page: SYSTEM · Session active
+20:27:47.901 [activity] operator:21c393 page: SYSTEM · Session active
+20:28:17.900 [activity] operator:21c393 page: SYSTEM · Session active
+20:28:27.012 [activity] operator:21c393 page: SYSTEM · Browser closing
+20:28:27.013 [activity] operator:21c393 page: SYSTEM · Application hidden
+20:28:27.015 [activity] operator:21c393 PUT /api/projects/alix_mvbvk1fk_zti6s
