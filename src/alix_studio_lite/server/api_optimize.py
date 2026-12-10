@@ -209,3 +209,21 @@ def get_runs(app, q, body, m):
 def get_run(app, q, body, m):
     session(app)
     return optimize.session_data(optimize.run_folder(_logs_root(app), m.group(1)))
+
+
+@route("POST", r"/api/optimize/runs/(\d{4}-\d{2}-\d{2}_\d{6})/edit")
+def post_edit(app, q, body, m):
+    """Phase 2: ``{side, regions: [{t0, t1 | line0, line1, trim, smooth_window, scale_pct}], name}``: the run's .txt for
+    that arm with the regions chosen on the IMU plot edited (optimize.edit_file); kept in the run's folder, and returned
+    with its text (Save to PC) and a preview. Upload it with Advanced's own route (programs/upload)."""
+    session(app)
+    side = str(body.get("side") or "")
+    if side not in ARMS:
+        raise UserError("Choose the LEFT or the RIGHT arm.")
+    regions = body.get("regions") or []
+    if not isinstance(regions, list) or not all(isinstance(r, dict) for r in regions):
+        raise UserError("Choose a region on the IMU plot first.")
+    try:
+        return optimize.edit_file(optimize.run_folder(_logs_root(app), m.group(1)), side, regions, body.get("name"))
+    except (KeyError, TypeError, ValueError) as exc:
+        raise UserError(f"The regions could not be read ({exc}).") from None

@@ -1048,3 +1048,14 @@ html[data-theme="dark"] .queue-status.lite-prerecorded { border-color: var(--lit
 .lite-opt-plot-title { font-size: 12px; font-weight: 800; color: var(--muted); margin-top: 12px; }
 .lite-opt-plot { height: 230px; min-width: 0; border: 1px solid var(--line); border-radius: 10px; }
 .lite-opt-empty { height: 100%; display: grid; place-items: center; padding: 12px; text-align: center; color: var(--muted); font-size: 13px; }
+.lite-opt-edit { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
+.lite-opt-edit[hidden], .lite-opt-result[hidden] { display: none; }
+.lite-opt-edit h4 { margin: 0 0 4px; }
+.lite-opt-regions { margin-top: 8px; overflow-x: auto; }
+.lite-opt-rtable { width: 100%; border-collapse: collapse; font-size: 13px; }
+.lite-opt-rtable th, .lite-opt-rtable td { border-top: 1px solid var(--line); padding: 4px 6px; text-align: left; white-space: nowrap; }
+.lite-opt-rtable th { color: var(--muted); font-size: 12px; }
+.lite-opt-rtable .btn { min-height: 32px; padding: 2px 10px; }
+.lite-opt-num { width: 84px; }
+.lite-opt-slot { width: 80px; }
+.lite-opt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }

@@ -3,7 +3,7 @@
 // right), three plots on one clock: the file's joints (with the joints the arm reached), the IMU's rates, and the
 // contact force on the hand. Server: server/api_optimize.py, server/optimize.py.
 
-import { get, say } from './api.js';
+import { get, post, say } from './api.js';
 import { confirmDialog, ctx, el, fitPlot, jobLine, robotCall, stageDialog, tell, watchJob } from './ctx.js';
 
 const ARMS = ['left', 'right'];
@@ -30,7 +30,8 @@ function palette() {
     line: v('--line'), blue: v('--blue'), green: v('--green'), orange: v('--orange'), violet: v('--violet'), red: v('--red') };
 }
 
-const state = { runs: [], shown: null, busy: false, programs: { left: [], right: [] } };
+const state = { runs: [], shown: null, busy: false, programs: { left: [], right: [] }, data: null };
+const edit = { left: { regions: [], result: null }, right: { regions: [], result: null } };
 
 // ── the page
 
@@ -63,7 +64,25 @@ function armCard(side) {
     el('div', { class: 'lite-opt-plot-title', text: 'IMU: the base’s rotation rates and rocking' }),
     el('div', { id: id('PlotImu'), class: 'lite-opt-plot' }),
     el('div', { class: 'lite-opt-plot-title', text: 'Force: the contact force on the hand (the sensor’s offsets and the hand’s weight taken out)' }),
-    el('div', { id: id('PlotForce'), class: 'lite-opt-plot' }));
+    el('div', { id: id('PlotForce'), class: 'lite-opt-plot' }),
+    el('div', { id: id('Edit'), class: 'lite-opt-edit', hidden: true },
+      el('h4', { text: 'Edit the .txt' }),
+      el('div', { class: 'mini-note', text: 'Drag across the IMU plot to choose a region of the run (the plots above are shaded). '
+        + 'Then set what to do in it: Scale (100 % keeps the speed, 150 % slower, 50 % faster), Smooth (a moving mean over '
+        + 'that many lines, odd, e.g. 51) and Trim (the idle pauses taken out). The region joins the rest of the file exactly.' }),
+      el('div', { id: id('Regions'), class: 'lite-opt-regions' }),
+      el('div', { class: 'lite-opt-actions' },
+        el('button', { class: 'btn light', type: 'button', text: 'Clear regions', onclick: () => { edit[side].regions = []; regionsShown(side); } }),
+        el('button', { id: id('Generate'), class: 'btn', type: 'button', text: 'Generate updated file', onclick: () => generate(side) })),
+      el('div', { id: id('Result'), class: 'lite-opt-result', hidden: true },
+        el('div', { id: id('ResultText'), class: 'lite-status' }),
+        el('div', { class: 'lite-opt-plot-title', text: 'Updated .txt (solid) and the original (dotted), each on its own time' }),
+        el('div', { id: id('PlotEdit'), class: 'lite-opt-plot' }),
+        el('div', { class: 'lite-opt-actions' },
+          el('button', { class: 'btn', type: 'button', text: '⇩ Save to PC', onclick: () => saveToPc(side) }),
+          el('label', { for: id('UpSlot'), class: 'mini-note', text: 'Program ID' }),
+          el('input', { id: id('UpSlot'), type: 'number', min: '1', max: '100', step: '1', class: 'lite-opt-slot' }),
+          el('button', { class: 'btn green', type: 'button', text: '⇧ Upload to controller', onclick: () => uploadEdited(side) })))));
 }
 
 function sourceShown(side) {
@@ -222,7 +241,8 @@ async function showRun(id) {
   try {
     const [d] = await Promise.all([get(`/api/optimize/runs/${id}`), loadPlotly()]);
     if (state.shown !== id) return;
-    for (const side of ARMS) await drawArm(side, d);
+    state.data = d;
+    for (const side of ARMS) { edit[side] = { regions: [], result: null }; await drawArm(side, d); }
     const r = d.meta || {};
     status(`Run ${r.started_local || id}${r.state && r.state !== 'done' ? ` (${r.state})` : ''}.${(d.notes || []).length ? ' ' + d.notes.join(' ') : ''}`);
   } catch (err) { status(say(err)); tell(err); }
@@ -237,7 +257,7 @@ function layout(pal, ytitle, range) {
 }
 
 async function plot(div, data, lay) {
-  if (!data.length) { window.Plotly.purge(div); div.replaceChildren(el('div', { class: 'lite-opt-empty', text: lay })); return; }
+  if (!data.length) { window.Plotly.purge(div); delete div._liteSel; delete div._liteZoom; div.replaceChildren(el('div', { class: 'lite-opt-empty', text: lay })); return; }
   div.replaceChildren();
   await window.Plotly.react(div, data, lay, PLOT_CONFIG);
   fitPlot(div);
@@ -272,7 +292,8 @@ async function drawArm(side, d) {
   if (!a) {
     id('Summary').replaceChildren();
     id('Notes').replaceChildren(el('div', { class: 'mini-note', text: `The ${S(side)} arm did not run in this one.` }));
-    for (const div of divs) { if (window.Plotly) window.Plotly.purge(div); div.replaceChildren(); }
+    for (const div of divs) { if (window.Plotly) window.Plotly.purge(div); div.replaceChildren(); delete div._liteSel; }
+    id('Edit').hidden = true;
     return;
   }
   const f = a.force, mt = a.match, i = d.imu;
@@ -302,7 +323,20 @@ async function drawArm(side, d) {
     { x: i.t, y: i.yaw, name: 'yaw rate', mode: 'lines', line: { color: pal.green, width: 1 } },
     { x: i.t, y: i.rock, name: 'rocking', mode: 'lines', line: { color: pal.red, width: 1.6 } },
   ] : [];
-  await plot(divs[1], im, im.length ? layout(pal, '°/s', range) : ((d.notes || []).find(n => /IMU/.test(n)) || 'The IMU was not recorded with this run.'));
+  await plot(divs[1], im, im.length ? { ...layout(pal, '°/s', range), dragmode: 'select', selectdirection: 'h' }
+    : ((d.notes || []).find(n => /IMU/.test(n)) || 'The IMU was not recorded with this run.'));
+  if (im.length && !divs[1]._liteSel) {
+    divs[1]._liteSel = true;
+    divs[1].on('plotly_selected', (ev) => {
+      const x = ev && ev.range && ev.range.x;
+      if (!x) return;
+      edit[side].regions.push({ t0: Math.min(x[0], x[1]), t1: Math.max(x[0], x[1]), scale_pct: 100, smooth_window: '', trim: false });
+      edit[side].regions.sort((a, b) => a.t0 - b.t0);
+      window.Plotly.restyle(divs[1], { selectedpoints: [null] });
+      window.Plotly.relayout(divs[1], { selections: [] }).catch(() => {});
+      regionsShown(side);
+    });
+  }
 
   const fo = f ? [
     { x: f.t, y: f.size, name: 'contact force', mode: 'lines', line: { color: pal.violet, width: 1.6 } },
@@ -313,6 +347,107 @@ async function drawArm(side, d) {
   ] : [];
   await plot(divs[2], fo, fo.length ? layout(pal, 'N', range) : 'No force: the wrist sensor’s feed was not recorded for this arm.');
   linkZoom(divs.filter(x => x._fullLayout));
+  id('Edit').hidden = !(a.file && a.file.placed && i);
+  id('Result').hidden = true;
+  id('UpSlot').value = m && m.program_id ? String(m.program_id) : '';
+  regionsShown(side);
+}
+
+// ── Phase 2: regions on the IMU plot, edited, saved to the PC or uploaded
+
+function lineOf(side, t) {
+  const mt = state.data && state.data.arms[side] && state.data.arms[side].match;
+  return mt ? Math.round((t - mt.start_s) / 0.005) + 1 : null;
+}
+
+function regionsShown(side) {
+  const box = $(`liteOpt${S(side)}Regions`);
+  if (!box) return;
+  const rs = edit[side].regions;
+  const pal = palette();
+  const n = state.data && state.data.arms[side] && state.data.arms[side].match ? state.data.arms[side].match.lines : null;
+  const field = (r, k, attrs) => el('input', { ...attrs, value: r[k] === '' ? '' : String(r[k]),
+    oninput: (e) => { r[k] = attrs.type === 'checkbox' ? e.target.checked : e.target.value; } });
+  box.replaceChildren(rs.length ? el('table', { class: 'lite-opt-rtable' },
+    el('thead', {}, el('tr', {}, ['Region', 'Lines of the .txt', 'Scale %', 'Smooth (lines)', 'Trim', ''].map(c => el('th', { text: c })))),
+    el('tbody', {}, ...rs.map((r, k) => {
+      const a = Math.max(1, lineOf(side, r.t0)), b = Math.min(n || Infinity, lineOf(side, r.t1));
+      const trim = el('input', { type: 'checkbox', checked: r.trim, onchange: (e) => { r.trim = e.target.checked; } });
+      return el('tr', {},
+        el('td', { text: `${k + 1}: ${r.t0.toFixed(2)}–${r.t1.toFixed(2)} s` }),
+        el('td', { text: b >= a ? `${a}–${b}` : 'outside the .txt' }),
+        el('td', {}, field(r, 'scale_pct', { type: 'number', min: '10', max: '1000', step: '5', class: 'lite-opt-num' })),
+        el('td', {}, field(r, 'smooth_window', { type: 'number', min: '0', step: '2', placeholder: 'off', class: 'lite-opt-num' })),
+        el('td', {}, trim),
+        el('td', {}, el('button', { class: 'btn light', type: 'button', text: '✕', title: 'Remove this region',
+          onclick: () => { rs.splice(k, 1); regionsShown(side); } })));
+    })))
+    : el('div', { class: 'mini-note', text: 'No region yet.' }));
+  const shapes = rs.map(r => ({ type: 'rect', xref: 'x', yref: 'paper', x0: r.t0, x1: r.t1, y0: 0, y1: 1,
+    fillcolor: pal.orange, opacity: 0.18, line: { width: 0 }, layer: 'below' }));
+  for (const k of ['PlotFile', 'PlotImu', 'PlotForce']) {
+    const div = $(`liteOpt${S(side)}${k}`);
+    if (div && div._fullLayout) window.Plotly.relayout(div, { shapes });
+  }
+}
+
+async function generate(side) {
+  const rs = edit[side].regions;
+  if (!rs.length) { window.toast('Drag across the IMU plot to choose a region first.', 'warn'); return; }
+  const btn = $(`liteOpt${S(side)}Generate`);
+  btn.disabled = true;
+  try {
+    const regions = rs.map(r => ({ t0: r.t0, t1: r.t1, scale_pct: Number(r.scale_pct) || 100,
+      smooth_window: r.smooth_window === '' ? null : Number(r.smooth_window), trim: !!r.trim }));
+    const e = await post(`/api/optimize/runs/${state.shown}/edit`, { side, regions });
+    edit[side].result = e;
+    const res = $(`liteOpt${S(side)}Result`);
+    res.hidden = false;
+    $(`liteOpt${S(side)}ResultText`).textContent = `${e.name}: ${e.lines} lines, ${e.seconds.toFixed(3)} s `
+      + `(was ${e.lines_in} lines, ${e.seconds_in.toFixed(3)} s). `
+      + e.regions.map((r, k) => `Region ${k + 1}, lines ${r.line0}–${r.line1}: ${r.done.join(', ')} (${r.lines_in} → ${r.lines_out} lines).`).join(' ')
+      + (e.limits ? ` Limits (shown, not enforced): ${e.limits}.` : ' Every limit passes.');
+    const pal = palette(), tr = [];
+    for (let j = 1; j <= 7; j++) {
+      const c = pal.joints[j - 1];
+      tr.push({ x: e.preview.after.t, y: e.preview.after[`j${j}`], name: `J${j}`, legendgroup: `j${j}`, mode: 'lines', line: { color: c, width: 1.6 } });
+      tr.push({ x: e.preview.before.t, y: e.preview.before[`j${j}`], name: `J${j} original`, legendgroup: `j${j}`, showlegend: false,
+        mode: 'lines', line: { color: c, width: 1, dash: 'dot' } });
+    }
+    const lay = layout(pal, 'deg', null);
+    lay.xaxis.title.text = 's from the file’s start';
+    await plot($(`liteOpt${S(side)}PlotEdit`), tr, lay);
+  } catch (err) { tell(err); } finally { btn.disabled = false; }
+}
+
+function saveToPc(side) {
+  const e = edit[side].result;
+  if (!e) return;
+  const a = el('a', { href: URL.createObjectURL(new Blob([e.content], { type: 'text/plain' })), download: e.name });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  window.toast(`${e.name} saved to the PC's Downloads.`, 'success');
+}
+
+async function uploadEdited(side) {
+  const e = edit[side].result;
+  if (!e) return;
+  const slot = Number($(`liteOpt${S(side)}UpSlot`).value);
+  if (!(Number.isInteger(slot) && slot >= 1 && slot <= 100)) { window.toast('The program ID is 1 to 100.', 'warn'); return; }
+  const st = state.data && state.data.meta && state.data.meta.sides && state.data.meta.sides[side] && state.data.meta.sides[side].stage;
+  let stage = st && st.pole_mm != null && st.hand ? { pole_mm: st.pole_mm, hand: st.hand } : null;
+  if (!stage) {
+    stage = await stageDialog({ title: `${S(side)}: ${e.name}`, arm: side, body: 'What pole height and hand pose does it run with?' });
+    if (!stage) return;
+  }
+  try {
+    const up = await robotCall(`/api/robots/${side}/programs/upload`, { program_id: slot, name: e.name, content: e.content,
+      pole_mm: stage.pole_mm, hand: stage.hand }, { what: `Uploading ${e.name}`, replacing: `program ${slot}` });
+    if (up.unchanged) { window.toast(`Program ${slot} already holds ${e.name}.`, 'success'); return; }
+    const j = await watchJob(up, (v) => status(`${S(side)}: ${jobLine(v)}`));
+    if (j.state === 'done') { status(`${S(side)}: ${e.name} uploaded as program ${slot}.`); window.toast(`${e.name} uploaded to ${S(side)} program ${slot}.`, 'success'); refreshPrograms(side, true); }
+    else { status(`${S(side)}: ${j.error || 'the upload did not finish'}`); window.toast(j.error || 'The upload did not finish.', 'error'); }
+  } catch (err) { tell(err); }
 }
 
 // ── install

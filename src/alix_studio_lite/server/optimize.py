@@ -314,3 +314,110 @@ def safe_name(name: str) -> str:
     stem = "".join(ch if ch.isalnum() or ch in "._-" else "_" for ch in Path(str(name or "program.txt")).name)[:80]
     return stem if stem.lower().endswith(".txt") else f"{stem}.txt"
 
+
+
+# ──────────────────────────────────────────────────────────────── Phase 2: the regions chosen on the IMU plot, edited
+
+EDIT_MIN_LINES = 3            #: a region shorter than this is not a region
+
+
+def _edit_region(seg: np.ndarray, r: dict) -> tuple[np.ndarray, list[str]]:
+    """One region's lines, edited in Tune's order (optimise/manual.py: Trim, Mean Smooth, Scale), each inside the region
+    only, so its first and last lines, where it joins the rest of the file, stay exactly as they were."""
+    from ..optimise import manual
+
+    done = []
+    if r.get("trim"):
+        p = manual.params({k: r.get(k) for k in ("idle_threshold_md", "idle_min_run", "idle_window")})
+        before = len(seg)
+        seg = manual.trim_idle(seg, p)["data"]
+        done.append(f"trim (-{before - len(seg)} lines)")
+    win = r.get("smooth_window")
+    if win not in (None, "", 0, "0", False):
+        w = manual.validate_odd(win, 101)
+        if len(seg) >= 3:
+            seg = manual.mean_smooth(seg, w)
+            done.append(f"smooth {w}")
+    pct = float(r.get("scale_pct") or 100.0)
+    if not 10.0 <= pct <= 1000.0:
+        raise UserError("Scale is 10 to 1000 % (100 % keeps the speed, 150 % is slower, 50 % faster).")
+    if abs(pct - 100.0) > 1e-9:
+        seg = manual.interpolate_region(seg, pct)[0]
+        done.append(f"scale {pct:g} %")
+    return seg.astype(np.int64), done
+
+
+def edit_file(folder: Path, side: str, regions: list[dict], name: str | None = None) -> dict:
+    """The run's .txt for ``side`` with each region edited (``regions``: ``{t0, t1}`` seconds on the run's clock, as
+    chosen on the IMU plot, or ``{line0, line1}`` 1-based lines; with ``trim``, ``smooth_window``, ``scale_pct``).
+    The run's clock is turned into the file's lines with the match of the feed to the file (``session_data``). The
+    result is kept in the run's folder and returned with its text and a preview."""
+    from ..motion import timing, track
+
+    meta = read_meta(folder)
+    prog = _program_file(folder, meta, side)
+    if prog is None:
+        raise UserError(f"{side.upper()}: this run has no .txt to edit.", "Give its .txt (Compare with a file) and run again.")
+    md = np.asarray(track.read_md(prog), dtype=np.int64)
+    n = len(md)
+    start_s = None
+    if any("t0" in r for r in regions):
+        m = ((session_data(folder).get("arms") or {}).get(side) or {}).get("match")
+        if not m:
+            raise UserError(f"{side.upper()}: the .txt could not be placed on the run's clock, so a region on the IMU plot "
+                            "cannot be turned into its lines.", "Choose the region by line numbers instead.")
+        start_s = float(m["start_s"])
+    spans = []
+    for r in regions:
+        if "t0" in r:
+            a = int(round((float(r["t0"]) - start_s) / FILE_DT))
+            b = int(round((float(r["t1"]) - start_s) / FILE_DT))
+        else:
+            a, b = int(r["line0"]) - 1, int(r["line1"]) - 1
+        a, b = max(0, min(a, b)), min(n - 1, max(a, b))
+        if b - a + 1 < EDIT_MIN_LINES:
+            where = (f"the .txt runs from {start_s:.2f} s to {start_s + FILE_DT * (n - 1):.2f} s on the run's clock"
+                     if start_s is not None else f"the .txt has {n} lines")
+            raise UserError(f"{side.upper()}: a region lies outside the .txt or is shorter than {EDIT_MIN_LINES} lines "
+                            f"({where}).")
+        spans.append((a, b, r))
+    if not spans:
+        raise UserError("Choose a region on the IMU plot first.")
+    spans.sort(key=lambda x: x[0])
+    for (a0, b0, _), (a1, _b1, _) in zip(spans, spans[1:]):
+        if a1 <= b0:
+            raise UserError("Two regions overlap: remove one, or choose them again.")
+    parts, report, cursor, out_at = [], [], 0, 0
+    for a, b, r in spans:
+        parts.append(md[cursor:a])
+        out_at += a - cursor
+        seg, done = _edit_region(md[a:b + 1], r)
+        parts.append(seg)
+        report.append(dict(line0=a + 1, line1=b + 1, lines_in=int(b - a + 1), lines_out=int(len(seg)),
+                           out0=out_at + 1, out1=out_at + len(seg), done=done or ["unchanged"]))
+        out_at += len(seg)
+        cursor = b + 1
+    parts.append(md[cursor:])
+    out = np.concatenate([p for p in parts if len(p)], axis=0)
+    base = Path(name or prog.name).stem
+    if base.upper().startswith(side.upper() + "_"):
+        base = base[len(side) + 1:]
+    out_name = safe_name(f"{base}_optimized.txt")
+    data = track.track_bytes(out)
+    (folder / f"{side.upper()}_{out_name}").write_bytes(data)
+    limits = ""
+    try:
+        from ..motion.checks import check_bytes, failures_text
+        from ..motion.limits import load_limits
+
+        rep = check_bytes(out, load_limits(side), raw_md=md)
+        limits = "" if rep.passed else failures_text(rep.to_dict())
+    except Exception as exc:                                             # noqa: BLE001 - shown, never in the way
+        limits = f"the limits could not be checked ({exc})"
+    deg = lambda a: np.asarray(a, dtype=float) / 1000.0                  # noqa: E731
+    t_in, t_out = FILE_DT * np.arange(n), FILE_DT * np.arange(len(out))
+    return dict(side=side, name=out_name, content=data.decode("utf-8"), lines=int(len(out)), lines_in=int(n),
+                seconds=round(timing.duration_for(len(out)), 3), seconds_in=round(timing.duration_for(n), 3),
+                regions=report, limits=limits,
+                preview=dict(before=thin(t_in, {f"j{i + 1}": deg(md[:, i]) for i in range(md.shape[1])}),
+                             after=thin(t_out, {f"j{i + 1}": deg(out[:, i]) for i in range(out.shape[1])})))

@@ -94,6 +94,28 @@ def test_both_arms_run_together_and_the_run_is_kept_with_its_files(lite):
         assert any("no feed was recorded" in x for x in a["notes"])
     assert any("real arms only" in x and "stand-in" in x for x in d["notes"])
 
+    # Phase 2: a region edited. By lines (the stand-in's file is not placed on the run's clock, so not by seconds)
+    url = f"/api/optimize/runs/{out['run']}/edit"
+    refused = call(lite, "POST", url, {"side": "left", "regions": [{"t0": 0.1, "t1": 0.3, "scale_pct": 200}]})
+    assert "could not be placed on the run's clock" in refused["error"]
+    e = call(lite, "POST", url, {"side": "left", "regions": [{"line0": 11, "line1": 60, "scale_pct": 200},
+                                                            {"line0": 70, "line1": 110, "smooth_window": 9, "trim": True}]})
+    from alix_studio_lite.motion import track
+
+    assert e["name"] == "L_opt_optimized.txt" and e["lines_in"] == 120 and e["lines"] == 120 + 49
+    assert e["regions"][0] == {"line0": 11, "line1": 60, "lines_in": 50, "lines_out": 99, "out0": 11, "out1": 109,
+                               "done": ["scale 200 %"]}
+    assert e["regions"][1]["done"][0].startswith("trim") and "smooth 9" in e["regions"][1]["done"]
+    kept = (lite["data"] / "Logs").glob(f"*/optimize/{out['run'].split('_')[1]}/LEFT_L_opt_optimized.txt")
+    assert len(list(kept)) == 1
+    rows = [ln for ln in e["content"].splitlines() if ln.strip()]
+    src = [ln for ln in left.splitlines() if ln.strip()]
+    assert rows[:11] == src[:11] and rows[-10:] == src[-10:]                     # outside the regions: unchanged
+    assert rows[108] == src[59]                                                  # a region's last line is kept exactly
+    assert len(e["preview"]["after"]["t"]) == e["lines"]
+    bad = call(lite, "POST", url, {"side": "left", "regions": [{"line0": 10, "line1": 50}, {"line0": 40, "line1": 80}]})
+    assert "overlap" in bad["error"]
+
 
 def test_a_program_whose_pole_and_hand_are_not_known_is_asked_for_before_anything_moves(lite):
     """A slot Lite knows nothing of: refused for that arm (code stage_<arm>), no run folder made; stated, it runs."""
@@ -149,4 +171,7 @@ def test_the_plots_of_a_lab_run_line_up_force_imu_and_file_on_one_clock(tmp_path
     assert a["match"]["last_line"] >= len(q) - 10
     i = d["imu"]
     assert i["rate_hz"] == 400.0 and i["t"][0] < 0.0 < i["t"][-1]        # the IMU started before this part of the run
+    e = optimize.edit_file(folder, "left", [{"t0": a["match"]["start_s"] + 5.0, "t1": a["match"]["start_s"] + 10.0,
+                                              "scale_pct": 50}])
+    assert e["regions"][0]["line0"] == 1001 and e["regions"][0]["line1"] == 2001 and e["lines"] == len(q) - 500
     assert (folder / "data.json").is_file() and optimize.session_data(folder)["arms"]["left"]["force"] == a["force"]

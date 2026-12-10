@@ -432,3 +432,101 @@
 {"t": 1796894129.2409828, "side": "right", "verb": "run mode REAL", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": null}
 {"t": 1796896713.2445245, "side": "left", "verb": "restore global speed", "args": {"pct": 60}, "ret": 0, "ok": true, "elapsed_s": null, "text": null}
 {"t": 1796896713.2692733, "side": "right", "verb": "restore global speed", "args": {"pct": 60}, "ret": 0, "ok": true, "elapsed_s": null, "text": null}
+{"t": 1796899014.7433453, "side": "right", "verb": "camera", "args": null, "ret": null, "ok": null, "elapsed_s": null, "text": "fixture calibration: {'seat': {'seat_ring': 0.0086}, 'lid': {'toplid': 0.0092}} (/home/alai-labs-dell/alix_studio_lite/vendor/alix/core/python/alix_perception_core/src/alix_perception_core/config/fixtures/commode_c_calibration.yaml)"}
+{"t": 1796899014.9700408, "side": "right", "verb": "camera", "args": null, "ret": null, "ok": null, "elapsed_s": null, "text": "regions routed by the fixture meshes: 16 regions from /home/alai-labs-dell/alix_studio_lite/vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/models, fixture at [1.005, 0.0, 0.42] in base_link"}
+{"t": 1796899014.9709842, "side": "right", "verb": "camera", "args": null, "ret": null, "ok": null, "elapsed_s": null, "text": "perception core: local backend, models_synthetic_real_v10.yaml, 21 regions, fixture at [1.005, 0.0, 0.42] in base_link"}
+{"t": 1796899023.243257, "side": "right", "verb": "camera", "args": null, "ret": null, "ok": null, "elapsed_s": null, "text": "perception warmed up in 14.2 s: its core built, the colour model loaded"}
+{"t": 1796899041.322549, "side": "left", "verb": "read global speed", "args": null, "ret": 0, "ok": false, "elapsed_s": null, "text": "not reported"}
+{"t": 1796899041.4012978, "side": "left", "verb": "restore global speed", "args": {"pct": 60}, "ret": 0, "ok": true, "elapsed_s": null, "text": null}
+{"t": 1796899041.4465783, "side": "left", "verb": "read drag sensitivity", "args": null, "ret": 0, "ok": true, "elapsed_s": null, "text": "100 %"}
+{"t": 1796899041.816216, "side": "left", "verb": "device check", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "controller: answers at 192.168.1.10:8080 (model RM_75, 7 joints, controller generation 3, run mode REAL); estop: IO3 in the E-stop mode (5), level 1: released; pole: answers: 50 mm; hand: answers on the end's RS485 (Modbus ID 1, 115200 baud): 1000, 1000, 999, 998, 0, 928; feed: recorded on UDP port 8089 of this computer (192.168.1.112)"}
+{"t": 1796899042.844947, "side": "right", "verb": "read global speed", "args": null, "ret": 0, "ok": false, "elapsed_s": null, "text": "not reported"}
+{"t": 1796899043.0039554, "side": "right", "verb": "program list", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "33 programs"}
+{"t": 1796899043.053824, "side": "right", "verb": "restore global speed", "args": {"pct": 60}, "ret": 0, "ok": true, "elapsed_s": null, "text": null}
+{"t": 1796899043.1132193, "side": "right", "verb": "global points", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "6 point(s)"}
+{"t": 1796899043.1452327, "side": "right", "verb": "read drag sensitivity", "args": null, "ret": 0, "ok": true, "elapsed_s": null, "text": "100 %"}
+{"t": 1796899043.4182048, "side": "right", "verb": "device check", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "controller: answers at 192.168.1.103:8080 (model RM_75, 7 joints, controller generation 3, run mode REAL); estop: IO3 in the E-stop mode (5), level 1: released; pole: answers: 200 mm; hand: answers on the end's RS485 (Modbus ID 1, 115200 baud): 1000, 1000, 1000, 1000, 4, 928; feed: recorded on UDP port 8090 of this computer (192.168.1.112)"}
+{"t": 1796899043.4806206, "side": "left", "verb": "program list", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "35 programs"}
+{"t": 1796899043.6778004, "side": "left", "verb": "program list", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "35 programs"}
+{"t": 1796899043.7343998, "side": "left", "verb": "global points", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "4 point(s)"}
+{"t": 1796899043.819301, "side": "right", "verb": "program list", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "33 programs"}
+{"t": 1796899044.3317537, "side": "left", "verb": "rm_get_arm_power_state", "args": [], "ret": 0, "ok": true, "elapsed_s": 0.005, "text": null}
+{"t": 1796899044.3951964, "side": "right", "verb": "rm_get_arm_power_state", "args": [], "ret": 0, "ok": true, "elapsed_s": 0.004, "text": null}
+{"t": 1796899047.2573369, "side": "left", "verb": "rm_get_arm_power_state", "args": [], "ret": 0, "ok": true, "elapsed_s": 0.004, "text": null}
+{"t": 1796899047.3391366, "side": "right", "verb": "rm_get_arm_power_state", "args": [], "ret": 0, "ok": true, "elapsed_s": 0.002, "text": null}
+{"t": 1796899049.884608, "side": "left", "verb": "run mode REAL", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": null}
+{"t": 1796899050.007112, "side": "right", "verb": "run mode REAL", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": null}
+{"t": 1796899053.9953537, "side": "left", "verb": "run mode REAL", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": null}
+{"t": 1796899054.1148055, "side": "right", "verb": "run mode REAL", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": null}
+{"t": 1796899070.9811409, "side": "right", "verb": "program list", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "33 programs"}
+{"t": 1796899071.0646687, "side": "right", "verb": "global points", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "6 point(s)"}
+{"t": 1796899074.5154781, "side": "left", "verb": "program list", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "35 programs"}
+{"t": 1796899074.6282272, "side": "left", "verb": "global points", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "4 point(s)"}
+{"t": 1796899127.2615895, "side": "left", "verb": "program list", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "35 programs"}
+{"t": 1796899127.2828786, "side": "left", "verb": "global points", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "4 point(s)"}
+{"t": 1796899128.9650922, "side": "left", "verb": "program list", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "35 programs"}
+{"t": 1796899129.2500029, "side": "left", "verb": "program list", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "35 programs"}
+{"t": 1796899129.3515918, "side": "right", "verb": "program list", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "33 programs"}
+{"t": 1796899129.3679764, "side": "right", "verb": "global points", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "6 point(s)"}
+{"t": 1796899130.0854573, "side": "right", "verb": "program list", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "33 programs"}
+{"t": 1796899130.507551, "side": "right", "verb": "program list", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "33 programs"}
+{"t": 1796899133.9565866, "side": "left", "verb": "program list", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "35 programs"}
+{"t": 1796899134.3057694, "side": "left", "verb": "program list", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "35 programs"}
+{"t": 1796899135.2437418, "side": "right", "verb": "program list", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "33 programs"}
+{"t": 1796899135.6526248, "side": "right", "verb": "program list", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "33 programs"}
+{"t": 1796899136.3124514, "side": "left", "verb": "alix", "args": null, "ret": null, "ok": null, "elapsed_s": null, "text": "recording UDP push -> /home/alai-labs-dell/alix_studio_lite/Resources/Logs/2026-12-10/optimize/183855/LEFT.frames.jsonl (target 192.168.1.112:8089, cycle 20 ms, all sections on)"}
+{"t": 1796899136.314132, "side": "left", "verb": "s2 feed", "args": {"cycle_ms": 20, "file": "LEFT.frames.jsonl"}, "ret": null, "ok": true, "elapsed_s": null, "text": "recording"}
+{"t": 1796899136.7887619, "side": "right", "verb": "alix", "args": null, "ret": null, "ok": null, "elapsed_s": null, "text": "recording UDP push -> /home/alai-labs-dell/alix_studio_lite/Resources/Logs/2026-12-10/optimize/183855/RIGHT.frames.jsonl (target 192.168.1.112:8090, cycle 20 ms, all sections on)"}
+{"t": 1796899136.790217, "side": "right", "verb": "s2 feed", "args": {"cycle_ms": 20, "file": "RIGHT.frames.jsonl"}, "ret": null, "ok": true, "elapsed_s": null, "text": "recording"}
+{"t": 1796899137.7041235, "side": "left", "verb": "program list", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "35 programs"}
+{"t": 1796899138.0098488, "side": "left", "verb": "program list", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "35 programs"}
+{"t": 1796899138.1304278, "side": "left", "verb": "program list", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "35 programs"}
+{"t": 1796899138.9079957, "side": "right", "verb": "program list", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "33 programs"}
+{"t": 1796899139.0479321, "side": "right", "verb": "program list", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "33 programs"}
+{"t": 1796899139.1868393, "side": "right", "verb": "program list", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "33 programs"}
+{"t": 1796899139.2866056, "side": "left", "verb": "pole and hand", "args": {"mm": 50.0, "hand": [1000, 1000, 1000, 1000, 0, 1000]}, "ret": null, "ok": true, "elapsed_s": 0.942, "text": "pole 50.0 -> 50.0 mm in 0.4 s, the hand moving meanwhile; hand [1000, 1000, 999, 998, 0, 980]"}
+{"t": 1796899139.7174711, "side": "left", "verb": "program list", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "35 programs"}
+{"t": 1796899140.1791928, "side": "left", "verb": "program list", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "35 programs"}
+{"t": 1796899140.2155042, "side": "left", "verb": "run mode REAL", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": null}
+{"t": 1796899140.430882, "side": "right", "verb": "pole and hand", "args": {"mm": 200.0, "hand": [1000, 1000, 1000, 1000, 0, 1000]}, "ret": null, "ok": true, "elapsed_s": 1.015, "text": "pole 200.0 -> 200.0 mm in 0.43 s, the hand moving meanwhile; hand [1000, 1000, 1000, 1000, 4, 983]"}
+{"t": 1796899140.4487364, "side": "left", "verb": "rm_upload", "args": null, "ret": null, "ok": null, "elapsed_s": null, "text": "run slot 21 (21_L_P1_pl50_cp_imu_v1p1.txt) on 192.168.1.10; transit speed 60 %"}
+{"t": 1796899140.4509716, "side": "left", "verb": "rm_upload", "args": null, "ret": null, "ok": null, "elapsed_s": null, "text": "  the controller first moves the arm, in its own joint move, to the program's first point — keep that path clear"}
+{"t": 1796899140.5460331, "side": "right", "verb": "program list", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "33 programs"}
+{"t": 1796899140.6646442, "side": "right", "verb": "program list", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "33 programs"}
+{"t": 1796899140.6875308, "side": "right", "verb": "run mode REAL", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": null}
+{"t": 1796899140.9322517, "side": "right", "verb": "rm_upload", "args": null, "ret": null, "ok": null, "elapsed_s": null, "text": "run slot 21 (21_R_P1_pl200_cp_imu_v1p1.txt) on 192.168.1.103; transit speed 60 %"}
+{"t": 1796899140.933963, "side": "right", "verb": "rm_upload", "args": null, "ret": null, "ok": null, "elapsed_s": null, "text": "  the controller first moves the arm, in its own joint move, to the program's first point — keep that path clear"}
+{"t": 1796899142.1387713, "side": "left", "verb": "rm_upload", "args": null, "ret": null, "ok": null, "elapsed_s": null, "text": "  running (1.7 s)"}
+{"t": 1796899142.7467103, "side": "right", "verb": "rm_upload", "args": null, "ret": null, "ok": null, "elapsed_s": null, "text": "  running (1.8 s)"}
+{"t": 1796899180.2742102, "side": "left", "verb": "rm_upload", "args": null, "ret": null, "ok": null, "elapsed_s": null, "text": "  global speed restored to 60 % (ret=0)"}
+{"t": 1796899180.2813857, "side": "left", "verb": "rm_upload", "args": null, "ret": null, "ok": null, "elapsed_s": null, "text": "  RUN COMPLETE: 39.8 s, no error"}
+{"t": 1796899180.2837498, "side": "left", "verb": "run", "args": {"program_id": 21, "points": null, "transit_speed": 60, "restore_speed": 60}, "ret": 0, "ok": true, "elapsed_s": 40.066, "text": null}
+{"t": 1796899185.1396859, "side": "right", "verb": "rm_upload", "args": null, "ret": null, "ok": null, "elapsed_s": null, "text": "  global speed restored to 60 % (ret=0)"}
+{"t": 1796899185.1503215, "side": "right", "verb": "rm_upload", "args": null, "ret": null, "ok": null, "elapsed_s": null, "text": "  RUN COMPLETE: 44.2 s, no error"}
+{"t": 1796899185.1521404, "side": "right", "verb": "run", "args": {"program_id": 21, "points": null, "transit_speed": 60, "restore_speed": 60}, "ret": 0, "ok": true, "elapsed_s": 44.463, "text": null}
+{"t": 1796899185.599686, "side": "left", "verb": "alix", "args": null, "ret": null, "ok": null, "elapsed_s": null, "text": "push config restored to 192.168.1.112:8089 enable=False (ret=0)"}
+{"t": 1796899185.6007888, "side": "left", "verb": "alix", "args": null, "ret": null, "ok": null, "elapsed_s": null, "text": "recorded 2468 frames"}
+{"t": 1796899185.6019883, "side": "left", "verb": "s2 feed", "args": {"file": "LEFT.frames.jsonl"}, "ret": null, "ok": true, "elapsed_s": null, "text": "2468 frames"}
+{"t": 1796899185.954921, "side": "right", "verb": "alix", "args": null, "ret": null, "ok": null, "elapsed_s": null, "text": "push config restored to 192.168.1.112:8090 enable=False (ret=0)"}
+{"t": 1796899185.9559982, "side": "right", "verb": "alix", "args": null, "ret": null, "ok": null, "elapsed_s": null, "text": "recorded 2468 frames"}
+{"t": 1796899185.9571388, "side": "right", "verb": "s2 feed", "args": {"file": "RIGHT.frames.jsonl"}, "ret": null, "ok": true, "elapsed_s": null, "text": "2468 frames"}
+{"t": 1796900010.5121155, "side": "left", "verb": "restore global speed", "args": {"pct": 60}, "ret": 0, "ok": true, "elapsed_s": null, "text": null}
+{"t": 1796900010.5347414, "side": "right", "verb": "restore global speed", "args": {"pct": 60}, "ret": 0, "ok": true, "elapsed_s": null, "text": null}
+{"t": 1796900031.615532, "side": "right", "verb": "camera", "args": null, "ret": null, "ok": null, "elapsed_s": null, "text": "fixture calibration: {'seat': {'seat_ring': 0.0086}, 'lid': {'toplid': 0.0092}} (/home/alai-labs-dell/alix_studio_lite/vendor/alix/core/python/alix_perception_core/src/alix_perception_core/config/fixtures/commode_c_calibration.yaml)"}
+{"t": 1796900031.881364, "side": "right", "verb": "camera", "args": null, "ret": null, "ok": null, "elapsed_s": null, "text": "regions routed by the fixture meshes: 16 regions from /home/alai-labs-dell/alix_studio_lite/vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/models, fixture at [1.005, 0.0, 0.42] in base_link"}
+{"t": 1796900031.8824003, "side": "right", "verb": "camera", "args": null, "ret": null, "ok": null, "elapsed_s": null, "text": "perception core: local backend, models_synthetic_real_v10.yaml, 21 regions, fixture at [1.005, 0.0, 0.42] in base_link"}
+{"t": 1796900043.490858, "side": "right", "verb": "camera", "args": null, "ret": null, "ok": null, "elapsed_s": null, "text": "perception warmed up in 17.7 s: its core built, the colour model loaded"}
+{"t": 1796900080.8190584, "side": "right", "verb": "read global speed", "args": null, "ret": 0, "ok": false, "elapsed_s": null, "text": "not reported"}
+{"t": 1796900080.908661, "side": "right", "verb": "restore global speed", "args": {"pct": 60}, "ret": 0, "ok": true, "elapsed_s": null, "text": null}
+{"t": 1796900080.98082, "side": "left", "verb": "read global speed", "args": null, "ret": 0, "ok": false, "elapsed_s": null, "text": "not reported"}
+{"t": 1796900081.0840487, "side": "right", "verb": "read drag sensitivity", "args": null, "ret": 0, "ok": true, "elapsed_s": null, "text": "100 %"}
+{"t": 1796900081.1544, "side": "left", "verb": "restore global speed", "args": {"pct": 60}, "ret": 0, "ok": true, "elapsed_s": null, "text": null}
+{"t": 1796900081.2914479, "side": "left", "verb": "read drag sensitivity", "args": null, "ret": 0, "ok": true, "elapsed_s": null, "text": "100 %"}
+{"t": 1796900081.4374223, "side": "right", "verb": "device check", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "controller: answers at 192.168.1.103:8080 (model RM_75, 7 joints, controller generation 3, run mode REAL); estop: IO3 in the E-stop mode (5), level 1: released; pole: answers: 200 mm; hand: answers on the end's RS485 (Modbus ID 1, 115200 baud): 1000, 1000, 1000, 1000, 7, 978; feed: recorded on UDP port 8090 of this computer (192.168.1.112)"}
+{"t": 1796900081.662799, "side": "left", "verb": "device check", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "controller: answers at 192.168.1.10:8080 (model RM_75, 7 joints, controller generation 3, run mode REAL); estop: IO3 in the E-stop mode (5), level 1: released; pole: answers: 50 mm; hand: answers on the end's RS485 (Modbus ID 1, 115200 baud): 1000, 1000, 998, 1000, 0, 972; feed: recorded on UDP port 8089 of this computer (192.168.1.112)"}
+{"t": 1796900087.9934263, "side": "left", "verb": "program list", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "35 programs"}
+{"t": 1796900088.111591, "side": "right", "verb": "program list", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "33 programs"}
+{"t": 1796900088.2844198, "side": "right", "verb": "global points", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "6 point(s)"}
+{"t": 1796900088.2851167, "side": "left", "verb": "global points", "args": null, "ret": null, "ok": true, "elapsed_s": null, "text": "4 point(s)"}
+{"t": 1796900456.7043262, "side": "right", "verb": "restore global speed", "args": {"pct": 60}, "ret": 0, "ok": true, "elapsed_s": null, "text": null}
+{"t": 1796900456.7239404, "side": "left", "verb": "restore global speed", "args": {"pct": 60}, "ret": 0, "ok": true, "elapsed_s": null, "text": null}

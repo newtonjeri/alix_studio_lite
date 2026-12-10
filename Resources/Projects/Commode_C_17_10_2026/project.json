@@ -2,10 +2,10 @@
  "id": "alix_mvbvk1fk_zti6s",
  "name": "Commode_C_17_10_2026",
  "createdAt": "2026-10-17T04:06:33.536Z",
- "updatedAt": "2026-12-10T09:31:38.400Z",
+ "updatedAt": "2026-12-10T10:55:10.364Z",
  "archived": false,
  "state": {
-  "currentView": "sequence",
+  "currentView": "optimize",
   "currentTask": 6,
   "selectedArm": "left",
   "currentStage": "prepare",
@@ -1408,7 +1408,7 @@
        "leftMm": null,
        "rightMm": null
       },
-      "savedAt": "2026-12-10T09:31:38.394Z"
+      "savedAt": "2026-12-10T10:55:10.359Z"
      },
      "right": {
       "arm": "right",
@@ -1463,7 +1463,7 @@
     "leftApproved": false,
     "rightApproved": true,
     "completed": false,
-    "lastUpdated": "2026-12-10T09:31:38.394Z",
+    "lastUpdated": "2026-12-10T10:55:10.359Z",
     "tuning": {
      "processing": {
       "trim": true,
@@ -4630,9 +4630,9 @@
   "sequenceVisualConfirmed": false,
   "fullSimulationApproved": false,
   "elapsed": 0,
-  "savedAt": "2026-12-10T09:31:38.400Z"
+  "savedAt": "2026-12-10T10:55:10.364Z"
  },
- "lastSaveReason": "Browser closing",
+ "lastSaveReason": "Workflow updated",
  "lite": {
   "store": 1,
   "fixture": "commode_c",
