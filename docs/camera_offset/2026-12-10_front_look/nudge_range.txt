@@ -1,0 +1,6 @@
+inspection_pose_4    +-20 mm +-2 deg  passes False  outline worst 0.000  clear 90 mm
+front_look           +-20 mm +-2 deg  passes True   outline worst 1.000  clear 238 mm
+inspection_pose_1    +-20 mm +-2 deg  passes True   outline worst 1.000  clear 312 mm
+inspection_pose_4    +-30 mm +-3 deg  passes False  outline worst 0.000  clear 90 mm
+front_look           +-30 mm +-3 deg  passes True   outline worst 0.963  clear 232 mm
+inspection_pose_1    +-30 mm +-3 deg  passes False  outline worst 0.593  clear 312 mm
