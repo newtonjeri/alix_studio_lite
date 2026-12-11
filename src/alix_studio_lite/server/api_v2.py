@@ -192,13 +192,27 @@ def _imu_status() -> dict:
         return {"level": "none", "text": f"its state could not be read ({exc})"}
 
 
+def _camera_status(app) -> dict:
+    """The wrist camera's circle: amber "loading" while its perception warms up in the background (no motion meanwhile:
+    robot_standin.require_camera_ready), else the camera's own (camera_d435.status)."""
+    import time
+
+    from . import mechanism
+
+    t0 = getattr(app.robot, "camera_warming", None)
+    if t0 is not None:
+        return dict(level="weak", warming=True,
+                    text=f"loading the lid and seat checks ({time.monotonic() - t0:.0f} s): runs wait until it is ready")
+    return mechanism.kit(app.robot).camera.status()
+
+
 @route("GET", "/api/robots/status")
 def robots_status(app, q, body, m):
     from . import mechanism
 
     session(app)
     return {"mode": app.ui["mode"], "mode_text": MODE_TEXT[app.ui["mode"]], "arms": app.robot.view(),
-            "camera": mechanism.kit(app.robot).camera.status(),          # the wrist camera's circle in the top bar
+            "camera": _camera_status(app),                               # the wrist camera's circle in the top bar
             "imu": _imu_status(),                                        # the IMU's circle beside it
             "backend": app.robot.backend, "label": app.robot.label, "motion_block": app.robot.motion_block(),
             "motion_block_kind": app.robot.motion_block_kind(),          # the top bar: E-STOP, or a device named

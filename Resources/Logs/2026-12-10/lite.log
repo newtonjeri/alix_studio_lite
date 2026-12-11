@@ -800,3 +800,530 @@
 17:31:38.473 [activity] operator:4ef6f3 page: SYSTEM · Browser closing
 17:58:33.244 [LEFT] restore global speed {"pct": 60} ret=0
 17:58:33.269 [RIGHT] restore global speed {"pct": 60} ret=0
+18:36:54.743 [RIGHT] camera · fixture calibration: {'seat': {'seat_ring': 0.0086}, 'lid': {'toplid': 0.0092}} (/home/alai-labs-dell/alix_studio_lite/vendor/alix/core/python/alix_perception_core/src/alix_perception_core/config/fixtures/commode_c_calibration.yaml)
+18:36:54.970 [RIGHT] camera · regions routed by the fixture meshes: 16 regions from /home/alai-labs-dell/alix_studio_lite/vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/models, fixture at [1.005, 0.0, 0.42] in base_link
+18:36:54.970 [RIGHT] camera · perception core: local backend, models_synthetic_real_v10.yaml, 21 regions, fixture at [1.005, 0.0, 0.42] in base_link
+18:37:03.243 [RIGHT] camera · perception warmed up in 14.2 s: its core built, the colour model loaded
+18:37:13.289 [activity] - POST /api/auth/login
+18:37:13.305 [activity] operator:22e661 page: NAVIGATION · Open screen
+18:37:13.307 [activity] operator:22e661 page: SYSTEM · ASL frontend initialized
+18:37:14.188 [activity] operator:22e661 page: AUTH · Operator login
+18:37:14.246 [activity] operator:22e661 page: NAVIGATION · Open screen
+18:37:14.248 [activity] operator:22e661 page: NAVIGATION · Open screen
+18:37:18.543 [activity] operator:22e661 page: NAVIGATION · Task loaded
+18:37:18.574 [activity] operator:22e661 page: SETUP · Arm selected
+18:37:18.602 [activity] operator:22e661 page: NAVIGATION · Teaching stage changed
+18:37:18.635 [activity] operator:22e661 page: SETUP · Arm selected
+18:37:18.690 [activity] operator:22e661 page: NAVIGATION · Open screen
+18:37:21.322 [LEFT] read global speed ret=0 · not reported
+18:37:21.339 [activity] - LEFT global speed not reported by the controller: taken as 50 %; the speed slider is at 60 %
+18:37:21.401 [LEFT] restore global speed {"pct": 60} ret=0
+18:37:21.410 [activity] - LEFT global speed set to 60 % (the teach pendant shows it)
+18:37:21.446 [LEFT] read drag sensitivity ret=0 · 100 %
+18:37:21.816 [LEFT] device check · controller: answers at 192.168.1.10:8080 (model RM_75, 7 joints, controller generation 3, run mode REAL); estop: IO3 in the E-stop mode (5), level 1: released; pole: answers: 50 mm; hand: answers on the end's RS485 (Modbus ID 1, 115200 baud): 1000, 1000, 999, 998, 0, 928; feed: recorded on UDP port 8089 of this computer (192.168.1.112)
+18:37:21.822 [activity] operator:22e661 POST /api/robots/left/connect
+18:37:22.844 [RIGHT] read global speed ret=0 · not reported
+18:37:22.892 [activity] - RIGHT global speed not reported by the controller: taken as 50 %; the speed slider is at 60 %
+18:37:23.003 [RIGHT] program list · 33 programs
+18:37:23.053 [RIGHT] restore global speed {"pct": 60} ret=0
+18:37:23.058 [activity] - RIGHT global speed set to 60 % (the teach pendant shows it)
+18:37:23.113 [RIGHT] global points · 6 point(s)
+18:37:23.145 [RIGHT] read drag sensitivity ret=0 · 100 %
+18:37:23.418 [RIGHT] device check · controller: answers at 192.168.1.103:8080 (model RM_75, 7 joints, controller generation 3, run mode REAL); estop: IO3 in the E-stop mode (5), level 1: released; pole: answers: 200 mm; hand: answers on the end's RS485 (Modbus ID 1, 115200 baud): 1000, 1000, 1000, 1000, 4, 928; feed: recorded on UDP port 8090 of this computer (192.168.1.112)
+18:37:23.430 [activity] operator:22e661 POST /api/robots/right/connect
+18:37:23.480 [LEFT] program list · 35 programs
+18:37:23.677 [LEFT] program list · 35 programs
+18:37:23.734 [LEFT] global points · 4 point(s)
+18:37:23.819 [RIGHT] program list · 33 programs
+18:37:24.224 [activity] operator:22e661 page: NAVIGATION · Open screen
+18:37:24.331 [LEFT] rm_get_arm_power_state [] ret=0 (0.005 s)
+18:37:24.395 [RIGHT] rm_get_arm_power_state [] ret=0 (0.004 s)
+18:37:27.257 [LEFT] rm_get_arm_power_state [] ret=0 (0.004 s)
+18:37:27.339 [RIGHT] rm_get_arm_power_state [] ret=0 (0.002 s)
+18:37:27.670 [activity] operator:22e661 POST /api/robots/mode -> REFUSED: Switching to the real robot needs your confirmation.
+18:37:29.884 [LEFT] run mode REAL
+18:37:30.007 [RIGHT] run mode REAL
+18:37:30.080 [activity] operator:22e661 POST /api/robots/mode
+18:37:31.840 [activity] operator:22e661 POST /api/robots/mode -> REFUSED: Switching to the real robot needs your confirmation.
+18:37:33.995 [LEFT] run mode REAL
+18:37:34.114 [RIGHT] run mode REAL
+18:37:34.135 [activity] operator:22e661 POST /api/robots/mode
+18:37:50.981 [RIGHT] program list · 33 programs
+18:37:51.064 [RIGHT] global points · 6 point(s)
+18:37:54.515 [LEFT] program list · 35 programs
+18:37:54.628 [LEFT] global points · 4 point(s)
+18:38:11.795 [activity] operator:22e661 page: SYSTEM · 3D device
+18:38:47.261 [LEFT] program list · 35 programs
+18:38:47.282 [LEFT] global points · 4 point(s)
+18:38:48.965 [LEFT] program list · 35 programs
+18:38:49.250 [LEFT] program list · 35 programs
+18:38:49.351 [RIGHT] program list · 33 programs
+18:38:49.367 [RIGHT] global points · 6 point(s)
+18:38:50.085 [RIGHT] program list · 33 programs
+18:38:50.507 [RIGHT] program list · 33 programs
+18:38:50.523 [activity] operator:22e661 POST /api/optimize/run -> REFUSED: Running LEFT program 21 and RIGHT program 21 on the real robot needs your confirmation.
+18:38:53.956 [LEFT] program list · 35 programs
+18:38:54.305 [LEFT] program list · 35 programs
+18:38:55.243 [RIGHT] program list · 33 programs
+18:38:55.652 [RIGHT] program list · 33 programs
+18:38:55.901 [activity] operator:22e661 POST /api/optimize/run
+18:38:56.312 [LEFT] alix · recording UDP push -> /home/alai-labs-dell/alix_studio_lite/Resources/Logs/2026-12-10/optimize/183855/LEFT.frames.jsonl (target 192.168.1.112:8089, cycle 20 ms, all sections on)
+18:38:56.314 [LEFT] s2 feed {"cycle_ms": 20, "file": "LEFT.frames.jsonl"} · recording
+18:38:56.788 [RIGHT] alix · recording UDP push -> /home/alai-labs-dell/alix_studio_lite/Resources/Logs/2026-12-10/optimize/183855/RIGHT.frames.jsonl (target 192.168.1.112:8090, cycle 20 ms, all sections on)
+18:38:56.790 [RIGHT] s2 feed {"cycle_ms": 20, "file": "RIGHT.frames.jsonl"} · recording
+18:38:57.704 [LEFT] program list · 35 programs
+18:38:58.009 [LEFT] program list · 35 programs
+18:38:58.130 [LEFT] program list · 35 programs
+18:38:58.907 [RIGHT] program list · 33 programs
+18:38:59.047 [RIGHT] program list · 33 programs
+18:38:59.186 [RIGHT] program list · 33 programs
+18:38:59.286 [LEFT] pole and hand {"mm": 50.0, "hand": [1000, 1000, 1000, 1000, 0, 1000]} (0.942 s) · pole 50.0 -> 50.0 mm in 0.4 s, the hand moving meanwhile; hand [1000, 1000, 999, 998, 0, 980]
+18:38:59.717 [LEFT] program list · 35 programs
+18:39:00.179 [LEFT] program list · 35 programs
+18:39:00.215 [LEFT] run mode REAL
+18:39:00.430 [RIGHT] pole and hand {"mm": 200.0, "hand": [1000, 1000, 1000, 1000, 0, 1000]} (1.015 s) · pole 200.0 -> 200.0 mm in 0.43 s, the hand moving meanwhile; hand [1000, 1000, 1000, 1000, 4, 983]
+18:39:00.448 [LEFT] rm_upload · run slot 21 (21_L_P1_pl50_cp_imu_v1p1.txt) on 192.168.1.10; transit speed 60 %
+18:39:00.450 [LEFT] rm_upload ·   the controller first moves the arm, in its own joint move, to the program's first point — keep that path clear
+18:39:00.546 [RIGHT] program list · 33 programs
+18:39:00.664 [RIGHT] program list · 33 programs
+18:39:00.687 [RIGHT] run mode REAL
+18:39:00.932 [RIGHT] rm_upload · run slot 21 (21_R_P1_pl200_cp_imu_v1p1.txt) on 192.168.1.103; transit speed 60 %
+18:39:00.933 [RIGHT] rm_upload ·   the controller first moves the arm, in its own joint move, to the program's first point — keep that path clear
+18:39:02.138 [LEFT] rm_upload ·   running (1.7 s)
+18:39:02.746 [RIGHT] rm_upload ·   running (1.8 s)
+18:39:13.306 [activity] operator:22e661 page: SYSTEM · Page slow
+18:39:40.274 [LEFT] rm_upload ·   global speed restored to 60 % (ret=0)
+18:39:40.281 [LEFT] rm_upload ·   RUN COMPLETE: 39.8 s, no error
+18:39:40.283 [LEFT] run {"program_id": 21, "points": null, "transit_speed": 60, "restore_speed": 60} ret=0 (40.066 s)
+18:39:40.304 [activity] - job run done: LEFT program 21 on the real arm
+18:39:45.139 [RIGHT] rm_upload ·   global speed restored to 60 % (ret=0)
+18:39:45.150 [RIGHT] rm_upload ·   RUN COMPLETE: 44.2 s, no error
+18:39:45.152 [RIGHT] run {"program_id": 21, "points": null, "transit_speed": 60, "restore_speed": 60} ret=0 (44.463 s)
+18:39:45.167 [activity] - job run done: RIGHT program 21 on the real arm
+18:39:45.599 [LEFT] alix · push config restored to 192.168.1.112:8089 enable=False (ret=0)
+18:39:45.600 [LEFT] alix · recorded 2468 frames
+18:39:45.601 [LEFT] s2 feed {"file": "LEFT.frames.jsonl"} · 2468 frames
+18:39:45.954 [RIGHT] alix · push config restored to 192.168.1.112:8090 enable=False (ret=0)
+18:39:45.955 [RIGHT] alix · recorded 2468 frames
+18:39:45.957 [RIGHT] s2 feed {"file": "RIGHT.frames.jsonl"} · 2468 frames
+18:40:16.494 [activity] - job optimize done: Optimization: LEFT program 21 + RIGHT program 21
+18:41:13.389 [activity] operator:22e661 page: SYSTEM · Page slow
+18:53:13.302 [activity] operator:22e661 page: SYSTEM · Page slow
+18:53:23.945 [activity] operator:22e661 page: SYSTEM · Browser closing
+18:53:30.512 [LEFT] restore global speed {"pct": 60} ret=0
+18:53:30.534 [RIGHT] restore global speed {"pct": 60} ret=0
+18:53:51.615 [RIGHT] camera · fixture calibration: {'seat': {'seat_ring': 0.0086}, 'lid': {'toplid': 0.0092}} (/home/alai-labs-dell/alix_studio_lite/vendor/alix/core/python/alix_perception_core/src/alix_perception_core/config/fixtures/commode_c_calibration.yaml)
+18:53:51.881 [RIGHT] camera · regions routed by the fixture meshes: 16 regions from /home/alai-labs-dell/alix_studio_lite/vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/models, fixture at [1.005, 0.0, 0.42] in base_link
+18:53:51.882 [RIGHT] camera · perception core: local backend, models_synthetic_real_v10.yaml, 21 regions, fixture at [1.005, 0.0, 0.42] in base_link
+18:54:03.490 [RIGHT] camera · perception warmed up in 17.7 s: its core built, the colour model loaded
+18:54:16.056 [activity] - page: NAVIGATION · Open screen
+18:54:16.057 [activity] - page: SYSTEM · ASL frontend initialized
+18:54:18.092 [activity] - POST /api/auth/login
+18:54:19.013 [activity] operator:da4c4b page: AUTH · Operator login
+18:54:19.060 [activity] operator:da4c4b page: NAVIGATION · Open screen
+18:54:19.072 [activity] operator:da4c4b page: NAVIGATION · Open screen
+18:54:24.137 [activity] operator:da4c4b page: NAVIGATION · Task loaded
+18:54:24.144 [activity] operator:da4c4b page: SETUP · Arm selected
+18:54:24.147 [activity] operator:da4c4b page: NAVIGATION · Teaching stage changed
+18:54:24.156 [activity] operator:da4c4b page: SETUP · Arm selected
+18:54:24.173 [activity] operator:da4c4b page: NAVIGATION · Open screen
+18:54:40.819 [RIGHT] read global speed ret=0 · not reported
+18:54:40.837 [activity] - RIGHT global speed not reported by the controller: taken as 50 %; the speed slider is at 60 %
+18:54:40.908 [RIGHT] restore global speed {"pct": 60} ret=0
+18:54:40.980 [LEFT] read global speed ret=0 · not reported
+18:54:40.994 [activity] - RIGHT global speed set to 60 % (the teach pendant shows it)
+18:54:41.034 [activity] - LEFT global speed not reported by the controller: taken as 50 %; the speed slider is at 60 %
+18:54:41.084 [RIGHT] read drag sensitivity ret=0 · 100 %
+18:54:41.154 [LEFT] restore global speed {"pct": 60} ret=0
+18:54:41.229 [activity] - LEFT global speed set to 60 % (the teach pendant shows it)
+18:54:41.291 [LEFT] read drag sensitivity ret=0 · 100 %
+18:54:41.437 [RIGHT] device check · controller: answers at 192.168.1.103:8080 (model RM_75, 7 joints, controller generation 3, run mode REAL); estop: IO3 in the E-stop mode (5), level 1: released; pole: answers: 200 mm; hand: answers on the end's RS485 (Modbus ID 1, 115200 baud): 1000, 1000, 1000, 1000, 7, 978; feed: recorded on UDP port 8090 of this computer (192.168.1.112)
+18:54:41.453 [activity] operator:da4c4b POST /api/robots/right/connect
+18:54:41.662 [LEFT] device check · controller: answers at 192.168.1.10:8080 (model RM_75, 7 joints, controller generation 3, run mode REAL); estop: IO3 in the E-stop mode (5), level 1: released; pole: answers: 50 mm; hand: answers on the end's RS485 (Modbus ID 1, 115200 baud): 1000, 1000, 998, 1000, 0, 972; feed: recorded on UDP port 8089 of this computer (192.168.1.112)
+18:54:41.696 [activity] operator:da4c4b POST /api/robots/left/connect
+18:54:47.993 [LEFT] program list · 35 programs
+18:54:48.111 [RIGHT] program list · 33 programs
+18:54:48.284 [RIGHT] global points · 6 point(s)
+18:54:48.285 [LEFT] global points · 4 point(s)
+18:55:16.085 [activity] operator:da4c4b page: SYSTEM · Page slow
+19:00:56.704 [RIGHT] restore global speed {"pct": 60} ret=0
+19:00:56.723 [LEFT] restore global speed {"pct": 60} ret=0
+19:14:52.842 [RIGHT] camera · fixture calibration: {'seat': {'seat_ring': 0.0086}, 'lid': {'toplid': 0.0092}} (/home/alai-labs-dell/alix_studio_lite/vendor/alix/core/python/alix_perception_core/src/alix_perception_core/config/fixtures/commode_c_calibration.yaml)
+19:14:53.434 [RIGHT] camera · regions routed by the fixture meshes: 16 regions from /home/alai-labs-dell/alix_studio_lite/vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/models, fixture at [1.005, 0.0, 0.42] in base_link
+19:14:53.436 [RIGHT] camera · perception core: local backend, models_synthetic_real_v10.yaml, 21 regions, fixture at [1.005, 0.0, 0.42] in base_link
+19:15:05.056 [RIGHT] camera · perception warmed up in 21.6 s: its core built, the colour model loaded
+19:15:17.147 [activity] - page: NAVIGATION · Open screen
+19:15:17.148 [activity] - page: SYSTEM · ASL frontend initialized
+19:15:17.660 [activity] - POST /api/auth/login
+19:15:18.494 [activity] operator:01b6e1 page: AUTH · Operator login
+19:15:18.495 [activity] operator:01b6e1 page: NAVIGATION · Open screen
+19:15:18.496 [activity] operator:01b6e1 page: NAVIGATION · Open screen
+19:15:23.419 [activity] operator:01b6e1 page: NAVIGATION · Task loaded
+19:15:23.423 [activity] operator:01b6e1 page: SETUP · Arm selected
+19:15:23.425 [activity] operator:01b6e1 page: NAVIGATION · Teaching stage changed
+19:15:23.429 [activity] operator:01b6e1 page: SETUP · Arm selected
+19:15:23.433 [activity] operator:01b6e1 page: NAVIGATION · Open screen
+19:15:27.639 [RIGHT] read global speed ret=0 · not reported
+19:15:27.651 [LEFT] read global speed ret=0 · not reported
+19:15:27.683 [activity] - RIGHT global speed not reported by the controller: taken as 50 %; the speed slider is at 60 %
+19:15:27.705 [activity] - LEFT global speed not reported by the controller: taken as 50 %; the speed slider is at 60 %
+19:15:27.739 [RIGHT] restore global speed {"pct": 60} ret=0
+19:15:27.744 [activity] - RIGHT global speed set to 60 % (the teach pendant shows it)
+19:15:27.747 [LEFT] restore global speed {"pct": 60} ret=0
+19:15:27.757 [activity] - LEFT global speed set to 60 % (the teach pendant shows it)
+19:15:27.763 [RIGHT] read drag sensitivity ret=0 · 100 %
+19:15:27.767 [LEFT] read drag sensitivity ret=0 · 100 %
+19:15:28.090 [LEFT] device check · controller: answers at 192.168.1.10:8080 (model RM_75, 7 joints, controller generation 3, run mode REAL); estop: IO3 in the E-stop mode (5), level 1: released; pole: answers: 50 mm; hand: answers on the end's RS485 (Modbus ID 1, 115200 baud): 1000, 1000, 999, 1000, 0, 962; feed: recorded on UDP port 8089 of this computer (192.168.1.112)
+19:15:28.093 [activity] operator:01b6e1 POST /api/robots/left/connect
+19:15:28.176 [RIGHT] device check · controller: answers at 192.168.1.103:8080 (model RM_75, 7 joints, controller generation 3, run mode REAL); estop: IO3 in the E-stop mode (5), level 1: released; pole: answers: 200 mm; hand: answers on the end's RS485 (Modbus ID 1, 115200 baud): 1000, 1000, 1000, 1000, 7, 966; feed: recorded on UDP port 8090 of this computer (192.168.1.112)
+19:15:28.189 [activity] operator:01b6e1 POST /api/robots/right/connect
+19:15:28.941 [RIGHT] program list · 33 programs
+19:15:28.983 [LEFT] program list · 35 programs
+19:15:29.034 [RIGHT] global points · 6 point(s)
+19:15:29.081 [LEFT] global points · 4 point(s)
+19:15:32.470 [LEFT] rm_get_arm_power_state [] ret=0 (0.004 s)
+19:15:32.471 [RIGHT] rm_get_arm_power_state [] ret=0 (0.007 s)
+19:15:34.510 [activity] operator:01b6e1 POST /api/robots/mode -> REFUSED: Switching to the real robot needs your confirmation.
+19:15:36.540 [LEFT] run mode REAL
+19:15:36.662 [RIGHT] run mode REAL
+19:15:36.711 [activity] operator:01b6e1 POST /api/robots/mode
+19:16:17.141 [activity] operator:01b6e1 page: SYSTEM · Page slow
+19:17:17.194 [activity] operator:01b6e1 page: SYSTEM · Page slow
+19:18:17.184 [activity] operator:01b6e1 page: SYSTEM · Page slow
+19:23:35.188 [RIGHT] restore global speed {"pct": 60} ret=0
+19:23:35.215 [LEFT] restore global speed {"pct": 60} ret=0
+19:24:00.369 [RIGHT] camera · fixture calibration: {'seat': {'seat_ring': 0.0086}, 'lid': {'toplid': 0.0092}} (/home/alai-labs-dell/alix_studio_lite/vendor/alix/core/python/alix_perception_core/src/alix_perception_core/config/fixtures/commode_c_calibration.yaml)
+19:24:00.792 [RIGHT] camera · regions routed by the fixture meshes: 16 regions from /home/alai-labs-dell/alix_studio_lite/vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/models, fixture at [1.005, 0.0, 0.42] in base_link
+19:24:00.793 [RIGHT] camera · perception core: local backend, models_synthetic_real_v10.yaml, 21 regions, fixture at [1.005, 0.0, 0.42] in base_link
+19:24:09.411 [RIGHT] camera · perception warmed up in 17.9 s: its core built, the colour model loaded
+19:24:19.349 [activity] - page: NAVIGATION · Open screen
+19:24:19.350 [activity] - page: SYSTEM · ASL frontend initialized
+19:25:31.489 [activity] - POST /api/auth/login
+19:25:32.489 [activity] operator:66a89a page: AUTH · Operator login
+19:25:32.593 [activity] operator:66a89a page: NAVIGATION · Open screen
+19:25:32.595 [activity] operator:66a89a page: NAVIGATION · Open screen
+19:25:40.203 [activity] operator:66a89a page: NAVIGATION · Task loaded
+19:25:40.209 [activity] operator:66a89a page: SETUP · Arm selected
+19:25:40.213 [activity] operator:66a89a page: NAVIGATION · Teaching stage changed
+19:25:40.218 [activity] operator:66a89a page: SETUP · Arm selected
+19:25:40.225 [activity] operator:66a89a page: NAVIGATION · Open screen
+19:25:43.187 [RIGHT] read global speed ret=0 · not reported
+19:25:43.233 [LEFT] read global speed ret=0 · not reported
+19:25:43.244 [activity] - RIGHT global speed not reported by the controller: taken as 50 %; the speed slider is at 60 %
+19:25:43.316 [activity] - LEFT global speed not reported by the controller: taken as 50 %; the speed slider is at 60 %
+19:25:43.437 [RIGHT] restore global speed {"pct": 60} ret=0
+19:25:43.440 [activity] - RIGHT global speed set to 60 % (the teach pendant shows it)
+19:25:43.455 [RIGHT] read drag sensitivity ret=0 · 100 %
+19:25:43.474 [LEFT] restore global speed {"pct": 60} ret=0
+19:25:43.477 [activity] - LEFT global speed set to 60 % (the teach pendant shows it)
+19:25:43.487 [LEFT] read drag sensitivity ret=0 · 100 %
+19:25:43.777 [RIGHT] device check · controller: answers at 192.168.1.103:8080 (model RM_75, 7 joints, controller generation 3, run mode REAL); estop: IO3 in the E-stop mode (5), level 1: released; pole: answers: 200 mm; hand: answers on the end's RS485 (Modbus ID 1, 115200 baud): 1000, 1000, 1000, 1000, 4, 955; feed: recorded on UDP port 8090 of this computer (192.168.1.112)
+19:25:43.791 [LEFT] device check · controller: answers at 192.168.1.10:8080 (model RM_75, 7 joints, controller generation 3, run mode REAL); estop: IO3 in the E-stop mode (5), level 1: released; pole: answers: 50 mm; hand: answers on the end's RS485 (Modbus ID 1, 115200 baud): 1000, 1000, 999, 998, 0, 950; feed: recorded on UDP port 8089 of this computer (192.168.1.112)
+19:25:43.843 [activity] operator:66a89a POST /api/robots/right/connect
+19:25:43.851 [activity] operator:66a89a POST /api/robots/left/connect
+19:25:44.436 [RIGHT] program list · 33 programs
+19:25:44.491 [LEFT] program list · 35 programs
+19:25:44.497 [RIGHT] global points · 6 point(s)
+19:25:44.593 [LEFT] global points · 4 point(s)
+19:26:19.369 [activity] operator:66a89a page: SYSTEM · Page slow
+19:30:51.778 [activity] operator:66a89a page: SYSTEM · Browser closing
+19:31:00.064 [RIGHT] restore global speed {"pct": 60} ret=0
+19:31:00.088 [LEFT] restore global speed {"pct": 60} ret=0
+19:31:20.922 [RIGHT] camera · fixture calibration: {'seat': {'seat_ring': 0.0086}, 'lid': {'toplid': 0.0092}} (/home/alai-labs-dell/alix_studio_lite/vendor/alix/core/python/alix_perception_core/src/alix_perception_core/config/fixtures/commode_c_calibration.yaml)
+19:31:21.186 [RIGHT] camera · regions routed by the fixture meshes: 16 regions from /home/alai-labs-dell/alix_studio_lite/vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/models, fixture at [1.005, 0.0, 0.42] in base_link
+19:31:21.187 [RIGHT] camera · perception core: local backend, models_synthetic_real_v10.yaml, 21 regions, fixture at [1.005, 0.0, 0.42] in base_link
+19:31:28.890 [RIGHT] camera · perception warmed up in 15.6 s: its core built, the colour model loaded
+19:31:38.726 [activity] - page: NAVIGATION · Open screen
+19:31:38.727 [activity] - page: SYSTEM · ASL frontend initialized
+19:31:39.743 [activity] - POST /api/auth/login
+19:31:40.574 [activity] operator:f7fa81 page: AUTH · Operator login
+19:31:40.576 [activity] operator:f7fa81 page: NAVIGATION · Open screen
+19:31:40.577 [activity] operator:f7fa81 page: NAVIGATION · Open screen
+19:31:44.458 [activity] operator:f7fa81 page: NAVIGATION · Task loaded
+19:31:44.462 [activity] operator:f7fa81 page: SETUP · Arm selected
+19:31:44.478 [activity] operator:f7fa81 page: NAVIGATION · Teaching stage changed
+19:31:44.482 [activity] operator:f7fa81 page: SETUP · Arm selected
+19:31:44.504 [activity] operator:f7fa81 page: NAVIGATION · Open screen
+19:31:49.117 [RIGHT] read global speed ret=0 · not reported
+19:31:49.121 [activity] - RIGHT global speed not reported by the controller: taken as 50 %; the speed slider is at 60 %
+19:31:49.159 [LEFT] read global speed ret=0 · not reported
+19:31:49.206 [RIGHT] restore global speed {"pct": 60} ret=0
+19:31:49.236 [activity] - LEFT global speed not reported by the controller: taken as 50 %; the speed slider is at 60 %
+19:31:49.307 [activity] - RIGHT global speed set to 60 % (the teach pendant shows it)
+19:31:49.375 [LEFT] restore global speed {"pct": 60} ret=0
+19:31:49.394 [RIGHT] read drag sensitivity ret=0 · 100 %
+19:31:49.429 [activity] - LEFT global speed set to 60 % (the teach pendant shows it)
+19:31:49.561 [LEFT] read drag sensitivity ret=0 · 100 %
+19:31:49.828 [RIGHT] device check · controller: answers at 192.168.1.103:8080 (model RM_75, 7 joints, controller generation 3, run mode REAL); estop: IO3 in the E-stop mode (5), level 1: released; pole: answers: 200 mm; hand: answers on the end's RS485 (Modbus ID 1, 115200 baud): 1000, 1000, 1000, 1000, 7, 943; feed: recorded on UDP port 8090 of this computer (192.168.1.112)
+19:31:49.859 [activity] operator:f7fa81 POST /api/robots/right/connect
+19:31:49.916 [LEFT] device check · controller: answers at 192.168.1.10:8080 (model RM_75, 7 joints, controller generation 3, run mode REAL); estop: IO3 in the E-stop mode (5), level 1: released; pole: answers: 50 mm; hand: answers on the end's RS485 (Modbus ID 1, 115200 baud): 1000, 1000, 999, 998, 0, 940; feed: recorded on UDP port 8089 of this computer (192.168.1.112)
+19:31:49.945 [activity] operator:f7fa81 POST /api/robots/left/connect
+19:31:50.639 [LEFT] program list · 35 programs
+19:31:50.802 [RIGHT] program list · 33 programs
+19:31:50.891 [LEFT] global points · 4 point(s)
+19:31:50.983 [RIGHT] global points · 6 point(s)
+19:32:03.726 [RIGHT] rm_get_arm_power_state [] ret=0 (0.002 s)
+19:32:03.726 [LEFT] rm_get_arm_power_state [] ret=0 (0.009 s)
+19:32:12.777 [activity] operator:f7fa81 POST /api/robots/mode -> REFUSED: Switching to the real robot needs your confirmation.
+19:32:12.843 [activity] operator:f7fa81 POST /api/robots/mode -> REFUSED: Switching to the real robot needs your confirmation.
+19:32:13.046 [activity] operator:f7fa81 POST /api/robots/mode -> REFUSED: Switching to the real robot needs your confirmation.
+19:32:13.120 [activity] operator:f7fa81 POST /api/robots/mode -> REFUSED: Switching to the real robot needs your confirmation.
+19:32:15.414 [LEFT] run mode REAL
+19:32:15.464 [RIGHT] run mode REAL
+19:32:15.569 [activity] operator:f7fa81 POST /api/robots/mode
+19:32:17.965 [LEFT] run mode REAL
+19:32:18.134 [RIGHT] run mode REAL
+19:32:18.259 [activity] operator:f7fa81 POST /api/robots/mode
+19:32:19.847 [LEFT] run mode REAL
+19:32:19.945 [RIGHT] run mode REAL
+19:32:20.062 [activity] operator:f7fa81 POST /api/robots/mode
+19:32:21.741 [LEFT] run mode REAL
+19:32:21.871 [RIGHT] run mode REAL
+19:32:22.084 [activity] operator:f7fa81 POST /api/robots/mode
+19:32:38.855 [activity] operator:f7fa81 page: SYSTEM · Page slow
+19:55:42.037 [activity] operator:f7fa81 page: SYSTEM · Browser closing
+19:55:44.948 [RIGHT] restore global speed {"pct": 60} ret=0
+19:55:44.969 [LEFT] restore global speed {"pct": 60} ret=0
+20:14:54.321 [activity] - page: NAVIGATION · Open screen
+20:14:54.323 [activity] - page: SYSTEM · ASL frontend initialized
+20:16:41.497 [activity] - POST /api/auth/login
+20:16:42.354 [activity] operator:78448e page: AUTH · Operator login
+20:16:42.355 [activity] operator:78448e page: NAVIGATION · Open screen
+20:16:42.357 [activity] operator:78448e page: NAVIGATION · Open screen
+20:17:03.550 [activity] operator:78448e page: NAVIGATION · Task loaded
+20:17:03.565 [activity] operator:78448e page: SETUP · Arm selected
+20:17:03.572 [activity] operator:78448e page: NAVIGATION · Teaching stage changed
+20:17:03.577 [activity] operator:78448e page: SETUP · Arm selected
+20:17:03.731 [activity] operator:78448e page: NAVIGATION · Open screen
+20:17:08.558 [activity] - LEFT global speed not reported by the controller: taken as 50 %; the speed slider is at 60 %
+20:17:08.567 [activity] operator:78448e POST /api/robots/left/connect
+20:17:08.733 [activity] - RIGHT global speed not reported by the controller: taken as 50 %; the speed slider is at 60 %
+20:17:08.736 [activity] operator:78448e POST /api/robots/right/connect
+20:17:09.275 [activity] operator:78448e POST /api/robots/mode -> REFUSED: Switching to the real robot needs your confirmation.
+20:17:11.275 [activity] operator:78448e POST /api/robots/mode
+20:18:04.132 [activity] - page: NAVIGATION · Open screen
+20:18:04.134 [activity] - page: SYSTEM · ASL frontend initialized
+20:18:23.421 [activity] - page: NAVIGATION · Open screen
+20:18:23.424 [activity] - page: SYSTEM · ASL frontend initialized
+20:18:23.427 [activity] - page: AUTH · Operator login
+20:18:23.464 [activity] - page: NAVIGATION · Open screen
+20:18:23.476 [activity] - page: NAVIGATION · Open screen
+20:18:29.936 [activity] - page: SYSTEM · Browser closing
+20:21:01.512 [RIGHT] camera · fixture calibration: {'seat': {'seat_ring': 0.0086}, 'lid': {'toplid': 0.0092}} (/home/alai-labs-dell/alix_studio_lite/vendor/alix/core/python/alix_perception_core/src/alix_perception_core/config/fixtures/commode_c_calibration.yaml)
+20:21:01.861 [RIGHT] camera · regions routed by the fixture meshes: 16 regions from /home/alai-labs-dell/alix_studio_lite/vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/models, fixture at [1.005, 0.0, 0.42] in base_link
+20:21:01.862 [RIGHT] camera · perception core: local backend, models_synthetic_real_v10.yaml, 21 regions, fixture at [1.005, 0.0, 0.42] in base_link
+20:21:11.571 [RIGHT] camera · perception warmed up in 17.6 s: its core built, the colour model loaded
+20:21:23.255 [activity] - page: NAVIGATION · Open screen
+20:21:23.257 [activity] - page: SYSTEM · ASL frontend initialized
+20:21:23.459 [activity] - POST /api/auth/login
+20:21:24.331 [activity] operator:3b61fb page: AUTH · Operator login
+20:21:24.334 [activity] operator:3b61fb page: NAVIGATION · Open screen
+20:21:24.348 [activity] operator:3b61fb page: NAVIGATION · Open screen
+20:21:28.746 [activity] operator:3b61fb page: NAVIGATION · Task loaded
+20:21:28.756 [activity] operator:3b61fb page: SETUP · Arm selected
+20:21:28.762 [activity] operator:3b61fb page: NAVIGATION · Teaching stage changed
+20:21:28.766 [activity] operator:3b61fb page: SETUP · Arm selected
+20:21:28.770 [activity] operator:3b61fb page: NAVIGATION · Open screen
+20:21:33.120 [LEFT] read global speed ret=0 · not reported
+20:21:33.134 [activity] - LEFT global speed not reported by the controller: taken as 50 %; the speed slider is at 60 %
+20:21:33.198 [LEFT] restore global speed {"pct": 60} ret=0
+20:21:33.237 [RIGHT] read global speed ret=0 · not reported
+20:21:33.238 [activity] - LEFT global speed set to 60 % (the teach pendant shows it)
+20:21:33.280 [activity] - RIGHT global speed not reported by the controller: taken as 50 %; the speed slider is at 60 %
+20:21:33.338 [LEFT] read drag sensitivity ret=0 · 100 %
+20:21:33.355 [RIGHT] restore global speed {"pct": 60} ret=0
+20:21:33.400 [activity] - RIGHT global speed set to 60 % (the teach pendant shows it)
+20:21:33.478 [RIGHT] read drag sensitivity ret=0 · 100 %
+20:21:33.752 [LEFT] device check · controller: answers at 192.168.1.10:8080 (model RM_75, 7 joints, controller generation 3, run mode REAL); estop: IO3 in the E-stop mode (5), level 1: released; pole: answers: 50 mm; hand: answers on the end's RS485 (Modbus ID 1, 115200 baud): 1000, 1000, 998, 998, 0, 928; feed: recorded on UDP port 8089 of this computer (192.168.1.112)
+20:21:33.770 [activity] operator:3b61fb POST /api/robots/left/connect
+20:21:34.080 [RIGHT] device check · controller: answers at 192.168.1.103:8080 (model RM_75, 7 joints, controller generation 3, run mode REAL); estop: IO3 in the E-stop mode (5), level 1: released; pole: answers: 200 mm; hand: answers on the end's RS485 (Modbus ID 1, 115200 baud): 1000, 1000, 1000, 1000, 4, 932; feed: recorded on UDP port 8090 of this computer (192.168.1.112)
+20:21:34.199 [activity] operator:3b61fb POST /api/robots/right/connect
+20:21:34.733 [LEFT] program list · 35 programs
+20:21:34.754 [RIGHT] program list · 33 programs
+20:21:34.799 [LEFT] global points · 4 point(s)
+20:21:34.838 [RIGHT] global points · 6 point(s)
+20:21:37.373 [LEFT] rm_get_arm_power_state [] ret=0 (0.005 s)
+20:21:37.420 [RIGHT] rm_get_arm_power_state [] ret=0 (0.007 s)
+20:21:39.296 [activity] operator:3b61fb POST /api/robots/mode -> REFUSED: Switching to the real robot needs your confirmation.
+20:21:41.329 [LEFT] run mode REAL
+20:21:41.430 [RIGHT] run mode REAL
+20:21:41.492 [activity] operator:3b61fb POST /api/robots/mode
+20:22:23.300 [activity] operator:3b61fb page: SYSTEM · Page slow
+20:23:23.248 [activity] operator:3b61fb page: SYSTEM · Page slow
+20:26:23.249 [activity] operator:3b61fb page: SYSTEM · Page slow
+20:26:26.539 [activity] operator:3b61fb POST /api/optimize/runs/2026-12-10_183855/edit
+20:26:35.389 [LEFT] program list · 35 programs
+20:26:35.392 [activity] operator:3b61fb POST /api/robots/left/programs/upload -> REFUSED: Program 91 on the LEFT controller already holds “91_L_P1_pl50_cp_30p9s_20pct_.txt”.
+20:26:39.813 [LEFT] program list · 35 programs
+20:26:39.822 [activity] operator:3b61fb POST /api/robots/left/programs/upload
+20:26:40.307 [LEFT] rm_upload · upload 21_L_P1_pl50_cp_imu_v1.1_opt.txt: 7236 points, 406.7 KB -> slot 91 on 192.168.1.10
+20:26:40.321 [LEFT] rm_upload ·   slot 91 now: 91_L_P1_pl50_cp_30p9s_20pct_.txt (347.6 KB) — it will be REPLACED
+20:26:49.769 [LEFT] rm_upload ·   sent: ret=0 err_line=-1
+20:26:50.047 [LEFT] rm_upload ·   VERIFIED: slot 91 holds '91_21_L_P1_pl50_cp_imu_v1.1_opt.', 416426 bytes (sent 416426)
+20:26:50.049 [LEFT] upload {"program_id": 91, "file": "20261210_202639_21_L_P1_pl50_cp_imu_v1.1_optimized.txt", "bytes": 416426} ret=0 (10.223 s)
+20:26:50.286 [activity] - job upload done: Upload 21_L_P1_pl50_cp_imu_v1.1_optimized.txt to LEFT program 91
+20:26:50.804 [LEFT] program list · 35 programs
+20:26:59.138 [activity] operator:3b61fb POST /api/optimize/runs/2026-12-10_183855/edit
+20:27:11.359 [RIGHT] program list · 33 programs
+20:27:11.362 [activity] operator:3b61fb POST /api/robots/right/programs/upload -> REFUSED: Program 91 on the RIGHT controller already holds “91_21_R_P1_pl200_cp_imu_v1.1_x+0”.
+20:27:12.653 [RIGHT] program list · 33 programs
+20:27:12.662 [activity] operator:3b61fb POST /api/robots/right/programs/upload
+20:27:12.940 [RIGHT] rm_upload · upload 21_R_P1_pl200_cp_imu_v1.1_op.txt: 7973 points, 448.2 KB -> slot 91 on 192.168.1.103
+20:27:12.942 [RIGHT] rm_upload ·   slot 91 now: 91_21_R_P1_pl200_cp_imu_v1.1_x+0 (437.9 KB) — it will be REPLACED
+20:27:23.319 [RIGHT] rm_upload ·   sent: ret=0 err_line=-1
+20:27:23.387 [RIGHT] rm_upload ·   VERIFIED: slot 91 holds '91_21_R_P1_pl200_cp_imu_v1.1_op.', 458909 bytes (sent 458909)
+20:27:23.388 [RIGHT] upload {"program_id": 91, "file": "20261210_202712_21_R_P1_pl200_cp_imu_v1.1_optimized.txt", "bytes": 458909} ret=0 (10.723 s)
+20:27:23.529 [activity] - job upload done: Upload 21_R_P1_pl200_cp_imu_v1.1_optimized.txt to RIGHT program 91
+20:27:23.812 [RIGHT] program list · 33 programs
+20:32:38.422 [activity] operator:3b61fb page: SYSTEM · Browser closing
+20:41:07.155 [LEFT] restore global speed {"pct": 60} ret=0
+20:41:07.181 [RIGHT] restore global speed {"pct": 60} ret=0
+20:41:30.525 [RIGHT] camera · fixture calibration: {'seat': {'seat_ring': 0.0086}, 'lid': {'toplid': 0.0092}} (/home/alai-labs-dell/alix_studio_lite/vendor/alix/core/python/alix_perception_core/src/alix_perception_core/config/fixtures/commode_c_calibration.yaml)
+20:41:30.898 [RIGHT] camera · regions routed by the fixture meshes: 16 regions from /home/alai-labs-dell/alix_studio_lite/vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/models, fixture at [1.005, 0.0, 0.42] in base_link
+20:41:30.900 [RIGHT] camera · perception core: local backend, models_synthetic_real_v10.yaml, 21 regions, fixture at [1.005, 0.0, 0.42] in base_link
+20:41:42.763 [RIGHT] camera · perception warmed up in 22.0 s: its core built, the colour model loaded
+20:41:48.231 [activity] - page: NAVIGATION · Open screen
+20:41:48.232 [activity] - page: SYSTEM · ASL frontend initialized
+20:41:49.632 [activity] - POST /api/auth/login
+20:41:50.595 [activity] operator:78bb71 page: AUTH · Operator login
+20:41:50.643 [activity] operator:78bb71 page: NAVIGATION · Open screen
+20:41:50.660 [activity] operator:78bb71 page: NAVIGATION · Open screen
+20:41:54.321 [activity] operator:78bb71 page: NAVIGATION · Task loaded
+20:41:54.324 [activity] operator:78bb71 page: SETUP · Arm selected
+20:41:54.329 [activity] operator:78bb71 page: NAVIGATION · Teaching stage changed
+20:41:54.334 [activity] operator:78bb71 page: SETUP · Arm selected
+20:41:54.335 [activity] operator:78bb71 page: NAVIGATION · Open screen
+20:41:57.030 [LEFT] read global speed ret=0 · not reported
+20:41:57.046 [RIGHT] read global speed ret=0 · not reported
+20:41:57.075 [activity] - LEFT global speed not reported by the controller: taken as 50 %; the speed slider is at 60 %
+20:41:57.105 [activity] - RIGHT global speed not reported by the controller: taken as 50 %; the speed slider is at 60 %
+20:41:57.211 [LEFT] restore global speed {"pct": 60} ret=0
+20:41:57.267 [activity] - LEFT global speed set to 60 % (the teach pendant shows it)
+20:41:57.309 [RIGHT] restore global speed {"pct": 60} ret=0
+20:41:57.324 [LEFT] read drag sensitivity ret=0 · 100 %
+20:41:57.416 [activity] - RIGHT global speed set to 60 % (the teach pendant shows it)
+20:41:57.494 [RIGHT] read drag sensitivity ret=0 · 100 %
+20:41:57.942 [LEFT] device check · controller: answers at 192.168.1.10:8080 (model RM_75, 7 joints, controller generation 3, run mode REAL); estop: IO3 in the E-stop mode (5), level 1: released; pole: answers: 50 mm; hand: answers on the end's RS485 (Modbus ID 1, 115200 baud): 1000, 1000, 999, 998, 0, 916; feed: recorded on UDP port 8089 of this computer (192.168.1.112)
+20:41:57.969 [activity] operator:78bb71 POST /api/robots/left/connect
+20:41:57.970 [LEFT] rm_get_arm_power_state [] ret=0 (0.007 s)
+20:41:57.970 [RIGHT] device check · controller: answers at 192.168.1.103:8080 (model RM_75, 7 joints, controller generation 3, run mode REAL); estop: IO3 in the E-stop mode (5), level 1: released; pole: answers: 200 mm; hand: answers on the end's RS485 (Modbus ID 1, 115200 baud): 999, 1000, 1000, 1000, 4, 919; feed: recorded on UDP port 8090 of this computer (192.168.1.112)
+20:41:57.996 [RIGHT] rm_get_arm_power_state [] ret=0 (0.009 s)
+20:41:58.090 [activity] operator:78bb71 POST /api/robots/right/connect
+20:41:58.585 [LEFT] program list · 35 programs
+20:41:58.617 [LEFT] global points · 4 point(s)
+20:41:58.670 [RIGHT] program list · 33 programs
+20:41:58.847 [RIGHT] global points · 6 point(s)
+20:41:59.175 [activity] operator:78bb71 POST /api/robots/mode -> REFUSED: Switching to the real robot needs your confirmation.
+20:42:01.161 [LEFT] run mode REAL
+20:42:01.235 [RIGHT] run mode REAL
+20:42:01.291 [activity] operator:78bb71 POST /api/robots/mode
+20:42:48.221 [activity] operator:78bb71 page: SYSTEM · Page slow
+20:43:04.258 [LEFT] program list · 35 programs
+20:43:04.283 [LEFT] global points · 4 point(s)
+20:43:04.416 [LEFT] program list · 35 programs
+20:43:04.522 [LEFT] program list · 35 programs
+20:43:04.786 [RIGHT] program list · 33 programs
+20:43:04.818 [RIGHT] global points · 6 point(s)
+20:43:04.916 [RIGHT] program list · 33 programs
+20:43:05.017 [RIGHT] program list · 33 programs
+20:43:05.029 [activity] operator:78bb71 POST /api/optimize/run -> REFUSED: Running LEFT program 91 and RIGHT program 91 on the real robot needs your confirmation.
+20:43:12.181 [LEFT] program list · 35 programs
+20:43:12.369 [LEFT] program list · 35 programs
+20:43:12.593 [RIGHT] program list · 33 programs
+20:43:12.822 [RIGHT] program list · 33 programs
+20:43:12.838 [activity] operator:78bb71 POST /api/optimize/run
+20:43:13.129 [LEFT] alix · recording UDP push -> /home/alai-labs-dell/alix_studio_lite/Resources/Logs/2026-12-10/optimize/204312/LEFT.frames.jsonl (target 192.168.1.112:8089, cycle 20 ms, all sections on)
+20:43:13.131 [LEFT] s2 feed {"cycle_ms": 20, "file": "LEFT.frames.jsonl"} · recording
+20:43:13.492 [RIGHT] alix · recording UDP push -> /home/alai-labs-dell/alix_studio_lite/Resources/Logs/2026-12-10/optimize/204312/RIGHT.frames.jsonl (target 192.168.1.112:8090, cycle 20 ms, all sections on)
+20:43:13.493 [RIGHT] s2 feed {"cycle_ms": 20, "file": "RIGHT.frames.jsonl"} · recording
+20:43:13.627 [LEFT] program list · 35 programs
+20:43:13.741 [LEFT] program list · 35 programs
+20:43:13.854 [LEFT] program list · 35 programs
+20:43:13.968 [RIGHT] program list · 33 programs
+20:43:14.079 [RIGHT] program list · 33 programs
+20:43:14.183 [RIGHT] program list · 33 programs
+20:43:15.025 [LEFT] pole and hand {"mm": 50.0, "hand": [1000, 1000, 1000, 1000, 0, 1000]} (0.950 s) · pole 50.0 -> 50.0 mm in 0.361 s, the hand moving meanwhile; hand [1000, 1000, 999, 998, 0, 979]
+20:43:15.272 [RIGHT] pole and hand {"mm": 200.0, "hand": [1000, 1000, 1000, 1000, 0, 1000]} (0.870 s) · pole 200.0 -> 200.0 mm in 0.381 s, the hand moving meanwhile; hand [999, 1000, 1000, 1000, 4, 978]
+20:43:15.354 [LEFT] program list · 35 programs
+20:43:15.556 [LEFT] program list · 35 programs
+20:43:15.560 [RIGHT] program list · 33 programs
+20:43:15.581 [LEFT] run mode REAL
+20:43:15.794 [LEFT] rm_upload · run slot 91 (91_21_L_P1_pl50_cp_imu_v1.1_opt.) on 192.168.1.10; transit speed 60 %
+20:43:15.796 [LEFT] rm_upload ·   the controller first moves the arm to the program's first point: up to 68.7 deg on J7 — keep that path clear
+20:43:15.809 [RIGHT] program list · 33 programs
+20:43:15.898 [RIGHT] run mode REAL
+20:43:16.347 [RIGHT] rm_upload · run slot 91 (91_21_R_P1_pl200_cp_imu_v1.1_op.) on 192.168.1.103; transit speed 60 %
+20:43:16.349 [RIGHT] rm_upload ·   the controller first moves the arm to the program's first point: up to 11.8 deg on J3 — keep that path clear
+20:43:17.464 [LEFT] rm_upload ·   running (1.6 s)
+20:43:18.921 [RIGHT] rm_upload ·   running (2.6 s)
+20:43:57.765 [LEFT] rm_upload ·   global speed restored to 60 % (ret=0)
+20:43:57.774 [LEFT] rm_upload ·   RUN COMPLETE: 42.0 s, no error
+20:43:57.776 [LEFT] run {"program_id": 91, "points": 7236, "transit_speed": 60, "restore_speed": 60} ret=0 (42.192 s)
+20:43:57.806 [activity] - job run done: LEFT program 91 on the real arm
+20:44:01.079 [RIGHT] rm_upload ·   global speed restored to 60 % (ret=0)
+20:44:01.088 [RIGHT] rm_upload ·   RUN COMPLETE: 44.7 s, no error
+20:44:01.090 [RIGHT] run {"program_id": 91, "points": 7973, "transit_speed": 60, "restore_speed": 60} ret=0 (45.188 s)
+20:44:01.110 [activity] - job run done: RIGHT program 91 on the real arm
+20:44:01.504 [LEFT] alix · push config restored to 192.168.1.112:8089 enable=False (ret=0)
+20:44:01.506 [LEFT] alix · recorded 2416 frames
+20:44:01.508 [LEFT] s2 feed {"file": "LEFT.frames.jsonl"} · 2416 frames
+20:44:01.868 [RIGHT] alix · push config restored to 192.168.1.112:8090 enable=False (ret=0)
+20:44:01.870 [RIGHT] alix · recorded 2419 frames
+20:44:01.871 [RIGHT] s2 feed {"file": "RIGHT.frames.jsonl"} · 2419 frames
+20:44:26.182 [activity] - job optimize done: Optimization: LEFT program 91 + RIGHT program 91
+20:44:48.255 [activity] operator:78bb71 page: SYSTEM · Page slow
+20:47:17.626 [LEFT] program list · 35 programs
+20:47:17.654 [LEFT] global points · 4 point(s)
+20:47:17.757 [LEFT] program list · 35 programs
+20:47:17.899 [LEFT] program list · 35 programs
+20:47:18.284 [RIGHT] program list · 33 programs
+20:47:18.300 [RIGHT] global points · 6 point(s)
+20:47:18.411 [RIGHT] program list · 33 programs
+20:47:18.530 [RIGHT] program list · 33 programs
+20:47:18.541 [activity] operator:78bb71 POST /api/optimize/run -> REFUSED: Running LEFT program 91 and RIGHT program 91 on the real robot needs your confirmation.
+20:47:21.315 [LEFT] program list · 35 programs
+20:47:21.509 [LEFT] program list · 35 programs
+20:47:21.603 [RIGHT] program list · 33 programs
+20:47:21.706 [RIGHT] program list · 33 programs
+20:47:21.726 [activity] operator:78bb71 POST /api/optimize/run
+20:47:22.031 [LEFT] alix · recording UDP push -> /home/alai-labs-dell/alix_studio_lite/Resources/Logs/2026-12-10/optimize/204721/LEFT.frames.jsonl (target 192.168.1.112:8089, cycle 20 ms, all sections on)
+20:47:22.032 [LEFT] s2 feed {"cycle_ms": 20, "file": "LEFT.frames.jsonl"} · recording
+20:47:22.329 [RIGHT] alix · recording UDP push -> /home/alai-labs-dell/alix_studio_lite/Resources/Logs/2026-12-10/optimize/204721/RIGHT.frames.jsonl (target 192.168.1.112:8090, cycle 20 ms, all sections on)
+20:47:22.331 [RIGHT] s2 feed {"cycle_ms": 20, "file": "RIGHT.frames.jsonl"} · recording
+20:47:22.618 [LEFT] program list · 35 programs
+20:47:23.016 [LEFT] program list · 35 programs
+20:47:23.235 [LEFT] program list · 35 programs
+20:47:23.353 [RIGHT] program list · 33 programs
+20:47:23.477 [RIGHT] program list · 33 programs
+20:47:23.589 [RIGHT] program list · 33 programs
+20:47:24.010 [LEFT] pole and hand {"mm": 50.0, "hand": [1000, 1000, 1000, 1000, 0, 1000]} (0.564 s) · pole 50.0 -> 50.0 mm in 0.074 s, the hand moving meanwhile; hand [1000, 1000, 998, 1000, 0, 981]
+20:47:24.138 [LEFT] program list · 35 programs
+20:47:24.255 [LEFT] program list · 35 programs
+20:47:24.275 [LEFT] run mode REAL
+20:47:24.549 [LEFT] rm_upload · run slot 91 (91_21_L_P1_pl50_cp_imu_v1.1_opt.) on 192.168.1.10; transit speed 60 %
+20:47:24.641 [RIGHT] pole and hand {"mm": 200.0, "hand": [1000, 1000, 1000, 1000, 0, 1000]} (0.663 s) · pole 200.0 -> 200.0 mm in 0.067 s, the hand moving meanwhile; hand [1000, 1000, 1000, 1000, 7, 982]
+20:47:24.643 [LEFT] rm_upload ·   the controller first moves the arm to the program's first point: up to 68.7 deg on J7 — keep that path clear
+20:47:24.765 [RIGHT] program list · 33 programs
+20:47:24.872 [RIGHT] program list · 33 programs
+20:47:24.905 [RIGHT] run mode REAL
+20:47:25.033 [RIGHT] rm_upload · run slot 91 (91_21_R_P1_pl200_cp_imu_v1.1_op.) on 192.168.1.103; transit speed 60 %
+20:47:25.035 [RIGHT] rm_upload ·   the controller first moves the arm to the program's first point: up to 55.2 deg on J7 — keep that path clear
+20:47:26.984 [LEFT] rm_upload ·   running (2.3 s)
+20:47:27.295 [RIGHT] rm_upload ·   running (2.2 s)
+20:48:07.300 [LEFT] rm_upload ·   global speed restored to 60 % (ret=0)
+20:48:07.307 [LEFT] rm_upload ·   RUN COMPLETE: 42.7 s, no error
+20:48:07.309 [LEFT] run {"program_id": 91, "points": 7236, "transit_speed": 60, "restore_speed": 60} ret=0 (43.032 s)
+20:48:07.327 [activity] - job run done: LEFT program 91 on the real arm
+20:48:11.069 [RIGHT] rm_upload ·   global speed restored to 60 % (ret=0)
+20:48:11.076 [RIGHT] rm_upload ·   RUN COMPLETE: 46.0 s, no error
+20:48:11.079 [RIGHT] run {"program_id": 91, "points": 7973, "transit_speed": 60, "restore_speed": 60} ret=0 (46.171 s)
+20:48:11.097 [activity] - job run done: RIGHT program 91 on the real arm
+20:48:11.665 [LEFT] alix · push config restored to 192.168.1.112:8089 enable=False (ret=0)
+20:48:11.666 [LEFT] alix · recorded 2472 frames
+20:48:11.667 [LEFT] s2 feed {"file": "LEFT.frames.jsonl"} · 2472 frames
+20:48:12.075 [RIGHT] alix · push config restored to 192.168.1.112:8090 enable=False (ret=0)
+20:48:12.076 [RIGHT] alix · recorded 2482 frames
+20:48:12.078 [RIGHT] s2 feed {"file": "RIGHT.frames.jsonl"} · 2482 frames
+20:48:35.567 [activity] - job optimize done: Optimization: LEFT program 91 + RIGHT program 91
+20:48:48.247 [activity] operator:78bb71 page: SYSTEM · Page slow
+20:56:38.389 [activity] operator:78bb71 page: SYSTEM · Browser closing

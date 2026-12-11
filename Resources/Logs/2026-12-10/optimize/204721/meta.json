@@ -1,0 +1,59 @@
+{
+ "id": "2026-12-10_204721",
+ "state": "done",
+ "mode": "real",
+ "started": 1796906841.7247417,
+ "started_local": "2026-12-10 20:47:21",
+ "imu": "imu/204722_optimize",
+ "imu_note": null,
+ "sides": {
+  "left": {
+   "program_id": 91,
+   "program_name": "91_21_L_P1_pl50_cp_imu_v1.1_opt.",
+   "file": "LEFT_21_L_P1_pl50_cp_imu_v1.1_optimized.txt",
+   "stage": {
+    "pole_mm": 50.0,
+    "hand": [
+     1000,
+     1000,
+     1000,
+     1000,
+     0,
+     1000
+    ],
+    "source": "as the operator stated it",
+    "text": "pole 50 mm, hand cleaning pose",
+    "hand_text": "cleaning pose"
+   },
+   "stage_text": "pole 50 mm, hand cleaning pose",
+   "job": "run-5",
+   "state": "done",
+   "error": null
+  },
+  "right": {
+   "program_id": 91,
+   "program_name": "91_21_R_P1_pl200_cp_imu_v1.1_op.",
+   "file": "RIGHT_21_R_P1_pl200_cp_imu_v1.1_optimized.txt",
+   "stage": {
+    "pole_mm": 200.0,
+    "hand": [
+     1000,
+     1000,
+     1000,
+     1000,
+     0,
+     1000
+    ],
+    "source": "as the operator stated it",
+    "text": "pole 200 mm, hand cleaning pose",
+    "hand_text": "cleaning pose"
+   },
+   "stage_text": "pole 200 mm, hand cleaning pose",
+   "job": "run-6",
+   "state": "done",
+   "error": null
+  }
+ },
+ "started_mono": 17258.526793679,
+ "ended": 1796906892.0873656
+}

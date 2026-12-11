@@ -985,13 +985,34 @@ class Handler(BaseHTTPRequestHandler):
         return f"{role}:{hashlib.sha256(tok.encode()).hexdigest()[:6]}"
 
     def do_GET(self):
-        self._dispatch("GET")
+        self._timed("GET")
 
     def do_POST(self):
-        self._dispatch("POST")
+        self._timed("POST")
 
     def do_PUT(self):
-        self._dispatch("PUT")
+        self._timed("PUT")
+
+    SLOW_WHILE_WARMING_S = 1.0   #: an answer slower than this while the wrist camera warms up is logged (11 Dec)
+
+    def _timed(self, method: str):
+        """_dispatch, timed while the wrist camera's perception warms up in the background (mechanism.warm_up_in_background):
+        on 8 Dec, beside it, login and the projects lagged ~25 s on the lab laptop, which a stand-in did not show (11 Dec:
+        270 ms at worst). A slow answer then is logged with its path, so the cause can be found from the real arms' start."""
+        robot = getattr(self.app, "robot", None)
+        warming = getattr(robot, "camera_warming", None) is not None
+        t0 = time.monotonic()
+        try:
+            self._dispatch(method)
+        finally:
+            dt = time.monotonic() - t0
+            if (warming or getattr(robot, "camera_warming", None) is not None) and dt > self.SLOW_WHILE_WARMING_S:
+                try:
+                    self.app.log.hardware("right", "camera", ok=False,
+                                          text=f"slow answer while the camera warms up: {method} {urlparse(self.path).path} "
+                                               f"took {dt:.1f} s")
+                except Exception:                                                   # noqa: BLE001 - a note only
+                    pass
 
     def do_DELETE(self):
         self._dispatch("DELETE")

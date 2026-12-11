@@ -83,7 +83,8 @@ def test_both_arms_run_together_and_the_run_is_kept_with_its_files(lite):
     assert done["state"] == "done", done
     runs = call(lite, "GET", "/api/optimize/runs")["runs"]
     assert runs[0]["id"] == out["run"] and runs[0]["state"] == "done"
-    assert runs[0]["sides"]["left"] == {"program_id": 31, "name": runs[0]["sides"]["left"]["name"], "file": "LEFT_L_opt.txt"}
+    assert runs[0]["sides"]["left"] == {"program_id": 31, "name": runs[0]["sides"]["left"]["name"], "file": "LEFT_L_opt.txt",
+                                         "programs": [31]}
     d = call(lite, "GET", f"/api/optimize/runs/{out['run']}")
     assert set(d["arms"]) == {"left", "right"} and d["imu"] is None
     assert d["meta"]["sides"]["left"]["stage"]["pole_mm"] == 120 and d["meta"]["sides"]["left"]["state"] == "done"
@@ -93,6 +94,28 @@ def test_both_arms_run_together_and_the_run_is_kept_with_its_files(lite):
         assert a["file"]["lines"] == n and a["file"]["placed"] is False and len(a["file"]["j1"]) == n
         assert any("no feed was recorded" in x for x in a["notes"])
     assert any("real arms only" in x and "stand-in" in x for x in d["notes"])
+
+    # Phase 2: a region edited. By lines (the stand-in's file is not placed on the run's clock, so not by seconds)
+    url = f"/api/optimize/runs/{out['run']}/edit"
+    refused = call(lite, "POST", url, {"side": "left", "regions": [{"t0": 0.1, "t1": 0.3, "scale_pct": 200}]})
+    assert "could not be placed on the run's clock" in refused["error"]
+    e = call(lite, "POST", url, {"side": "left", "regions": [{"line0": 11, "line1": 60, "scale_pct": 200},
+                                                            {"line0": 70, "line1": 110, "smooth_window": 9, "trim": True}]})
+    from alix_studio_lite.motion import track
+
+    assert e["name"] == "L_opt_optimized.txt" and e["lines_in"] == 120 and e["lines"] == 120 + 49
+    assert e["regions"][0] == {"line0": 11, "line1": 60, "lines_in": 50, "lines_out": 99, "out0": 11, "out1": 109,
+                               "done": ["scale 200 %"]}
+    assert e["regions"][1]["done"][0].startswith("trim") and "smooth 9" in e["regions"][1]["done"]
+    kept = (lite["data"] / "Logs").glob(f"*/optimize/{out['run'].split('_')[1]}/LEFT_L_opt_optimized.txt")
+    assert len(list(kept)) == 1
+    rows = [ln for ln in e["content"].splitlines() if ln.strip()]
+    src = [ln for ln in left.splitlines() if ln.strip()]
+    assert rows[:11] == src[:11] and rows[-10:] == src[-10:]                     # outside the regions: unchanged
+    assert rows[108] == src[59]                                                  # a region's last line is kept exactly
+    assert len(e["preview"]["after"]["t"]) == e["lines"]
+    bad = call(lite, "POST", url, {"side": "left", "regions": [{"line0": 10, "line1": 50}, {"line0": 40, "line1": 80}]})
+    assert "overlap" in bad["error"]
 
 
 def test_a_program_whose_pole_and_hand_are_not_known_is_asked_for_before_anything_moves(lite):
@@ -149,4 +172,74 @@ def test_the_plots_of_a_lab_run_line_up_force_imu_and_file_on_one_clock(tmp_path
     assert a["match"]["last_line"] >= len(q) - 10
     i = d["imu"]
     assert i["rate_hz"] == 400.0 and i["t"][0] < 0.0 < i["t"][-1]        # the IMU started before this part of the run
+    e = optimize.edit_file(folder, "left", [{"t0": a["match"]["start_s"] + 5.0, "t1": a["match"]["start_s"] + 10.0,
+                                              "scale_pct": 50}])
+    assert e["regions"][0]["line0"] == 1001 and e["regions"][0]["line1"] == 2001 and e["lines"] == len(q) - 500
     assert (folder / "data.json").is_file() and optimize.session_data(folder)["arms"]["left"]["force"] == a["force"]
+
+
+def test_a_section_runs_each_arms_programs_one_after_another(lite):
+    """UI 2.33 (the user, 11 Dec): a section's programs, several on an arm: both arms start their first program
+    together, then each arm goes on to its next one as its last ends, each with its own pole and hand; one run, its
+    section kept with it."""
+    texts = {51: content(0.0, 80), 52: content(1.0, 100), 61: content(2.0, 90)}
+    stages = {51: (60, "GRIP"), 52: (140, "OPEN"), 61: (200, "CLEANING")}
+    for pid, side in ((51, "left"), (52, "left"), (61, "right")):
+        up = call(lite, "POST", f"/api/robots/{side}/programs/upload",
+                  {"program_id": pid, "name": f"P{pid}.txt", "content": texts[pid], "pole_mm": stages[pid][0],
+                   "hand": stages[pid][1], "replace": True})
+        assert up.get("unchanged") or wait(lite, up)["state"] == "done", up
+    out = call(lite, "POST", "/api/optimize/run", {"section": "Before opening the seat", "sides": {
+        "left": {"programs": [{"program": 51, "file_name": "P51.txt", "file_content": texts[51]},
+                              {"program": 52, "file_name": "P52.txt", "file_content": texts[52]}]},
+        "right": {"programs": [{"program": 61}]}}})
+    assert out["title"] == "Optimization: LEFT programs 51, 52 + RIGHT program 61 (Before opening the seat)", out
+    done = wait(lite, out)
+    assert done["state"] == "done", done
+    d = call(lite, "GET", f"/api/optimize/runs/{out['run']}")
+    meta = d["meta"]
+    assert meta["section"] == "Before opening the seat" and meta["state"] == "done"
+    left = meta["sides"]["left"]["programs"]
+    assert [r["program_id"] for r in left] == [51, 52] and all(r["state"] == "done" for r in left)
+    assert [r["stage"]["pole_mm"] for r in left] == [60, 140]                    # each program's own pole and hand
+    assert left[0]["t_end"] <= left[1]["t_start"]                               # one after the other on the arm
+    right = meta["sides"]["right"]["programs"]
+    assert abs(right[0]["t_start"] - left[0]["t_start"]) < 1.0                  # the first programs started together
+    assert [r["file"] for r in left] == ["LEFT_P51.txt", "LEFT_2_P52.txt"]
+    assert right[0]["file"] == "RIGHT_P61.txt"          # no .txt given: the copy Lite kept of the file it sent
+    files = d["arms"]["left"]["files"]
+    assert [f["index"] for f in files] == [0, 1] and [f["program_id"] for f in files] == [51, 52]
+    runs = call(lite, "GET", "/api/optimize/runs")["runs"]
+    assert runs[0]["section"] == "Before opening the seat" and runs[0]["sides"]["left"]["programs"] == [51, 52]
+
+
+def test_a_program_in_a_section_whose_stage_is_not_known_is_named_by_its_place(lite):
+    """The second program of a list that Lite knows no pole and hand of: refused before anything moves, its place in
+    the list in the code (stage_<arm>_<k>), so the page asks for that one."""
+    up = call(lite, "POST", "/api/robots/right/programs/upload", {"program_id": 45, "name": "R_bare2.txt",
+                                                                 "content": content(1.0, 60), "confirmed": True})
+    assert wait(lite, up)["state"] == "done"
+    body = call(lite, "POST", "/api/optimize/run", {"sides": {"right": {"programs": [{"program": 61}, {"program": 45}]}}})
+    assert body["code"] == "stage_right_1" and body["error"].startswith("RIGHT program 2: Lite does not know")
+
+
+def test_each_programs_file_is_placed_in_the_time_its_program_ran(tmp_path):
+    """Two programs one after another on an arm: each file matched to the feed only in its own time."""
+    vendor_paths.activate()
+    from alix_studio_lite.server import optimize
+
+    a, b = content(0.0, 200), content(30.0, 200)
+    for name, text in (("A.txt", a), ("B.txt", b)):
+        (tmp_path / name).write_text(text)
+    ir = optimize._tool("imu_runs")
+    qa, qb = ir.read_program(tmp_path / "A.txt"), ir.read_program(tmp_path / "B.txt")
+    hold = lambda q, n: np.repeat(q[-1:], n, axis=0)                              # noqa: E731
+    q = np.concatenate([np.repeat(qa[:1], 100, axis=0), qa, hold(qa, 100), np.repeat(qb[:1], 100, axis=0), qb, hold(qb, 50)])
+    t = 100.0 + 0.005 * np.arange(len(q))
+    feed = {"t": t, "q": q}
+    t_b = 100.0 + 0.005 * 400                                                    # B's program began here
+    said = []
+    pa = optimize._place_file(feed, tmp_path / "A.txt", {"t_start": 100.0, "t_end": t_b}, 100.0, "LEFT", said.append)
+    pb = optimize._place_file(feed, tmp_path / "B.txt", {"t_start": t_b, "t_end": t[-1]}, 100.0, "LEFT", said.append)
+    assert pa["file"]["placed"] and pb["file"]["placed"], said
+    assert abs(pa["match"]["start_s"] - 0.5) < 0.05 and abs(pb["match"]["start_s"] - 2.5) < 0.05

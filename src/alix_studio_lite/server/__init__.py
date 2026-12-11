@@ -432,19 +432,15 @@ def main(argv=None) -> int:
         return _port_taken(a.port, root, url, a.no_browser)
 
     if a.robot == "realman":                         # the wrist camera's perception loaded now, not at the first check,
-        import time as _time                          # and BEFORE the window opens (UI 2.31, 8 Dec): loaded beside the
-        from . import mechanism                       # page it held the server ~25 s (login and the projects lagged)
+        from . import mechanism                       # on a thread of its own (the user, 11 Dec: the login page opens at once;
+                                                      # no robot motion until it is done, robot_standin.require_camera_ready).
+        print("Preparing the wrist camera's lid and seat checks in the background (about 15-30 s); runs wait until "
+              "they are ready...", flush=True)        # 8 Dec it ran before the window: login lagged ~25 s beside it then;
+                                                      # app.Handler logs any slow answer while it runs, to find why
+        def _warmed(result, seconds):
+            print(f"Wrist camera checks: {'ready' if result == 'ok' else result} ({seconds:.0f} s)", flush=True)
 
-        print("Preparing the wrist camera's lid and seat checks (about 15-30 s); Lite's window opens when they are "
-              "ready...", flush=True)
-        t_warm = _time.monotonic()
-        try:
-            warm = mechanism.warm_up(app.robot)
-        except KeyboardInterrupt:
-            _close(app, srv)
-            return 130
-        print(f"Wrist camera checks: {'ready' if warm == 'ok' else warm} ({_time.monotonic() - t_warm:.0f} s)",
-              flush=True)
+        mechanism.warm_up_in_background(app.robot, _warmed)
 
     def _terminate(signum, frame):        # a service manager's stop behaves like Ctrl+C
         raise KeyboardInterrupt

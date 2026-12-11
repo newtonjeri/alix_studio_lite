@@ -105,7 +105,7 @@ function showSpeed(sp) {
 // the IMU's (UI 2.31, 10 Dec): green ready or recording, yellow plugged in but not usable, red not plugged in
 // (imu_record.status).
 const LEVEL = { good: 'Good connection', weak: 'Weak connection', none: 'No connection' };
-const CAMERA = { good: 'Connected', none: 'Not connected' };
+const CAMERA = { good: 'Connected', weak: 'Loading', none: 'Not connected' };
 const IMU = { good: 'Connected', weak: 'Plugged in, not usable', none: 'Not connected' };
 function armDots(arms, offline, camera, imu) {
   let box = document.getElementById('liteArmDots');

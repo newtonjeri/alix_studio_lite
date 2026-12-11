@@ -26,7 +26,7 @@ const connecting = { left: false, right: false };
 let pressing = false;
 // UI 2.1: each arm's power (rm_get_arm_power_state), read when the panel opens and after a switch, never every second
 const power = { left: null, right: null };
-const CAMERA = { good: 'Connected', none: 'Not connected' };
+const CAMERA = { good: 'Connected', weak: 'Loading', none: 'Not connected' };
 
 async function readPower(side) {
   try { power[side] = await get(`/api/robots/${side}/power`); } catch (_) { power[side] = null; }

@@ -181,13 +181,24 @@ export function tell(err) {
   if (err && (err.code === 'mode' || err.code === 'connect')) document.dispatchEvent(new CustomEvent('lite:open-robot-panel'));
 }
 
-const HAND_CHOICES = [
+export const HAND_CHOICES = [
   ['GRIP', 'Grip (0, 0, 0, 0, 150, 1000)'],
   ['OPEN', 'All open (1000 × 6)'],
   ['CLEANING', 'Cleaning pose (1000, 1000, 1000, 1000, 0, 1000)'],
   ['100% open', 'Fingers 100 % open, thumb held'],
   ['50% open', 'Fingers 50 % open, thumb held'],
 ];
+
+// The preset a hand's six values are, or null (stageDialog, Optimization's upload fields).
+export function handPreset(h) {
+  const k = JSON.stringify(h);
+  if (k === JSON.stringify([0, 0, 0, 0, 150, 1000])) return 'GRIP';
+  if (k === JSON.stringify([1000, 1000, 1000, 1000, 0, 1000])) return 'CLEANING';
+  if (k === JSON.stringify([1000, 1000, 1000, 1000, 1000, 1000])) return 'OPEN';
+  if (k === JSON.stringify([1000, 1000, 1000, 1000, null, null])) return '100% open';
+  if (k === JSON.stringify([500, 500, 500, 500, null, null])) return '50% open';
+  return null;
+}
 
 // Asks what a file was taught with: its arm (when not known) and its stage, the pole height and
 // hand pose. Prefilled with `setup` ({pole_mm, hand}): a hand that is none of the presets is offered

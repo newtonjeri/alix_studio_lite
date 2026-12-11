@@ -1,0 +1,14 @@
+1/120    28s left  21_L_P1_pl50_cp_imu_v1.1.txt     right               path 0 mm follows 0 | no solution near the taught arm from 23.20 s
+2/120    49s left  21_L_P1_pl50_cp_imu_v1.1.txt     left                path 0 mm follows 0 | past the arm's reach (the arm straight) from 24.99 s
+3/120   117s left  21_L_P1_pl50_cp_imu_v1.1.txt     rear+left           path 0 mm follows 0 | past the arm's reach (the arm straight) from 9.98 s
+4/120   124s left  21_L_P1_pl50_cp_imu_v1.1.txt     rear                path 0 mm follows 0 | past the arm's reach (the arm straight) from 9.94 s
+5/120   143s left  21_L_P1_pl50_cp_imu_v1.1.txt     rear+right          path 0 mm follows 0 | past the arm's reach (the arm straight) from 9.88 s
+6/120   149s left  21_L_P1_pl50_cp_imu_v1.1.txt     front               path 25 mm follows 5 | the arm's shape jumps (12.1 deg in one line)
+7/120   152s left  21_L_P1_pl50_cp_imu_v1.1.txt     tilt clockwise      path 0 deg follows 0 | no solution near the taught arm from 23.19 s
+8/120   170s left  22_L_P2_pl200_cp_XY_V2.1.txt     rear                path 0 mm follows 0 | past the arm's reach (the arm straight) from 2.44 s
+9/120   185s left  22_L_P2_pl200_cp_XY_V2.1.txt     left                path 0 mm follows 0 | past the arm's reach (the arm straight) from 2.85 s
+10/120   211s left  21_L_P1_pl50_cp_imu_v1.1.txt     front+right         path 15 mm follows 10 | no solution near the taught arm from 23.21 s
+11/120   220s left  21_L_P1_pl50_cp_imu_v1.1.txt     tilt anticlockwise  path 0 deg follows 0 | past the arm's reach (the arm straight) from 24.93 s
+12/120   230s left  22_L_P2_pl200_cp_XY_V2.1.txt     rear+left           path 0 mm follows 0 | past the arm's reach (the arm straight) from 2.46 s
+13/120   233s left  22_L_P2_pl200_cp_XY_V2.1.txt     front               path 0 mm follows 0 | a joint at its limit from 4.41 s
+14/120   256s left  22_L_P2_pl200_cp_XY_V2.1.txt     right               path 0 mm follows 0 | past the arm's reach (the arm straight) from 14.63 s

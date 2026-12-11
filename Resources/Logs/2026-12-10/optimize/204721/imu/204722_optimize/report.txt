@@ -1,0 +1,7 @@
+PASS  frames: 24,814 good; CRC16 failed 8, end byte wrong 0 (0.032 %); 152 bytes between frames
+PASS  CRC8: the unit uses the maxim table (24,622 headers fit it alone, 192 fit both by chance; other table or neither: 0)
+FAIL  frame counter: 108 lost of 24,922 frames (0.433 %); 27 sent out of order (not lost)
+      types: IMU (0x40) 19,813 = 398.4/s, AHRS (0x41) 4,951 = 99.5/s, heartbeat (0xF0) 50 = 1.0/s
+CHECK IMU timestamps: step 2500 us median = 400.0 frames/s by its own clock; 85 missing, 0 going backwards; span 49.7 s
+      clocks: the sensor's clock runs -84 ppm against the laptop's; frames arrive 2.6 ms (median), 149.0 ms (99 %), 244.7 ms (worst) after the earliest; up to 65 frames in one read
+      temperature 31.5 -> 31.4 C

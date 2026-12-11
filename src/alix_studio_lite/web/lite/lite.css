@@ -1048,3 +1048,62 @@ html[data-theme="dark"] .queue-status.lite-prerecorded { border-color: var(--lit
 .lite-opt-plot-title { font-size: 12px; font-weight: 800; color: var(--muted); margin-top: 12px; }
 .lite-opt-plot { height: 230px; min-width: 0; border: 1px solid var(--line); border-radius: 10px; }
 .lite-opt-empty { height: 100%; display: grid; place-items: center; padding: 12px; text-align: center; color: var(--muted); font-size: 13px; }
+.lite-opt-edit { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
+.lite-opt-edit[hidden], .lite-opt-result[hidden] { display: none; }
+.lite-opt-edit h4 { margin: 0 0 4px; }
+.lite-opt-regions { margin-top: 8px; overflow-x: auto; }
+.lite-opt-rtable { width: 100%; border-collapse: collapse; font-size: 13px; }
+.lite-opt-rtable th, .lite-opt-rtable td { border-top: 1px solid var(--line); padding: 4px 6px; text-align: left; white-space: nowrap; }
+.lite-opt-rtable th { color: var(--muted); font-size: 12px; }
+.lite-opt-rtable .btn { min-height: 32px; padding: 2px 10px; }
+.lite-opt-num { width: 84px; }
+.lite-opt-slot { width: 80px; }
+.lite-opt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+/* the force plot's ⓘ: its legend explained (optimize.js forceInfo) */
+.lite-opt-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.lite-opt-info { min-height: 0; width: 26px; height: 26px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--bg);
+  color: var(--blue); font-size: 15px; line-height: 1; cursor: pointer; flex: none; }
+.lite-opt-info:hover, .lite-opt-info[aria-expanded="true"] { background: var(--blue2); border-color: var(--blue); }
+.lite-opt-infobox { margin: 6px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); font-size: 13px; }
+.lite-opt-infobox[hidden] { display: none; }
+.lite-opt-infobox h5 { margin: 6px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.lite-opt-infobox h5:first-child { margin-top: 0; }
+.lite-opt-infobox ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; }
+.lite-opt-infobox p { margin: 0; }
+.lite-opt-swatch { display: inline-block; width: 18px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 6px; }
+.lite-opt-swatch.violet { border-color: var(--violet); } .lite-opt-swatch.red { border-color: var(--red); }
+.lite-opt-swatch.blue { border-color: var(--blue); } .lite-opt-swatch.dotted { border-top: 2px dotted var(--muted); }
+.lite-opt-swatch.green { border-color: var(--green); }
+.lite-opt-swatch.orange-dash { border-top: 2px dashed var(--orange); } .lite-opt-swatch.red-dash { border-top: 2px dashed var(--red); }
+.lite-opt-infobox .lite-opt-rtable { margin: 2px 0 4px; }
+/* Optimization: the pole and hand before Upload, and RUN BOTH under the edited files (the user, 10 Dec) */
+.lite-opt-stage select { min-width: 220px; }
+.lite-opt-runup { margin-top: 14px; }
+.lite-opt-runup .lite-opt-grid { margin-top: 8px; }
+.lite-opt-runup select { width: 100%; }
+.lite-opt-warn { color: var(--orange); }
+/* Optimization: a section's programs on one arm, one row each (the user, 11 Dec) */
+.lite-opt-prow { display: grid; grid-template-columns: 26px minmax(0, 1.4fr) minmax(0, 1fr) auto; gap: 8px; align-items: center; margin-top: 6px; }
+.lite-opt-phead { font-size: 12px; color: var(--muted); margin-top: 8px; }
+.lite-opt-pnum { font-size: 13px; color: var(--muted); text-align: right; }
+.lite-opt-prow select { width: 100%; min-width: 0; }
+.lite-opt-cmp { min-width: 0; font-size: 12px; }
+
+.lite-opt-prow-short { grid-template-columns: 26px minmax(0, 1fr) 0 auto; }
+.lite-opt-section { max-width: 260px; }
+/* the program list and its notes take the card's whole width (11 Dec: they were squeezed into one column) */
+.lite-opt-fields > .mini-note, .lite-opt-fields > .lite-opt-prow, .lite-opt-fields > .lite-opt-list,
+.lite-opt-fields > .lite-opt-actions, .lite-opt-fields > .lite-opt-regions { grid-column: 1 / -1; }
+/* drag to reorder (the user, 11 Dec) */
+.lite-opt-prow { grid-template-columns: 18px 24px minmax(0, 1.4fr) minmax(0, 1fr) auto; }
+.lite-opt-prow-short { grid-template-columns: 18px 24px minmax(0, 1fr) 0 auto; }
+.lite-opt-grip { cursor: grab; color: var(--muted); font-size: 16px; line-height: 1; user-select: none; text-align: center; }
+.lite-opt-grip:active { cursor: grabbing; }
+.lite-opt-dragging { opacity: 0.45; }
+.lite-opt-dropat { box-shadow: 0 -2px 0 var(--blue) inset; }
+tr.lite-opt-dropat td { box-shadow: 0 -2px 0 var(--blue) inset; }
+.lite-opt-rtable select { max-width: 100%; }
+/* the Optimization page uses the screen's whole width (the user, 11 Dec) */
+.main:has(#view-optimize.active) { max-width: none; }
+.lite-opt-results .lite-opt-result { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; }
+.lite-opt-results .lite-opt-result h5 { margin: 0 0 6px; }

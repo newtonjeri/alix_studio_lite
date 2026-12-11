@@ -196,6 +196,7 @@ function watchWords() {
 
 // ---------- 3. every error says what to do ----------
 const NEXT = [
+  [/camera is still loading/i, 'Wait until CAM in the top bar is green (about half a minute after Lite opens), then press the button again.'],
   [/e-?stop|RECOVERING/i, 'Release the red E-stop button, then press Reset in the top bar.'],
   [/cannot reach its server|not answering|offline/i, 'Lite has stopped. Close the window and open ALIX Studio Lite Easy again from the desktop icon.'],
   [/not connected|connect it|no connection|cannot be reached|timed? ?out/i, 'Press Connect in the top bar. If it still fails, check the robot is switched on and its cable is in.'],

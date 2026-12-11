@@ -41,7 +41,7 @@ FIT_FRAMES = 2500             #: the force fit takes every k-th frame, at most t
                               #: contact force within 0.18 N of the fit on every frame, 23-32 s down to 7 s an arm)
 START_DEG = 2.0               #: the arm "at" the file's first line: every joint together within this (staged there)
 FOLLOW_DEG = 3.0              #: a frame "follows" the file within this of its matched line
-DATA_VERSION = 2              #: data.json made by an older Lite is made again
+DATA_VERSION = 5              #: data.json made by an older Lite is made again (5: a program that did not run, 11 Dec)
 _DATA_LOCK = threading.Lock()
 
 
@@ -91,8 +91,16 @@ def _feed_file(folder: Path, side: str) -> Path | None:
     return p if p.is_file() and p.stat().st_size > 0 else None
 
 
-def _program_file(folder: Path, meta: dict, side: str) -> Path | None:
-    name = ((meta.get("sides") or {}).get(side) or {}).get("file")
+def programs_of(meta: dict, side: str) -> list[dict]:
+    """An arm's programs in the run, in their order (UI 2.33: a section's programs one after another; an older run's
+    one program as it was kept)."""
+    st = (meta.get("sides") or {}).get(side) or {}
+    return list(st.get("programs") or ([st] if st else []))
+
+
+def _program_file(folder: Path, meta: dict, side: str, k: int = 0) -> Path | None:
+    rows = programs_of(meta, side)
+    name = rows[k].get("file") if 0 <= k < len(rows) else None
     p = folder / name if name else None
     return p if p is not None and p.is_file() else None
 
@@ -117,7 +125,8 @@ def contact_force(feed: dict, pole_mm: float) -> dict:
     idx = np.arange(0, len(raw), k)
     f = wf.fit(raw[idx], u[idx], slow[idx])
     c = wf.contact(raw, u, fr["R7"], f)
-    return dict(force=c["force"], inertia=f["mass_kg"] * acc, fit=f, still=wf.still_mask(feed["t"], feed["q"]))
+    return dict(force=c["force"], sensor=c["sensor"][:, :3], inertia=f["mass_kg"] * acc, fit=f,
+                still=wf.still_mask(feed["t"], feed["q"]))
 
 
 def _arm_data(folder: Path, meta: dict, side: str, t_zero: float, notes: list[str]) -> dict:
@@ -148,7 +157,9 @@ def _arm_data(folder: Path, meta: dict, side: str, t_zero: float, notes: list[st
             res = contact_force(feed, float(pole) if pole is not None else 150.0)
             f = res["force"]
             size = np.linalg.norm(f, axis=1)
+            fs = res["sensor"]                                           # the sensor's own axes: RealMan's Fx, Fy, Fz
             out["force"] = dict(thin(t, {"size": size, "x": f[:, 0], "y": f[:, 1], "z": f[:, 2],
+                                         "fx": fs[:, 0], "fy": fs[:, 1], "fz": fs[:, 2],
                                          "inertia": np.linalg.norm(res["inertia"], axis=1)}),
                                 peak_n=round(float(np.nanmax(size)), 1), p95_n=round(float(np.nanpercentile(size, 95)), 1),
                                 hand_weight_n=round(float(res["fit"]["weight_n"]), 2),
@@ -158,50 +169,80 @@ def _arm_data(folder: Path, meta: dict, side: str, t_zero: float, notes: list[st
                 say(f"{S}: the pole height is not known for this run; the force was worked out with the pole at 150 mm.")
         except Exception as exc:                                         # noqa: BLE001 - one plot, not the page
             say(f"{S}: the contact force could not be worked out ({exc}).")
-    prog = _program_file(folder, meta, side)
-    if prog is None:
+    rows = programs_of(meta, side)
+    out["files"] = []
+    for k, row in enumerate(rows):
+        prog = _program_file(folder, meta, side, k)
+        if prog is None:
+            continue
+        P = S if len(rows) == 1 else f"{S} program {row.get('program_id')}"
+        if len(rows) > 1 and row.get("job") is None and meta.get("state") != "running":
+            say(f"{P}: it did not run (the run stopped before it).")      # never matched to frames of another program
+            continue
+        placed = _place_file(feed, prog, row, t_zero, P, say)
+        if placed is not None:
+            placed.update(index=k, program_id=row.get("program_id"), stage=row.get("stage"))
+            out["files"].append(placed)
+    if not out["files"]:
         say(f"{S}: no program file to compare: give its .txt (Compare with a file) to see it here.")
         return out
+    first = out["files"][0]                                              # the first file's keys as before
+    out["file"], out["match"] = first["file"], first["match"]
+    return out
+
+
+def _place_file(feed: dict | None, prog: Path, row: dict, t_zero: float, S: str, say) -> dict | None:
+    """One program's file placed on the run's clock by the arm's feed: only the frames of the time its program ran
+    (``t_start``..``t_end``, monotonic, when the run kept them: a section's programs one after another)."""
+    ir = _tool("imu_runs")
     try:
         qfile = ir.read_program(prog)
     except Exception as exc:                                             # noqa: BLE001
         say(f"{S}: {prog.name} could not be read ({exc}).")
-        return out
+        return None
+    match = None
+    t0 = None
     if feed is not None and qfile.shape[1] == feed["q"].shape[1]:
-        at0 = np.nonzero(np.linalg.norm(feed["q"] - qfile[0], axis=1) < START_DEG)[0]
-        k = int(at0[0]) if len(at0) else 0                               # from the arm at the file's first line (staged)
-        lines, dist = ir.match_lines(feed["q"][k:], qfile)
-        end = int(np.argmax(lines == lines[-1]))                         # the frame that reached its last line
-        on = np.nonzero((lines >= 1) & (dist < FOLLOW_DEG))[0]           # the frames that follow the file closely,
-        on = on[on <= end]                                               # until it reached its end (held there after)
-        if len(on) >= 10:
-            tf_on = feed["t"][k:][on]
-            t0 = float(np.median(tf_on - FILE_DT * lines[on])) - t_zero  # where line 0 falls on the run's clock
-            reached = bool((np.linalg.norm(feed["q"][k:] - qfile[-1], axis=1) < FOLLOW_DEG).any())
-            last = len(qfile) - 1 if reached else int(lines[on[-1]])    # a hold at its end matches any of its lines
-            followed = dist[on[0]:on[-1] + 1]
-            out["match"] = dict(start_s=round(t0, 3), last_line=last, lines=int(len(qfile)),
-                                median_deg=round(float(np.median(followed)), 2),
-                                p95_deg=round(float(np.percentile(followed, 95)), 2),
-                                played_s=round(float(tf_on[-1] - tf_on[0]), 2),
-                                file_s=round(FILE_DT * (len(qfile) - 1), 2))
-            if last < len(qfile) - 1 - 40:
-                say(f"{S}: the arm reached line {last + 1} of {len(qfile)} only (stopped early?).")
-            if out["match"]["median_deg"] > 2.0:
-                say(f"{S}: the feed follows {prog.name} loosely ({out['match']['median_deg']} deg off, median): is it "
-                    "the program that ran?")
+        sel = np.ones(len(feed["t"]), dtype=bool)
+        if row.get("t_start") is not None:
+            sel &= feed["t"] >= float(row["t_start"]) - 0.5
+        if row.get("t_end") is not None:
+            sel &= feed["t"] <= float(row["t_end"]) + 0.5
+        fq, ft = feed["q"][sel], feed["t"][sel]
+        if len(fq) < 10:
+            say(f"{S}: the feed has no frames for the time {prog.name} ran.")
         else:
-            t0 = None
-            say(f"{S}: the arm never followed {prog.name}: is it the program that ran?")
-    else:
-        t0 = None
-        if feed is not None:
-            say(f"{S}: {prog.name} has {qfile.shape[1]} joints, the feed {feed['q'].shape[1]}: drawn on its own time.")
+            at0 = np.nonzero(np.linalg.norm(fq - qfile[0], axis=1) < START_DEG)[0]
+            k = int(at0[0]) if len(at0) else 0                           # from the arm at the file's first line (staged)
+            lines, dist = ir.match_lines(fq[k:], qfile)
+            end = int(np.argmax(lines == lines[-1]))                     # the frame that reached its last line
+            on = np.nonzero((lines >= 1) & (dist < FOLLOW_DEG))[0]       # the frames that follow the file closely,
+            on = on[on <= end]                                           # until it reached its end (held there after)
+            if len(on) >= 10:
+                tf_on = ft[k:][on]
+                t0 = float(np.median(tf_on - FILE_DT * lines[on])) - t_zero  # where line 0 falls on the run's clock
+                reached = bool((np.linalg.norm(fq[k:] - qfile[-1], axis=1) < FOLLOW_DEG).any())
+                last = len(qfile) - 1 if reached else int(lines[on[-1]])    # a hold at its end matches any of its lines
+                followed = dist[on[0]:on[-1] + 1]
+                match = dict(start_s=round(t0, 3), last_line=last, lines=int(len(qfile)),
+                             median_deg=round(float(np.median(followed)), 2),
+                             p95_deg=round(float(np.percentile(followed, 95)), 2),
+                             played_s=round(float(tf_on[-1] - tf_on[0]), 2),
+                             file_s=round(FILE_DT * (len(qfile) - 1), 2))
+                if last < len(qfile) - 1 - 40:
+                    say(f"{S}: the arm reached line {last + 1} of {len(qfile)} only (stopped early?).")
+                if match["median_deg"] > 2.0:
+                    say(f"{S}: the feed follows {prog.name} loosely ({match['median_deg']} deg off, median): is it "
+                        "the program that ran?")
+            else:
+                say(f"{S}: the arm never followed {prog.name}: is it the program that ran?")
+    elif feed is not None:
+        say(f"{S}: {prog.name} has {qfile.shape[1]} joints, the feed {feed['q'].shape[1]}: drawn on its own time.")
     start = t0 if t0 is not None else 0.0
     tf = start + FILE_DT * np.arange(len(qfile))
-    out["file"] = dict(thin(tf, {f"j{i + 1}": qfile[:, i] for i in range(qfile.shape[1])}), name=prog.name,
-                       lines=int(len(qfile)), placed=t0 is not None)
-    return out
+    return dict(file=dict(thin(tf, {f"j{i + 1}": qfile[:, i] for i in range(qfile.shape[1])}), name=prog.name,
+                          lines=int(len(qfile)), placed=t0 is not None),
+                match=match)
 
 
 def _imu_data(folder: Path, meta: dict, t_zero: float, notes: list[str]) -> dict | None:
@@ -292,7 +333,9 @@ def list_runs(logs_root: Path, limit: int = 30) -> list[dict]:
         except ValueError:
             continue
         out.append(dict(id=m.get("id"), started_local=m.get("started_local"), state=m.get("state"),
-                        sides={s: dict(program_id=v.get("program_id"), name=v.get("program_name"), file=v.get("file"))
+                        section=m.get("section"),
+                        sides={s: dict(program_id=v.get("program_id"), name=v.get("program_name"), file=v.get("file"),
+                                       programs=[r.get("program_id") for r in programs_of(m, s)])
                                for s, v in (m.get("sides") or {}).items()}))
     return out
 
@@ -314,3 +357,139 @@ def safe_name(name: str) -> str:
     stem = "".join(ch if ch.isalnum() or ch in "._-" else "_" for ch in Path(str(name or "program.txt")).name)[:80]
     return stem if stem.lower().endswith(".txt") else f"{stem}.txt"
 
+
+
+# ──────────────────────────────────────────────────────────────── Phase 2: the regions chosen on the IMU plot, edited
+
+EDIT_MIN_LINES = 3            #: a region shorter than this is not a region
+
+
+def _edit_region(seg: np.ndarray, r: dict) -> tuple[np.ndarray, list[str]]:
+    """One region's lines, edited in Tune's order (optimise/manual.py: Trim, Mean Smooth, Scale), each inside the region
+    only, so its first and last lines, where it joins the rest of the file, stay exactly as they were."""
+    from ..optimise import manual
+
+    done = []
+    if r.get("trim"):
+        p = manual.params({k: r.get(k) for k in ("idle_threshold_md", "idle_min_run", "idle_window")})
+        before = len(seg)
+        seg = manual.trim_idle(seg, p)["data"]
+        done.append(f"trim (-{before - len(seg)} lines)")
+    win = r.get("smooth_window")
+    if win not in (None, "", 0, "0", False):
+        w = manual.validate_odd(win, 101)
+        if len(seg) >= 3:
+            seg = manual.mean_smooth(seg, w)
+            done.append(f"smooth {w}")
+    pct = float(r.get("scale_pct") or 100.0)
+    if not 10.0 <= pct <= 1000.0:
+        raise UserError("Scale is 10 to 1000 % (100 % keeps the speed, 150 % is slower, 50 % faster).")
+    if abs(pct - 100.0) > 1e-9:
+        seg = manual.interpolate_region(seg, pct)[0]
+        done.append(f"scale {pct:g} %")
+    return seg.astype(np.int64), done
+
+
+def _file_of_regions(side: str, files: list[dict], regions: list[dict]) -> int:
+    """The program whose placed file holds every region (by its middle): one program's file is edited at a time."""
+    if not any(f.get("match") for f in files):
+        return 0                                                         # none placed: said as such by edit_file
+    found = set()
+    for r in regions:
+        if "t0" not in r:
+            continue
+        mid = (float(r["t0"]) + float(r["t1"])) / 2
+        k = next((f["index"] for f in files if f.get("match") and
+                  f["match"]["start_s"] <= mid <= f["match"]["start_s"] + FILE_DT * (f["match"]["lines"] - 1)), None)
+        if k is None:
+            raise UserError(f"{side.upper()}: a region lies outside every program's .txt on the run's clock.",
+                            "Choose the region where a program's lines are drawn on the plot.")
+        found.add(k)
+    if len(found) > 1:
+        raise UserError(f"{side.upper()}: the regions lie in different programs.",
+                        "Generate one program's file at a time: clear the regions of the others.")
+    return found.pop() if found else 0
+
+
+def edit_file(folder: Path, side: str, regions: list[dict], name: str | None = None, index: int | None = None) -> dict:
+    """The run's .txt for ``side`` with each region edited (``regions``: ``{t0, t1}`` seconds on the run's clock, as
+    chosen on the IMU plot, or ``{line0, line1}`` 1-based lines; with ``trim``, ``smooth_window``, ``scale_pct``).
+    The run's clock is turned into the file's lines with the match of the feed to the file (``session_data``). The
+    result is kept in the run's folder and returned with its text and a preview."""
+    from ..motion import timing, track
+
+    meta = read_meta(folder)
+    files = ((session_data(folder).get("arms") or {}).get(side) or {}).get("files") or []
+    if index is None and any("t0" in r for r in regions):
+        index = _file_of_regions(side, files, regions)          # the program the regions were chosen in (UI 2.33)
+    index = int(index or 0)
+    prog = _program_file(folder, meta, side, index)
+    if prog is None:
+        raise UserError(f"{side.upper()}: this run has no .txt to edit.", "Give its .txt (Compare with a file) and run again.")
+    md = np.asarray(track.read_md(prog), dtype=np.int64)
+    n = len(md)
+    start_s = None
+    if any("t0" in r for r in regions):
+        m = next((f["match"] for f in files if f.get("index") == index), None)
+        if not m:
+            raise UserError(f"{side.upper()}: the .txt could not be placed on the run's clock, so a region on the IMU plot "
+                            "cannot be turned into its lines.", "Choose the region by line numbers instead.")
+        start_s = float(m["start_s"])
+    spans = []
+    for r in regions:
+        if "t0" in r:
+            a = int(round((float(r["t0"]) - start_s) / FILE_DT))
+            b = int(round((float(r["t1"]) - start_s) / FILE_DT))
+        else:
+            a, b = int(r["line0"]) - 1, int(r["line1"]) - 1
+        a, b = max(0, min(a, b)), min(n - 1, max(a, b))
+        if b - a + 1 < EDIT_MIN_LINES:
+            where = (f"the .txt runs from {start_s:.2f} s to {start_s + FILE_DT * (n - 1):.2f} s on the run's clock"
+                     if start_s is not None else f"the .txt has {n} lines")
+            raise UserError(f"{side.upper()}: a region lies outside the .txt or is shorter than {EDIT_MIN_LINES} lines "
+                            f"({where}).")
+        spans.append((a, b, r))
+    if not spans:
+        raise UserError("Choose a region on the IMU plot first.")
+    spans.sort(key=lambda x: x[0])
+    for (a0, b0, _), (a1, _b1, _) in zip(spans, spans[1:]):
+        if a1 <= b0:
+            raise UserError("Two regions overlap: remove one, or choose them again.")
+    parts, report, cursor, out_at = [], [], 0, 0
+    for a, b, r in spans:
+        parts.append(md[cursor:a])
+        out_at += a - cursor
+        seg, done = _edit_region(md[a:b + 1], r)
+        parts.append(seg)
+        report.append(dict(line0=a + 1, line1=b + 1, lines_in=int(b - a + 1), lines_out=int(len(seg)),
+                           out0=out_at + 1, out1=out_at + len(seg), done=done or ["unchanged"]))
+        out_at += len(seg)
+        cursor = b + 1
+    parts.append(md[cursor:])
+    out = np.concatenate([p for p in parts if len(p)], axis=0)
+    base = Path(name or prog.name).stem
+    if base.upper().startswith(side.upper() + "_"):
+        base = base[len(side) + 1:]
+        if index and base.startswith(f"{index + 1}_"):    # a later program's run copy: RIGHT_2_<name>
+            base = base[len(str(index + 1)) + 1:]
+    out_name = safe_name(f"{base}_optimized.txt")
+    data = track.track_bytes(out)
+    (folder / f"{side.upper()}_{out_name}").write_bytes(data)
+    limits = ""
+    try:
+        from ..motion.checks import check_bytes, failures_text
+        from ..motion.limits import load_limits
+
+        rep = check_bytes(out, load_limits(side), raw_md=md)
+        limits = "" if rep.passed else failures_text(rep.to_dict())
+    except Exception as exc:                                             # noqa: BLE001 - shown, never in the way
+        limits = f"the limits could not be checked ({exc})"
+    deg = lambda a: np.asarray(a, dtype=float) / 1000.0                  # noqa: E731
+    t_in, t_out = FILE_DT * np.arange(n), FILE_DT * np.arange(len(out))
+    row = programs_of(meta, side)[index] if index < len(programs_of(meta, side)) else {}
+    return dict(side=side, index=index, program_id=row.get("program_id"), stage=row.get("stage"),
+                name=out_name, content=data.decode("utf-8"), lines=int(len(out)), lines_in=int(n),
+                seconds=round(timing.duration_for(len(out)), 3), seconds_in=round(timing.duration_for(n), 3),
+                regions=report, limits=limits,
+                preview=dict(before=thin(t_in, {f"j{i + 1}": deg(md[:, i]) for i in range(md.shape[1])}),
+                             after=thin(t_out, {f"j{i + 1}": deg(out[:, i]) for i in range(out.shape[1])})))
