@@ -1082,3 +1082,28 @@ html[data-theme="dark"] .queue-status.lite-prerecorded { border-color: var(--lit
 .lite-opt-runup .lite-opt-grid { margin-top: 8px; }
 .lite-opt-runup select { width: 100%; }
 .lite-opt-warn { color: var(--orange); }
+/* Optimization: a section's programs on one arm, one row each (the user, 11 Dec) */
+.lite-opt-prow { display: grid; grid-template-columns: 26px minmax(0, 1.4fr) minmax(0, 1fr) auto; gap: 8px; align-items: center; margin-top: 6px; }
+.lite-opt-phead { font-size: 12px; color: var(--muted); margin-top: 8px; }
+.lite-opt-pnum { font-size: 13px; color: var(--muted); text-align: right; }
+.lite-opt-prow select { width: 100%; min-width: 0; }
+.lite-opt-cmp { min-width: 0; font-size: 12px; }
+
+.lite-opt-prow-short { grid-template-columns: 26px minmax(0, 1fr) 0 auto; }
+.lite-opt-section { max-width: 260px; }
+/* the program list and its notes take the card's whole width (11 Dec: they were squeezed into one column) */
+.lite-opt-fields > .mini-note, .lite-opt-fields > .lite-opt-prow, .lite-opt-fields > .lite-opt-list,
+.lite-opt-fields > .lite-opt-actions, .lite-opt-fields > .lite-opt-regions { grid-column: 1 / -1; }
+/* drag to reorder (the user, 11 Dec) */
+.lite-opt-prow { grid-template-columns: 18px 24px minmax(0, 1.4fr) minmax(0, 1fr) auto; }
+.lite-opt-prow-short { grid-template-columns: 18px 24px minmax(0, 1fr) 0 auto; }
+.lite-opt-grip { cursor: grab; color: var(--muted); font-size: 16px; line-height: 1; user-select: none; text-align: center; }
+.lite-opt-grip:active { cursor: grabbing; }
+.lite-opt-dragging { opacity: 0.45; }
+.lite-opt-dropat { box-shadow: 0 -2px 0 var(--blue) inset; }
+tr.lite-opt-dropat td { box-shadow: 0 -2px 0 var(--blue) inset; }
+.lite-opt-rtable select { max-width: 100%; }
+/* the Optimization page uses the screen's whole width (the user, 11 Dec) */
+.main:has(#view-optimize.active) { max-width: none; }
+.lite-opt-results .lite-opt-result { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; }
+.lite-opt-results .lite-opt-result h5 { margin: 0 0 6px; }

@@ -1,0 +1,193 @@
+{
+ "id": "2026-12-11_110843",
+ "state": "failed",
+ "mode": "real",
+ "started": 1796958523.4749565,
+ "started_local": "2026-12-11 11:08:43",
+ "imu": "imu/110844_optimize",
+ "imu_note": null,
+ "section": "S2 \u00b7 Before opening the seat",
+ "sides": {
+  "left": {
+   "program_id": 93,
+   "program_name": "93_23_L_P2_pl200_gp_XY_V2.1.txt",
+   "file": "LEFT_23_L_P2_pl200_gp_XY_V2.1.txt",
+   "stage": {
+    "pole_mm": 200.0,
+    "hand": [
+     0,
+     0,
+     0,
+     0,
+     150,
+     1000
+    ],
+    "source": "as the operator stated it",
+    "text": "pole 200 mm, hand grip",
+    "hand_text": "grip"
+   },
+   "stage_text": "pole 200 mm, hand grip",
+   "job": "run-7",
+   "state": "failed",
+   "error": "INTERRUPTED \u2014 E-STOP: it did not finish.",
+   "t_start": null,
+   "t_end": null,
+   "programs": [
+    {
+     "program_id": 93,
+     "program_name": "93_23_L_P2_pl200_gp_XY_V2.1.txt",
+     "file": "LEFT_23_L_P2_pl200_gp_XY_V2.1.txt",
+     "stage": {
+      "pole_mm": 200.0,
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       150,
+       1000
+      ],
+      "source": "as the operator stated it",
+      "text": "pole 200 mm, hand grip",
+      "hand_text": "grip"
+     },
+     "stage_text": "pole 200 mm, hand grip",
+     "job": "run-7",
+     "state": "failed",
+     "error": "INTERRUPTED \u2014 E-STOP: it did not finish.",
+     "t_start": 6350.69307879,
+     "t_end": 6358.546817369
+    },
+    {
+     "program_id": 92,
+     "program_name": "92_22_L_P2_pl200_cp_XY_V2.1.txt",
+     "file": "LEFT_2_22_L_P2_pl200_cp_XY_V2.1.txt",
+     "stage": {
+      "pole_mm": 200.0,
+      "hand": [
+       1000,
+       1000,
+       1000,
+       1000,
+       0,
+       1000
+      ],
+      "source": "as the operator stated it",
+      "text": "pole 200 mm, hand cleaning pose",
+      "hand_text": "cleaning pose"
+     },
+     "stage_text": "pole 200 mm, hand cleaning pose",
+     "job": null,
+     "state": null,
+     "error": null,
+     "t_start": null,
+     "t_end": null
+    }
+   ]
+  },
+  "right": {
+   "program_id": 94,
+   "program_name": "94_24_1_R_P2_pl50_cp_XY_V2.1.txt",
+   "file": "RIGHT_24_1_R_P2_pl50_cp_XY_V2.1.txt",
+   "stage": {
+    "pole_mm": 50.0,
+    "hand": [
+     1000,
+     1000,
+     1000,
+     1000,
+     0,
+     1000
+    ],
+    "source": "as the operator stated it",
+    "text": "pole 50 mm, hand cleaning pose",
+    "hand_text": "cleaning pose"
+   },
+   "stage_text": "pole 50 mm, hand cleaning pose",
+   "job": "run-8",
+   "state": "failed",
+   "error": "INTERRUPTED \u2014 E-STOP: it did not finish.",
+   "t_start": null,
+   "t_end": null,
+   "programs": [
+    {
+     "program_id": 94,
+     "program_name": "94_24_1_R_P2_pl50_cp_XY_V2.1.txt",
+     "file": "RIGHT_24_1_R_P2_pl50_cp_XY_V2.1.txt",
+     "stage": {
+      "pole_mm": 50.0,
+      "hand": [
+       1000,
+       1000,
+       1000,
+       1000,
+       0,
+       1000
+      ],
+      "source": "as the operator stated it",
+      "text": "pole 50 mm, hand cleaning pose",
+      "hand_text": "cleaning pose"
+     },
+     "stage_text": "pole 50 mm, hand cleaning pose",
+     "job": "run-8",
+     "state": "failed",
+     "error": "INTERRUPTED \u2014 E-STOP: it did not finish.",
+     "t_start": 6351.333102489,
+     "t_end": 6358.546851468
+    },
+    {
+     "program_id": 93,
+     "program_name": "93_23_R_P2_pl200_cp_XY_V2.1.txt",
+     "file": "RIGHT_2_23_R_P2_pl200_cp_XY_V2.1.txt",
+     "stage": {
+      "pole_mm": 200.0,
+      "hand": [
+       1000,
+       1000,
+       1000,
+       1000,
+       0,
+       1000
+      ],
+      "source": "as the operator stated it",
+      "text": "pole 200 mm, hand cleaning pose",
+      "hand_text": "cleaning pose"
+     },
+     "stage_text": "pole 200 mm, hand cleaning pose",
+     "job": null,
+     "state": null,
+     "error": null,
+     "t_start": null,
+     "t_end": null
+    },
+    {
+     "program_id": 92,
+     "program_name": "92_22_R_P2_pl200_gp_XY_V2.1.txt",
+     "file": "RIGHT_3_22_R_P2_pl200_gp_XY_V2.1.txt",
+     "stage": {
+      "pole_mm": 200.0,
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       150,
+       1000
+      ],
+      "source": "as the operator stated it",
+      "text": "pole 200 mm, hand grip",
+      "hand_text": "grip"
+     },
+     "stage_text": "pole 200 mm, hand grip",
+     "job": null,
+     "state": null,
+     "error": null,
+     "t_start": null,
+     "t_end": null
+    }
+   ]
+  }
+ },
+ "started_mono": 6349.603906471,
+ "ended": 1796958534.158458
+}

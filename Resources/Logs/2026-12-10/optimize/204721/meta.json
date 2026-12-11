@@ -10,7 +10,7 @@
   "left": {
    "program_id": 91,
    "program_name": "91_21_L_P1_pl50_cp_imu_v1.1_opt.",
-   "file": null,
+   "file": "LEFT_21_L_P1_pl50_cp_imu_v1.1_optimized.txt",
    "stage": {
     "pole_mm": 50.0,
     "hand": [
@@ -33,7 +33,7 @@
   "right": {
    "program_id": 91,
    "program_name": "91_21_R_P1_pl200_cp_imu_v1.1_op.",
-   "file": null,
+   "file": "RIGHT_21_R_P1_pl200_cp_imu_v1.1_optimized.txt",
    "stage": {
     "pole_mm": 200.0,
     "hand": [

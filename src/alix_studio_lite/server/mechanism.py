@@ -2673,6 +2673,32 @@ def warm_up(robot) -> str:
         return f"not warmed ({exc})"
 
 
+def warm_up_in_background(robot, done=None) -> threading.Thread:
+    """warm_up on a thread of its own (the user, 11 Dec: the login page opens without waiting ~16 s for it), with
+    ``robot.camera_warming`` set from before it starts until it ends, done or not: no motion meanwhile
+    (robot_standin.require_camera_ready). ``done(result, seconds)``: told at its end (the terminal's line)."""
+    t0 = time.monotonic()
+    robot.camera_warming = t0
+
+    def work():
+        result = "not warmed (stopped)"
+        try:
+            result = warm_up(robot)
+        except Exception as exc:                                                    # noqa: BLE001 - said, never raised
+            result = f"not warmed ({exc})"
+        finally:
+            robot.camera_warming = None
+            if done is not None:
+                try:
+                    done(result, time.monotonic() - t0)
+                except Exception:                                                   # noqa: BLE001 - a message only
+                    pass
+
+    th = threading.Thread(target=work, name="lite-perception-warm", daemon=True)
+    th.start()
+    return th
+
+
 def camera_required(robot, stage: str | None = None) -> dict:
     """The wrist camera before a Real run with a lid or seat task: without it nothing runs (the owner, 23 Oct). Until
     then Lite did as ALIX's sender does (the owner, 18 Oct): it started all the same and read every check as NOT, so a

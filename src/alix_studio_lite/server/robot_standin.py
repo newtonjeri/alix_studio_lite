@@ -87,6 +87,9 @@ DEVICE_HINTS = {
 }
 
 
+
+WARM_EXPECT_S = 20.0      #: how long the wrist camera's background warm-up takes, as the hold says it (16-18 s on the lab laptop)
+
 class StandInArm:
     def __init__(self, side: str, store: Path):
         self.side = side
@@ -215,6 +218,7 @@ class StandInRobot:
         self._seen: dict = {}                           # side -> what was last reported (errors, link, E-stop)
         self.mode = "visual"                            # visual | hwsim | real, set by LiteApp.set_mode
         self.switching: str | None = None               # the mode the controllers are being switched to: no motion meanwhile
+        self.camera_warming: float | None = None        # when the wrist camera's background warm-up began (monotonic): no motion meanwhile
         self.link_kind = link
         self.links: dict = {}                           # side -> robot_link.ArmLink while connected
         self.test_estop: dict = {}                      # an engineer's E-stop test on emulated arms
@@ -540,6 +544,19 @@ class StandInRobot:
         jobs = [j for j in self.jobs.running() if j.kind in MOTION_KINDS]
         return jobs[0].title if jobs else None
 
+    def require_camera_ready(self) -> None:
+        """No motion while the wrist camera's perception loads in the background after a real-arm start (the user, 11 Dec:
+        the login page opens at once, and a run asked for meanwhile waits): the load takes every core for about 16 s, and
+        a 5 ms stream fed more than 10 ms late ends itself. Lifted when the load ends, done or not (mechanism.warm_up never
+        raises; a failed one is loaded by the first check)."""
+        t0 = self.camera_warming
+        if t0 is None:
+            return
+        left = WARM_EXPECT_S - (time.monotonic() - t0)
+        when = f"about {left:.0f} s left" if left >= 1 else "nearly done"
+        raise UserError(f"The wrist camera is still loading ({when}). Nothing moved.",
+                        "Wait until CAM in the top bar is green, then try again.", code="busy")
+
     def require_motion(self, side: str, alone: bool = False) -> None:
         """Every motion's interlocks. ``alone``: the other arm must be still too, and stays so while
         this runs (V32's single-arm transition: "the opposite arm must remain stopped")."""
@@ -552,6 +569,7 @@ class StandInRobot:
             raise UserError(why[0], why[1])
         if self.switching:
             raise UserError(f"The controllers are switching to {self.switching}.", "Try again in a moment.", code="busy")
+        self.require_camera_ready()
         teaching = [a.side for a in self.arms.values() if a.teaching]
         if teaching:
             raise UserError(f"Drag teaching is running on the {teaching[0].upper()} arm.",

@@ -1,0 +1,4683 @@
+[
+ {
+  "file": "21_L_P1_pl50_cp_imu_v1.1.txt",
+  "side": "left",
+  "direction": "right",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "no solution near the taught arm from 23.20 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "26 lines have no arm pose near the taught one: no solution near the taught arm from 23.20 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "21_L_P1_pl50_cp_imu_v1.1.txt",
+  "side": "left",
+  "direction": "left",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "past the arm's reach (the arm straight) from 24.99 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "300 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 24.99 s, a joint at its limit from 32.62 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "21_L_P1_pl50_cp_imu_v1.1.txt",
+  "side": "left",
+  "direction": "rear+left",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "past the arm's reach (the arm straight) from 9.98 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "986 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 9.98 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "21_L_P1_pl50_cp_imu_v1.1.txt",
+  "side": "left",
+  "direction": "rear",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "past the arm's reach (the arm straight) from 9.94 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "1042 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 9.94 s, a joint at its limit from 32.66 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "21_L_P1_pl50_cp_imu_v1.1.txt",
+  "side": "left",
+  "direction": "rear+right",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "past the arm's reach (the arm straight) from 9.88 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "1063 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 9.88 s, no solution near the taught arm from 23.18 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "21_L_P1_pl50_cp_imu_v1.1.txt",
+  "side": "left",
+  "direction": "front",
+  "unit": "mm",
+  "path_max": 25,
+  "follows_max": 5,
+  "beyond": false,
+  "fail": {
+   "step": 30,
+   "why": "the arm's shape jumps (12.1 deg in one line)"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 14.69,
+    "reach_mm": 4.7
+   },
+   {
+    "step": 10,
+    "verdict": "RETIME",
+    "reason": "speed J1 0.74 -> 0.83 of its bar",
+    "min_margin": 14.47,
+    "reach_mm": 9.3
+   },
+   {
+    "step": 15,
+    "verdict": "RETIME",
+    "reason": "speed J1 0.74 -> 0.95 of its bar",
+    "min_margin": 14.23,
+    "reach_mm": 14.0
+   },
+   {
+    "step": 20,
+    "verdict": "RETIME",
+    "reason": "speed J1 0.74 -> 1.01 of its bar",
+    "min_margin": 13.96,
+    "reach_mm": 18.6
+   },
+   {
+    "step": 25,
+    "verdict": "RETIME",
+    "reason": "speed J1 0.74 -> 1.03 of its bar",
+    "min_margin": 13.67,
+    "reach_mm": 23.2
+   },
+   {
+    "step": 30,
+    "verdict": "CANNOT",
+    "reason": "a step of 12.1 deg between two lines (the arm's shape jumps)",
+    "min_margin": 13.35,
+    "reach_mm": 27.9
+   }
+  ]
+ },
+ {
+  "file": "21_L_P1_pl50_cp_imu_v1.1.txt",
+  "side": "left",
+  "direction": "tilt clockwise",
+  "unit": "deg",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 1,
+   "why": "no solution near the taught arm from 23.19 s"
+  },
+  "rows": [
+   {
+    "step": 1,
+    "verdict": "CANNOT",
+    "reason": "35 lines have no arm pose near the taught one: no solution near the taught arm from 23.19 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "22_L_P2_pl200_cp_XY_V2.1.txt",
+  "side": "left",
+  "direction": "rear",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "past the arm's reach (the arm straight) from 2.44 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "148 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 2.44 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "22_L_P2_pl200_cp_XY_V2.1.txt",
+  "side": "left",
+  "direction": "left",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "past the arm's reach (the arm straight) from 2.85 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "5 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 2.85 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "21_L_P1_pl50_cp_imu_v1.1.txt",
+  "side": "left",
+  "direction": "front+right",
+  "unit": "mm",
+  "path_max": 15,
+  "follows_max": 10,
+  "beyond": false,
+  "fail": {
+   "step": 20,
+   "why": "no solution near the taught arm from 23.21 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 13.68,
+    "reach_mm": 4.8
+   },
+   {
+    "step": 10,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 12.63,
+    "reach_mm": 8.3
+   },
+   {
+    "step": 15,
+    "verdict": "RETIME",
+    "reason": "speed J1 0.74 -> 2.03 of its bar",
+    "min_margin": 11.65,
+    "reach_mm": 11.4
+   },
+   {
+    "step": 20,
+    "verdict": "CANNOT",
+    "reason": "20 lines have no arm pose near the taught one: no solution near the taught arm from 23.21 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "21_L_P1_pl50_cp_imu_v1.1.txt",
+  "side": "left",
+  "direction": "tilt anticlockwise",
+  "unit": "deg",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 1,
+   "why": "past the arm's reach (the arm straight) from 24.93 s"
+  },
+  "rows": [
+   {
+    "step": 1,
+    "verdict": "CANNOT",
+    "reason": "764 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 24.93 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "22_L_P2_pl200_cp_XY_V2.1.txt",
+  "side": "left",
+  "direction": "rear+left",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "past the arm's reach (the arm straight) from 2.46 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "145 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 2.46 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "22_L_P2_pl200_cp_XY_V2.1.txt",
+  "side": "left",
+  "direction": "front",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "a joint at its limit from 4.41 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "671 lines have no arm pose near the taught one: a joint at its limit from 4.41 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "22_L_P2_pl200_cp_XY_V2.1.txt",
+  "side": "left",
+  "direction": "right",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "past the arm's reach (the arm straight) from 14.63 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "641 lines have no arm pose near the taught one: a joint at its limit from 4.42 s, past reach (the arm straight: J4 at 0) from 14.63 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "22_L_P2_pl200_cp_XY_V2.1.txt",
+  "side": "left",
+  "direction": "front+right",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "a joint at its limit from 4.41 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "659 lines have no arm pose near the taught one: a joint at its limit from 4.41 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "22_L_P2_pl200_cp_XY_V2.1.txt",
+  "side": "left",
+  "direction": "tilt clockwise",
+  "unit": "deg",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 1,
+   "why": "a joint at its limit from 4.42 s"
+  },
+  "rows": [
+   {
+    "step": 1,
+    "verdict": "CANNOT",
+    "reason": "646 lines have no arm pose near the taught one: a joint at its limit from 4.42 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "22_L_P2_pl200_cp_XY_V2.1.txt",
+  "side": "left",
+  "direction": "rear+right",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "past the arm's reach (the arm straight) from 2.44 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "753 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 2.44 s, a joint at its limit from 4.43 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "22_L_P2_pl200_cp_XY_V2.1.txt",
+  "side": "left",
+  "direction": "front+left",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "a joint at its limit from 4.40 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "683 lines have no arm pose near the taught one: a joint at its limit from 4.40 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "22_L_P2_pl200_cp_XY_V2.1.txt",
+  "side": "left",
+  "direction": "tilt anticlockwise",
+  "unit": "deg",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 1,
+   "why": "past the arm's reach (the arm straight) from 2.77 s"
+  },
+  "rows": [
+   {
+    "step": 1,
+    "verdict": "CANNOT",
+    "reason": "59 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 2.77 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "23_L_P2_pl200_gp_XY_V2.1.txt",
+  "side": "left",
+  "direction": "rear",
+  "unit": "mm",
+  "path_max": 50,
+  "follows_max": 30,
+  "beyond": true,
+  "fail": null,
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 10.78,
+    "reach_mm": 65.8
+   },
+   {
+    "step": 10,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 12.11,
+    "reach_mm": 60.9
+   },
+   {
+    "step": 15,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 13.45,
+    "reach_mm": 56.0
+   },
+   {
+    "step": 20,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 14.8,
+    "reach_mm": 51.0
+   },
+   {
+    "step": 25,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 16.16,
+    "reach_mm": 46.1
+   },
+   {
+    "step": 30,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 17.53,
+    "reach_mm": 41.2
+   },
+   {
+    "step": 35,
+    "verdict": "RETIME",
+    "reason": "acceleration J4 2.57 -> 2.84 of its bar",
+    "min_margin": 18.92,
+    "reach_mm": 36.2
+   },
+   {
+    "step": 40,
+    "verdict": "RETIME",
+    "reason": "acceleration J4 2.57 -> 2.90 of its bar",
+    "min_margin": 20.32,
+    "reach_mm": 31.3
+   },
+   {
+    "step": 45,
+    "verdict": "RETIME",
+    "reason": "acceleration J4 2.57 -> 2.97 of its bar",
+    "min_margin": 21.73,
+    "reach_mm": 26.4
+   },
+   {
+    "step": 50,
+    "verdict": "RETIME",
+    "reason": "acceleration J4 2.57 -> 3.06 of its bar",
+    "min_margin": 23.16,
+    "reach_mm": 21.4
+   }
+  ]
+ },
+ {
+  "file": "23_L_P2_pl200_gp_XY_V2.1.txt",
+  "side": "left",
+  "direction": "left",
+  "unit": "mm",
+  "path_max": 50,
+  "follows_max": 50,
+  "beyond": true,
+  "fail": null,
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 8.93,
+    "reach_mm": 71.2
+   },
+   {
+    "step": 10,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 8.42,
+    "reach_mm": 71.5
+   },
+   {
+    "step": 15,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 7.94,
+    "reach_mm": 71.8
+   },
+   {
+    "step": 20,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 7.49,
+    "reach_mm": 72.0
+   },
+   {
+    "step": 25,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 7.07,
+    "reach_mm": 72.1
+   },
+   {
+    "step": 30,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 6.68,
+    "reach_mm": 72.2
+   },
+   {
+    "step": 35,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 6.32,
+    "reach_mm": 72.1
+   },
+   {
+    "step": 40,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 6.0,
+    "reach_mm": 72.0
+   },
+   {
+    "step": 45,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 5.71,
+    "reach_mm": 71.8
+   },
+   {
+    "step": 50,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 5.46,
+    "reach_mm": 71.5
+   }
+  ]
+ },
+ {
+  "file": "23_L_P2_pl200_gp_XY_V2.1.txt",
+  "side": "left",
+  "direction": "front",
+  "unit": "mm",
+  "path_max": 35,
+  "follows_max": 20,
+  "beyond": false,
+  "fail": {
+   "step": 40,
+   "why": "a joint at its limit from 0.00 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 8.15,
+    "reach_mm": 75.6
+   },
+   {
+    "step": 10,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 6.85,
+    "reach_mm": 80.6
+   },
+   {
+    "step": 15,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 5.56,
+    "reach_mm": 85.5
+   },
+   {
+    "step": 20,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 4.28,
+    "reach_mm": 90.4
+   },
+   {
+    "step": 25,
+    "verdict": "RETIME",
+    "reason": "J2 over its speed rating (1.00)",
+    "min_margin": 3.01,
+    "reach_mm": 95.3
+   },
+   {
+    "step": 30,
+    "verdict": "RETIME",
+    "reason": "J2 over its speed rating (1.02)",
+    "min_margin": 1.75,
+    "reach_mm": 100.2
+   },
+   {
+    "step": 35,
+    "verdict": "RETIME",
+    "reason": "J2 over its speed rating (1.03)",
+    "min_margin": 0.5,
+    "reach_mm": 105.1
+   },
+   {
+    "step": 40,
+    "verdict": "CANNOT",
+    "reason": "161 lines have no arm pose near the taught one: a joint at its limit from 0.00 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "23_L_P2_pl200_gp_XY_V2.1.txt",
+  "side": "left",
+  "direction": "rear+left",
+  "unit": "mm",
+  "path_max": 50,
+  "follows_max": 20,
+  "beyond": true,
+  "fail": null,
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 10.25,
+    "reach_mm": 66.2
+   },
+   {
+    "step": 10,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 11.09,
+    "reach_mm": 61.7
+   },
+   {
+    "step": 15,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 11.99,
+    "reach_mm": 57.0
+   },
+   {
+    "step": 20,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 12.94,
+    "reach_mm": 52.2
+   },
+   {
+    "step": 25,
+    "verdict": "RETIME",
+    "reason": "acceleration J4 2.57 -> 2.84 of its bar",
+    "min_margin": 13.94,
+    "reach_mm": 47.4
+   },
+   {
+    "step": 30,
+    "verdict": "RETIME",
+    "reason": "acceleration J4 2.57 -> 2.93 of its bar",
+    "min_margin": 14.99,
+    "reach_mm": 42.5
+   },
+   {
+    "step": 35,
+    "verdict": "RETIME",
+    "reason": "acceleration J4 2.57 -> 3.02 of its bar",
+    "min_margin": 16.09,
+    "reach_mm": 37.5
+   },
+   {
+    "step": 40,
+    "verdict": "RETIME",
+    "reason": "acceleration J4 2.57 -> 3.14 of its bar",
+    "min_margin": 17.24,
+    "reach_mm": 32.5
+   },
+   {
+    "step": 45,
+    "verdict": "RETIME",
+    "reason": "acceleration J4 2.57 -> 3.29 of its bar",
+    "min_margin": 18.44,
+    "reach_mm": 27.4
+   },
+   {
+    "step": 50,
+    "verdict": "RETIME",
+    "reason": "acceleration J4 2.57 -> 3.46 of its bar",
+    "min_margin": 19.68,
+    "reach_mm": 22.2
+   }
+  ]
+ },
+ {
+  "file": "23_L_P2_pl200_gp_XY_V2.1.txt",
+  "side": "left",
+  "direction": "right",
+  "unit": "mm",
+  "path_max": 50,
+  "follows_max": 40,
+  "beyond": true,
+  "fail": null,
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 10.01,
+    "reach_mm": 70.2
+   },
+   {
+    "step": 10,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 10.59,
+    "reach_mm": 69.6
+   },
+   {
+    "step": 15,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 11.19,
+    "reach_mm": 68.8
+   },
+   {
+    "step": 20,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 11.82,
+    "reach_mm": 68.1
+   },
+   {
+    "step": 25,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 12.47,
+    "reach_mm": 67.2
+   },
+   {
+    "step": 30,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 13.15,
+    "reach_mm": 66.3
+   },
+   {
+    "step": 35,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 13.85,
+    "reach_mm": 65.3
+   },
+   {
+    "step": 40,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 14.58,
+    "reach_mm": 64.2
+   },
+   {
+    "step": 45,
+    "verdict": "RETIME",
+    "reason": "acceleration J7 2.57 -> 2.91 of its bar",
+    "min_margin": 15.33,
+    "reach_mm": 63.1
+   },
+   {
+    "step": 50,
+    "verdict": "RETIME",
+    "reason": "acceleration J7 2.57 -> 4.09 of its bar",
+    "min_margin": 16.1,
+    "reach_mm": 61.9
+   }
+  ]
+ },
+ {
+  "file": "23_L_P2_pl200_gp_XY_V2.1.txt",
+  "side": "left",
+  "direction": "front+left",
+  "unit": "mm",
+  "path_max": 20,
+  "follows_max": 20,
+  "beyond": false,
+  "fail": {
+   "step": 25,
+   "why": "J4 at its limit (0.43 deg left)"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 7.62,
+    "reach_mm": 76.1
+   },
+   {
+    "step": 10,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 5.79,
+    "reach_mm": 81.4
+   },
+   {
+    "step": 15,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 3.98,
+    "reach_mm": 86.6
+   },
+   {
+    "step": 20,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 2.19,
+    "reach_mm": 91.7
+   },
+   {
+    "step": 25,
+    "verdict": "CANNOT",
+    "reason": "J4 comes 0.43 deg from its limit",
+    "min_margin": 0.43,
+    "reach_mm": 95.9
+   }
+  ]
+ },
+ {
+  "file": "23_L_P2_pl200_gp_XY_V2.1.txt",
+  "side": "left",
+  "direction": "rear+right",
+  "unit": "mm",
+  "path_max": 50,
+  "follows_max": 25,
+  "beyond": true,
+  "fail": null,
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 11.32,
+    "reach_mm": 65.3
+   },
+   {
+    "step": 10,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 13.21,
+    "reach_mm": 59.7
+   },
+   {
+    "step": 15,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 15.12,
+    "reach_mm": 54.1
+   },
+   {
+    "step": 20,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 17.05,
+    "reach_mm": 48.5
+   },
+   {
+    "step": 25,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 19.01,
+    "reach_mm": 42.8
+   },
+   {
+    "step": 30,
+    "verdict": "RETIME",
+    "reason": "jerk J1 0.36 -> 0.42 of its bar",
+    "min_margin": 20.99,
+    "reach_mm": 37.1
+   },
+   {
+    "step": 35,
+    "verdict": "RETIME",
+    "reason": "acceleration J7 2.57 -> 3.74 of its bar",
+    "min_margin": 23.0,
+    "reach_mm": 31.3
+   },
+   {
+    "step": 40,
+    "verdict": "RETIME",
+    "reason": "speed J1 0.96 -> 1.35 of its bar",
+    "min_margin": 25.04,
+    "reach_mm": 25.4
+   },
+   {
+    "step": 45,
+    "verdict": "RETIME",
+    "reason": "speed J1 0.96 -> 2.21 of its bar",
+    "min_margin": 27.11,
+    "reach_mm": 19.6
+   },
+   {
+    "step": 50,
+    "verdict": "RETIME",
+    "reason": "speed J1 0.96 -> 4.10 of its bar",
+    "min_margin": 29.21,
+    "reach_mm": 13.7
+   }
+  ]
+ },
+ {
+  "file": "23_L_P2_pl200_gp_XY_V2.1.txt",
+  "side": "left",
+  "direction": "front+right",
+  "unit": "mm",
+  "path_max": 50,
+  "follows_max": 20,
+  "beyond": true,
+  "fail": null,
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 8.71,
+    "reach_mm": 75.1
+   },
+   {
+    "step": 10,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 8.01,
+    "reach_mm": 79.3
+   },
+   {
+    "step": 15,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 7.37,
+    "reach_mm": 83.5
+   },
+   {
+    "step": 20,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 6.78,
+    "reach_mm": 87.6
+   },
+   {
+    "step": 25,
+    "verdict": "RETIME",
+    "reason": "J2 over its speed rating (1.01)",
+    "min_margin": 6.25,
+    "reach_mm": 91.5
+   },
+   {
+    "step": 30,
+    "verdict": "RETIME",
+    "reason": "J2 over its speed rating (1.02)",
+    "min_margin": 5.79,
+    "reach_mm": 95.4
+   },
+   {
+    "step": 35,
+    "verdict": "RETIME",
+    "reason": "jerk J6 0.36 -> 0.40 of its bar",
+    "min_margin": 5.38,
+    "reach_mm": 99.1
+   },
+   {
+    "step": 40,
+    "verdict": "RETIME",
+    "reason": "jerk J6 0.36 -> 0.41 of its bar",
+    "min_margin": 5.03,
+    "reach_mm": 102.7
+   },
+   {
+    "step": 45,
+    "verdict": "RETIME",
+    "reason": "speed J2 0.96 -> 1.05 of its bar",
+    "min_margin": 4.74,
+    "reach_mm": 106.3
+   },
+   {
+    "step": 50,
+    "verdict": "RETIME",
+    "reason": "speed J2 0.96 -> 1.07 of its bar",
+    "min_margin": 4.51,
+    "reach_mm": 109.7
+   }
+  ]
+ },
+ {
+  "file": "23_L_P2_pl200_gp_XY_V2.1.txt",
+  "side": "left",
+  "direction": "tilt anticlockwise",
+  "unit": "deg",
+  "path_max": 10,
+  "follows_max": 7,
+  "beyond": true,
+  "fail": null,
+  "rows": [
+   {
+    "step": 1,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 9.52,
+    "reach_mm": 69.0
+   },
+   {
+    "step": 2,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 9.63,
+    "reach_mm": 67.1
+   },
+   {
+    "step": 3,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 9.81,
+    "reach_mm": 65.0
+   },
+   {
+    "step": 4,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 10.05,
+    "reach_mm": 62.8
+   },
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 10.35,
+    "reach_mm": 60.4
+   },
+   {
+    "step": 6,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 10.72,
+    "reach_mm": 57.8
+   },
+   {
+    "step": 7,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 11.15,
+    "reach_mm": 55.1
+   },
+   {
+    "step": 8,
+    "verdict": "RETIME",
+    "reason": "acceleration J4 2.57 -> 2.87 of its bar",
+    "min_margin": 11.64,
+    "reach_mm": 52.3
+   },
+   {
+    "step": 9,
+    "verdict": "RETIME",
+    "reason": "acceleration J4 2.57 -> 2.92 of its bar",
+    "min_margin": 12.2,
+    "reach_mm": 49.3
+   },
+   {
+    "step": 10,
+    "verdict": "RETIME",
+    "reason": "acceleration J7 2.57 -> 3.46 of its bar",
+    "min_margin": 12.81,
+    "reach_mm": 46.1
+   }
+  ]
+ },
+ {
+  "file": "24_L_P3_pl200_cp_XY_V1.1.txt",
+  "side": "left",
+  "direction": "rear",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "past the arm's reach (the arm straight) from 2.12 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "120 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 2.12 s, no solution near the taught arm from 14.35 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "24_L_P3_pl200_cp_XY_V1.1.txt",
+  "side": "left",
+  "direction": "right",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "past the arm's reach (the arm straight) from 2.19 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "49 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 2.19 s, no solution near the taught arm from 14.36 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "24_L_P3_pl200_cp_XY_V1.1.txt",
+  "side": "left",
+  "direction": "rear+left",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "past the arm's reach (the arm straight) from 2.12 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "92 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 2.12 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "23_L_P2_pl200_gp_XY_V2.1.txt",
+  "side": "left",
+  "direction": "tilt clockwise",
+  "unit": "deg",
+  "path_max": 8,
+  "follows_max": 4,
+  "beyond": false,
+  "fail": {
+   "step": 9,
+   "why": "the arm's shape jumps (29.3 deg in one line)"
+  },
+  "rows": [
+   {
+    "step": 1,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 9.46,
+    "reach_mm": 72.3
+   },
+   {
+    "step": 2,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 9.52,
+    "reach_mm": 73.6
+   },
+   {
+    "step": 3,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 9.64,
+    "reach_mm": 74.8
+   },
+   {
+    "step": 4,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 9.82,
+    "reach_mm": 75.8
+   },
+   {
+    "step": 5,
+    "verdict": "RETIME",
+    "reason": "jerk J1 0.36 -> 0.61 of its bar",
+    "min_margin": 10.06,
+    "reach_mm": 76.6
+   },
+   {
+    "step": 6,
+    "verdict": "RETIME",
+    "reason": "speed J1 0.96 -> 1.18 of its bar",
+    "min_margin": 10.37,
+    "reach_mm": 77.2
+   },
+   {
+    "step": 7,
+    "verdict": "RETIME",
+    "reason": "speed J1 0.96 -> 2.12 of its bar",
+    "min_margin": 10.73,
+    "reach_mm": 77.7
+   },
+   {
+    "step": 8,
+    "verdict": "RETIME",
+    "reason": "speed J1 0.96 -> 4.60 of its bar",
+    "min_margin": 11.16,
+    "reach_mm": 78.0
+   },
+   {
+    "step": 9,
+    "verdict": "CANNOT",
+    "reason": "a step of 29.3 deg between two lines (the arm's shape jumps)",
+    "min_margin": 11.64,
+    "reach_mm": 78.1
+   }
+  ]
+ },
+ {
+  "file": "24_L_P3_pl200_cp_XY_V1.1.txt",
+  "side": "left",
+  "direction": "rear+right",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "past the arm's reach (the arm straight) from 2.12 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "129 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 2.12 s, no solution near the taught arm from 14.38 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "24_L_P3_pl200_cp_XY_V1.1.txt",
+  "side": "left",
+  "direction": "left",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "a joint at its limit from 4.03 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "985 lines have no arm pose near the taught one: a joint at its limit from 4.03 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "24_L_P3_pl200_cp_XY_V1.1.txt",
+  "side": "left",
+  "direction": "front",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "a joint at its limit from 4.03 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "985 lines have no arm pose near the taught one: a joint at its limit from 4.03 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "24_L_P3_pl200_cp_XY_V1.1.txt",
+  "side": "left",
+  "direction": "front+right",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "a joint at its limit from 4.05 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "942 lines have no arm pose near the taught one: a joint at its limit from 4.05 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_L_P3_pl200_gp_XY_V1.1.txt",
+  "side": "left",
+  "direction": "front",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "no solution near the taught arm from 9.23 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "8 lines have no arm pose near the taught one: no solution near the taught arm from 9.23 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "21_L_P1_pl50_cp_imu_v1.1.txt",
+  "side": "left",
+  "direction": "front+left",
+  "unit": "mm",
+  "path_max": 50,
+  "follows_max": 0,
+  "beyond": true,
+  "fail": null,
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "RETIME",
+    "reason": "acceleration J5 4.13 -> 6.38 of its bar",
+    "min_margin": 14.57,
+    "reach_mm": 4.5
+   },
+   {
+    "step": 10,
+    "verdict": "RETIME",
+    "reason": "speed J1 0.74 -> 0.95 of its bar",
+    "min_margin": 14.23,
+    "reach_mm": 8.9
+   },
+   {
+    "step": 15,
+    "verdict": "RETIME",
+    "reason": "speed J5 0.74 -> 1.42 of its bar",
+    "min_margin": 13.84,
+    "reach_mm": 13.2
+   },
+   {
+    "step": 20,
+    "verdict": "RETIME",
+    "reason": "speed J1 0.74 -> 1.11 of its bar",
+    "min_margin": 13.42,
+    "reach_mm": 17.5
+   },
+   {
+    "step": 25,
+    "verdict": "RETIME",
+    "reason": "speed J1 0.74 -> 1.10 of its bar",
+    "min_margin": 12.96,
+    "reach_mm": 21.7
+   },
+   {
+    "step": 30,
+    "verdict": "RETIME",
+    "reason": "speed J1 0.74 -> 1.10 of its bar",
+    "min_margin": 12.47,
+    "reach_mm": 25.8
+   },
+   {
+    "step": 35,
+    "verdict": "RETIME",
+    "reason": "speed J1 0.74 -> 1.11 of its bar",
+    "min_margin": 11.94,
+    "reach_mm": 29.8
+   },
+   {
+    "step": 40,
+    "verdict": "RETIME",
+    "reason": "speed J5 0.74 -> 1.14 of its bar",
+    "min_margin": 11.38,
+    "reach_mm": 33.8
+   },
+   {
+    "step": 45,
+    "verdict": "RETIME",
+    "reason": "speed J5 0.74 -> 1.36 of its bar",
+    "min_margin": 10.78,
+    "reach_mm": 37.7
+   },
+   {
+    "step": 50,
+    "verdict": "RETIME",
+    "reason": "speed J5 0.74 -> 1.72 of its bar",
+    "min_margin": 10.16,
+    "reach_mm": 41.5
+   }
+  ]
+ },
+ {
+  "file": "24_L_P3_pl200_cp_XY_V1.1.txt",
+  "side": "left",
+  "direction": "front+left",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "a joint at its limit from 4.01 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "1023 lines have no arm pose near the taught one: a joint at its limit from 4.01 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_L_P3_pl200_gp_XY_V1.1.txt",
+  "side": "left",
+  "direction": "left",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "no solution near the taught arm from 8.04 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "10 lines have no arm pose near the taught one: no solution near the taught arm from 8.04 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_L_P3_pl200_gp_XY_V1.1.txt",
+  "side": "left",
+  "direction": "rear",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "no solution near the taught arm from 7.85 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "134 lines have no arm pose near the taught one: no solution near the taught arm from 7.85 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_L_P3_pl200_gp_XY_V1.1.txt",
+  "side": "left",
+  "direction": "right",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "no solution near the taught arm from 8.05 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "50 lines have no arm pose near the taught one: no solution near the taught arm from 8.05 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "24_L_P3_pl200_cp_XY_V1.1.txt",
+  "side": "left",
+  "direction": "tilt clockwise",
+  "unit": "deg",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 1,
+   "why": "a joint at its limit from 4.05 s"
+  },
+  "rows": [
+   {
+    "step": 1,
+    "verdict": "CANNOT",
+    "reason": "927 lines have no arm pose near the taught one: a joint at its limit from 4.05 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_L_P3_pl200_gp_XY_V1.1.txt",
+  "side": "left",
+  "direction": "rear+left",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "no solution near the taught arm from 7.84 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "39 lines have no arm pose near the taught one: no solution near the taught arm from 7.84 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_L_P3_pl200_gp_XY_V1.1.txt",
+  "side": "left",
+  "direction": "rear+right",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "no solution near the taught arm from 7.86 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "162 lines have no arm pose near the taught one: no solution near the taught arm from 7.86 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_L_P3_pl200_gp_XY_V1.1.txt",
+  "side": "left",
+  "direction": "front+right",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "no solution near the taught arm from 9.23 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "4 lines have no arm pose near the taught one: no solution near the taught arm from 9.23 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_L_P3_pl200_gp_XY_V1.1.txt",
+  "side": "left",
+  "direction": "front+left",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "no solution near the taught arm from 9.23 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "191 lines have no arm pose near the taught one: no solution near the taught arm from 9.23 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_L_P3_pl200_gp_XY_V1.1.txt",
+  "side": "left",
+  "direction": "tilt anticlockwise",
+  "unit": "deg",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 1,
+   "why": "the arm's shape jumps (69.4 deg in one line)"
+  },
+  "rows": [
+   {
+    "step": 1,
+    "verdict": "CANNOT",
+    "reason": "a step of 69.4 deg between two lines (the arm's shape jumps)",
+    "min_margin": 10.96,
+    "reach_mm": 3.9
+   }
+  ]
+ },
+ {
+  "file": "25_L_P3_pl200_gp_XY_V2.1.txt",
+  "side": "left",
+  "direction": "front",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "no solution near the taught arm from 9.83 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "9 lines have no arm pose near the taught one: no solution near the taught arm from 9.83 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_L_P3_pl200_gp_XY_V2.1.txt",
+  "side": "left",
+  "direction": "rear",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "no solution near the taught arm from 8.03 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "175 lines have no arm pose near the taught one: no solution near the taught arm from 8.03 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_L_P3_pl200_gp_XY_V2.1.txt",
+  "side": "left",
+  "direction": "left",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "no solution near the taught arm from 8.26 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "13 lines have no arm pose near the taught one: no solution near the taught arm from 8.26 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "24_L_P3_pl200_cp_XY_V1.1.txt",
+  "side": "left",
+  "direction": "tilt anticlockwise",
+  "unit": "deg",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 1,
+   "why": "past the arm's reach (the arm straight) from 2.16 s"
+  },
+  "rows": [
+   {
+    "step": 1,
+    "verdict": "CANNOT",
+    "reason": "1022 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 2.16 s, a joint at its limit from 4.04 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_L_P3_pl200_gp_XY_V2.1.txt",
+  "side": "left",
+  "direction": "right",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "no solution near the taught arm from 8.29 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "65 lines have no arm pose near the taught one: no solution near the taught arm from 8.29 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_L_P3_pl200_gp_XY_V1.1.txt",
+  "side": "left",
+  "direction": "tilt clockwise",
+  "unit": "deg",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 1,
+   "why": "a joint at its limit from 18.12 s"
+  },
+  "rows": [
+   {
+    "step": 1,
+    "verdict": "CANNOT",
+    "reason": "351 lines have no arm pose near the taught one: no solution near the taught arm from 8.05 s, a joint at its limit from 18.12 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_L_P3_pl200_gp_XY_V2.1.txt",
+  "side": "left",
+  "direction": "rear+left",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "no solution near the taught arm from 8.01 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "118 lines have no arm pose near the taught one: no solution near the taught arm from 8.01 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_L_P3_pl200_gp_XY_V2.1.txt",
+  "side": "left",
+  "direction": "front+right",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "no solution near the taught arm from 9.83 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "4 lines have no arm pose near the taught one: no solution near the taught arm from 9.83 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_L_P3_pl200_gp_XY_V2.1.txt",
+  "side": "left",
+  "direction": "tilt anticlockwise",
+  "unit": "deg",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 1,
+   "why": "the arm's shape jumps (69.9 deg in one line)"
+  },
+  "rows": [
+   {
+    "step": 1,
+    "verdict": "CANNOT",
+    "reason": "a step of 69.9 deg between two lines (the arm's shape jumps)",
+    "min_margin": 10.96,
+    "reach_mm": 3.9
+   }
+  ]
+ },
+ {
+  "file": "25_L_P3_pl200_gp_XY_V2.1.txt",
+  "side": "left",
+  "direction": "front+left",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "no solution near the taught arm from 9.83 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "248 lines have no arm pose near the taught one: no solution near the taught arm from 9.83 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "21_R_P1_pl200_cp_imu_v1.1.txt",
+  "side": "right",
+  "direction": "front",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "a joint at its limit from 16.96 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "357 lines have no arm pose near the taught one: a joint at its limit from 16.96 s, no solution near the taught arm from 18.58 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_L_P3_pl200_gp_XY_V2.1.txt",
+  "side": "left",
+  "direction": "tilt clockwise",
+  "unit": "deg",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 1,
+   "why": "a joint at its limit from 21.41 s"
+  },
+  "rows": [
+   {
+    "step": 1,
+    "verdict": "CANNOT",
+    "reason": "465 lines have no arm pose near the taught one: no solution near the taught arm from 8.29 s, a joint at its limit from 21.41 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_L_P3_pl200_gp_XY_V2.1.txt",
+  "side": "left",
+  "direction": "rear+right",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "no solution near the taught arm from 8.04 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "465 lines have no arm pose near the taught one: no solution near the taught arm from 8.04 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "21_R_P1_pl200_cp_imu_v1.1.txt",
+  "side": "right",
+  "direction": "rear",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "past the arm's reach (the arm straight) from 1.63 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "936 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 1.63 s, no solution near the taught arm from 17.04 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "21_R_P1_pl200_cp_imu_v1.1.txt",
+  "side": "right",
+  "direction": "left",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "past the arm's reach (the arm straight) from 18.30 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "484 lines have no arm pose near the taught one: a joint at its limit from 16.96 s, no solution near the taught arm from 17.92 s, past reach (the arm straight: J4 at 0) from 18.30 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "21_R_P1_pl200_cp_imu_v1.1.txt",
+  "side": "right",
+  "direction": "rear+left",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "past the arm's reach (the arm straight) from 1.64 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "923 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 1.64 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "21_R_P1_pl200_cp_imu_v1.1.txt",
+  "side": "right",
+  "direction": "front+left",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "a joint at its limit from 16.96 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "362 lines have no arm pose near the taught one: a joint at its limit from 16.96 s, no solution near the taught arm from 18.09 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "21_R_P1_pl200_cp_imu_v1.1.txt",
+  "side": "right",
+  "direction": "rear+right",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "past the arm's reach (the arm straight) from 1.62 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "837 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 1.62 s, no solution near the taught arm from 17.04 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "21_R_P1_pl200_cp_imu_v1.1.txt",
+  "side": "right",
+  "direction": "right",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "past the arm's reach (the arm straight) from 1.71 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "1173 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 1.71 s, no solution near the taught arm from 17.04 s, a joint at its limit from 18.79 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "21_R_P1_pl200_cp_imu_v1.1.txt",
+  "side": "right",
+  "direction": "tilt clockwise",
+  "unit": "deg",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 1,
+   "why": "past the arm's reach (the arm straight) from 1.66 s"
+  },
+  "rows": [
+   {
+    "step": 1,
+    "verdict": "CANNOT",
+    "reason": "588 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 1.66 s, no solution near the taught arm from 17.04 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "22_R_P2_pl200_gp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "rear",
+  "unit": "mm",
+  "path_max": 50,
+  "follows_max": 35,
+  "beyond": true,
+  "fail": null,
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 17.78,
+    "reach_mm": 72.1
+   },
+   {
+    "step": 10,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 19.18,
+    "reach_mm": 68.6
+   },
+   {
+    "step": 15,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 20.59,
+    "reach_mm": 65.0
+   },
+   {
+    "step": 20,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 22.02,
+    "reach_mm": 61.4
+   },
+   {
+    "step": 25,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 23.46,
+    "reach_mm": 57.7
+   },
+   {
+    "step": 30,
+    "verdict": "FOLLOWS",
+    "reason": "nearer a singularity than the taught file: 14.1 deg (type 1 (J2 and J6 at 0) at 9.10 s) against 15.2",
+    "min_margin": 24.91,
+    "reach_mm": 54.0
+   },
+   {
+    "step": 35,
+    "verdict": "FOLLOWS",
+    "reason": "nearer a singularity than the taught file: 13.9 deg (type 1 (J2 and J6 at 0) at 9.10 s) against 15.2",
+    "min_margin": 26.38,
+    "reach_mm": 50.2
+   },
+   {
+    "step": 40,
+    "verdict": "RETIME",
+    "reason": "jerk J4 0.20 -> 0.22 of its bar",
+    "min_margin": 27.86,
+    "reach_mm": 46.4
+   },
+   {
+    "step": 45,
+    "verdict": "RETIME",
+    "reason": "acceleration J4 1.64 -> 1.82 of its bar",
+    "min_margin": 29.35,
+    "reach_mm": 42.6
+   },
+   {
+    "step": 50,
+    "verdict": "RETIME",
+    "reason": "acceleration J4 1.64 -> 1.87 of its bar",
+    "min_margin": 30.86,
+    "reach_mm": 38.8
+   }
+  ]
+ },
+ {
+  "file": "21_R_P1_pl200_cp_imu_v1.1.txt",
+  "side": "right",
+  "direction": "front+right",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "a joint at its limit from 16.96 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "571 lines have no arm pose near the taught one: a joint at its limit from 16.96 s, no solution near the taught arm from 18.09 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "21_R_P1_pl200_cp_imu_v1.1.txt",
+  "side": "right",
+  "direction": "tilt anticlockwise",
+  "unit": "deg",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 1,
+   "why": "a joint at its limit from 16.96 s"
+  },
+  "rows": [
+   {
+    "step": 1,
+    "verdict": "CANNOT",
+    "reason": "359 lines have no arm pose near the taught one: a joint at its limit from 16.96 s, no solution near the taught arm from 18.57 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "22_R_P2_pl200_gp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "front",
+  "unit": "mm",
+  "path_max": 50,
+  "follows_max": 50,
+  "beyond": true,
+  "fail": null,
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 14.92,
+    "reach_mm": 78.9
+   },
+   {
+    "step": 10,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 13.49,
+    "reach_mm": 82.2
+   },
+   {
+    "step": 15,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 12.06,
+    "reach_mm": 85.5
+   },
+   {
+    "step": 20,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 10.65,
+    "reach_mm": 88.8
+   },
+   {
+    "step": 25,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 9.24,
+    "reach_mm": 92.0
+   },
+   {
+    "step": 30,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 7.84,
+    "reach_mm": 95.2
+   },
+   {
+    "step": 35,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 6.44,
+    "reach_mm": 98.3
+   },
+   {
+    "step": 40,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 5.06,
+    "reach_mm": 101.4
+   },
+   {
+    "step": 45,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 3.68,
+    "reach_mm": 104.5
+   },
+   {
+    "step": 50,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 2.3,
+    "reach_mm": 107.5
+   }
+  ]
+ },
+ {
+  "file": "22_R_P2_pl200_gp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "left",
+  "unit": "mm",
+  "path_max": 50,
+  "follows_max": 50,
+  "beyond": true,
+  "fail": null,
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 16.53,
+    "reach_mm": 75.2
+   },
+   {
+    "step": 10,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 16.73,
+    "reach_mm": 74.8
+   },
+   {
+    "step": 15,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 16.95,
+    "reach_mm": 74.4
+   },
+   {
+    "step": 20,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 17.21,
+    "reach_mm": 73.9
+   },
+   {
+    "step": 25,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 17.49,
+    "reach_mm": 73.3
+   },
+   {
+    "step": 30,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 17.81,
+    "reach_mm": 72.7
+   },
+   {
+    "step": 35,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 18.15,
+    "reach_mm": 72.0
+   },
+   {
+    "step": 40,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 18.52,
+    "reach_mm": 71.2
+   },
+   {
+    "step": 45,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 18.91,
+    "reach_mm": 70.4
+   },
+   {
+    "step": 50,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 19.34,
+    "reach_mm": 69.6
+   }
+  ]
+ },
+ {
+  "file": "22_R_P2_pl200_gp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "right",
+  "unit": "mm",
+  "path_max": 50,
+  "follows_max": 50,
+  "beyond": true,
+  "fail": null,
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 16.0,
+    "reach_mm": 75.7
+   },
+   {
+    "step": 10,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 15.64,
+    "reach_mm": 75.6
+   },
+   {
+    "step": 15,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 15.31,
+    "reach_mm": 75.5
+   },
+   {
+    "step": 20,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 15.01,
+    "reach_mm": 75.2
+   },
+   {
+    "step": 25,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 14.74,
+    "reach_mm": 74.9
+   },
+   {
+    "step": 30,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 14.5,
+    "reach_mm": 74.6
+   },
+   {
+    "step": 35,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 14.3,
+    "reach_mm": 74.2
+   },
+   {
+    "step": 40,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 14.12,
+    "reach_mm": 73.7
+   },
+   {
+    "step": 45,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 13.97,
+    "reach_mm": 73.1
+   },
+   {
+    "step": 50,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 13.86,
+    "reach_mm": 72.5
+   }
+  ]
+ },
+ {
+  "file": "22_R_P2_pl200_gp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "rear+left",
+  "unit": "mm",
+  "path_max": 50,
+  "follows_max": 35,
+  "beyond": true,
+  "fail": null,
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 17.98,
+    "reach_mm": 71.8
+   },
+   {
+    "step": 10,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 19.64,
+    "reach_mm": 68.0
+   },
+   {
+    "step": 15,
+    "verdict": "FOLLOWS",
+    "reason": "nearer a singularity than the taught file: 14.1 deg (type 1 (J2 and J6 at 0) at 9.11 s) against 15.2",
+    "min_margin": 21.32,
+    "reach_mm": 64.1
+   },
+   {
+    "step": 20,
+    "verdict": "FOLLOWS",
+    "reason": "nearer a singularity than the taught file: 13.7 deg (type 1 (J2 and J6 at 0) at 9.11 s) against 15.2",
+    "min_margin": 23.04,
+    "reach_mm": 60.1
+   },
+   {
+    "step": 25,
+    "verdict": "FOLLOWS",
+    "reason": "nearer a singularity than the taught file: 13.1 deg (type 1 (J2 and J6 at 0) at 9.11 s) against 15.2",
+    "min_margin": 24.79,
+    "reach_mm": 56.0
+   },
+   {
+    "step": 30,
+    "verdict": "FOLLOWS",
+    "reason": "nearer a singularity than the taught file: 12.5 deg (type 1 (J2 and J6 at 0) at 9.09 s) against 15.2",
+    "min_margin": 26.58,
+    "reach_mm": 51.9
+   },
+   {
+    "step": 35,
+    "verdict": "FOLLOWS",
+    "reason": "nearer a singularity than the taught file: 13.3 deg (type 1 (J2 and J6 at 0) at 8.94 s) against 15.2",
+    "min_margin": 28.41,
+    "reach_mm": 47.6
+   },
+   {
+    "step": 40,
+    "verdict": "RETIME",
+    "reason": "jerk J4 0.20 -> 0.22 of its bar",
+    "min_margin": 30.27,
+    "reach_mm": 43.3
+   },
+   {
+    "step": 45,
+    "verdict": "RETIME",
+    "reason": "acceleration J4 1.64 -> 1.82 of its bar",
+    "min_margin": 30.03,
+    "reach_mm": 39.0
+   },
+   {
+    "step": 50,
+    "verdict": "RETIME",
+    "reason": "acceleration J4 1.64 -> 1.88 of its bar",
+    "min_margin": 29.29,
+    "reach_mm": 34.5
+   }
+  ]
+ },
+ {
+  "file": "22_R_P2_pl200_gp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "front+left",
+  "unit": "mm",
+  "path_max": 50,
+  "follows_max": 50,
+  "beyond": true,
+  "fail": null,
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 15.09,
+    "reach_mm": 78.6
+   },
+   {
+    "step": 10,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 13.87,
+    "reach_mm": 81.5
+   },
+   {
+    "step": 15,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 12.69,
+    "reach_mm": 84.4
+   },
+   {
+    "step": 20,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 11.55,
+    "reach_mm": 87.1
+   },
+   {
+    "step": 25,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 10.47,
+    "reach_mm": 89.7
+   },
+   {
+    "step": 30,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 9.44,
+    "reach_mm": 92.2
+   },
+   {
+    "step": 35,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 8.46,
+    "reach_mm": 94.6
+   },
+   {
+    "step": 40,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 7.53,
+    "reach_mm": 96.9
+   },
+   {
+    "step": 45,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 6.67,
+    "reach_mm": 99.0
+   },
+   {
+    "step": 50,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 5.86,
+    "reach_mm": 101.0
+   }
+  ]
+ },
+ {
+  "file": "22_R_P2_pl200_gp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "rear+right",
+  "unit": "mm",
+  "path_max": 50,
+  "follows_max": 35,
+  "beyond": true,
+  "fail": null,
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 17.39,
+    "reach_mm": 72.2
+   },
+   {
+    "step": 10,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 18.45,
+    "reach_mm": 68.5
+   },
+   {
+    "step": 15,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 19.56,
+    "reach_mm": 64.7
+   },
+   {
+    "step": 20,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 20.72,
+    "reach_mm": 60.9
+   },
+   {
+    "step": 25,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 21.92,
+    "reach_mm": 56.9
+   },
+   {
+    "step": 30,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 23.16,
+    "reach_mm": 52.9
+   },
+   {
+    "step": 35,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 24.45,
+    "reach_mm": 48.8
+   },
+   {
+    "step": 40,
+    "verdict": "RETIME",
+    "reason": "acceleration J4 1.64 -> 1.81 of its bar",
+    "min_margin": 25.79,
+    "reach_mm": 44.6
+   },
+   {
+    "step": 45,
+    "verdict": "RETIME",
+    "reason": "acceleration J4 1.64 -> 1.86 of its bar",
+    "min_margin": 27.17,
+    "reach_mm": 40.3
+   },
+   {
+    "step": 50,
+    "verdict": "RETIME",
+    "reason": "acceleration J4 1.64 -> 1.93 of its bar",
+    "min_margin": 28.6,
+    "reach_mm": 35.9
+   }
+  ]
+ },
+ {
+  "file": "23_R_P2_pl200_cp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "rear",
+  "unit": "mm",
+  "path_max": 5,
+  "follows_max": 5,
+  "beyond": false,
+  "fail": {
+   "step": 10,
+   "why": "past the arm's reach (the arm straight) from 7.08 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "nearer a singularity than the taught file: 7.3 deg (type 2 (J4 at 0: the arm straight) at 7.49 s) against 15.3",
+    "min_margin": 29.2,
+    "reach_mm": 0.9
+   },
+   {
+    "step": 10,
+    "verdict": "CANNOT",
+    "reason": "105 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 7.08 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "22_R_P2_pl200_gp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "front+right",
+  "unit": "mm",
+  "path_max": 45,
+  "follows_max": 45,
+  "beyond": false,
+  "fail": {
+   "step": 50,
+   "why": "a joint at its limit from 8.36 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 14.61,
+    "reach_mm": 79.1
+   },
+   {
+    "step": 10,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 12.86,
+    "reach_mm": 82.6
+   },
+   {
+    "step": 15,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 11.15,
+    "reach_mm": 85.8
+   },
+   {
+    "step": 20,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 9.46,
+    "reach_mm": 88.9
+   },
+   {
+    "step": 25,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 7.8,
+    "reach_mm": 91.8
+   },
+   {
+    "step": 30,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 6.16,
+    "reach_mm": 94.6
+   },
+   {
+    "step": 35,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 4.56,
+    "reach_mm": 97.3
+   },
+   {
+    "step": 40,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 2.99,
+    "reach_mm": 99.9
+   },
+   {
+    "step": 45,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 1.45,
+    "reach_mm": 102.4
+   },
+   {
+    "step": 50,
+    "verdict": "CANNOT",
+    "reason": "24 lines have no arm pose near the taught one: a joint at its limit from 8.36 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "23_R_P2_pl200_cp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "front",
+  "unit": "mm",
+  "path_max": 45,
+  "follows_max": 15,
+  "beyond": false,
+  "fail": {
+   "step": 50,
+   "why": "the arm's shape jumps (14.0 deg in one line)"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 26.56,
+    "reach_mm": 6.6
+   },
+   {
+    "step": 10,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 25.26,
+    "reach_mm": 8.2
+   },
+   {
+    "step": 15,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 23.98,
+    "reach_mm": 9.6
+   },
+   {
+    "step": 20,
+    "verdict": "RETIME",
+    "reason": "jerk J5 0.40 -> 0.55 of its bar",
+    "min_margin": 22.65,
+    "reach_mm": 11.0
+   },
+   {
+    "step": 25,
+    "verdict": "RETIME",
+    "reason": "speed J5 0.77 -> 0.85 of its bar",
+    "min_margin": 21.3,
+    "reach_mm": 11.8
+   },
+   {
+    "step": 30,
+    "verdict": "RETIME",
+    "reason": "speed J5 0.77 -> 0.95 of its bar",
+    "min_margin": 19.95,
+    "reach_mm": 12.2
+   },
+   {
+    "step": 35,
+    "verdict": "RETIME",
+    "reason": "speed J5 0.77 -> 1.11 of its bar",
+    "min_margin": 18.62,
+    "reach_mm": 12.4
+   },
+   {
+    "step": 40,
+    "verdict": "RETIME",
+    "reason": "speed J5 0.77 -> 1.41 of its bar",
+    "min_margin": 17.3,
+    "reach_mm": 12.7
+   },
+   {
+    "step": 45,
+    "verdict": "RETIME",
+    "reason": "speed J5 0.77 -> 2.13 of its bar",
+    "min_margin": 15.99,
+    "reach_mm": 12.8
+   },
+   {
+    "step": 50,
+    "verdict": "CANNOT",
+    "reason": "a step of 14.0 deg between two lines (the arm's shape jumps)",
+    "min_margin": 14.7,
+    "reach_mm": 12.9
+   }
+  ]
+ },
+ {
+  "file": "22_R_P2_pl200_gp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "tilt anticlockwise",
+  "unit": "deg",
+  "path_max": 10,
+  "follows_max": 9,
+  "beyond": true,
+  "fail": null,
+  "rows": [
+   {
+    "step": 1,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 15.92,
+    "reach_mm": 76.6
+   },
+   {
+    "step": 2,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 15.54,
+    "reach_mm": 77.6
+   },
+   {
+    "step": 3,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 15.21,
+    "reach_mm": 78.5
+   },
+   {
+    "step": 4,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 14.95,
+    "reach_mm": 79.2
+   },
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 14.75,
+    "reach_mm": 79.8
+   },
+   {
+    "step": 6,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 14.62,
+    "reach_mm": 80.2
+   },
+   {
+    "step": 7,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 14.55,
+    "reach_mm": 80.5
+   },
+   {
+    "step": 8,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 14.54,
+    "reach_mm": 80.7
+   },
+   {
+    "step": 9,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 14.59,
+    "reach_mm": 80.7
+   },
+   {
+    "step": 10,
+    "verdict": "RETIME",
+    "reason": "jerk J1 0.20 -> 0.26 of its bar",
+    "min_margin": 14.71,
+    "reach_mm": 80.6
+   }
+  ]
+ },
+ {
+  "file": "23_R_P2_pl200_cp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "rear+left",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "past the arm's reach (the arm straight) from 7.23 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "77 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 7.23 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "23_R_P2_pl200_cp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "left",
+  "unit": "mm",
+  "path_max": 10,
+  "follows_max": 10,
+  "beyond": false,
+  "fail": {
+   "step": 15,
+   "why": "past the arm's reach (the arm straight) from 7.17 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "nearer a singularity than the taught file: 13.8 deg (type 2 (J4 at 0: the arm straight) at 7.23 s) against 15.3",
+    "min_margin": 28.23,
+    "reach_mm": 3.3
+   },
+   {
+    "step": 10,
+    "verdict": "FOLLOWS",
+    "reason": "nearer a singularity than the taught file: 9.5 deg (type 2 (J4 at 0: the arm straight) at 7.23 s) against 15.3",
+    "min_margin": 28.61,
+    "reach_mm": 1.6
+   },
+   {
+    "step": 15,
+    "verdict": "CANNOT",
+    "reason": "29 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 7.17 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "23_R_P2_pl200_cp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "rear+right",
+  "unit": "mm",
+  "path_max": 5,
+  "follows_max": 5,
+  "beyond": false,
+  "fail": {
+   "step": 10,
+   "why": "past the arm's reach (the arm straight) from 7.37 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "nearer a singularity than the taught file: 11.7 deg (type 2 (J4 at 0: the arm straight) at 7.47 s) against 15.3",
+    "min_margin": 28.88,
+    "reach_mm": 2.4
+   },
+   {
+    "step": 10,
+    "verdict": "CANNOT",
+    "reason": "49 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 7.37 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "22_R_P2_pl200_gp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "tilt clockwise",
+  "unit": "deg",
+  "path_max": 10,
+  "follows_max": 6,
+  "beyond": true,
+  "fail": null,
+  "rows": [
+   {
+    "step": 1,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 16.61,
+    "reach_mm": 74.2
+   },
+   {
+    "step": 2,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 16.91,
+    "reach_mm": 72.4
+   },
+   {
+    "step": 3,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 17.26,
+    "reach_mm": 70.6
+   },
+   {
+    "step": 4,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 17.68,
+    "reach_mm": 68.6
+   },
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 18.15,
+    "reach_mm": 66.5
+   },
+   {
+    "step": 6,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 18.69,
+    "reach_mm": 64.3
+   },
+   {
+    "step": 7,
+    "verdict": "RETIME",
+    "reason": "jerk J1 0.20 -> 0.22 of its bar",
+    "min_margin": 19.28,
+    "reach_mm": 62.0
+   },
+   {
+    "step": 8,
+    "verdict": "RETIME",
+    "reason": "acceleration J7 1.64 -> 2.16 of its bar",
+    "min_margin": 19.93,
+    "reach_mm": 59.5
+   },
+   {
+    "step": 9,
+    "verdict": "RETIME",
+    "reason": "speed J1 0.94 -> 1.19 of its bar",
+    "min_margin": 20.63,
+    "reach_mm": 57.0
+   },
+   {
+    "step": 10,
+    "verdict": "RETIME",
+    "reason": "speed J1 0.94 -> 2.35 of its bar",
+    "min_margin": 21.39,
+    "reach_mm": 54.3
+   }
+  ]
+ },
+ {
+  "file": "23_R_P2_pl200_cp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "tilt clockwise",
+  "unit": "deg",
+  "path_max": 4,
+  "follows_max": 2,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "past the arm's reach (the arm straight) from 6.67 s"
+  },
+  "rows": [
+   {
+    "step": 1,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 28.13,
+    "reach_mm": 4.2
+   },
+   {
+    "step": 2,
+    "verdict": "FOLLOWS",
+    "reason": "nearer a singularity than the taught file: 13.6 deg (type 2 (J4 at 0: the arm straight) at 6.73 s) against 15.3",
+    "min_margin": 28.45,
+    "reach_mm": 3.3
+   },
+   {
+    "step": 3,
+    "verdict": "RETIME",
+    "reason": "speed J5 0.77 -> 0.85 of its bar",
+    "min_margin": 28.82,
+    "reach_mm": 2.2
+   },
+   {
+    "step": 4,
+    "verdict": "RETIME",
+    "reason": "speed J5 0.77 -> 0.90 of its bar",
+    "min_margin": 29.25,
+    "reach_mm": 1.1
+   },
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "18 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 6.67 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "23_R_P2_pl200_cp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "front+left",
+  "unit": "mm",
+  "path_max": 45,
+  "follows_max": 10,
+  "beyond": false,
+  "fail": {
+   "step": 50,
+   "why": "the arm's shape jumps (22.2 deg in one line)"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 26.92,
+    "reach_mm": 6.1
+   },
+   {
+    "step": 10,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 26.01,
+    "reach_mm": 7.0
+   },
+   {
+    "step": 15,
+    "verdict": "RETIME",
+    "reason": "jerk J5 0.40 -> 0.47 of its bar",
+    "min_margin": 25.16,
+    "reach_mm": 7.9
+   },
+   {
+    "step": 20,
+    "verdict": "RETIME",
+    "reason": "jerk J5 0.40 -> 0.58 of its bar",
+    "min_margin": 24.36,
+    "reach_mm": 8.1
+   },
+   {
+    "step": 25,
+    "verdict": "RETIME",
+    "reason": "acceleration J5 2.92 -> 3.45 of its bar",
+    "min_margin": 23.62,
+    "reach_mm": 7.5
+   },
+   {
+    "step": 30,
+    "verdict": "RETIME",
+    "reason": "speed J5 0.77 -> 0.88 of its bar",
+    "min_margin": 22.92,
+    "reach_mm": 6.8
+   },
+   {
+    "step": 35,
+    "verdict": "RETIME",
+    "reason": "speed J1 0.77 -> 1.17 of its bar",
+    "min_margin": 22.29,
+    "reach_mm": 6.0
+   },
+   {
+    "step": 40,
+    "verdict": "RETIME",
+    "reason": "speed J1 0.77 -> 1.87 of its bar",
+    "min_margin": 21.7,
+    "reach_mm": 5.1
+   },
+   {
+    "step": 45,
+    "verdict": "RETIME",
+    "reason": "speed J1 0.77 -> 3.59 of its bar",
+    "min_margin": 21.18,
+    "reach_mm": 4.1
+   },
+   {
+    "step": 50,
+    "verdict": "CANNOT",
+    "reason": "a step of 22.2 deg between two lines (the arm's shape jumps)",
+    "min_margin": 20.7,
+    "reach_mm": 2.9
+   }
+  ]
+ },
+ {
+  "file": "24_1_R_P2_pl50_cp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "rear",
+  "unit": "mm",
+  "path_max": 5,
+  "follows_max": 5,
+  "beyond": false,
+  "fail": {
+   "step": 10,
+   "why": "past the arm's reach (the arm straight) from 0.00 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "nearer a singularity than the taught file: 6.8 deg (type 2 (J4 at 0: the arm straight) at 0.45 s) against 16.8",
+    "min_margin": 25.11,
+    "reach_mm": 0.8
+   },
+   {
+    "step": 10,
+    "verdict": "CANNOT",
+    "reason": "125 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 0.00 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "23_R_P2_pl200_cp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "right",
+  "unit": "mm",
+  "path_max": 50,
+  "follows_max": 30,
+  "beyond": true,
+  "fail": null,
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 27.54,
+    "reach_mm": 4.9
+   },
+   {
+    "step": 10,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 27.24,
+    "reach_mm": 4.7
+   },
+   {
+    "step": 15,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 26.92,
+    "reach_mm": 4.4
+   },
+   {
+    "step": 20,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 26.57,
+    "reach_mm": 4.1
+   },
+   {
+    "step": 25,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 26.22,
+    "reach_mm": 3.6
+   },
+   {
+    "step": 30,
+    "verdict": "FOLLOWS",
+    "reason": "nearer a singularity than the taught file: 13.5 deg (type 2 (J4 at 0: the arm straight) at 6.70 s) against 15.3",
+    "min_margin": 25.89,
+    "reach_mm": 3.2
+   },
+   {
+    "step": 35,
+    "verdict": "RETIME",
+    "reason": "speed J5 0.77 -> 0.85 of its bar",
+    "min_margin": 25.58,
+    "reach_mm": 2.6
+   },
+   {
+    "step": 40,
+    "verdict": "RETIME",
+    "reason": "speed J5 0.77 -> 0.87 of its bar",
+    "min_margin": 25.31,
+    "reach_mm": 2.1
+   },
+   {
+    "step": 45,
+    "verdict": "RETIME",
+    "reason": "speed J5 0.77 -> 0.89 of its bar",
+    "min_margin": 25.06,
+    "reach_mm": 1.4
+   },
+   {
+    "step": 50,
+    "verdict": "RETIME",
+    "reason": "speed J5 0.77 -> 0.91 of its bar",
+    "min_margin": 24.84,
+    "reach_mm": 0.7
+   }
+  ]
+ },
+ {
+  "file": "23_R_P2_pl200_cp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "front+right",
+  "unit": "mm",
+  "path_max": 40,
+  "follows_max": 15,
+  "beyond": false,
+  "fail": {
+   "step": 45,
+   "why": "the arm's shape jumps (47.1 deg in one line)"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 26.22,
+    "reach_mm": 6.5
+   },
+   {
+    "step": 10,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 24.51,
+    "reach_mm": 7.8
+   },
+   {
+    "step": 15,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 22.69,
+    "reach_mm": 8.9
+   },
+   {
+    "step": 20,
+    "verdict": "RETIME",
+    "reason": "speed J2 0.77 -> 0.87 of its bar",
+    "min_margin": 20.9,
+    "reach_mm": 9.9
+   },
+   {
+    "step": 25,
+    "verdict": "RETIME",
+    "reason": "speed J2 0.77 -> 0.91 of its bar",
+    "min_margin": 19.14,
+    "reach_mm": 10.9
+   },
+   {
+    "step": 30,
+    "verdict": "RETIME",
+    "reason": "speed J5 0.77 -> 1.02 of its bar",
+    "min_margin": 17.42,
+    "reach_mm": 11.7
+   },
+   {
+    "step": 35,
+    "verdict": "RETIME",
+    "reason": "speed J5 0.77 -> 1.28 of its bar",
+    "min_margin": 15.73,
+    "reach_mm": 12.3
+   },
+   {
+    "step": 40,
+    "verdict": "RETIME",
+    "reason": "speed J5 0.77 -> 1.89 of its bar",
+    "min_margin": 14.07,
+    "reach_mm": 12.9
+   },
+   {
+    "step": 45,
+    "verdict": "CANNOT",
+    "reason": "a step of 47.1 deg between two lines (the arm's shape jumps)",
+    "min_margin": 12.44,
+    "reach_mm": 13.3
+   }
+  ]
+ },
+ {
+  "file": "23_R_P2_pl200_cp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "tilt anticlockwise",
+  "unit": "deg",
+  "path_max": 6,
+  "follows_max": 3,
+  "beyond": false,
+  "fail": {
+   "step": 7,
+   "why": "past the arm's reach (the arm straight) from 7.11 s"
+  },
+  "rows": [
+   {
+    "step": 1,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 27.67,
+    "reach_mm": 4.7
+   },
+   {
+    "step": 2,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 27.53,
+    "reach_mm": 4.2
+   },
+   {
+    "step": 3,
+    "verdict": "FOLLOWS",
+    "reason": "nearer a singularity than the taught file: 14.2 deg (type 2 (J4 at 0: the arm straight) at 7.14 s) against 15.3",
+    "min_margin": 27.44,
+    "reach_mm": 3.5
+   },
+   {
+    "step": 4,
+    "verdict": "RETIME",
+    "reason": "speed J1 0.77 -> 0.86 of its bar",
+    "min_margin": 27.42,
+    "reach_mm": 2.8
+   },
+   {
+    "step": 5,
+    "verdict": "RETIME",
+    "reason": "speed J1 0.77 -> 1.01 of its bar",
+    "min_margin": 27.45,
+    "reach_mm": 1.9
+   },
+   {
+    "step": 6,
+    "verdict": "RETIME",
+    "reason": "speed J1 0.77 -> 1.09 of its bar",
+    "min_margin": 27.54,
+    "reach_mm": 0.9
+   },
+   {
+    "step": 7,
+    "verdict": "CANNOT",
+    "reason": "17 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 7.11 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "24_1_R_P2_pl50_cp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "front",
+  "unit": "mm",
+  "path_max": 50,
+  "follows_max": 35,
+  "beyond": true,
+  "fail": null,
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 25.36,
+    "reach_mm": 9.1
+   },
+   {
+    "step": 10,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 25.44,
+    "reach_mm": 13.2
+   },
+   {
+    "step": 15,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 25.5,
+    "reach_mm": 17.2
+   },
+   {
+    "step": 20,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 25.52,
+    "reach_mm": 21.2
+   },
+   {
+    "step": 25,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 25.53,
+    "reach_mm": 25.2
+   },
+   {
+    "step": 30,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 24.95,
+    "reach_mm": 29.2
+   },
+   {
+    "step": 35,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 23.59,
+    "reach_mm": 33.2
+   },
+   {
+    "step": 40,
+    "verdict": "RETIME",
+    "reason": "jerk J5 0.13 -> 0.15 of its bar",
+    "min_margin": 22.24,
+    "reach_mm": 37.1
+   },
+   {
+    "step": 45,
+    "verdict": "RETIME",
+    "reason": "jerk J5 0.13 -> 0.18 of its bar",
+    "min_margin": 20.91,
+    "reach_mm": 41.1
+   },
+   {
+    "step": 50,
+    "verdict": "RETIME",
+    "reason": "jerk J5 0.13 -> 0.20 of its bar",
+    "min_margin": 19.58,
+    "reach_mm": 45.0
+   }
+  ]
+ },
+ {
+  "file": "24_1_R_P2_pl50_cp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "left",
+  "unit": "mm",
+  "path_max": 15,
+  "follows_max": 15,
+  "beyond": false,
+  "fail": {
+   "step": 20,
+   "why": "past the arm's reach (the arm straight) from 0.00 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "nearer a singularity than the taught file: 14.1 deg (type 2 (J4 at 0: the arm straight) at 0.44 s) against 16.8",
+    "min_margin": 25.35,
+    "reach_mm": 3.5
+   },
+   {
+    "step": 10,
+    "verdict": "FOLLOWS",
+    "reason": "nearer a singularity than the taught file: 10.5 deg (type 2 (J4 at 0: the arm straight) at 0.00 s) against 16.8",
+    "min_margin": 25.44,
+    "reach_mm": 1.9
+   },
+   {
+    "step": 15,
+    "verdict": "FOLLOWS",
+    "reason": "nearer a singularity than the taught file: 4.2 deg (type 2 (J4 at 0: the arm straight) at 0.00 s) against 16.8",
+    "min_margin": 25.52,
+    "reach_mm": 0.3
+   },
+   {
+    "step": 20,
+    "verdict": "CANNOT",
+    "reason": "115 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 0.00 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "24_1_R_P2_pl50_cp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "rear+left",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "past the arm's reach (the arm straight) from 0.00 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "109 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 0.00 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "24_1_R_P2_pl50_cp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "rear+right",
+  "unit": "mm",
+  "path_max": 5,
+  "follows_max": 5,
+  "beyond": false,
+  "fail": {
+   "step": 10,
+   "why": "past the arm's reach (the arm straight) from 0.00 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "nearer a singularity than the taught file: 11.2 deg (type 2 (J4 at 0: the arm straight) at 0.45 s) against 16.8",
+    "min_margin": 25.0,
+    "reach_mm": 2.2
+   },
+   {
+    "step": 10,
+    "verdict": "CANNOT",
+    "reason": "107 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 0.00 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "24_1_R_P2_pl50_cp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "front+left",
+  "unit": "mm",
+  "path_max": 50,
+  "follows_max": 35,
+  "beyond": true,
+  "fail": null,
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 25.46,
+    "reach_mm": 7.6
+   },
+   {
+    "step": 10,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 25.62,
+    "reach_mm": 10.0
+   },
+   {
+    "step": 15,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 25.76,
+    "reach_mm": 12.4
+   },
+   {
+    "step": 20,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 25.85,
+    "reach_mm": 14.6
+   },
+   {
+    "step": 25,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 25.91,
+    "reach_mm": 16.8
+   },
+   {
+    "step": 30,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 25.94,
+    "reach_mm": 18.8
+   },
+   {
+    "step": 35,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 25.93,
+    "reach_mm": 20.8
+   },
+   {
+    "step": 40,
+    "verdict": "RETIME",
+    "reason": "jerk J5 0.13 -> 0.19 of its bar",
+    "min_margin": 25.88,
+    "reach_mm": 22.6
+   },
+   {
+    "step": 45,
+    "verdict": "RETIME",
+    "reason": "speed J5 0.95 -> 1.05 of its bar",
+    "min_margin": 25.8,
+    "reach_mm": 24.3
+   },
+   {
+    "step": 50,
+    "verdict": "RETIME",
+    "reason": "speed J5 0.95 -> 1.14 of its bar",
+    "min_margin": 25.69,
+    "reach_mm": 26.0
+   }
+  ]
+ },
+ {
+  "file": "24_1_R_P2_pl50_cp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "front+right",
+  "unit": "mm",
+  "path_max": 50,
+  "follows_max": 25,
+  "beyond": true,
+  "fail": null,
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 25.25,
+    "reach_mm": 10.5
+   },
+   {
+    "step": 10,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 25.22,
+    "reach_mm": 16.0
+   },
+   {
+    "step": 15,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 25.15,
+    "reach_mm": 21.5
+   },
+   {
+    "step": 20,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 25.05,
+    "reach_mm": 26.9
+   },
+   {
+    "step": 25,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 24.11,
+    "reach_mm": 32.3
+   },
+   {
+    "step": 30,
+    "verdict": "RETIME",
+    "reason": "jerk J5 0.13 -> 0.16 of its bar",
+    "min_margin": 22.33,
+    "reach_mm": 37.6
+   },
+   {
+    "step": 35,
+    "verdict": "RETIME",
+    "reason": "jerk J1 0.13 -> 0.24 of its bar",
+    "min_margin": 20.59,
+    "reach_mm": 42.9
+   },
+   {
+    "step": 40,
+    "verdict": "RETIME",
+    "reason": "acceleration J6 2.19 -> 2.50 of its bar",
+    "min_margin": 18.87,
+    "reach_mm": 48.1
+   },
+   {
+    "step": 45,
+    "verdict": "RETIME",
+    "reason": "acceleration J6 2.19 -> 3.08 of its bar",
+    "min_margin": 17.18,
+    "reach_mm": 53.3
+   },
+   {
+    "step": 50,
+    "verdict": "RETIME",
+    "reason": "speed J5 0.95 -> 1.12 of its bar",
+    "min_margin": 15.52,
+    "reach_mm": 58.4
+   }
+  ]
+ },
+ {
+  "file": "24_1_R_P2_pl50_cp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "right",
+  "unit": "mm",
+  "path_max": 50,
+  "follows_max": 45,
+  "beyond": true,
+  "fail": null,
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 25.14,
+    "reach_mm": 6.4
+   },
+   {
+    "step": 10,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 25.03,
+    "reach_mm": 7.7
+   },
+   {
+    "step": 15,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 24.9,
+    "reach_mm": 9.1
+   },
+   {
+    "step": 20,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 24.76,
+    "reach_mm": 10.3
+   },
+   {
+    "step": 25,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 24.62,
+    "reach_mm": 11.6
+   },
+   {
+    "step": 30,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 24.47,
+    "reach_mm": 12.7
+   },
+   {
+    "step": 35,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 24.3,
+    "reach_mm": 13.9
+   },
+   {
+    "step": 40,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 24.13,
+    "reach_mm": 14.9
+   },
+   {
+    "step": 45,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 23.95,
+    "reach_mm": 15.9
+   },
+   {
+    "step": 50,
+    "verdict": "RETIME",
+    "reason": "jerk J7 0.13 -> 0.16 of its bar",
+    "min_margin": 23.76,
+    "reach_mm": 16.9
+   }
+  ]
+ },
+ {
+  "file": "24_1_R_P2_pl50_cp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "tilt clockwise",
+  "unit": "deg",
+  "path_max": 6,
+  "follows_max": 5,
+  "beyond": false,
+  "fail": {
+   "step": 7,
+   "why": "past the arm's reach (the arm straight) from 0.00 s"
+  },
+  "rows": [
+   {
+    "step": 1,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 25.08,
+    "reach_mm": 4.5
+   },
+   {
+    "step": 2,
+    "verdict": "FOLLOWS",
+    "reason": "nearer a singularity than the taught file: 15.0 deg (type 2 (J4 at 0: the arm straight) at 0.45 s) against 16.8",
+    "min_margin": 24.88,
+    "reach_mm": 4.0
+   },
+   {
+    "step": 3,
+    "verdict": "FOLLOWS",
+    "reason": "nearer a singularity than the taught file: 13.6 deg (type 2 (J4 at 0: the arm straight) at 0.45 s) against 16.8",
+    "min_margin": 24.67,
+    "reach_mm": 3.3
+   },
+   {
+    "step": 4,
+    "verdict": "FOLLOWS",
+    "reason": "nearer a singularity than the taught file: 11.7 deg (type 2 (J4 at 0: the arm straight) at 0.45 s) against 16.8",
+    "min_margin": 24.42,
+    "reach_mm": 2.4
+   },
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "nearer a singularity than the taught file: 9.0 deg (type 2 (J4 at 0: the arm straight) at 0.45 s) against 16.8",
+    "min_margin": 24.15,
+    "reach_mm": 1.4
+   },
+   {
+    "step": 6,
+    "verdict": "RETIME",
+    "reason": "jerk J4 0.13 -> 0.29 of its bar",
+    "min_margin": 23.85,
+    "reach_mm": 0.3
+   },
+   {
+    "step": 7,
+    "verdict": "CANNOT",
+    "reason": "109 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 0.00 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_R_P3_pl50_gp_XY_V1.txt",
+  "side": "right",
+  "direction": "front",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "past the arm's reach (the arm straight) from 19.16 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "270 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 19.16 s, a joint at its limit from 27.70 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_R_P3_pl50_gp_XY_V1.txt",
+  "side": "right",
+  "direction": "right",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "the arm's shape jumps (15.0 deg in one line)"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "a step of 15.0 deg between two lines (the arm's shape jumps)",
+    "min_margin": 7.6,
+    "reach_mm": 0.4
+   }
+  ]
+ },
+ {
+  "file": "24_1_R_P2_pl50_cp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "tilt anticlockwise",
+  "unit": "deg",
+  "path_max": 8,
+  "follows_max": 5,
+  "beyond": false,
+  "fail": {
+   "step": 9,
+   "why": "the arm's shape jumps (21.9 deg in one line)"
+  },
+  "rows": [
+   {
+    "step": 1,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 25.39,
+    "reach_mm": 5.2
+   },
+   {
+    "step": 2,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 25.52,
+    "reach_mm": 5.3
+   },
+   {
+    "step": 3,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 25.61,
+    "reach_mm": 5.2
+   },
+   {
+    "step": 4,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 25.68,
+    "reach_mm": 5.0
+   },
+   {
+    "step": 5,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 25.73,
+    "reach_mm": 4.6
+   },
+   {
+    "step": 6,
+    "verdict": "RETIME",
+    "reason": "acceleration J1 2.19 -> 2.42 of its bar",
+    "min_margin": 25.75,
+    "reach_mm": 4.0
+   },
+   {
+    "step": 7,
+    "verdict": "RETIME",
+    "reason": "speed J5 0.95 -> 1.20 of its bar",
+    "min_margin": 25.75,
+    "reach_mm": 3.4
+   },
+   {
+    "step": 8,
+    "verdict": "RETIME",
+    "reason": "speed J1 0.95 -> 2.58 of its bar",
+    "min_margin": 25.73,
+    "reach_mm": 2.5
+   },
+   {
+    "step": 9,
+    "verdict": "CANNOT",
+    "reason": "a step of 21.9 deg between two lines (the arm's shape jumps)",
+    "min_margin": 25.68,
+    "reach_mm": 1.6
+   }
+  ]
+ },
+ {
+  "file": "25_R_P3_pl50_gp_XY_V1.txt",
+  "side": "right",
+  "direction": "rear",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "past the arm's reach (the arm straight) from 17.78 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "517 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 17.78 s, a joint at its limit from 27.80 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_R_P3_pl50_gp_XY_V1.txt",
+  "side": "right",
+  "direction": "rear+right",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "past the arm's reach (the arm straight) from 17.94 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "258 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 17.94 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_R_P3_pl50_gp_XY_V1.txt",
+  "side": "right",
+  "direction": "tilt clockwise",
+  "unit": "deg",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 1,
+   "why": "past the arm's reach (the arm straight) from 25.39 s"
+  },
+  "rows": [
+   {
+    "step": 1,
+    "verdict": "CANNOT",
+    "reason": "95 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 25.39 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_R_P3_pl50_gp_XY_V1.txt",
+  "side": "right",
+  "direction": "front+left",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "past the arm's reach (the arm straight) from 18.21 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "653 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 18.21 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_R_P3_pl50_gp_XY_V1.txt",
+  "side": "right",
+  "direction": "rear+left",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "past the arm's reach (the arm straight) from 17.70 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "1247 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 17.70 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_R_P3_pl50_gp_XY_V1.txt",
+  "side": "right",
+  "direction": "front+right",
+  "unit": "mm",
+  "path_max": 20,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 25,
+   "why": "a joint at its limit from 10.67 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "RETIME",
+    "reason": "speed J1 0.95 -> 3.13 of its bar",
+    "min_margin": 6.27,
+    "reach_mm": 1.3
+   },
+   {
+    "step": 10,
+    "verdict": "RETIME",
+    "reason": "speed J1 0.95 -> 1.67 of its bar",
+    "min_margin": 4.49,
+    "reach_mm": 2.2
+   },
+   {
+    "step": 15,
+    "verdict": "RETIME",
+    "reason": "speed J1 0.95 -> 1.20 of its bar",
+    "min_margin": 2.72,
+    "reach_mm": 2.2
+   },
+   {
+    "step": 20,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 0.97,
+    "reach_mm": 2.1
+   },
+   {
+    "step": 25,
+    "verdict": "CANNOT",
+    "reason": "39 lines have no arm pose near the taught one: a joint at its limit from 10.67 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_R_P3_pl50_gp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "front",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "past the arm's reach (the arm straight) from 21.37 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "304 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 21.37 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_R_P3_pl50_gp_XY_V1.txt",
+  "side": "right",
+  "direction": "left",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "past the arm's reach (the arm straight) from 17.75 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "998 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 17.75 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_R_P3_pl50_gp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "right",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "the arm's shape jumps (13.9 deg in one line)"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "a step of 13.9 deg between two lines (the arm's shape jumps)",
+    "min_margin": 7.6,
+    "reach_mm": 0.4
+   }
+  ]
+ },
+ {
+  "file": "25_R_P3_pl50_gp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "rear",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "past the arm's reach (the arm straight) from 19.55 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "582 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 19.55 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_R_P3_pl50_gp_XY_V1.txt",
+  "side": "right",
+  "direction": "tilt anticlockwise",
+  "unit": "deg",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 1,
+   "why": "past the arm's reach (the arm straight) from 17.79 s"
+  },
+  "rows": [
+   {
+    "step": 1,
+    "verdict": "CANNOT",
+    "reason": "832 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 17.79 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_R_P3_pl50_gp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "rear+right",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "past the arm's reach (the arm straight) from 19.76 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "303 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 19.76 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_R_P3_pl50_gp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "tilt clockwise",
+  "unit": "deg",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 1,
+   "why": "past the arm's reach (the arm straight) from 29.50 s"
+  },
+  "rows": [
+   {
+    "step": 1,
+    "verdict": "CANNOT",
+    "reason": "101 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 29.50 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_R_P3_pl50_gp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "left",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "past the arm's reach (the arm straight) from 19.52 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "1284 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 19.52 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_R_P3_pl50_gp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "front+left",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "past the arm's reach (the arm straight) from 20.12 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "896 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 20.12 s, a joint at its limit from 31.88 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_R_P3_pl50_gp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "rear+left",
+  "unit": "mm",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 5,
+   "why": "past the arm's reach (the arm straight) from 19.45 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "CANNOT",
+    "reason": "1591 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 19.45 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_R_P3_pl50_gp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "front+right",
+  "unit": "mm",
+  "path_max": 20,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 25,
+   "why": "a joint at its limit from 10.67 s"
+  },
+  "rows": [
+   {
+    "step": 5,
+    "verdict": "RETIME",
+    "reason": "speed J1 0.79 -> 2.62 of its bar",
+    "min_margin": 6.27,
+    "reach_mm": 1.3
+   },
+   {
+    "step": 10,
+    "verdict": "RETIME",
+    "reason": "speed J1 0.79 -> 1.38 of its bar",
+    "min_margin": 4.49,
+    "reach_mm": 2.2
+   },
+   {
+    "step": 15,
+    "verdict": "RETIME",
+    "reason": "speed J1 0.79 -> 1.00 of its bar",
+    "min_margin": 2.72,
+    "reach_mm": 2.2
+   },
+   {
+    "step": 20,
+    "verdict": "FOLLOWS",
+    "reason": "",
+    "min_margin": 0.97,
+    "reach_mm": 2.1
+   },
+   {
+    "step": 25,
+    "verdict": "CANNOT",
+    "reason": "39 lines have no arm pose near the taught one: a joint at its limit from 10.67 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ },
+ {
+  "file": "25_R_P3_pl50_gp_XY_V2.1.txt",
+  "side": "right",
+  "direction": "tilt anticlockwise",
+  "unit": "deg",
+  "path_max": 0,
+  "follows_max": 0,
+  "beyond": false,
+  "fail": {
+   "step": 1,
+   "why": "past the arm's reach (the arm straight) from 19.57 s"
+  },
+  "rows": [
+   {
+    "step": 1,
+    "verdict": "CANNOT",
+    "reason": "1115 lines have no arm pose near the taught one: past reach (the arm straight: J4 at 0) from 19.57 s, a joint at its limit from 31.91 s",
+    "min_margin": null,
+    "reach_mm": null
+   }
+  ]
+ }
+]
