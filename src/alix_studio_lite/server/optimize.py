@@ -41,7 +41,7 @@ FIT_FRAMES = 2500             #: the force fit takes every k-th frame, at most t
                               #: contact force within 0.18 N of the fit on every frame, 23-32 s down to 7 s an arm)
 START_DEG = 2.0               #: the arm "at" the file's first line: every joint together within this (staged there)
 FOLLOW_DEG = 3.0              #: a frame "follows" the file within this of its matched line
-DATA_VERSION = 5              #: data.json made by an older Lite is made again (5: a program that did not run, 11 Dec)
+DATA_VERSION = 6              #: data.json made by an older Lite is made again (6: the IMU's biggest shakes, 12 Dec)
 _DATA_LOCK = threading.Lock()
 
 
@@ -261,7 +261,26 @@ def _imu_data(folder: Path, meta: dict, t_zero: float, notes: list[str]) -> dict
     r = sig["rates"]
     return dict(thin(t, {"roll": r[:, 0], "pitch": r[:, 1], "yaw": r[:, 2], "rock": sig["rock"], "acc": sig["acc_h"]}),
                 rate_hz=round(float(cap["rate_hz"]), 1), lost=int(cap["lost"]), bias_from=sig["bias_from"],
-                peak_rock=round(float(np.max(sig["rock"])), 3))
+                peak_rock=round(float(np.max(sig["rock"])), 3), shake=_shakes(ir, sig, t_zero))
+
+
+SHAKE_TOP = 5                 #: the biggest shakes numbered on the IMU plot (the user, 12 Dec: "mark the imu oscillation")
+
+
+def _shakes(ir, sig: dict, t_zero: float) -> dict | None:
+    """Where the base shakes: the rocking rate above the bar of tools/imu_runs.py (BAR_X x the run's still noise),
+    and its SHAKE_TOP biggest peaks (at least PEAK_GAP_S apart), each with the stretch above the bar around it."""
+    try:
+        floor, _src = ir.noise_floor(sig, None)
+        bar = ir.BAR_X * floor
+        peaks = ir.find_peaks_above(sig, bar, ir.find_sections(sig, bar))
+    except Exception:                                                    # noqa: BLE001 - the plot is drawn without it
+        return None
+    top = sorted(peaks, key=lambda p: -p["peak_deg_s"])[:SHAKE_TOP]
+    return dict(bar=round(float(bar), 3), floor=round(float(floor), 4), bar_x=ir.BAR_X,
+                top=[dict(n=k + 1, t=round(p["t_peak"] - t_zero, 3), peak=round(p["peak_deg_s"], 2),
+                          t0=round(p["section_t0"] - t_zero, 3), t1=round(p["section_t1"] - t_zero, 3))
+                     for k, p in enumerate(top)])
 
 
 def _t_zero(folder: Path, meta: dict) -> float:
@@ -362,6 +381,7 @@ def safe_name(name: str) -> str:
 # ──────────────────────────────────────────────────────────────── Phase 2: the regions chosen on the IMU plot, edited
 
 EDIT_MIN_LINES = 3            #: a region shorter than this is not a region
+S_EDGE_WARN_DEGS = 5.0        #: S profile: a joint faster than this where the region joins the file is warned
 
 
 def _edit_region(seg: np.ndarray, r: dict) -> tuple[np.ndarray, list[str]]:
@@ -387,6 +407,15 @@ def _edit_region(seg: np.ndarray, r: dict) -> tuple[np.ndarray, list[str]]:
     if abs(pct - 100.0) > 1e-9:
         seg = manual.interpolate_region(seg, pct)[0]
         done.append(f"scale {pct:g} %")
+    if r.get("s_profile"):                       # ease in and out: the path kept, the speed ramped (S-shaped)
+        ramp = float(r.get("s_ramp_pct") or manual.S_RAMP_PCT)
+        edge = float(r.get("s_edge_pct") or manual.S_EDGE_PCT)
+        try:
+            before = len(seg)
+            seg = manual.s_profile_region(seg, ramp, edge)[0]
+        except ValueError as exc:
+            raise UserError(str(exc)) from None
+        done.append(f"S profile (ramps {ramp:g} %, ends at {edge:g} % speed, +{(len(seg) - before) * FILE_DT:.2f} s)")
     return seg.astype(np.int64), done
 
 
@@ -460,6 +489,13 @@ def edit_file(folder: Path, side: str, regions: list[dict], name: str | None = N
         parts.append(md[cursor:a])
         out_at += a - cursor
         seg, done = _edit_region(md[a:b + 1], r)
+        if r.get("s_profile"):                   # an S profile slows the region's ends: the file's speed there must be low
+            v = lambda i, j: float(np.abs(md[j] - md[i]).max()) / 1000.0 / FILE_DT          # noqa: E731 - deg/s
+            fast = [f"{w} {sp:.0f} deg/s" for w, sp in (("start", v(a - 1, a) if a > 0 else 0.0),
+                                                         ("end", v(b, b + 1) if b + 1 < n else 0.0)) if sp > S_EDGE_WARN_DEGS]
+            if fast:
+                done.append("WARNING: the arm is moving at the region's " + " and ".join(fast)
+                            + ", so the S profile makes a speed jump there; choose the edges where the arm is (nearly) still")
         parts.append(seg)
         report.append(dict(line0=a + 1, line1=b + 1, lines_in=int(b - a + 1), lines_out=int(len(seg)),
                            out0=out_at + 1, out1=out_at + len(seg), done=done or ["unchanged"]))

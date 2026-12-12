@@ -95,6 +95,69 @@ def _plan_side(app, side: str, given: dict, pid_project, k: int | None = None) -
     return dict(side=side, pid=pid, stated=stated, stage=stage, file=file, name=held.get("name"))
 
 
+SYNC_HOLD_S = 180.0      #: the most the synced start waits for both arms to be staged and at their first points
+
+
+def _first_row(app, side: str, p: dict):
+    """The first line of an arm's program (millidegrees): from its file, else Lite's record of sending it."""
+    if p["file"] is not None and len(p["file"][1]):
+        return [int(round(float(v))) for v in p["file"][1][0][:7]]
+    row = (app.robot.arm(side).programs.get(p["pid"]) or {}).get("first_row")
+    return list(row) if row else None
+
+
+def _lines_of(app, side: str, p: dict) -> int:
+    if p["file"] is not None:
+        return int(len(p["file"][1]))
+    return int((app.robot.arm(side).programs.get(p["pid"]) or {}).get("lines") or 0)
+
+
+def _synced_ready(app, job, plans, sides, mode, runs, stop_all) -> set:
+    """The synced start (the user, 12 Dec: "both trajectory file not start at same time"): each arm's pole and hand
+    staged and the arm moved to its first program's first point, both at once; RUN waits until both are there, so the
+    programs then begin to play together (only their files' reading differs, together_delays). An arm whose first
+    point is not known is left to the controller's own move (said). The arms that were made ready."""
+    jobs = {}
+    for s in sides:
+        p = plans[s][0]
+        row = _first_row(app, s, p)
+        if row is None:
+            job.log(f"{s.upper()}: program {p['pid']}'s first point is not known (no file): the controller moves it there "
+                    "itself, so it may start later than the other arm.", "warn")
+            continue
+        j = app.robot.move_to(s, f"the start of program {p['pid']}", f"{s.upper()} to the start of program {p['pid']}",
+                              stage=p["stage"], mode=mode, target_millideg=row)
+        jobs[s] = runs[s] = j.id
+    t0 = time.monotonic()
+    while True:
+        js = {s: app.jobs.get(i) for s, i in jobs.items()}
+        bad = [s for s, j in js.items() if j is None or j.state not in ("running", "done")]
+        if bad:
+            s = bad[0]
+            why = (js[s].error if js[s] else None) or "it did not finish"
+            stop_all(f"{s.upper()} did not reach its start")
+            raise UserError(f"{s.upper()} did not reach the start of program {plans[s][0]['pid']}: {why}",
+                            "Nothing was played. Check the arm, then run again.")
+        if all(j.state == "done" for j in js.values()):
+            break
+        if time.monotonic() - t0 > SYNC_HOLD_S:
+            stop_all("the arms did not reach their starts in time")
+            raise UserError(f"The arms did not reach their starts within {SYNC_HOLD_S:.0f} s.", "Nothing was played.")
+        job.progress("Synced start: " + " // ".join(f"{s.upper()} {'at its start' if j.state == 'done' else (j.stage or 'moving')}"
+                                                     for s, j in js.items()), 0, 0)
+        try:
+            job.sleep(0.2)
+        except Exception:
+            stop_all("STOP")
+            raise
+    for s in jobs:
+        runs.pop(s, None)
+    if jobs:
+        job.log("Synced start: " + " and ".join(f"{s.upper()}" for s in jobs) + " staged and at their first points; "
+                "both programs are let go together now.")
+    return set(jobs)
+
+
 @route("POST", "/api/optimize/run")
 def post_run(app, q, body, m):
     """RUN BOTH on the Optimization page: each arm's program from its slot, both started together (Run Stored's own
@@ -154,12 +217,18 @@ def post_run(app, q, body, m):
 
     headers = {"X-Lite-Token": getattr(REQUEST, "headers", {}).get("X-Lite-Token")}
 
-    def start_one(s: str, k: int) -> str:
-        """Program ``k`` of arm ``s`` from its slot, with Run Stored's own route: its pole and hand staged first."""
+    def start_one(s: str, k: int, staged: bool = False) -> str:
+        """Program ``k`` of arm ``s`` from its slot, with Run Stored's own route: its pole and hand staged first; or,
+        ``staged`` (the synced start), already staged and at its first point: only played."""
         p = plans[s][k]
-        one = {"program": p["pid"], "pid": body.get("pid"), "confirmed": True,
-               **({"pole_mm": p["stated"].pole_mm, "hand": list(p["stated"].hand)} if p["stated"] else {})}
-        v = api_advanced.post_run_stored(app, {}, one, SimpleNamespace(group=lambda _i, s=s: s))
+        if staged:
+            title_s = f"{s.upper()} program {p['pid']}" + (" in Hardware sim" if mode == "hwsim" else " on the real arm")
+            v = app.robot.run_stored(s, p["pid"], title_s, mode=mode, stage=p["stage"], how="as planned for this run",
+                                     row_set=True, staged=True).view()
+        else:
+            one = {"program": p["pid"], "pid": body.get("pid"), "confirmed": True,
+                   **({"pole_mm": p["stated"].pole_mm, "hand": list(p["stated"].hand)} if p["stated"] else {})}
+            v = api_advanced.post_run_stored(app, {}, one, SimpleNamespace(group=lambda _i, s=s: s))
         row = meta["sides"][s]["programs"][k]
         row.update(job=v["id"], t_start=time.monotonic(), state="running")
         if k == 0:
@@ -201,9 +270,15 @@ def post_run(app, q, body, m):
                                     + ("the stand-in" if all(r is None for r in reals.values()) else "emulated arms") + ").")
             meta["started_mono"] = time.monotonic()
             optimize.write_meta(folder, meta)
-            for s in sides:                                # the first programs started together
+            ready = _synced_ready(app, job, plans, sides, mode, runs, stop_all)   # both staged, at their first points
+            delays = workflow.together_delays({s: workflow.together_lead_s(_lines_of(app, s, plans[s][0])) for s in ready})
+            meta["sync"] = dict(ready=sorted(ready), delays=delays)
+            go = time.monotonic()
+            for s in sorted(sides, key=lambda x: delays.get(x, 0.0)):   # the first programs let go together: the
+                while (rest := go + delays.get(s, 0.0) - time.monotonic()) > 0:   # shorter file later by its load time
+                    time.sleep(min(rest, 0.02))
                 try:
-                    runs[s] = start_one(s, 0)
+                    runs[s] = start_one(s, 0, staged=s in ready)
                 except UserError as exc:
                     stop_all(f"{s.upper()} could not start: {exc}")
                     raise UserError(f"{s.upper()} did not start: {exc}", exc.hint) from None

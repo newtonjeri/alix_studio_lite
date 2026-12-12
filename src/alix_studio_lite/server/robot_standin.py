@@ -1740,7 +1740,7 @@ class StandInRobot:
         return staging.stage_from((rec or {}).get("stage"))
 
     def run_stored(self, side: str, program_id: int, title: str, mode: str | None = None, stage=None, how: str | None = None,
-                   row_set: bool = False):
+                   row_set: bool = False, staged: bool = False):
         """A program the arm's controller holds, run from its slot (Advanced Robot Controls, the Trajectory Viewer; the
         owner, 17 Oct: "running a saved program ... a project in a certain slot"): its own pole and hand staged first
         (the owner, 21 Oct: "the project's own pole and hand values must be applied ... not replaced by the default"):
@@ -1765,8 +1765,11 @@ class StandInRobot:
 
         def work(job):
             self._same_mode(mode, "the program did not start")
-            job.log(f"Program {pid}: pole and hand {staging.describe(st)} ({how}) first.")
-            self._stage(job, side, st, mode)
+            if staged:                                  # Optimization's synced start (12 Dec): staged and at its first
+                job.log(f"Program {pid}: pole and hand {staging.describe(st)} already staged, the arm at its first point.")
+            else:
+                job.log(f"Program {pid}: pole and hand {staging.describe(st)} ({how}) first.")
+                self._stage(job, side, st, mode)
             self._same_mode(mode, "the pole and the hand were staged, but the program did not start")
             real = self._real(side)
             if real is None:                            # the stand-in: what Lite sent to it

@@ -851,8 +851,8 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def _static(self, path: str):
-        if path == "/legacy":
-            return self._redirect("/legacy/")
+        if path in ("/legacy", "/guard"):                  # Teach Guard (api_guard): its own page at /guard/
+            return self._redirect(path + "/")
         if path == "/favicon.ico":                      # neither page has one
             self.send_response(204)
             self.send_header("Content-Length", "0")
@@ -881,6 +881,8 @@ class Handler(BaseHTTPRequestHandler):
             f = (WEB / path.lstrip("/")).resolve()
             if not f.is_relative_to(WEB.resolve()):
                 return self._send(404, b"not found", "text/plain")
+            if f.is_dir():
+                f = f / "index.html"
         if not f.is_file():
             return self._send(404, b"not found", "text/plain")
         ctype = mimetypes.guess_type(f.name)[0] or "application/octet-stream"
@@ -1035,5 +1037,5 @@ def make_server(app: LiteApp, port: int) -> ThreadingHTTPServer:
 
 
 # Routes kept in their own modules register themselves on import (after ROUTES exists).
-from . import api_advanced, api_calibration, api_library, api_mechanism, api_optimize, api_units, api_v2, api_workflow, routes_robot  # noqa: E402,F401
+from . import api_advanced, api_calibration, api_guard, api_library, api_mechanism, api_optimize, api_units, api_v2, api_workflow, routes_robot  # noqa: E402,F401
 from . import ugv_link_lite  # noqa: E402,F401

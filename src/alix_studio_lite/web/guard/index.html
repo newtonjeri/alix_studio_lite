@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teach Guard · ALIX Studio Lite</title>
+<link rel="stylesheet" href="guard.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>Teach Guard</b><span>drag teaching within reach · ALIX Studio Lite</span></div>
+  <div class="pills">
+    <span class="pill" id="modePill">mode ?</span>
+    <span class="pill" id="armPill">arm ?</span>
+    <label class="pill sound"><input type="checkbox" id="soundOn" checked> Sound alert</label>
+    <button class="ghost" id="testSound" type="button">Test sound</button>
+  </div>
+</header>
+
+<section id="login" class="card login">
+  <h2>Log in</h2>
+  <p class="muted">The operator PIN, as for Lite.</p>
+  <form id="loginForm"><input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN">
+    <button type="submit">Log in</button></form>
+  <p id="loginMsg" class="msg"></p>
+</section>
+
+<main id="app" hidden>
+  <section class="card controls">
+    <div class="row">
+      <div class="seg" id="armSeg">
+        <button type="button" data-side="left" class="on">LEFT arm</button>
+        <button type="button" data-side="right">RIGHT arm</button>
+      </div>
+      <label>File name <input id="fileName" value="bowl_inside" maxlength="40"></label>
+      <button type="button" id="startBtn" class="go">START drag teaching</button>
+      <button type="button" id="stopBtn" class="stop" disabled>STOP DRAG &amp; save</button>
+      <button type="button" id="cancelBtn" class="ghost" disabled>Cancel</button>
+      <span id="teachTime" class="clock">0.0 s</span>
+    </div>
+    <p id="teachMsg" class="msg"></p>
+  </section>
+
+  <section id="banner" class="banner unknown">
+    <div class="big" id="bannerTitle">Waiting for the arm…</div>
+    <ul id="bannerWords"></ul>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h3>Joints now <span class="muted small" id="srcText"></span></h3>
+      <div class="legend"><i class="g"></i> 20° or more from its limit <i class="y"></i> 10–20° <i class="r"></i> under 10°
+        · J4: green |J4| 30–110°, red under 15° (arm straight) · J2 and J6 both near 0 (shoulder and wrist in line):
+        yellow within 15°, red within 5° · <i class="seen"></i> range used while teaching</div>
+      <div id="joints"></div>
+    </section>
+    <section class="card">
+      <h3>Offset room at this pose <span class="muted small" id="offTitle"></span></h3>
+      <p class="muted small">The same hand pose with the UGV moved this much: green, the arm still reaches it with room;
+        yellow, a joint comes within 10° of its limit; red, the arm cannot reach it, or cannot follow the move from the
+        last pose without jumping to another arm shape (as the offset tool would refuse it).</p>
+      <div class="compass" id="compass"></div>
+      <div class="tilts" id="tilts"></div>
+      <p class="muted small" id="reachText"></p>
+    </section>
+  </div>
+
+  <section class="card">
+    <h3>Recordings <span class="muted small" id="folderText"></span></h3>
+    <div class="row settings">
+      <b>Required</b>
+      <label>UGV ± <input id="needMm" type="number" min="1" max="200" value="30" class="num"> mm</label>
+      <label>turn ± <input id="needDeg" type="number" min="0.1" max="20" step="0.1" value="1" class="num"> °</label>
+      <b>Also test</b>
+      <label><input id="testMm" value="10, 15, 20, 25, 30" class="list"> mm</label>
+      <label><input id="testDeg" value="0.5, 1, 2" class="list"> °</label>
+      <span class="muted small">The live view and the verdict use the required values; the others fill the grid in the check.
+        Press Check again after changing them.</span>
+    </div>
+    <div class="row">
+      <button type="button" class="ghost" id="refreshFiles">Refresh</button>
+      <label class="ghost file">Check a .txt from this computer <input type="file" id="loadFile" accept=".txt"></label>
+      <label>its pole (mm) <input id="loadPole" type="number" min="0" max="300" value="200" class="num"></label>
+    </div>
+    <table class="files"><thead><tr><th>File</th><th>Length</th><th>Pole</th><th>Taught</th><th>Check</th><th></th></tr></thead>
+      <tbody id="fileRows"></tbody></table>
+  </section>
+
+  <section class="card" id="report" hidden>
+    <h3 id="repTitle">Check</h3>
+    <div class="verdict" id="repVerdict"></div>
+    <div class="strip-wrap"><canvas id="repStrip" height="34"></canvas><div class="axis" id="repAxis"></div></div>
+    <div class="legend"><i class="g"></i> fine <i class="y"></i> a joint close (10–20°) <i class="r"></i> re-teach: a joint
+      under 10° from its limit, J4 straight, or an offset the arm cannot follow</div>
+    <h4>Watch when re-teaching</h4>
+    <ul id="repAdvice"></ul>
+    <h4>Each direction at each amount <span class="muted small">(hover a cell for where it fails and the smallest joint
+      margin)</span></h4>
+    <div id="repOffsets"></div>
+    <h4>Run it</h4>
+    <div class="row">
+      <label>Program slot <input id="slot" type="number" min="1" max="100" value="90" class="num"></label>
+      <button type="button" id="runBtn" class="go">Upload &amp; run</button>
+      <button type="button" id="saveBtn" title="A copy, in a folder you choose; the original stays in Lite's folder">Save to PC</button>
+      <span class="muted small">Hardware sim: the controller's SIM mode, nothing moves. Real robot: the arm moves (asked first).</span>
+    </div>
+    <p id="runMsg" class="msg"></p>
+  </section>
+</main>
+<script type="module" src="guard.js"></script>
+</body>
+</html>

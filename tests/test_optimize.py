@@ -88,6 +88,10 @@ def test_both_arms_run_together_and_the_run_is_kept_with_its_files(lite):
     d = call(lite, "GET", f"/api/optimize/runs/{out['run']}")
     assert set(d["arms"]) == {"left", "right"} and d["imu"] is None
     assert d["meta"]["sides"]["left"]["stage"]["pole_mm"] == 120 and d["meta"]["sides"]["left"]["state"] == "done"
+    # the synced start (the user, 12 Dec): both arms staged and at their first points, then let go together, the
+    # shorter file (LEFT, 120 lines) later by the difference in the files' reading
+    sync = d["meta"]["sync"]
+    assert sync["ready"] == ["left", "right"] and sync["delays"]["right"] == 0.0 and sync["delays"]["left"] > 0.0
     for side, n in (("left", 120), ("right", 160)):
         a = d["arms"][side]
         assert a["feed"] is None and a["force"] is None and a["match"] is None

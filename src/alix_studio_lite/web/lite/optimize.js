@@ -74,7 +74,7 @@ function armCard(side) {
   const id = (k) => `liteOpt${S(side)}${k}`;
   const radio = (value, text, checked) => el('label', { class: 'lite-opt-choice' },
     el('input', { type: 'radio', name: id('Source'), value, checked, onchange: () => sourceShown(side) }), el('span', { text }));
-  return el('div', { class: 'card lite-opt-arm', id: id('Card') },
+  return el('div', { class: 'lite-opt-arm lite-opt-pick', id: id('Card') },
     el('div', { class: 'lite-opt-arm-head' },
       el('h3', { text: `${S(side)} arm` }),
       el('label', { class: 'lite-opt-use' }, el('input', { type: 'checkbox', id: id('Use'), checked: true,
@@ -85,7 +85,7 @@ function armCard(side) {
       el('div', { class: 'mini-note', text: 'This arm runs its programs one after another, each with its own pole and hand '
         + 'staged first. Both arms start their first program together.' }),
       el('div', { class: 'lite-opt-prow lite-opt-phead' }, el('span', {}), el('span', {}), el('span', { text: 'Program' }),
-        el('span', { text: 'Its .txt to compare with (optional)' }), el('span', {})),
+        el('span', {}), el('span', {})),
       el('div', { id: id('List'), class: 'lite-opt-list' }),
       el('div', { class: 'lite-opt-actions' },
         el('button', { class: 'btn light', type: 'button', text: '＋ Add program', onclick: () => addRow(side) }),
@@ -93,31 +93,67 @@ function armCard(side) {
     el('div', { id: id('Upload'), class: 'lite-opt-fields', hidden: true },
       el('div', { class: 'field' }, el('label', { for: id('Files'), text: '.txt files to upload, then run in this order' }),
         el('input', { id: id('Files'), type: 'file', accept: '.txt', multiple: true, onchange: () => upRows(side) })),
-      el('div', { id: id('UpTable'), class: 'lite-opt-regions' })),
+      el('div', { id: id('UpTable'), class: 'lite-opt-regions' }),
+      el('div', { class: 'lite-opt-actions' },
+        el('button', { id: id('UploadOnly'), class: 'btn light', type: 'button', text: '⇧ Upload only',
+          title: 'Send the files to their program numbers now, without running. The arm then lists them as stored programs.',
+          onclick: () => uploadOnly(side) }))));
+}
+
+// Step 3, one arm's results: its numbers, notes and the three plots on one clock.
+function armResults(side) {
+  const id = (k) => `liteOpt${S(side)}${k}`;
+  return el('div', { class: 'lite-opt-arm lite-opt-res', id: id('Res') },
+    el('h3', { text: `${S(side)} arm` }),
     el('div', { id: id('Summary'), class: 'lite-opt-metrics' }),
     el('div', { id: id('Notes'), class: 'lite-opt-notes' }),
     el('div', { class: 'lite-opt-plot-title', text: 'Trajectory: the .txt’s joints (thick lines) and the joints the arm reached (thin lines)' }),
     el('div', { id: id('PlotFile'), class: 'lite-opt-plot' }),
     el('div', { class: 'lite-opt-plot-title', text: 'IMU: the base’s rotation rates and rocking' }),
+    imuLegend(),
     el('div', { id: id('PlotImu'), class: 'lite-opt-plot' }),
+    el('div', { id: id('Shakes'), class: 'lite-opt-shakes' }),
     el('div', { class: 'lite-opt-plot-title lite-opt-title-row' },
       el('span', { text: 'Force: the contact force on the hand (the sensor’s offsets and the hand’s weight taken out)' }),
       el('button', { class: 'lite-opt-info', type: 'button', text: 'ⓘ', title: 'What the force plot shows',
         'aria-label': 'What the force plot shows', 'aria-expanded': 'false', 'aria-controls': id('ForceInfo'),
         onclick: (e) => { const box = $(id('ForceInfo')); box.hidden = !box.hidden; e.currentTarget.setAttribute('aria-expanded', String(!box.hidden)); } })),
     forceInfo(id('ForceInfo')),
-    el('div', { id: id('PlotForce'), class: 'lite-opt-plot' }),
-    el('div', { id: id('Edit'), class: 'lite-opt-edit', hidden: true },
-      el('h4', { text: 'Edit the .txt' }),
+    forceLegend(),
+    el('div', { id: id('PlotForce'), class: 'lite-opt-plot' }));
+}
+
+// Step 4, one arm's edit: regions, Generate, the updated file and its upload.
+function armEdit(side) {
+  const id = (k) => `liteOpt${S(side)}${k}`;
+  return el('div', { id: id('Edit'), class: 'lite-opt-edit', hidden: true },
+      el('h4', { text: `${S(side)} arm: edit the .txt` }),
       el('div', { class: 'mini-note', text: 'Drag across the IMU plot to choose a region of the run (the plots above are shaded). '
         + 'Then set what to do in it: Scale (100 % keeps the speed, 150 % slower, 50 % faster), Smooth (a moving mean over '
-        + 'that many lines, odd, e.g. 51) and Trim (the idle pauses taken out). The region joins the rest of the file exactly.' }),
+        + 'that many lines, odd, e.g. 51), Trim (the idle pauses taken out) and S profile (the path kept, the speed eased in and '
+        + 'out: it starts at Ends % of the taught speed, rises in an S over Ramp % of the region to 100 %, and falls the same way '
+        + 'at the end, so the acceleration and deceleration are gentler; choose the region\u2019s edges where the arm is nearly '
+        + 'still). The region joins the rest of the file exactly.' }),
       el('div', { id: id('Regions'), class: 'lite-opt-regions' }),
       el('div', { class: 'lite-opt-actions' },
         el('button', { class: 'btn light', type: 'button', text: 'Clear regions', onclick: () => { edit[side].regions = []; regionsShown(side); } }),
         el('button', { id: id('Generate'), class: 'btn', type: 'button', text: 'Generate updated file', onclick: () => generate(side) })),
-      el('div', { id: id('Results'), class: 'lite-opt-results' })));
+      el('div', { id: id('Results'), class: 'lite-opt-results' }));
 }
+
+// Simple legends, always shown above the IMU and force plots (the user, 12 Dec: "there is no legend for imu").
+const legendRow = (items) => el('div', { class: 'lite-opt-legend' }, ...items.map(([sw, name, text]) =>
+  el('span', {}, el('span', { class: `lite-opt-swatch ${sw}` }), el('b', { text: name }), text ? ` ${text}` : '')));
+const imuLegend = () => legendRow([
+  ['red thick', 'Rocking:', 'how much the base tilts (roll and pitch together). The one to watch.'],
+  ['blue', 'Roll:', 'side to side'], ['orange', 'Pitch:', 'front to back'], ['green', 'Yaw:', 'turning'],
+  ['red-dash', 'Shake bar:', '5 × the run’s still noise. Rocking above it is a shake.'],
+  ['shade', 'Numbered:', 'the biggest shakes, listed under the plot.']]);
+const forceLegend = () => legendRow([
+  ['violet thick', 'Total force:', 'how hard the hand presses. The one to watch.'],
+  ['red', 'Fx:', 'palm / back of hand'], ['green', 'Fy:', 'thumb / little-finger side'], ['blue', 'Fz:', 'along the fingers'],
+  ['orange-dash', `${FORCE_FIRM_N} N:`, 'a firm push by hand'], ['red-dash', `${FORCE_WARN_N} N:`, 'firmer than a hand push'],
+  ['none', 'Under about 2 N:', 'noise, not contact.']]);
 
 // The force plot's legend, explained under its ⓘ (the user, 10 Dec), with the only force figures Lite has.
 function forceInfo(boxId) {
@@ -156,56 +192,75 @@ function sourceShown(side) {
   $(`liteOpt${S(side)}Upload`).hidden = v !== 'upload';
 }
 
+const step = (n, title, ...kids) => el('div', { class: 'card lite-opt-step' },
+  el('div', { class: 'lite-opt-step-h' }, el('span', { class: 'lite-opt-step-n', text: String(n) }), el('h3', { text: title })), ...kids);
+
+// The page (the user, 12 Dec: "re organize this optimization page"): a top bar (section, the last 3 runs, Reset), then
+// four steps: choose the programs, run both together, the results, edit and upload. It opens empty every time.
 function buildView() {
   if ($('view-optimize')) return;
   const logs = $('view-logs');
   if (!logs) return;
   const sec = el('section', { id: 'view-optimize', class: 'view' },
-    el('div', { class: 'section-head' },
-      el('div', {}, el('h2', { text: 'Optimization' }),
-        el('p', { text: 'Run a program on each arm together, from the controller or uploaded from this PC, with the IMU and the '
-          + 'wrist force recorded. Then compare, for each arm, the .txt’s trajectory, the IMU and the contact force on one clock.' })),
+    el('div', { class: 'section-head lite-opt-head' },
+      el('h2', { text: 'Optimization' }),
       el('div', { class: 'lite-opt-top' },
-        el('label', { for: 'liteOptRuns', class: 'mini-note', text: 'Runs' }),
-        el('select', { id: 'liteOptRuns', onchange: (e) => e.target.value && showRun(e.target.value) },
-          el('option', { value: '', text: 'Previous runs…' })),
-        el('button', { class: 'btn light', type: 'button', text: '↻', title: 'Refresh the runs', onclick: () => refreshRuns() }),
+        el('label', { for: 'liteOptSection', class: 'mini-note', text: 'Section' }),
+        sectionSelect('liteOptSection'),
+        el('span', { class: 'mini-note', text: 'Recent' }),
+        el('span', { id: 'liteOptRecent', class: 'lite-opt-recent' }),
         el('label', { for: 'liteOptImuScale', class: 'mini-note', text: 'IMU scale ± °/s' }),
         el('input', { id: 'liteOptImuScale', type: 'number', min: '0', max: '200', step: '1', class: 'lite-opt-slot',
           value: String(imuScale()), title: 'The IMU plot’s scale on every run, so before and after compare. 0: automatic.',
           onchange: imuScaleChosen }),
         el('button', { id: 'liteOptPicture', class: 'btn light', type: 'button', text: '⇩ Save as picture',
           title: 'The run shown, both arms side by side, as one PNG to share', onclick: () => savePicture() }),
-        el('label', { for: 'liteOptSection', class: 'mini-note', text: 'Section' }),
-        sectionSelect('liteOptSection'),
-        el('button', { id: 'liteOptRun', class: 'btn green', type: 'button', text: '▶ RUN', onclick: () => runBoth() }))),
-    el('div', { id: 'liteOptStatus', class: 'lite-status', text: 'Choose a program for each arm, then RUN. Both arms start together.' }),
-    el('div', { class: 'lite-opt-grid' }, ARMS.map(armCard)),
-    runCard());
+        el('button', { id: 'liteOptReset', class: 'btn light', type: 'button', text: '↺ Reset',
+          title: 'Clear the plots, results and regions (the runs stay saved in the logs)', onclick: () => resetPage() }))),
+    el('div', { id: 'liteOptSecHelp', class: 'mini-note lite-opt-sechelp',     // an id: kept by ng.js's help hiding
+      text: 'Section = which cleaning part this run is for (S1 before lid · S2 before seat · S3 after seat). Saved with the run; '
+        + 'Lite refills that section’s programs next time. It does not change the motion.' }),
+    el('div', { id: 'liteOptStatus', class: 'lite-status', text: 'Choose a program for each arm, then Run both.' }),
+    step(1, 'Choose each arm’s programs', el('div', { class: 'lite-opt-grid' }, ARMS.map(armCard))),
+    step(2, 'Run both together',
+      el('div', { class: 'lite-opt-actions' },
+        el('button', { id: 'liteOptRun', class: 'btn green', type: 'button', text: '▶ Run both', onclick: () => runBoth() }),
+        el('span', { id: 'liteOptSyncHelp', class: 'mini-note',
+          text: 'Synced start: both arms go to their start first, then both programs begin together.' }))),
+    step(3, 'Results',
+      el('div', { id: 'liteOptResEmpty', class: 'mini-note', text: 'Empty until you run, or open one of the Recent runs above.' }),
+      el('div', { id: 'liteOptRunSum', class: 'lite-opt-metrics', hidden: true }),
+      el('div', { id: 'liteOptAllBox', class: 'lite-opt-actions', hidden: true },
+        el('button', { class: 'btn', type: 'button', text: '＋ Make all shake regions (both arms)',
+          title: 'A region around every numbered shake, on both arms, each with S profile on', onclick: () => makeAllRegions(ARMS) })),
+      el('div', { id: 'liteOptResGrid', class: 'lite-opt-grid', hidden: true }, ARMS.map(armResults))),
+    el('div', { class: 'card lite-opt-step lite-opt-step4' },
+      el('div', { class: 'lite-opt-step-h' }, el('span', { class: 'lite-opt-step-n', text: '4' }), el('h3', { text: 'Edit and upload' })),
+      el('div', { class: 'mini-note lite-opt-editnone', text: 'Opens when a result is shown.' }),
+      el('div', { class: 'lite-opt-grid' }, ARMS.map(armEdit))));
   logs.after(sec);
 }
 
-// RUN BOTH under the edited files (the user, 10 Dec): a stored program for each arm, both started together, each with
-// the pole and hand saved with it staged first (api_optimize.post_run → Run Stored, robot_standin.run_stored).
-function runCard() {
-  return el('div', { class: 'card lite-opt-runup', id: 'liteOptRunUp' },
-    el('h3', { text: 'Run the uploaded programs' }),
-    el('div', { class: 'mini-note', text: 'Choose the section and each arm\u2019s programs in order, then RUN BOTH. Both arms start '
-      + 'their first program together; each arm then runs its next one as its last ends, with the pole height and hand pose '
-      + 'saved with each program staged before it moves. An arm with no program chosen does not run. The run is recorded '
-      + 'and plotted above.' }),
-    el('div', { class: 'lite-opt-actions' }, el('label', { for: 'liteOptPickSection', class: 'mini-note', text: 'Section' }),
-      sectionSelect('liteOptPickSection')),
-    el('div', { class: 'lite-opt-grid' }, ARMS.map(side => el('div', { class: 'field' },
-      el('label', { text: `${S(side)} arm` }),
-      el('div', { id: `liteOptPick${S(side)}List`, class: 'lite-opt-list' }),
-      el('div', { class: 'lite-opt-actions' },
-        el('button', { class: 'btn light', type: 'button', text: '＋ Add program',
-          onclick: () => addRow(side, '', `liteOptPick${S(side)}List`, false) }))))),
-    el('div', { class: 'lite-opt-actions' },
-      el('button', { class: 'btn light', type: 'button', text: '↻ Refresh', onclick: () => ARMS.forEach(s => refreshPrograms(s)) }),
-      el('button', { id: 'liteOptRunBoth', class: 'btn green', type: 'button', text: '▶ RUN BOTH', onclick: () => runPicked() })),
-    el('div', { id: 'liteOptRunUpStatus', class: 'lite-status', text: 'Choose each arm\u2019s programs, then RUN BOTH.' }));
+// Reset (the user, 12 Dec): the page as it opens, empty; the runs stay saved in the logs.
+function resetPage() {
+  state.shown = null; state.data = null;
+  for (const side of ARMS) {
+    edit[side] = { regions: [], results: [] };
+    for (const k of ['PlotFile', 'PlotImu', 'PlotForce']) {
+      const d = $(`liteOpt${S(side)}${k}`);
+      if (d) { if (window.Plotly) window.Plotly.purge(d); d.replaceChildren(); delete d._liteSel; delete d._liteBase; }
+    }
+    for (const k of ['Summary', 'Notes', 'Shakes', 'Regions', 'Results']) { const b = $(`liteOpt${S(side)}${k}`); if (b) b.replaceChildren(); }
+    $(`liteOpt${S(side)}Edit`).hidden = true;
+  }
+  resultsShown(false);
+  recentShown();
+  status('Choose a program for each arm, then Run both.');
+}
+
+function resultsShown(on) {
+  $('liteOptResEmpty').hidden = on; $('liteOptResGrid').hidden = !on; $('liteOptRunSum').hidden = !on;
+  if (!on) $('liteOptAllBox').hidden = true;
 }
 
 function sectionSelect(id) {
@@ -337,8 +392,7 @@ function addRow(side, value = '', listId = `liteOpt${S(side)}List`, compare = tr
   fillProgramSelect(side, sel, value);
   const row = el('div', { class: 'lite-opt-prow', 'data-drag': '' });
   row.append(grip(row), el('span', { class: 'lite-opt-pnum' }), sel,
-    compare ? el('input', { type: 'file', accept: '.txt', class: 'lite-opt-cmp', 'aria-label': 'Its .txt to compare with (optional)' })
-      : el('span', {}),
+    compare ? cmpField() : el('span', {}),
     el('button', { class: 'btn light', type: 'button', text: '✕', title: 'Remove this program',
       onclick: () => { row.remove(); numberRows(list); } }));
   if (!compare) row.classList.add('lite-opt-prow-short');
@@ -346,6 +400,18 @@ function addRow(side, value = '', listId = `liteOpt${S(side)}List`, compare = tr
   list.append(row);
   numberRows(list);
   return row;
+}
+
+// A stored program's .txt to compare with (the user, 12 Dec: "why there is choose button here?"): hidden behind a small
+// link, as it is needed only for a program Lite did not upload itself (Lite keeps a copy of every file it sends).
+function cmpField() {
+  const input = el('input', { type: 'file', accept: '.txt', class: 'lite-opt-cmp', hidden: true,
+    'aria-label': 'Its .txt to compare with (only for a program Lite did not upload)' });
+  const link = el('button', { class: 'lite-opt-cmplink', type: 'button', text: '＋ Compare file',
+    title: 'Only for a program Lite did not upload itself (pendant, RealMan software, older Lite): its .txt, so the plots '
+      + 'and Edit have the file. Programs Lite uploaded need nothing here.',
+    onclick: () => { input.hidden = false; link.hidden = true; input.click(); } });
+  return el('span', { class: 'lite-opt-cmpbox' }, link, input);
 }
 
 function numberRows(list) {
@@ -386,7 +452,7 @@ function drawUpRows(side) {
 
 // ── RUN
 
-const status = (t) => { for (const k of ['liteOptStatus', 'liteOptRunUpStatus']) { const s = $(k); if (s) s.textContent = t; } };
+const status = (t) => { const s = $('liteOptStatus'); if (s) s.textContent = t; };
 const readText = (file) => file.text();
 
 const fill = (msg) => Object.assign(new Error(msg), { hint: 'What to do: fill it in on the arm\u2019s card, then press RUN again.' });
@@ -430,6 +496,32 @@ async function uploadFirst(side, it) {
   return { program: it.slot, file_name: it.file_name, file_content: it.file_content };
 }
 
+// Upload only (the user, 12 Dec): this arm's files sent to their programs, nothing run; the arm then on Stored with
+// them in order, so Run both runs them without sending them again.
+async function uploadOnly(side) {
+  if (state.busy) return;
+  const use = $(`liteOpt${S(side)}Use`), btn = $(`liteOpt${S(side)}UploadOnly`);
+  state.busy = true; btn.disabled = true;
+  const was = use.checked;
+  try {
+    use.checked = true;                                   // planOf reads only ticked arms
+    const plan = await planOf(side);
+    const slots = [];
+    for (const it of plan.items) slots.push((await uploadFirst(side, it)).program);
+    await refreshPrograms(side, true);
+    const stored = document.querySelector(`input[name="liteOpt${S(side)}Source"][value="stored"]`);
+    stored.checked = true; sourceShown(side);
+    const list = $(`liteOpt${S(side)}List`);
+    list.replaceChildren();
+    for (const k of slots) addRow(side, String(k));
+    status(`${S(side)}: uploaded as program${slots.length > 1 ? 's' : ''} ${slots.join(', ')}, each with its pole and hand. Nothing ran. Step 1 now lists them; press Run both when ready.`);
+    window.toast(`${S(side)}: ${slots.length} file${slots.length > 1 ? 's' : ''} uploaded (programs ${slots.join(', ')}).`, 'good');
+  } catch (err) {
+    use.checked = was;
+    status(say(err)); tell(err);
+  } finally { state.busy = false; btn.disabled = false; }
+}
+
 const runBoth = () => runWith(async () => {
   const plans = (await Promise.all(ARMS.map(planOf))).filter(Boolean);
   if (!plans.length) throw new Error('Tick Run this arm for the LEFT arm, the RIGHT arm or both.');
@@ -442,24 +534,10 @@ const runBoth = () => runWith(async () => {
   return sides;
 });
 
-// RUN BOTH: the programs chosen under the edited files (their own pole and hand staged by the run itself).
-const runPicked = () => runWith(async () => {
-  const sides = {};
-  for (const side of ARMS) {
-    const vals = [...$(`liteOptPick${S(side)}List`).querySelectorAll('select.lite-opt-prog')].map(x => x.value);
-    if (!vals.some(Boolean)) continue;                  // no program chosen: this arm does not run
-    const k = vals.indexOf('');
-    if (k >= 0) throw fill(`${S(side)}: choose program ${k + 1} in Run the uploaded programs, or remove its row.`);
-    sides[side] = { programs: vals.map(program => ({ program })) };
-  }
-  if (!Object.keys(sides).length) throw new Error('Choose a program for the LEFT arm, the RIGHT arm or both (↻ Refresh lists them).');
-  return sides;
-}, 'liteOptPickSection');
-
-async function runWith(pick, sectionId = 'liteOptSection') {
+async function runWith(pick, sectionId = 'liteOptSection') {   // eslint-disable-line default-param-last
   if (state.busy) return;
   state.busy = true;
-  const btns = ['liteOptRun', 'liteOptRunBoth'].map($).filter(Boolean);
+  const btns = ['liteOptRun'].map($).filter(Boolean);
   for (const b of btns) b.disabled = true;
   try {
     const sides = await pick();
@@ -512,22 +590,30 @@ const runLabel = (r) => {
   return `${r.started_local || r.id}${r.section ? ' · ' + r.section : ''} · ${arms}${r.state && r.state !== 'done' ? ` (${r.state})` : ''}`;
 };
 
+const RECENT_N = 3;   // the user, 12 Dec: "show last 2 or 3 records only"
+
 async function refreshRuns() {
   try {
     const d = await get('/api/optimize/runs');
     state.runs = d.runs || [];
-    const sel = $('liteOptRuns');
-    sel.replaceChildren(el('option', { value: '', text: state.runs.length ? 'Previous runs…' : 'No runs yet' }),
-      ...state.runs.map(r => el('option', { value: r.id, text: runLabel(r) })));
-    if (state.shown) sel.value = state.shown;
+    recentShown();
   } catch (err) { tell(err); }
+}
+
+function recentShown() {
+  const box = $('liteOptRecent');
+  if (!box) return;
+  const short = (r) => `${(r.started_local || r.id).slice(11, 16) || r.id}${r.section ? ' ' + r.section.split(' ')[0] : ''}${r.state && r.state !== 'done' ? ' ⚠' : ''}`;
+  box.replaceChildren(...(state.runs.length ? state.runs.slice(0, RECENT_N).map(r => el('button', {
+    class: `btn light lite-opt-chip${r.id === state.shown ? ' on' : ''}`, type: 'button', text: short(r), title: runLabel(r),
+    onclick: () => showRun(r.id) })) : [el('span', { class: 'mini-note', text: 'none yet' })]));
 }
 
 // Save as picture (the user, 11 Dec: "the whole page at single view, easy to share"): the run shown as one PNG, LEFT and
 // RIGHT side by side, each with its summary, notes, the three plots and any updated file's preview. Drawn on a canvas
 // from the page's own text and Plotly's own picture of each plot, so no capture library is needed.
 async function savePicture() {
-  if (!state.shown) { window.toast('Choose a run in Runs first: the picture is of the run shown.  What to do: pick a run, then press Save as picture.', 'warn'); return; }
+  if (!state.shown) { window.toast('Run, or open a Recent run first: the picture is of the run shown.  What to do: pick a run, then press Save as picture.', 'warn'); return; }
   const btn = $('liteOptPicture');
   btn.disabled = true;
   try {
@@ -560,7 +646,8 @@ async function savePicture() {
         for (const l of lines(g, t, W)) { y += px * 1.3; g.fillText(l, 0, y); }
         y += gapAfter;
       };
-      const card = $(`liteOpt${S(side)}Card`);
+      const res = $(`liteOpt${S(side)}Res`), ed = $(`liteOpt${S(side)}Edit`);
+      const card = { querySelectorAll: (q) => [...res.querySelectorAll(q), ...(ed.hidden ? [] : ed.querySelectorAll(q))] };
       text(`${S(side)} arm`, 22, ink, true, 10);
       const tiles = [...card.querySelectorAll(`#liteOpt${S(side)}Summary .lite-metric`)];
       for (const t of tiles) {
@@ -589,10 +676,10 @@ async function savePicture() {
       return { c, h: y };
     }
 
-    const sides = ARMS.filter(s => $(`liteOpt${S(s)}Card`));
+    const sides = ARMS.filter(s => ((state.data && state.data.arms) || {})[s]);
     const cols = [];
     for (const s of sides) cols.push(await column(s));
-    const runSel = $('liteOptRuns'), runText = runSel && runSel.selectedOptions[0] ? runSel.selectedOptions[0].textContent : state.shown;
+    const shownRun = state.runs.find(r => r.id === state.shown), runText = shownRun ? runLabel(shownRun) : state.shown;
     const headH = 86, H = headH + Math.max(...cols.map(x => x.h)) + PAD;
     const out = document.createElement('canvas'), g = out.getContext('2d');
     out.width = (PAD * 2 + W * cols.length + GAP * (cols.length - 1)) * R; out.height = H * R;
@@ -615,16 +702,35 @@ const metric = (k, v) => el('div', { class: 'lite-metric' }, el('div', { class: 
 
 async function showRun(id) {
   state.shown = id;
-  if ($('liteOptRuns')) $('liteOptRuns').value = id;
+  recentShown();
   status('Loading the run (a run opened for the first time takes about half a minute)…');
   try {
     const [d] = await Promise.all([get(`/api/optimize/runs/${id}`), loadPlotly()]);
     if (state.shown !== id) return;
     state.data = d;
+    resultsShown(true);
     for (const side of ARMS) { edit[side] = { regions: [], results: [] }; await drawArm(side, d); }
+    runSummary(d);
     const r = d.meta || {};
     status(`Run ${r.started_local || id}${r.state && r.state !== 'done' ? ` (${r.state})` : ''}.${(d.notes || []).length ? ' ' + d.notes.join(' ') : ''}`);
   } catch (err) { status(say(err)); tell(err); }
+}
+
+// The run's own numbers above both arms: how far apart the arms' programs began to play (the synced start), the section.
+function runSummary(d) {
+  const box = $('liteOptRunSum'), a = d.arms || {};
+  const start = (s) => { const f = ((a[s] || {}).files || [])[0]; return f && f.match ? f.match.start_s : null; };
+  const t = ARMS.map(start);
+  const tiles = [];
+  if (t.every(v => v != null)) tiles.push(metric('Programs began to play', `${Math.abs(t[0] - t[1]).toFixed(2)} s apart`
+    + (Math.abs(t[0] - t[1]) > 0.05 ? ` (${t[0] < t[1] ? 'RIGHT' : 'LEFT'} later)` : '')));
+  const m = d.meta || {};
+  if (m.section) tiles.push(metric('Section', m.section));
+  tiles.push(metric('Start', m.sync ? (m.sync.ready && m.sync.ready.length === Object.keys(m.sides || {}).length ? 'synced'
+    : 'partly synced (a first point not known)') : 'not synced (run before 12 Dec)'));
+  box.replaceChildren(...tiles);
+  const sk = d.imu && d.imu.shake;
+  $('liteOptAllBox').hidden = !(sk && sk.top.length && ARMS.some(s => filesOf(a[s]).some(x => x.file && x.file.placed)));
 }
 
 const axis = (pal, title, extra = {}) => ({ title: { text: title, font: { size: 11 } }, color: pal.ink, gridcolor: pal.line, zeroline: false, ...extra });
@@ -719,6 +825,16 @@ async function drawArm(side, d) {
     { x: i.t, y: i.yaw, name: 'yaw rate', mode: 'lines', line: { color: pal.green, width: 1 } },
     { x: i.t, y: i.rock, name: 'rocking', mode: 'lines', line: { color: pal.red, width: 1.6 } },
   ] : [];
+  const sk = i && i.shake;
+  if (sk) {
+    const tEnd = i.t[i.t.length - 1];
+    im.push({ x: [i.t[0], tEnd], y: [sk.bar, sk.bar], name: 'shake bar', mode: 'lines', hoverinfo: 'skip',
+      line: { color: pal.red, width: 1.4, dash: 'dash' } });
+    if (sk.top.length) im.push({ x: sk.top.map(p => p.t), y: sk.top.map(p => p.peak), name: 'biggest shakes', mode: 'markers+text',
+      text: sk.top.map(p => String(p.n)), textposition: 'top center', textfont: { size: 12, color: pal.ink },
+      marker: { size: 9, color: pal.red },
+      hovertemplate: sk.top.map(p => `shake ${p.n}: ${p.peak} °/s at %{x:.2f} s<extra></extra>`) });
+  }
   const layImu = layout(pal, '°/s', range);
   Object.assign(layImu.yaxis, imuRange());                // one scale for every run (the IMU scale field at the top)
   await plot(divs[1], im, im.length ? { ...layImu, dragmode: 'select', selectdirection: 'h' }
@@ -728,7 +844,7 @@ async function drawArm(side, d) {
     divs[1].on('plotly_selected', (ev) => {
       const x = ev && ev.range && ev.range.x;
       if (!x) return;
-      edit[side].regions.push({ t0: Math.min(x[0], x[1]), t1: Math.max(x[0], x[1]), scale_pct: 100, smooth_window: '', trim: false });
+      edit[side].regions.push({ t0: Math.min(x[0], x[1]), t1: Math.max(x[0], x[1]), scale_pct: 100, smooth_window: '', trim: false, s_profile: false, s_ramp_pct: S_RAMP, s_edge_pct: S_ENDS });
       edit[side].regions.sort((a, b) => a.t0 - b.t0);
       window.Plotly.restyle(divs[1], { selectedpoints: [null] });
       window.Plotly.relayout(divs[1], { selections: [] }).catch(() => {});
@@ -750,6 +866,11 @@ async function drawArm(side, d) {
     { x: f.t, y: f.inertia, name: 'from the hand’s motion', mode: 'lines', line: { color: pal.ink, width: 0.8, dash: 'dot' }, visible: 'legendonly' },
   ] : [];
   await plot(divs[2], fo, fo.length ? layout(pal, 'N', range) : 'No force: the wrist sensor’s feed was not recorded for this arm.');
+  const shade = sk ? sk.top.map(p => ({ type: 'rect', xref: 'x', yref: 'paper', x0: p.t0 - 0.05, x1: p.t1 + 0.05, y0: 0, y1: 1,
+    fillcolor: pal.red, opacity: 0.12, line: { width: 0 }, layer: 'below' })) : [];
+  divs[0]._liteBase = [...(divs[0]._liteBase || []), ...shade];
+  divs[1]._liteBase = shade; divs[2]._liteBase = shade;
+  shakesShown(side, sk, files.some(x => x.file.placed));
   linkZoom(divs.filter(x => x._fullLayout));
   id('Edit').hidden = !(files.some(x => x.file.placed) && i);
   id('Results').replaceChildren();
@@ -775,7 +896,7 @@ function regionsShown(side) {
   const field = (r, k, attrs) => el('input', { ...attrs, value: r[k] === '' ? '' : String(r[k]),
     oninput: (e) => { r[k] = attrs.type === 'checkbox' ? e.target.checked : e.target.value; } });
   box.replaceChildren(rs.length ? el('table', { class: 'lite-opt-rtable' },
-    el('thead', {}, el('tr', {}, ['Region', 'Lines of the .txt', 'Scale %', 'Smooth (lines)', 'Trim', ''].map(c => el('th', { text: c })))),
+    el('thead', {}, el('tr', {}, ['Region', 'Lines of the .txt', 'Scale %', 'Smooth (lines)', 'Trim', 'S profile: on · Ramp % · Ends %', ''].map(c => el('th', { text: c })))),
     el('tbody', {}, ...rs.map((r, k) => {
       const fa = fileAt(side, (r.t0 + r.t1) / 2), mt = fa && fa.match;
       const a = mt ? Math.max(1, Math.round((r.t0 - mt.start_s) / 0.005) + 1) : 0;
@@ -787,6 +908,7 @@ function regionsShown(side) {
         el('td', {}, field(r, 'scale_pct', { type: 'number', min: '10', max: '1000', step: '5', class: 'lite-opt-num' })),
         el('td', {}, field(r, 'smooth_window', { type: 'number', min: '0', step: '2', placeholder: 'off', class: 'lite-opt-num' })),
         el('td', {}, trim),
+        el('td', { class: 'lite-opt-scell' }, sProfile(r)),
         el('td', {}, el('button', { class: 'btn light', type: 'button', text: '✕', title: 'Remove this region',
           onclick: () => { rs.splice(k, 1); regionsShown(side); } })));
     })))
@@ -797,6 +919,105 @@ function regionsShown(side) {
     const div = $(`liteOpt${S(side)}${k}`);
     if (div && div._fullLayout) window.Plotly.relayout(div, { shapes: [...(div._liteBase || []), ...shapes] });
   }
+}
+
+// The biggest shakes, under the IMU plot: each with Make region, the shake's stretch widened to where the arm is nearly
+// still before and after it (so an S profile there makes no speed jump), on the program's .txt that ran then.
+const STILL_DEG_S = 3;          // a joint slower than this counts as nearly still (the file's own speed)
+const STILL_SEARCH_S = 6;       // how far before and after a shake the still moments are looked for
+
+function shakesShown(side, sk, placed) {
+  const box = $(`liteOpt${S(side)}Shakes`);
+  if (!box) return;
+  if (!sk || !sk.top.length) { box.replaceChildren(sk ? el('div', { class: 'mini-note', text: 'No shake above the bar in this run.' }) : ''); return; }
+  box.replaceChildren(placed ? el('div', { class: 'lite-opt-actions' },
+      el('button', { class: 'btn light', type: 'button', text: `＋ Make all ${sk.top.length} regions (${S(side)})`,
+        title: 'A region around every shake below, each with S profile on', onclick: () => makeAllRegions([side]) })) : '',
+    el('div', { class: 'lite-opt-shakes-h', text: `Biggest shakes (bar ${sk.bar} °/s = ${sk.bar_x} × the still noise ${sk.floor} °/s; the IMU is the whole robot’s, so both arms show the same shakes)` }),
+    ...sk.top.map(p => el('div', { class: 'lite-opt-shake' },
+      el('span', { class: 'lite-opt-shake-n', text: String(p.n) }),
+      el('span', { text: `${p.peak} °/s at ${p.t.toFixed(1)} s` }),
+      el('span', { class: 'mini-note', text: `shaking ${p.t0.toFixed(1)}–${p.t1.toFixed(1)} s` }),
+      placed ? el('button', { class: 'btn light', type: 'button', text: 'Make region', onclick: () => shakeRegion(side, p) }) : null)));
+}
+
+function shakeRegion(side, p, quiet = false) {
+  const fa = fileAt(side, p.t);
+  if (!fa && quiet) return 'outside';
+  if (!fa) { window.toast(`${S(side)}: shake ${p.n} at ${p.t.toFixed(1)} s is outside every program’s .txt of this arm (it may come from the other arm).`, 'warn'); return; }
+  const f = fa.file, t = f.t, n = t.length, sp = new Array(n).fill(0);
+  for (let k = 1; k < n; k++) {
+    const dt = Math.max(1e-3, t[k] - t[k - 1]);
+    let v = 0;
+    for (let j = 1; j <= 7; j++) if (f[`j${j}`]) v = Math.max(v, Math.abs(f[`j${j}`][k] - f[`j${j}`][k - 1]) / dt);
+    sp[k] = v;
+  }
+  const still = (k) => { let v = 0, c = 0; for (let q = Math.max(1, k - 3); q <= Math.min(n - 1, k + 3); q++) { v += sp[q]; c++; } return v / c < STILL_DEG_S; };
+  const at = (x) => { let k = 0; while (k < n - 1 && t[k] < x) k++; return k; };
+  let a = at(p.t0), b = at(p.t1), found0 = false, found1 = false;
+  for (let k = a; k >= 0 && t[k] >= p.t0 - STILL_SEARCH_S; k--) if (still(k)) { a = k; found0 = true; break; }
+  for (let k = b; k < n && t[k] <= p.t1 + STILL_SEARCH_S; k++) if (still(k)) { b = k; found1 = true; break; }
+  if (!found0) a = Math.max(0, at(p.t0)); if (!found1) b = Math.min(n - 1, at(p.t1));
+  const r = { t0: t[a], t1: t[b], scale_pct: 100, smooth_window: '', trim: false, s_profile: true, s_ramp_pct: S_RAMP, s_edge_pct: S_ENDS };
+  const rs = edit[side].regions;
+  if (rs.some(o => r.t0 <= o.t1 && o.t0 <= r.t1)) { if (quiet) return 'overlap'; window.toast(`${S(side)}: shake ${p.n}’s region overlaps a region already chosen. Remove that one first.`, 'warn'); return; }
+  rs.push(r); rs.sort((x, y) => x.t0 - y.t0);
+  if (quiet) return found0 && found1 ? 'made' : 'made-edge';
+  regionsShown(side);
+  window.toast(`${S(side)}: region ${r.t0.toFixed(2)}–${r.t1.toFixed(2)} s made around shake ${p.n}, S profile on`
+    + (found0 && found1 ? ' (from where the arm is nearly still before to after it).' : '. The arm was not still near one edge: the S profile will warn there; drag the region yourself if needed.'), found0 && found1 ? 'good' : 'warn');
+  const ed = $(`liteOpt${S(side)}Regions`); if (ed) ed.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+// Make all regions (the user, 12 Dec: "add one option for both charts add all regions"): a region around every one of the
+// biggest shakes, on each arm given, where the shake falls in that arm's .txt; a shake whose stretch is already in a
+// region (two shakes close together widen to the same still points) is counted as covered.
+function makeAllRegions(sides) {
+  const sk = state.data && state.data.imu && state.data.imu.shake;
+  const parts = [];
+  let edge = 0;
+  for (const side of sides) {
+    const a = ((state.data && state.data.arms) || {})[side];
+    if (!a || !filesOf(a).some(x => x.file && x.file.placed) || !sk) continue;
+    const n = { made: 0, outside: 0, overlap: 0 };
+    for (const p of sk.top) {
+      const v = shakeRegion(side, p, true);
+      if (v === 'made-edge') { n.made++; edge++; } else if (v) n[v]++;
+    }
+    regionsShown(side);
+    parts.push(`${S(side)}: ${n.made} made` + (n.overlap ? `, ${n.overlap} already in a region` : '')
+      + (n.outside ? `, ${n.outside} outside its .txt` : ''));
+  }
+  if (!parts.length) { window.toast('No run with shakes on a placed .txt is shown.', 'warn'); return; }
+  window.toast(`${parts.join(' · ')}. Each has S profile on (Ramp ${S_RAMP} %, Ends ${S_ENDS} %): check them in step 4, then Generate.`
+    + (edge ? ` ${edge} region(s) end where the arm still moves: the S profile warns there.` : ''), edge ? 'warn' : 'good');
+  const ed = document.querySelector('.lite-opt-step4'); if (ed) ed.scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
+
+// S profile (the user, 12 Dec): ease the region in and out. On, the ramp (% of the region at each end) and the speed at
+// the region's two ends (% of the taught speed); the ramp's numbers are shown as the speed steps it gives.
+const S_RAMP = 15, S_ENDS = 30;   // the defaults (the user, 12 Dec: 25 / 10 made the regions very slow)
+function sProfile(r) {
+  const num = (k, min, max, label) => el('input', { type: 'number', min, max, step: '5', class: 'lite-opt-num lite-opt-snum',
+    value: String(r[k]), disabled: !r.s_profile, title: label, 'aria-label': label, oninput: (e) => { r[k] = e.target.value; show(); } });
+  const ramp = num('s_ramp_pct', '5', '50', 'S profile ramp: % of the region at each end');
+  const ends = num('s_edge_pct', '5', '100', 'S profile: speed at the region\u2019s ends, % of the taught speed');
+  const steps = el('div', { class: 'mini-note lite-opt-ssteps' });
+  function show() {
+    const e = Math.min(100, Math.max(5, Number(r.s_edge_pct) || S_ENDS)), rp = Math.min(50, Math.max(1, Number(r.s_ramp_pct) || S_RAMP));
+    const v = [0, 0.15, 0.3, 0.5, 0.7, 0.85, 1].map(x => Math.round(e + (100 - e) * (0.5 - 0.5 * Math.cos(Math.PI * x))));
+    let sum = 0;                                     // the region's time factor: the mean of 1 / speed (as the server does)
+    for (let k = 0; k < 400; k++) {
+      const x = (k + 0.5) / 400, d = Math.min(1, Math.min(x, 1 - x) / (rp / 100));
+      sum += 1 / (e / 100 + (1 - e / 100) * (0.5 - 0.5 * Math.cos(Math.PI * d)));
+    }
+    const f = sum / 400, extra = (r.t1 - r.t0) * (f - 1);
+    steps.textContent = r.s_profile ? `speed %: ${v.join(', ')} … 100 … ${v.slice().reverse().join(', ')}  ·  region ≈ ${f.toFixed(2)}× longer (+${extra.toFixed(1)} s)` : '';
+  }
+  const on = el('input', { type: 'checkbox', checked: !!r.s_profile, 'aria-label': 'S profile on',
+    onchange: (e) => { r.s_profile = e.target.checked; ramp.disabled = ends.disabled = !r.s_profile; show(); } });
+  show();
+  return el('div', {}, el('div', { class: 'lite-opt-srow' }, on, ramp, ends), steps);
 }
 
 // Generate: one updated file for each program the regions lie in (the user, 11 Dec: regions in programs 92 and 93 of a
@@ -821,7 +1042,8 @@ async function generate(side) {
   try {
     for (const [index, list] of groups) {
       const regions = list.map(r => ({ t0: r.t0, t1: r.t1, scale_pct: Number(r.scale_pct) || 100,
-        smooth_window: r.smooth_window === '' ? null : Number(r.smooth_window), trim: !!r.trim }));
+        smooth_window: r.smooth_window === '' ? null : Number(r.smooth_window), trim: !!r.trim,
+        s_profile: !!r.s_profile, s_ramp_pct: Number(r.s_ramp_pct) || S_RAMP, s_edge_pct: Number(r.s_edge_pct) || S_ENDS }));
       const e = await post(`/api/optimize/runs/${state.shown}/edit`, { side, regions, index });
       edit[side].results.push(e);
       const card = resultCard(side, e, groups.size > 1);
@@ -847,7 +1069,7 @@ function resultCard(side, e, many) {
     el('div', { class: 'lite-opt-actions lite-opt-stage' },
       el('span', { class: 'mini-note', text: 'Pole height (mm, 0 to 315)' }), pole, el('span', { class: 'mini-note', text: 'Hand pose' }), hand),
     el('div', { class: 'mini-note', text: 'The pole height and hand pose this file runs with. They are saved with the program '
-      + 'on Upload, and Lite stages them before each run of it (RUN BOTH below, Run Stored).' }),
+      + 'on Upload, and Lite stages them before each run of it (Run both, Run Stored).' }),
     el('div', { class: 'lite-opt-actions' },
       el('button', { class: 'btn', type: 'button', text: '⇩ Save to PC', onclick: () => saveToPc(e) }),
       el('span', { class: 'mini-note', text: 'Program ID' }), slot,
@@ -891,15 +1113,27 @@ async function uploadEdited(side, e, card) {
       status(`${S(side)}: ${e.name} uploaded as program ${slot}, with pole ${stage.pole_mm} mm and hand ${handText(stage.hand)} saved with it.`);
       window.toast(`${e.name} uploaded to ${S(side)} program ${slot}.`, 'good');
       await refreshPrograms(side, true);
-      const list = $(`liteOptPick${S(side)}List`);       // into Run the uploaded programs: the first empty row, else a new one
-      const has = list && [...list.querySelectorAll('select.lite-opt-prog')].some(x => x.value === String(slot));
-      if (list && !has) {
-        const empty = [...list.querySelectorAll('select.lite-opt-prog')].find(x => !x.value);
-        if (empty) fillProgramSelect(side, empty, slot); else addRow(side, slot, list.id, false);
-      }
+      intoStep1(side, e.program_id, slot);
     }
     else { status(`${S(side)}: ${j.error || 'the upload did not finish'}`); window.toast(j.error || 'The upload did not finish.', 'error'); }
   } catch (err) { tell(err); }
+}
+
+// The uploaded program into step 1 (the user, 12 Dec: no second run card): the arm on Stored, its list the programs
+// the run shown ran, with the edited one's row now on the program it was uploaded to; the next Run both uses it.
+function intoStep1(side, fromPid, slot) {
+  const ran = (((state.data || {}).meta || {}).sides || {})[side];
+  const ids = (ran && ran.programs ? ran.programs.map(p => String(p.program_id)) : []);
+  const k = ids.indexOf(String(fromPid));
+  if (k >= 0) ids[k] = String(slot); else if (!ids.includes(String(slot))) ids.push(String(slot));
+  const stored = document.querySelector(`input[name="liteOpt${S(side)}Source"][value="stored"]`);
+  if (stored) { stored.checked = true; sourceShown(side); }
+  const list = $(`liteOpt${S(side)}List`);
+  list.replaceChildren();
+  for (const id of ids) addRow(side, id);
+  const use = $(`liteOpt${S(side)}Use`);
+  if (use && !use.checked) { use.checked = true; $(`liteOpt${S(side)}Card`).classList.remove('lite-opt-off'); }
+  window.toast(`${S(side)}: step 1 now runs ${ids.join(', ')} (program ${slot} is the updated file).`, 'good');
 }
 
 // A result card's pole and hand fields: prefilled with the ones its program ran with; the operator's to change.
@@ -936,7 +1170,7 @@ export function installOptimize() {
       const out = show.apply(this, arguments);
       if (v === 'optimize') {
         for (const side of ARMS) if (!state.programs[side].length) refreshPrograms(side, true);
-        refreshRuns().then(() => { if (!state.shown && state.runs[0]) showRun(state.runs[0].id); });
+        refreshRuns();                                   // the page opens empty (the user, 12 Dec): a Recent run on a click
       }
       return out;
     };

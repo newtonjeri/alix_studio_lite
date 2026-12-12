@@ -197,6 +197,49 @@ def interpolate_region(region: np.ndarray, scale_pct: float) -> tuple[np.ndarray
     return out, pos
 
 
+S_RAMP_PCT = 15.0         #: S profile: each ramp, % of the region's lines (the user, 12 Dec: "reduce the acc and dcc"; 15/30 the default)
+S_EDGE_PCT = 30.0         #: S profile: the speed at the region's two ends, % of the taught speed (5 % at least; 25/10 was too slow)
+
+
+def s_profile_factors(n: int, ramp_pct: float = S_RAMP_PCT, edge_pct: float = S_EDGE_PCT) -> np.ndarray:
+    """The speed factor (0..1] at each of a region's ``n - 1`` intervals: an S-shaped ramp up over the first
+    ``ramp_pct`` % of the region, from ``edge_pct`` % of the taught speed to 100 %, 100 % in the middle, and the same
+    ramp down at the end (the user's example 10, 20, 40, 60, 100 ... 100, 60, 40, 20, 10). The ramp is a half cosine,
+    so the speed changes gently at both of its ends: the acceleration and deceleration are spread out."""
+    if n < 2:
+        return np.ones(0)
+    ramp, edge = float(ramp_pct) / 100.0, float(edge_pct) / 100.0
+    if not 0.0 < ramp <= 0.5:
+        raise ValueError("S profile ramp is 1 to 50 % of the region (each end).")
+    if not 0.05 <= edge <= 1.0:
+        raise ValueError("S profile edge speed is 5 to 100 % (the speed at the region's ends).")
+    x = (np.arange(n - 1) + 0.5) / (n - 1)               # each interval's middle, 0..1 through the region
+    d = np.minimum(x, 1.0 - x) / ramp                    # 0 at an end, 1 where the ramp is over
+    s = 0.5 - 0.5 * np.cos(np.pi * np.clip(d, 0.0, 1.0))
+    return edge + (1.0 - edge) * s
+
+
+def s_profile_region(region: np.ndarray, ramp_pct: float = S_RAMP_PCT, edge_pct: float = S_EDGE_PCT) -> tuple[np.ndarray, np.ndarray]:
+    """The region's path unchanged, its timing changed: each taught interval takes 1 / factor as long
+    (s_profile_factors), so the arm eases in and out of the region. Resampled to the file's 5 ms lines (linear, as
+    interpolate_region), the first and last lines exactly. Also returns each new line's position in the region."""
+    region = np.asarray(region, dtype=np.int64)
+    old = region.shape[0]
+    if old <= 2:
+        return region.copy(), np.arange(old, dtype=float)
+    t = np.concatenate([[0.0], np.cumsum(1.0 / s_profile_factors(old, ramp_pct, edge_pct))])   # in lines
+    new_int = max(1, int(js_round(t[-1])))
+    t *= new_int / t[-1]                                  # a whole number of lines: the last one lands on the last row
+    pos = np.interp(np.arange(new_int + 1, dtype=float), t, np.arange(old, dtype=float))
+    i0 = np.minimum(np.floor(pos).astype(int), old - 1)
+    i1 = np.minimum(old - 1, i0 + 1)
+    a = (pos - i0)[:, None]
+    r = region.astype(float)
+    out = js_round(r[i0] + a * (r[i1] - r[i0])).astype(np.int64)
+    out[0], out[-1] = region[0], region[-1]
+    return out, pos
+
+
 @dataclass
 class Processed:
     md: np.ndarray                     # (N, 7) int64, the processed file

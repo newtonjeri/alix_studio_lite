@@ -1107,3 +1107,41 @@ tr.lite-opt-dropat td { box-shadow: 0 -2px 0 var(--blue) inset; }
 .main:has(#view-optimize.active) { max-width: none; }
 .lite-opt-results .lite-opt-result { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; }
 .lite-opt-results .lite-opt-result h5 { margin: 0 0 6px; }
+
+/* Optimization · Edit the .txt: the S profile cell (on, ramp %, ends %) and its speed steps */
+.lite-opt-srow { display: flex; align-items: center; gap: 6px; }
+.lite-opt-snum { width: 64px; }
+.lite-opt-ssteps { margin-top: 2px; font-size: 11px; white-space: nowrap; }
+
+/* Optimization: the simple legends above the IMU and force plots, and the biggest shakes under the IMU (the user, 12 Dec) */
+.lite-opt-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--muted); margin: 2px 0 6px; }
+.lite-opt-legend b { color: var(--ink, inherit); font-weight: 600; }
+.lite-opt-swatch.thick { border-top-width: 3.5px; } .lite-opt-swatch.orange { border-color: var(--orange); }
+.lite-opt-swatch.none { display: none; }
+.lite-opt-swatch.shade { height: 10px; border: 0; background: color-mix(in srgb, var(--red) 18%, transparent); border-radius: 2px; }
+.lite-opt-shakes { margin: 4px 0 10px; font-size: 13px; }
+.lite-opt-shakes-h { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.lite-opt-shake { display: flex; align-items: center; gap: 12px; padding: 4px 0; border-bottom: 1px solid var(--line); }
+.lite-opt-shake-n { width: 20px; height: 20px; border-radius: 50%; background: var(--red); color: var(--bg); font-weight: 700; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; }
+.lite-opt-shake .btn { margin-left: auto; padding: 4px 10px; }
+
+/* Optimization reorganized (the user, 12 Dec): a top bar, then four numbered steps */
+.lite-opt-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.lite-opt-sechelp { margin: 0 0 8px; }
+.lite-opt-step { margin: 0 0 14px; }
+.lite-opt-step-h { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.lite-opt-step-h h3 { margin: 0; }
+.lite-opt-step-n { width: 26px; height: 26px; border-radius: 50%; background: var(--blue); color: var(--bg); font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.lite-opt-pick { border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.lite-opt-recent { display: inline-flex; gap: 6px; }
+.lite-opt-chip { padding: 4px 10px; font-size: 12px; }
+.lite-opt-chip.on { outline: 2px solid var(--blue); }
+.lite-opt-editnone { display: none; }
+.lite-opt-step4:not(:has(.lite-opt-edit:not([hidden]))) .lite-opt-editnone { display: block; }
+#liteOptRunSum { margin-bottom: 10px; }
+.lite-opt-grid[hidden], .lite-opt-metrics[hidden] { display: none !important; }
+
+/* the compare file behind a link (the user, 12 Dec) */
+.lite-opt-cmpbox { min-width: 0; }
+.lite-opt-cmplink { background: none; border: 0; padding: 2px 0; color: var(--blue); font-size: 12px; cursor: pointer; }
+.lite-opt-cmplink:hover { text-decoration: underline; }
