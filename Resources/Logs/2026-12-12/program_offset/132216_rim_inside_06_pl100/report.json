@@ -1,0 +1,157 @@
+{
+ "side": "left",
+ "pole_mm": 100.0,
+ "lines": 6611,
+ "seconds": 33.055,
+ "ik_frame": "Arm_Tip (the vendor's) in L_base_link: the URDF's L_Link7 moved 2.8 mm back along its tool axis",
+ "offset": {
+  "dx_mm": 4.75,
+  "dy_mm": -1.0,
+  "yaw_deg": 4.6372
+ },
+ "words": "UGV 4.75 mm forward, 1 mm right, 4.6372 deg counter-clockwise -> the hand path moves 4.65 mm back, 1.38 mm left and turns 4.6372 deg clockwise about the robot's centre",
+ "path_move": {
+  "dx_mm": -4.654,
+  "dy_mm": 1.381,
+  "turn_deg": -4.637
+ },
+ "verdict": "CANNOT",
+ "reasons": [
+  "a step of 15.8 deg between two lines (the arm's shape jumps)"
+ ],
+ "lines_unsolved": 0,
+ "first_unsolved": null,
+ "hand_error_mm": 0.0094,
+ "hand_error_deg": 0.0017,
+ "joint_change_deg": [
+  48.33,
+  5.73,
+  48.49,
+  4.32,
+  40.79,
+  11.93,
+  34.82
+ ],
+ "elbow_move_mm": 41.3,
+ "first_line_change_deg": 5.3,
+ "last_line_change_deg": 4.8,
+ "taught": {
+  "speed": {
+   "share": 0.356,
+   "joint": 7
+  },
+  "acceleration": {
+   "share": 1.182,
+   "joint": 7
+  },
+  "joint_limit": {
+   "share": 0.059,
+   "joint": 7
+  },
+  "jerk": {
+   "share": 0.712,
+   "joint": 7
+  },
+  "joint_margin_deg": {
+   "min": 34.32,
+   "joint": 6
+  },
+  "step_deg": 0.629,
+  "singular_margin_deg": {
+   "min": 10.32,
+   "at_s": 12.695,
+   "type": "type 1 (J2 and J6 at 0)"
+  }
+ },
+ "moved": {
+  "speed": {
+   "share": 4.559,
+   "joint": 1
+  },
+  "acceleration": {
+   "share": 62.043,
+   "joint": 5
+  },
+  "joint_limit": {
+   "share": 0.72,
+   "joint": 5
+  },
+  "jerk": {
+   "share": 46.461,
+   "joint": 1
+  },
+  "joint_margin_deg": {
+   "min": 35.66,
+   "joint": 6
+  },
+  "step_deg": 15.817,
+  "singular_margin_deg": {
+   "min": 10.3,
+   "at_s": 12.835,
+   "type": "type 1 (J2 and J6 at 0)"
+  }
+ },
+ "touches": [
+  {
+   "from_s": 0.0,
+   "to_s": 3.47,
+   "taught_mm": [
+    634.6,
+    134.4,
+    639.7
+   ],
+   "moved_mm": [
+    638.7,
+    84.0,
+    639.7
+   ],
+   "change_mm": [
+    4.1,
+    -50.4,
+    -0.0
+   ]
+  },
+  {
+   "from_s": 10.46,
+   "to_s": 10.75,
+   "taught_mm": [
+    630.4,
+    -102.7,
+    291.9
+   ],
+   "moved_mm": [
+    615.4,
+    -152.0,
+    291.9
+   ],
+   "change_mm": [
+    -15.0,
+    -49.3,
+    0.0
+   ]
+  },
+  {
+   "from_s": 29.39,
+   "to_s": 33.05,
+   "taught_mm": [
+    523.0,
+    110.0,
+    635.1
+   ],
+   "moved_mm": [
+    525.5,
+    68.8,
+    635.1
+   ],
+   "change_mm": [
+    2.5,
+    -41.3,
+    -0.0
+   ]
+  }
+ ],
+ "input": "rim_inside_06_pl100.txt",
+ "output": "rim_inside_06_pl100_x+4.75_y-1_yaw+4.6372.txt",
+ "folder": "/home/alai-labs-dell/alix_studio_lite/Resources/Logs/2026-12-12/program_offset/132216_rim_inside_06_pl100",
+ "made": "2026-12-12 13:22:16"
+}

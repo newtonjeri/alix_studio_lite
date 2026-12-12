@@ -1,0 +1,8 @@
+12:47:35  ── step 1 of 1: upload rim_inside_06_pl100_x+0_y+30_yaw+0.txt to LEFT program 100
+12:47:35  $ rm_upload.py /home/alai-labs-dell/alix_studio_lite/Resources/Logs/2026-12-12/program_offset/124735_rim_inside_06_pl100/rim_inside_06_pl100_x+0_y+30_yaw+0.txt 100 --side left --ip 192.168.1.10 --yes
+12:47:36  current c api version:  1.1.6
+12:47:36  upload rim_inside_06_pl100_x+0_y+30_yaw+0.txt: 6611 points, 373.7 KB -> slot 100 on 192.168.1.10
+12:47:36    slot 100 now: 100_rim_inside_06_pl100_x+0_y+20 (373.2 KB) — it will be REPLACED
+12:47:45    sent: ret=0 err_line=-1
+12:47:45    VERIFIED: slot 100 holds '100_rim_inside_06_pl100_x+0_y+30', 382687 bytes (sent 382687)
+12:47:45  DONE

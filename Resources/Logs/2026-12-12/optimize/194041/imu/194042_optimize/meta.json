@@ -1,0 +1,12 @@
+{
+ "port": "/dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0",
+ "baud": 921600,
+ "test": "frames",
+ "label": "optimize",
+ "started": 1797075642.9308114,
+ "started_local": "2026-12-12 19:40:42",
+ "tool": "Lite, S2 run",
+ "note": "recorded with the S2 run's feed (optimize)",
+ "bytes": 2463903,
+ "seconds": 78.902
+}

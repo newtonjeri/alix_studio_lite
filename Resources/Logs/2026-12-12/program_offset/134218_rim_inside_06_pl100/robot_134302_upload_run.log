@@ -1,0 +1,29 @@
+13:43:02  ── step 1 of 3: upload rim_inside_06_pl100_x-6.25_y-1.25_yaw+3.6955.txt to LEFT program 100
+13:43:02  $ rm_upload.py /home/alai-labs-dell/alix_studio_lite/Resources/Logs/2026-12-12/program_offset/134218_rim_inside_06_pl100/rim_inside_06_pl100_x-6.25_y-1.25_yaw+3.6955.txt 100 --side left --ip 192.168.1.10 --yes
+13:43:02  current c api version:  1.1.6
+13:43:02  upload rim_inside_06_pl100_x-6.25_y-1.25_yaw+3.6955.txt: 6611 points, 374.2 KB -> slot 100 on 192.168.1.10
+13:43:02    slot 100 now: 100_rim_inside_06_pl100_x+0_y+2. (375.7 KB) — it will be REPLACED
+13:43:11    sent: ret=0 err_line=-1
+13:43:11    VERIFIED: slot 100 holds '100_rim_inside_06_pl100_x-6.25_y', 383162 bytes (sent 383162)
+13:43:11  ── step 2 of 3: LEFT hand to Grip, pole to 100 mm
+13:43:11  $ stage_hand_pole.py --side left --ip 192.168.1.10 --pole 100 --hand GRIP
+13:43:11  LEFT arm (192.168.1.10): pole to 100 mm, hand to Grip [0, 0, 0, 0, 150, 1000]
+13:43:11  current c api version:  1.1.6
+13:43:12     hand: end-port modbus mode on (baud 115200, device 1)
+13:43:12     hand: SPEED_SET 1000 on all six channels
+13:43:12     hand: ANGLE_SET [0, 0, 0, 0, 150, 1000] (from [73, 83, 100, 79, 153, 982]; law 0.15 s)
+13:43:12     pole: 100 mm -> 100 mm at 100 % (rm_set_lift_height non-blocking + getter wait, expect 1.50 s, timeout 4.5 s)
+13:43:12     pole: at 100 mm after 0.06 s (verified_by=no_op, moved 0 mm through 1 distinct readings)
+13:43:12  pole: ARRIVED at 100 mm (asked 100 mm)
+13:43:12  hand: SETTLED (stopped short, e.g. on a tool) at [73, 83, 100, 79, 153, 982] (asked Grip [0, 0, 0, 0, 150, 1000])
+13:43:12  READY: hand and pole in place
+13:43:12  ── step 3 of 3: run LEFT program 100
+13:43:12  $ rm_upload.py --run 100 --side left --ip 192.168.1.10 --run-speed 20 --restore-speed 50 --timeout 110 --yes
+13:43:13  current c api version:  1.1.6
+13:43:13  run slot 100 (100_rim_inside_06_pl100_x-6.25_y) on 192.168.1.10; transit speed 20 %
+13:43:13    the controller first moves the arm, in its own joint move, to the program's first point — keep that path clear
+13:43:14    running (1.5 s)
+13:43:39    !! the arm reports 4105 (0x1009: joint speed over its limit (a warning; the run goes on)) at 26.0 s
+13:43:39    global speed restored to 50 % (ret=0)
+13:43:39    RUN COMPLETE: 26.7 s, no error
+13:43:40  DONE

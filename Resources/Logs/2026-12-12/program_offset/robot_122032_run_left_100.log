@@ -1,0 +1,21 @@
+12:20:32  ── step 1 of 2: LEFT hand to Grip, pole to 100 mm
+12:20:32  $ stage_hand_pole.py --side left --ip 192.168.1.10 --pole 100 --hand GRIP
+12:20:32  LEFT arm (192.168.1.10): pole to 100 mm, hand to Grip [0, 0, 0, 0, 150, 1000]
+12:20:32  current c api version:  1.1.6
+12:20:33     hand: end-port modbus mode on (baud 115200, device 1)
+12:20:33     hand: SPEED_SET 1000 on all six channels
+12:20:33     hand: ANGLE_SET [0, 0, 0, 0, 150, 1000] (from [105, 108, 127, 102, 155, 981]; law 0.16 s)
+12:20:33     pole: 100 mm -> 100 mm at 100 % (rm_set_lift_height non-blocking + getter wait, expect 1.50 s, timeout 4.5 s)
+12:20:33     pole: at 100 mm after 0.06 s (verified_by=no_op, moved 0 mm through 1 distinct readings)
+12:20:33  pole: ARRIVED at 100 mm (asked 100 mm)
+12:20:33  hand: SETTLED (stopped short, e.g. on a tool) at [76, 108, 114, 102, 155, 981] (asked Grip [0, 0, 0, 0, 150, 1000])
+12:20:33  READY: hand and pole in place
+12:20:33  ── step 2 of 2: run LEFT program 100
+12:20:33  $ rm_upload.py --run 100 --side left --ip 192.168.1.10 --run-speed 20 --restore-speed 50 --timeout 900 --yes
+12:20:34  current c api version:  1.1.6
+12:20:34  run slot 100 (100_rim_inside_06_pl100_x+0_y-10) on 192.168.1.10; transit speed 20 %
+12:20:34    the controller first moves the arm, in its own joint move, to the program's first point — keep that path clear
+12:20:35    running (1.0 s)
+12:21:11    global speed restored to 50 % (ret=0)
+12:21:11    RUN COMPLETE: 36.7 s, no error
+12:21:11  DONE

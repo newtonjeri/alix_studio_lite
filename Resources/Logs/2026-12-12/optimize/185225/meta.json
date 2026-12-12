@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-12_185225",
+ "state": "done",
+ "mode": "real",
+ "started": 1797072745.5942755,
+ "started_local": "2026-12-12 18:52:25",
+ "imu": "imu/185226_optimize",
+ "imu_note": null,
+ "section": "S3 \u00b7 After opening the seat",
+ "sides": {
+  "left": {
+   "program_id": 94,
+   "program_name": "94_24_L_P3_pl200_cp_XY_V1.1_opt.",
+   "file": "LEFT_24_L_P3_pl200_cp_XY_V1.1_opt.txt",
+   "stage": {
+    "pole_mm": 200.0,
+    "hand": [
+     1000,
+     1000,
+     1000,
+     1000,
+     0,
+     1000
+    ],
+    "source": "as the operator stated it",
+    "text": "pole 200 mm, hand cleaning pose",
+    "hand_text": "cleaning pose"
+   },
+   "stage_text": "pole 200 mm, hand cleaning pose",
+   "job": "run-14",
+   "state": "done",
+   "error": null,
+   "t_start": null,
+   "t_end": null,
+   "programs": [
+    {
+     "program_id": 94,
+     "program_name": "94_24_L_P3_pl200_cp_XY_V1.1_opt.",
+     "file": "LEFT_24_L_P3_pl200_cp_XY_V1.1_opt.txt",
+     "stage": {
+      "pole_mm": 200.0,
+      "hand": [
+       1000,
+       1000,
+       1000,
+       1000,
+       0,
+       1000
+      ],
+      "source": "as the operator stated it",
+      "text": "pole 200 mm, hand cleaning pose",
+      "hand_text": "cleaning pose"
+     },
+     "stage_text": "pole 200 mm, hand cleaning pose",
+     "job": "run-14",
+     "state": "done",
+     "error": null,
+     "t_start": 27258.577701489,
+     "t_end": 27280.773032823
+    },
+    {
+     "program_id": 95,
+     "program_name": "95_25_L_P3_pl200_gp_XY_V2.1_opt.",
+     "file": "LEFT_2_25_L_P3_pl200_gp_XY_V2.1_opt.txt",
+     "stage": {
+      "pole_mm": 200.0,
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       150,
+       1000
+      ],
+      "source": "as the operator stated it",
+      "text": "pole 200 mm, hand grip",
+      "hand_text": "grip"
+     },
+     "stage_text": "pole 200 mm, hand grip",
+     "job": "run-15",
+     "state": "done",
+     "error": null,
+     "t_start": 27281.311300442,
+     "t_end": 27332.80428803
+    }
+   ]
+  },
+  "right": {
+   "program_id": 95,
+   "program_name": "95_25_R_P3_pl50_gp_XY_V2.1_opti.",
+   "file": "RIGHT_25_R_P3_pl50_gp_XY_V2.1_opti.txt",
+   "stage": {
+    "pole_mm": 50.0,
+    "hand": [
+     0,
+     0,
+     0,
+     0,
+     150,
+     1000
+    ],
+    "source": "as the operator stated it",
+    "text": "pole 50 mm, hand grip",
+    "hand_text": "grip"
+   },
+   "stage_text": "pole 50 mm, hand grip",
+   "job": "run-13",
+   "state": "done",
+   "error": null,
+   "t_start": null,
+   "t_end": null,
+   "programs": [
+    {
+     "program_id": 95,
+     "program_name": "95_25_R_P3_pl50_gp_XY_V2.1_opti.",
+     "file": "RIGHT_25_R_P3_pl50_gp_XY_V2.1_opti.txt",
+     "stage": {
+      "pole_mm": 50.0,
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       150,
+       1000
+      ],
+      "source": "as the operator stated it",
+      "text": "pole 50 mm, hand grip",
+      "hand_text": "grip"
+     },
+     "stage_text": "pole 50 mm, hand grip",
+     "job": "run-13",
+     "state": "done",
+     "error": null,
+     "t_start": 27257.76213647,
+     "t_end": 27297.632613172
+    }
+   ]
+  }
+ },
+ "started_mono": 27255.912919619,
+ "sync": {
+  "ready": [
+   "left",
+   "right"
+  ],
+  "delays": {
+   "left": 0.788,
+   "right": 0.0
+  }
+ },
+ "ended": 1797072824.3233814
+}

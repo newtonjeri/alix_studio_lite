@@ -1,0 +1,28 @@
+13:15:11  ── step 1 of 3: upload rim_inside_06_pl100_x+9.25_y-0.5_yaw-4.579.txt to LEFT program 100
+13:15:11  $ rm_upload.py /home/alai-labs-dell/alix_studio_lite/Resources/Logs/2026-12-12/program_offset/131444_rim_inside_06_pl100/rim_inside_06_pl100_x+9.25_y-0.5_yaw-4.579.txt 100 --side left --ip 192.168.1.10 --yes
+13:15:11  current c api version:  1.1.6
+13:15:12  upload rim_inside_06_pl100_x+9.25_y-0.5_yaw-4.579.txt: 6611 points, 369.4 KB -> slot 100 on 192.168.1.10
+13:15:12    slot 100 now: 100_rim_inside_06_pl100_x+10_y+1 (375.2 KB) — it will be REPLACED
+13:15:20    sent: ret=0 err_line=-1
+13:15:20    VERIFIED: slot 100 holds '100_rim_inside_06_pl100_x+9.25_y', 378253 bytes (sent 378253)
+13:15:21  ── step 2 of 3: LEFT hand to Grip, pole to 100 mm
+13:15:21  $ stage_hand_pole.py --side left --ip 192.168.1.10 --pole 100 --hand GRIP
+13:15:21  LEFT arm (192.168.1.10): pole to 100 mm, hand to Grip [0, 0, 0, 0, 150, 1000]
+13:15:21  current c api version:  1.1.6
+13:15:21     hand: end-port modbus mode on (baud 115200, device 1)
+13:15:21     hand: SPEED_SET 1000 on all six channels
+13:15:21     hand: ANGLE_SET [0, 0, 0, 0, 150, 1000] (from [74, 84, 101, 79, 153, 981]; law 0.15 s)
+13:15:21     pole: 100 mm -> 100 mm at 100 % (rm_set_lift_height non-blocking + getter wait, expect 1.50 s, timeout 4.5 s)
+13:15:21     pole: at 100 mm after 0.07 s (verified_by=no_op, moved 0 mm through 1 distinct readings)
+13:15:21  pole: ARRIVED at 100 mm (asked 100 mm)
+13:15:22  hand: SETTLED (stopped short, e.g. on a tool) at [74, 84, 101, 79, 153, 981] (asked Grip [0, 0, 0, 0, 150, 1000])
+13:15:22  READY: hand and pole in place
+13:15:22  ── step 3 of 3: run LEFT program 100
+13:15:22  $ rm_upload.py --run 100 --side left --ip 192.168.1.10 --run-speed 20 --restore-speed 50 --timeout 110 --yes
+13:15:22  current c api version:  1.1.6
+13:15:22  run slot 100 (100_rim_inside_06_pl100_x+9.25_y) on 192.168.1.10; transit speed 20 %
+13:15:22    the controller first moves the arm, in its own joint move, to the program's first point — keep that path clear
+13:15:24    running (1.7 s)
+13:16:00    global speed restored to 50 % (ret=0)
+13:16:00    RUN COMPLETE: 37.9 s, no error
+13:16:00  DONE

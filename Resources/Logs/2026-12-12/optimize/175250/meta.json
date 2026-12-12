@@ -1,0 +1,143 @@
+{
+ "id": "2026-12-12_175250",
+ "state": "failed",
+ "mode": "real",
+ "started": 1797069170.5155745,
+ "started_local": "2026-12-12 17:52:50",
+ "imu": "imu/175251_optimize",
+ "imu_note": null,
+ "section": "S3 \u00b7 After opening the seat",
+ "sides": {
+  "left": {
+   "program_id": 94,
+   "program_name": "94_24_L_P3_pl200_cp_XY_V1.1.txt",
+   "file": "LEFT_24_L_P3_pl200_cp_XY_V1.1.txt",
+   "stage": {
+    "pole_mm": 200.0,
+    "hand": [
+     1000,
+     1000,
+     1000,
+     1000,
+     0,
+     1000
+    ],
+    "source": "as the operator stated it",
+    "text": "pole 200 mm, hand cleaning pose",
+    "hand_text": "cleaning pose"
+   },
+   "stage_text": "pole 200 mm, hand cleaning pose",
+   "job": "run-8",
+   "state": "failed",
+   "error": "INTERRUPTED \u2014 E-STOP: it did not finish.",
+   "t_start": null,
+   "t_end": null,
+   "programs": [
+    {
+     "program_id": 94,
+     "program_name": "94_24_L_P3_pl200_cp_XY_V1.1.txt",
+     "file": "LEFT_24_L_P3_pl200_cp_XY_V1.1.txt",
+     "stage": {
+      "pole_mm": 200.0,
+      "hand": [
+       1000,
+       1000,
+       1000,
+       1000,
+       0,
+       1000
+      ],
+      "source": "as the operator stated it",
+      "text": "pole 200 mm, hand cleaning pose",
+      "hand_text": "cleaning pose"
+     },
+     "stage_text": "pole 200 mm, hand cleaning pose",
+     "job": "run-8",
+     "state": "done",
+     "error": null,
+     "t_start": 23681.543984264,
+     "t_end": 23702.81159222
+    },
+    {
+     "program_id": 95,
+     "program_name": "95_25_L_P3_pl200_gp_XY_V2.1.txt",
+     "file": "LEFT_2_25_L_P3_pl200_gp_XY_V2.1.txt",
+     "stage": {
+      "pole_mm": 200.0,
+      "hand": [
+       1000,
+       1000,
+       1000,
+       1000,
+       0,
+       1000
+      ],
+      "source": "as the operator stated it",
+      "text": "pole 200 mm, hand cleaning pose",
+      "hand_text": "cleaning pose"
+     },
+     "stage_text": "pole 200 mm, hand cleaning pose",
+     "job": "run-10",
+     "state": "failed",
+     "error": "INTERRUPTED \u2014 E-STOP: it did not finish.",
+     "t_start": 23703.618813716,
+     "t_end": 23709.977336251
+    }
+   ]
+  },
+  "right": {
+   "program_id": 95,
+   "program_name": "95_25_R_P3_pl50_gp_XY_V2.1.txt",
+   "file": "RIGHT_25_R_P3_pl50_gp_XY_V2.1.txt",
+   "stage": {
+    "pole_mm": 50.0,
+    "hand": [
+     0,
+     0,
+     0,
+     0,
+     150,
+     1000
+    ],
+    "source": "as the operator stated it",
+    "text": "pole 50 mm, hand grip",
+    "hand_text": "grip"
+   },
+   "stage_text": "pole 50 mm, hand grip",
+   "job": "run-9",
+   "state": "failed",
+   "error": "INTERRUPTED \u2014 E-STOP: it did not finish.",
+   "t_start": null,
+   "t_end": null,
+   "programs": [
+    {
+     "program_id": 95,
+     "program_name": "95_25_R_P3_pl50_gp_XY_V2.1.txt",
+     "file": "RIGHT_25_R_P3_pl50_gp_XY_V2.1.txt",
+     "stage": {
+      "pole_mm": 50.0,
+      "hand": [
+       0,
+       0,
+       0,
+       0,
+       150,
+       1000
+      ],
+      "source": "as the operator stated it",
+      "text": "pole 50 mm, hand grip",
+      "hand_text": "grip"
+     },
+     "stage_text": "pole 50 mm, hand grip",
+     "job": "run-9",
+     "state": "failed",
+     "error": "INTERRUPTED \u2014 E-STOP: it did not finish.",
+     "t_start": 23681.891137564,
+     "t_end": 23709.677099218
+    }
+   ]
+  }
+ },
+ "started_mono": 23680.899617051,
+ "ended": 1797069201.5967965
+}

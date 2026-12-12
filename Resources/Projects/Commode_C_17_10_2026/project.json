@@ -2,7 +2,7 @@
  "id": "alix_mvbvk1fk_zti6s",
  "name": "Commode_C_17_10_2026",
  "createdAt": "2026-10-17T04:06:33.536Z",
- "updatedAt": "2026-12-11T04:34:35.657Z",
+ "updatedAt": "2026-12-12T11:44:11.032Z",
  "archived": false,
  "state": {
   "currentView": "optimize",
@@ -1401,14 +1401,14 @@
        "Thumb Bend": 0,
        "Thumb Rotate": 1000
       },
-      "startPose": "gp:DW_SRT_POS",
+      "startPose": "gp:L_GL_RE_0",
       "ugvPositionMm": {
        "frontMm": null,
        "rearMm": null,
        "leftMm": null,
        "rightMm": null
       },
-      "savedAt": "2026-12-11T04:34:35.650Z"
+      "savedAt": "2026-12-12T11:44:11.027Z"
      },
      "right": {
       "arm": "right",
@@ -1455,15 +1455,15 @@
      "Thumb Bend": 0,
      "Thumb Rotate": 1000
     },
-    "leftStartPose": "gp:DW_SRT_POS",
-    "rightStartPose": "gp:REST_POSE",
+    "leftStartPose": "gp:L_GL_RE_0",
+    "rightStartPose": "gp:L_GL_RE_02",
     "trajectoryFileName": "L_TASK_5A_trajectory.txt",
     "leftProgramId": 100,
     "programId": 100,
     "leftApproved": false,
     "rightApproved": true,
     "completed": false,
-    "lastUpdated": "2026-12-11T04:34:35.650Z",
+    "lastUpdated": "2026-12-12T11:44:11.027Z",
     "tuning": {
      "processing": {
       "trim": true,
@@ -4337,8 +4337,8 @@
    0,
    1000
   ],
-  "leftPose": "gp:DW_SRT_POS",
-  "rightPose": "gp:REST_POSE",
+  "leftPose": "gp:L_GL_RE_0",
+  "rightPose": "gp:L_GL_RE_02",
   "programId": "100",
   "fileName": "L_TASK_5A_trajectory.txt",
   "activeTrajectorySource": "recorded",
@@ -4630,9 +4630,9 @@
   "sequenceVisualConfirmed": false,
   "fullSimulationApproved": false,
   "elapsed": 0,
-  "savedAt": "2026-12-11T04:34:35.657Z"
+  "savedAt": "2026-12-12T11:44:11.032Z"
  },
- "lastSaveReason": "Browser closing",
+ "lastSaveReason": "Workflow updated",
  "lite": {
   "store": 1,
   "fixture": "commode_c",

@@ -1438,3 +1438,111 @@
 14:54:07.749 [LEFT] ALERT WARN · No fresh reading from the controller: robot motion is blocked. (Check the controller's power and cable; Lite reconnects by itself when it answers.)
 14:54:08.438 [LEFT] ALERT ERROR · LEFT: STOP not confirmed: the arm's stop returned None; the pole: -1; the arm is not proven still (the program is still running after rm_set_arm_stop — no software stop has been shown to work on this controller; use the pendant / e-stop). (Press the red E-stop button on the robot if it is still moving.)
 14:54:08.439 [RIGHT] ALERT ERROR · RIGHT: STOP not confirmed: the arm's stop returned None; the pole: -1; the arm is not proven still (the program is still running after rm_set_arm_stop — no software stop has been shown to work on this controller; use the pendant / e-stop). (Press the red E-stop button on the robot if it is still moving.)
+20:34:56.059 [RIGHT] camera · fixture calibration: {'seat': {'seat_ring': 0.0086}, 'lid': {'toplid': 0.0092}} (/home/alai-labs-dell/alix_studio_lite/vendor/alix/core/python/alix_perception_core/src/alix_perception_core/config/fixtures/commode_c_calibration.yaml)
+20:34:56.325 [RIGHT] camera · regions routed by the fixture meshes: 16 regions from /home/alai-labs-dell/alix_studio_lite/vendor/alix/ros/orchestration/alix_tasks/config/commode_cleaning/commode_c/models, fixture at [1.005, 0.0, 0.42] in base_link
+20:34:56.327 [activity] - page: NAVIGATION · Open screen
+20:34:56.328 [RIGHT] camera · perception core: local backend, models_synthetic_real_v10.yaml, 21 regions, fixture at [1.005, 0.0, 0.42] in base_link
+20:34:56.329 [activity] - page: SYSTEM · ASL frontend initialized
+20:34:56.502 [activity] - POST /api/auth/login
+20:34:57.579 [activity] operator:477ccc page: AUTH · Operator login
+20:34:57.586 [activity] operator:477ccc page: NAVIGATION · Open screen
+20:34:57.592 [activity] operator:477ccc page: NAVIGATION · Open screen
+20:35:02.954 [RIGHT] camera · slow answer while the camera warms up: GET /api/projects/alix_mvbvk1fk_zti6s/tasks took 3.3 s
+20:35:04.010 [activity] operator:477ccc page: NAVIGATION · Task loaded
+20:35:04.016 [activity] operator:477ccc page: SETUP · Arm selected
+20:35:04.041 [activity] operator:477ccc page: NAVIGATION · Teaching stage changed
+20:35:04.049 [activity] operator:477ccc page: SETUP · Arm selected
+20:35:04.057 [activity] operator:477ccc page: NAVIGATION · Open screen
+20:35:04.888 [RIGHT] camera · slow answer while the camera warms up: GET /api/projects/alix_mvbvk1fk_zti6s/units/L-R05_PART1 took 1.8 s
+20:35:53.230 [RIGHT] camera · slow answer while the camera warms up: GET /api/projects/alix_mvbvk1fk_zti6s/placement took 50.2 s
+20:35:53.721 [RIGHT] camera · slow answer while the camera warms up: GET /api/projects/alix_mvbvk1fk_zti6s/placement took 50.7 s
+20:35:58.466 [RIGHT] camera · perception warmed up in 70.8 s: its core built, the colour model loaded
+20:36:00.259 [activity] - POST /api/auth/login
+20:36:07.269 [activity] operator:312ae6 POST /api/guard/teach/start
+20:36:11.182 [activity] operator:477ccc POST /api/robots/mode -> REFUSED: Connect at least one arm first.
+20:36:13.771 [LEFT] read global speed ret=0 · not reported
+20:36:13.856 [activity] - LEFT global speed not reported by the controller: taken as 50 %; the speed slider is at 60 %
+20:36:14.016 [LEFT] restore global speed {"pct": 60} ret=0
+20:36:14.090 [activity] - LEFT global speed set to 60 % (the teach pendant shows it)
+20:36:14.141 [LEFT] read drag sensitivity ret=0 · 100 %
+20:36:14.668 [LEFT] device check · controller: answers at 192.168.1.10:8080 (model RM_75, 7 joints, controller generation 3, run mode REAL); estop: IO3 in the E-stop mode (5), level 1: released; pole: answers: 150 mm; hand: answers on the end's RS485 (Modbus ID 1, 115200 baud): 187, 185, 194, 183, 567, 985; feed: recorded on UDP port 8089 of this computer (192.168.1.112)
+20:36:14.757 [RIGHT] read global speed ret=0 · not reported
+20:36:14.862 [activity] operator:477ccc POST /api/robots/left/connect
+20:36:14.979 [activity] - RIGHT global speed not reported by the controller: taken as 50 %; the speed slider is at 60 %
+20:36:15.048 [activity] operator:477ccc page: ROBOT · Robot & mode opened
+20:36:15.103 [RIGHT] restore global speed {"pct": 60} ret=0
+20:36:15.109 [RIGHT] camera · slow answer while the camera warms up: GET /api/projects/alix_mvbvk1fk_zti6s/placement took 51.9 s
+20:36:15.242 [activity] - RIGHT global speed set to 60 % (the teach pendant shows it)
+20:36:15.455 [LEFT] rm_get_arm_power_state [] ret=0 (0.005 s)
+20:36:15.489 [RIGHT] read drag sensitivity ret=0 · 100 %
+20:36:16.155 [RIGHT] device check · controller: answers at 192.168.1.103:8080 (model RM_75, 7 joints, controller generation 3, run mode REAL); estop: IO3 in the E-stop mode (5), level 1: released; pole: answers: 294 mm; hand: answers on the end's RS485 (Modbus ID 1, 115200 baud): 1000, 1000, 1000, 1000, 998, 987; feed: recorded on UDP port 8090 of this computer (192.168.1.112)
+20:36:16.190 [activity] operator:477ccc POST /api/robots/right/connect
+20:36:16.278 [RIGHT] rm_get_arm_power_state [] ret=0 (0.011 s)
+20:36:16.478 [RIGHT] camera · slow answer while the camera warms up: GET /api/projects/alix_mvbvk1fk_zti6s/placement took 53.4 s
+20:36:16.578 [RIGHT] camera · slow answer while the camera warms up: GET /api/projects/alix_mvbvk1fk_zti6s/placement took 53.5 s
+20:36:16.619 [RIGHT] camera · slow answer while the camera warms up: GET /api/projects/alix_mvbvk1fk_zti6s/placement took 53.5 s
+20:36:16.775 [LEFT] program list · 35 programs
+20:36:16.786 [RIGHT] program list · 33 programs
+20:36:16.852 [RIGHT] global points · 8 point(s)
+20:36:16.899 [LEFT] global points · 12 point(s)
+20:36:18.263 [LEFT] program list · 35 programs
+20:36:18.285 [LEFT] global points · 12 point(s)
+20:36:18.805 [activity] operator:477ccc POST /api/robots/mode -> REFUSED: Switching to the real robot needs your confirmation.
+20:36:19.840 [RIGHT] program list · 33 programs
+20:36:19.860 [RIGHT] global points · 8 point(s)
+20:36:20.724 [LEFT] run mode REAL
+20:36:20.744 [RIGHT] run mode REAL
+20:36:20.747 [activity] operator:477ccc POST /api/robots/mode
+20:36:27.936 [activity] - Teach Guard: LEFT recording 20261211_203627_bowl_inside.txt kept (17.6 s)
+20:36:27.943 [activity] operator:312ae6 POST /api/guard/teach/stop
+20:36:30.262 [activity] operator:312ae6 POST /api/guard/teach/start
+20:36:33.301 [LEFT] rm_start_drag_teach [1] ret=0 (0.038 s)
+20:36:33.303 [activity] - job teach done: Drag teaching on the LEFT arm in 3 s
+20:40:16.905 [LEFT] rm_stop_drag_teach [] ret=0 (0.011 s)
+20:40:25.173 [RIGHT] rm_get_arm_power_state [] ret=0 (0.002 s)
+20:40:29.574 [activity] operator:477ccc POST /api/robots/mode -> REFUSED: The LEFT arm's E-stop is e-stop unknown. Robot motion is blocked on both arms until it is released and recovered.
+20:40:32.827 [activity] operator:477ccc POST /api/robots/left/clear-errors -> REFUSED: The LEFT controller is busy: saving the recording.
+20:40:33.305 [activity] operator:477ccc POST /api/robots/left/clear-errors -> REFUSED: The LEFT controller is busy: saving the recording.
+20:40:39.941 [LEFT] rm_save_trajectory ["/home/alai-labs-dell/ALIX-Lite/teach_guard/left/20261211_204016_bowl_inside.txt"] ret=0 (23.035 s)
+20:40:39.944 [activity] - Teach Guard: LEFT recording 20261211_204016_bowl_inside.txt kept (223.6 s)
+20:40:39.946 [activity] operator:312ae6 POST /api/guard/teach/stop
+20:40:43.928 [RIGHT] rm_get_arm_power_state [] ret=0 (0.006 s)
+20:40:43.931 [LEFT] rm_get_arm_power_state [] ret=0 (0.004 s)
+20:40:46.965 [activity] operator:477ccc POST /api/auth/engineer/lock
+20:40:51.108 [activity] engineer:477ccc POST /api/auth/engineer
+20:40:59.450 [activity] engineer:477ccc POST /api/robots/left/pole -> REFUSED: Moving the pole on the real robot needs your confirmation.
+20:41:02.203 [activity] engineer:477ccc POST /api/robots/left/pole
+20:41:02.224 [LEFT] alix · pole: 150 mm -> 100 mm at 100 % (rm_set_lift_height non-blocking + getter wait, expect 2.02 s, timeout 6.0 s)
+20:41:03.725 [LEFT] alix · pole: at 101 mm after 1.49 s (verified_by=getter, moved 49 mm through 21 distinct readings)
+20:41:03.729 [LEFT] pole move {"mm": 100.0, "speed_pct": 100} ret=0 (1.493 s) · final 0.101 m, verified by getter
+20:41:03.731 [activity] - job pole done: Pole LEFT to 100 mm
+20:41:06.650 [activity] operator:477ccc POST /api/auth/engineer/lock
+20:41:29.266 [activity] operator:312ae6 POST /api/guard/teach/start
+20:41:32.277 [LEFT] rm_start_drag_teach [1] ret=0 (0.009 s)
+20:41:32.278 [activity] - job teach done: Drag teaching on the LEFT arm in 3 s
+20:43:49.366 [LEFT] rm_stop_drag_teach [] ret=0 (0.007 s)
+20:43:55.064 [activity] operator:312ae6 POST /api/guard/teach/start
+20:43:58.065 [activity] - job teach failed: Drag teaching on the LEFT arm in 3 s -> REFUSED: The LEFT arm's E-stop is e-stop unknown. Robot motion is blocked on both arms until it is released and recovered.
+20:43:58.066 [LEFT] ALERT ERROR · Drag teaching on the LEFT arm in 3 s: The LEFT arm's E-stop is e-stop unknown. Robot motion is blocked on both arms until it is released and recovered. (Release the E-stop button, then press Recover.)
+20:44:06.992 [LEFT] rm_save_trajectory ["/home/alai-labs-dell/ALIX-Lite/teach_guard/left/20261211_204349_bowl_inside_01.txt"] ret=0 (17.526 s)
+20:44:07.041 [activity] - Teach Guard: LEFT recording 20261211_204349_bowl_inside_01.txt kept (137.1 s)
+20:44:07.042 [activity] operator:312ae6 POST /api/guard/teach/stop
+20:44:11.959 [activity] operator:312ae6 POST /api/guard/teach/start
+20:44:14.983 [LEFT] rm_start_drag_teach [1] ret=0 (0.019 s)
+20:44:14.988 [activity] - job teach done: Drag teaching on the LEFT arm in 3 s
+20:48:11.569 [LEFT] rm_stop_drag_teach [] ret=0 (0.009 s)
+20:48:14.178 [activity] operator:312ae6 POST /api/guard/teach/start
+20:48:17.180 [activity] - job teach failed: Drag teaching on the LEFT arm in 3 s -> REFUSED: The LEFT arm's E-stop is e-stop unknown. Robot motion is blocked on both arms until it is released and recovered.
+20:48:17.181 [LEFT] ALERT ERROR · Drag teaching on the LEFT arm in 3 s: The LEFT arm's E-stop is e-stop unknown. Robot motion is blocked on both arms until it is released and recovered. (Release the E-stop button, then press Recover.)
+20:48:24.695 [LEFT] rm_save_trajectory ["/home/alai-labs-dell/ALIX-Lite/teach_guard/left/20261211_204811_bowl_inside_01.txt"] ret=0 (13.125 s)
+20:48:24.697 [activity] - Teach Guard: LEFT recording 20261211_204811_bowl_inside_01.txt kept (236.6 s)
+20:48:24.698 [activity] operator:312ae6 POST /api/guard/teach/stop
+20:48:28.723 [activity] operator:312ae6 POST /api/guard/teach/start
+20:48:31.738 [LEFT] rm_start_drag_teach [1] ret=0 (0.009 s)
+20:48:31.740 [activity] - job teach done: Drag teaching on the LEFT arm in 3 s
+20:50:09.514 [LEFT] rm_stop_drag_teach [] ret=0 (0.007 s)
+20:50:22.536 [LEFT] rm_save_trajectory ["/home/alai-labs-dell/ALIX-Lite/teach_guard/left/20261211_205009_bowl_inside_01.txt"] ret=0 (13.022 s)
+20:50:22.538 [activity] - Teach Guard: LEFT recording 20261211_205009_bowl_inside_01.txt kept (97.8 s)
+20:50:22.540 [activity] operator:312ae6 POST /api/guard/teach/stop
+20:50:32.015 [activity] operator:312ae6 POST /api/guard/check
+20:54:24.205 [activity] operator:477ccc page: SYSTEM · Browser closing
