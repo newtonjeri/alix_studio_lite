@@ -1,0 +1,74 @@
+{
+ "inspection_pose_4 +-20 mm +-2 deg": {
+  "passes": false,
+  "outline_worst": 0.0,
+  "clear_mm": 90.5,
+  "worst_offset": [
+   -20.0,
+   -20.0,
+   -2.0
+  ],
+  "worst_left": 0.889,
+  "worst_right": 0.0
+ },
+ "front_look +-20 mm +-2 deg": {
+  "passes": true,
+  "outline_worst": 1.0,
+  "clear_mm": 237.5,
+  "worst_offset": [
+   -20.0,
+   -20.0,
+   -2.0
+  ],
+  "worst_left": 1.0,
+  "worst_right": 1.0
+ },
+ "inspection_pose_1 +-20 mm +-2 deg": {
+  "passes": true,
+  "outline_worst": 1.0,
+  "clear_mm": 312.0,
+  "worst_offset": [
+   -20.0,
+   -20.0,
+   -2.0
+  ],
+  "worst_left": 1.0,
+  "worst_right": 1.0
+ },
+ "inspection_pose_4 +-30 mm +-3 deg": {
+  "passes": false,
+  "outline_worst": 0.0,
+  "clear_mm": 90.5,
+  "worst_offset": [
+   -30.0,
+   -30.0,
+   -3.0
+  ],
+  "worst_left": 0.778,
+  "worst_right": 0.0
+ },
+ "front_look +-30 mm +-3 deg": {
+  "passes": true,
+  "outline_worst": 0.963,
+  "clear_mm": 231.9,
+  "worst_offset": [
+   30.0,
+   30.0,
+   3.0
+  ],
+  "worst_left": 0.963,
+  "worst_right": 1.0
+ },
+ "inspection_pose_1 +-30 mm +-3 deg": {
+  "passes": false,
+  "outline_worst": 0.593,
+  "clear_mm": 312.0,
+  "worst_offset": [
+   -30.0,
+   30.0,
+   3.0
+  ],
+  "worst_left": 0.593,
+  "worst_right": 1.0
+ }
+}

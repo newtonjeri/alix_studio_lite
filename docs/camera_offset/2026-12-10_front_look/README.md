@@ -70,6 +70,17 @@ sight.
 - inspection_pose_1: the arc runs along the image's left edge and is cut at several places. Its framing is marginal,
   as the mount test above showed.
 
+## At the UGV team's nudge limit (10 Dec)
+
+The UGV team's feedback limits a nudge to 30 mm and 3 deg, so the 3 x 3 x 3 grid was run again at that size
+(`nudge_range.py`, output in `nudge_range.txt` and `nudge_range.json`).
+
+| Look | +-20 mm, +-2 deg | +-30 mm, +-3 deg |
+|---|---|---|
+| front_look | passes, outline 100 %, 238 mm clear | passes, outline 96 % at worst (+30, +30, +3 deg), 232 mm clear |
+| inspection_pose_1 | passes, outline 100 % | fails, outline 59 % at worst (-30, +30, +3 deg) |
+| inspection_pose_4 | fails (no front) | fails (no front) |
+
 ## Not covered yet
 
 - The camera mount is the URDF's. When it is corrected, enter the correction in the settings file and run `check`
